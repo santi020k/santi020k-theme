@@ -21,7 +21,7 @@ catalog:
   "@santi020k/eslint-config-libraries": ^3.1.5
   "@santi020k/eslint-config-testing": ^3.1.5
   "@santi020k/eslint-config-tools": ^3.1.5
-  "@santi020k/lumen-astro": 4.0.0
+  "@santi020k/lumen-astro": 4.1.0
   "@santi020k/og": 1.2.0
   "@types/node": ^26.6.5
   "@vscode/vsce": ^4.0.0
@@ -49,9 +49,9 @@ ignoredBuiltDependencies:
   - unrs-resolver
 minimumReleaseAgeExclude:
   - "@santi020k/og"
-  - "@santi020k/lumen-astro@4.0.0"
-  - "@santi020k/lumen-core@4.0.0"
-  - "@santi020k/lumen@4.0.0"
+  - "@santi020k/lumen-astro@4.1.0"
+  - "@santi020k/lumen-core@4.1.0"
+  - "@santi020k/lumen@4.2.0"
   - "@santi020k/eslint-config-typescript"
   - astro@7.3.6
   - js-yaml@4.3.2
