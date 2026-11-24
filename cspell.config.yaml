@@ -312,3 +312,73 @@ ignorePaths:
   - packages/*/dist/**
   - packages/theme/docs/**
   - packages/santi020k-theme/*.vsix
+
+# OpenType table/API names and reviewed Spanish specimen vocabulary. Keep the
+# normal spelling gate active for every prototype file, including generated FEA.
+overrides:
+  - filename:
+      - artwork/type-family/**
+      - cspell.config.yaml
+    words:
+      - calt
+      - cmap
+      - codepoint
+      - codepoints
+      - dflt
+      - fonttools
+      - GDEF
+      - glyf
+      - Harf
+      - hhea
+      - hmtx
+      - languagesystem
+      - liga
+      - maxp
+      - nonbreaking
+      - notdef
+      - precomposed
+      - recalc
+      - segs
+      - SFNT
+      - sidebearings
+      - uharfbuzz
+      - upem
+      - venv
+      - adelante
+      - ayuda
+      - cada
+      - calma
+      - crear
+      - cuenta
+      - código
+      - cómodo
+      - decisiones
+      - dejan
+      - detalle
+      - diseño
+      - diseñó
+      - encontrar
+      - espacio
+      - español
+      - habrá
+      - hacen
+      - herramientas
+      - interfaz
+      - línea
+      - pensar
+      - pequeñas
+      - pingüino
+      - queremos
+      - rápido
+      - seguir
+      - útil
+      # Deliberate glyph-repertoire strings, not prose.
+      - ÀÈÌÒ
+      - ÁÉÍÓÚÜ
+      - áéíóúüñ
+      - ÂÊÎÔ
+      - ÄËÏÖ
+      - Ñáéíóúüñ
+      - Ùàèìòù
+      - Ûâêîôû
+      - Ÿäëïöÿ

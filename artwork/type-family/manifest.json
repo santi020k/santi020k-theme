@@ -1,0 +1,48 @@
+{
+  "version": "0.1.0",
+  "stage": "prototype",
+  "styles": [
+    {
+      "family": "Santi020k Display",
+      "glyphs": 160,
+      "codepoints": 157,
+      "ligatures": [
+        "fi",
+        "fl"
+      ]
+    },
+    {
+      "family": "Santi020k Text",
+      "glyphs": 160,
+      "codepoints": 157,
+      "ligatures": [
+        "fi",
+        "fl"
+      ]
+    },
+    {
+      "family": "Santi020k Mono",
+      "glyphs": 167,
+      "codepoints": 157,
+      "ligatures": [
+        "===",
+        "!==",
+        "==",
+        "!=",
+        "<=",
+        ">=",
+        "=>",
+        "->",
+        "<-"
+      ]
+    }
+  ],
+  "sha256": {
+    "Santi020kDisplay-Regular.ttf": "3f17b24e01460382036827c7a2231caf548ab0bc755bcb207f46e0b21f3d4a24",
+    "Santi020kDisplay-Regular.woff2": "a4edeaa773232da3bce1c693a079c1655a0e63915100e885147d55e08f93f061",
+    "Santi020kMono-Regular.ttf": "d85a3432dc9ec549a46864f9c0cd4188bd4866c5025c34f07735093938a5c201",
+    "Santi020kMono-Regular.woff2": "ec025cc7fc77c28f292afc66803597262e35a122abfefc1002b2629c2d8e324f",
+    "Santi020kText-Regular.ttf": "d52b3ea66d49d3d5da7368778a5d92e686fe6923c62cf902e7a7b76c9bdc6f37",
+    "Santi020kText-Regular.woff2": "a9e717163526ab2011dfe2f49324eb70fa0e49aff8054409f124e85f6408653f"
+  }
+}

@@ -254,6 +254,11 @@ Asset rules:
 - Use real previews of the product where inspection matters.
 - Do not stretch, recolor, or distort logos to fit a layout.
 
+The original Santi020k Display, Text, and Mono family is being developed as an
+opt-in design prototype in [`artwork/type-family`](../artwork/type-family/README.md).
+Evaluate its Regular fonts and optional coding ligatures in the local specimen;
+this prototype does not replace the production Montserrat and monospace stacks.
+
 Typography rules:
 
 - Keep headings sentence case.
