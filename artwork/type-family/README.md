@@ -1,16 +1,27 @@
 # Santi020k type family
 
-An original, editable 0.1.0 type-design prototype by Santiago Molina. The three
-Regular upright faces share geometric drawings with rounded terminals:
+An original, editable 0.2.0 type-design prototype by Santiago Molina. The three
+Regular upright faces share redrawn humanist forms with flat terminals and
+modest stroke contrast:
 
-- **Santi020k Display:** wider proportions and stronger strokes for headings.
-- **Santi020k Text:** lighter strokes and more spacing for reading trials.
-- **Santi020k Mono:** a 680-unit grid, slashed zero, distinct `I`, `l`, and `1`,
-  and optional programming ligatures.
+- **Santi020k Display:** balanced wide capitals, open bowls, and stronger strokes for headings.
+- **Santi020k Text:** a double-storey `a`, open counters, and restrained spacing for reading.
+- **Santi020k Mono:** a 620-unit grid with dedicated narrow and wide letterforms,
+  slashed zero, distinct `I`, `l`, and `1`, and optional programming ligatures.
 
 This is an initial drawing and spacing study, not a production-qualified typeface.
 Existing website typography stays unchanged. Review the specimen before adopting
 these fonts in a product. There are no bold, italic, variable, or hinted masters yet.
+
+## Drawing revision
+
+Revision 0.2 redraws the alphabet rather than just changing its weight: broader
+bowls, balanced capitals, a double-storey `a`, flat terminals, and corrected
+baseline/cap alignment. Proportional zero is open; Mono retains its slash. Mono
+has dedicated forms for narrow and wide letters instead of squeezing the Text
+drawings into a grid. Operators are more compact, quotes are directional, and
+additional kerning pairs improve heading rhythm. These are optical refinements;
+the specimen is still intended for evaluation before production adoption.
 
 ## Try the fonts
 
@@ -47,8 +58,8 @@ the build or specimen.
 
 All three faces cover 157 code points: printable ASCII, Spanish letters and
 punctuation, selected accented Latin letters, nonbreaking space, en/em dashes,
-ellipsis, and typographic quote code points. The quote drawings currently share
-the straight quote forms. This is not full Latin Extended or Unicode coverage.
+ellipsis, and typographic quote code points. Directional quotation marks have
+their own drawings. This is not full Latin Extended or Unicode coverage.
 HarfBuzz normalizes supported decomposed Spanish sequences to their precomposed
 forms; arbitrary standalone combining marks are not supported.
 
@@ -81,7 +92,8 @@ python3 -m venv /tmp/santi020k-font-venv
 
 Edit `sources/glyphs.py` for letter skeletons and `build.py` for stroke weights,
 spacing, accent composition, kerning, and operator drawings. The builder unions
-stroked paths, writes TrueType contours and OpenType features, and produces all six
+flat-ended strokes with slightly lighter horizontals and full square dots, writes
+TrueType contours and OpenType features, and produces all six
 font binaries plus `manifest.json` and the generated `sources/*.fea` files. Do not
 edit generated files by hand. Build dependencies are pinned; no font source is
 fetched at build time. Rebuilding twice in the same environment produces identical

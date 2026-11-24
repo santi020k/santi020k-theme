@@ -49,13 +49,13 @@ lookup contextual_lig_003C_002D {
 } contextual_lig_003C_002D;
 } calt;
 table GDEF {
-LigatureCaretByPos lig_003D_003D_003D 680 1360;
-LigatureCaretByPos lig_0021_003D_003D 680 1360;
-LigatureCaretByPos lig_003D_003D 680;
-LigatureCaretByPos lig_0021_003D 680;
-LigatureCaretByPos lig_003C_003D 680;
-LigatureCaretByPos lig_003E_003D 680;
-LigatureCaretByPos lig_003D_003E 680;
-LigatureCaretByPos lig_002D_003E 680;
-LigatureCaretByPos lig_003C_002D 680;
+LigatureCaretByPos lig_003D_003D_003D 620 1240;
+LigatureCaretByPos lig_0021_003D_003D 620 1240;
+LigatureCaretByPos lig_003D_003D 620;
+LigatureCaretByPos lig_0021_003D 620;
+LigatureCaretByPos lig_003C_003D 620;
+LigatureCaretByPos lig_003E_003D 620;
+LigatureCaretByPos lig_003D_003E 620;
+LigatureCaretByPos lig_002D_003E 620;
+LigatureCaretByPos lig_003C_002D 620;
 } GDEF;

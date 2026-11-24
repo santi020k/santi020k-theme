@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "stage": "prototype",
   "styles": [
     {
@@ -38,11 +38,11 @@
     }
   ],
   "sha256": {
-    "Santi020kDisplay-Regular.ttf": "3f17b24e01460382036827c7a2231caf548ab0bc755bcb207f46e0b21f3d4a24",
-    "Santi020kDisplay-Regular.woff2": "a4edeaa773232da3bce1c693a079c1655a0e63915100e885147d55e08f93f061",
-    "Santi020kMono-Regular.ttf": "d85a3432dc9ec549a46864f9c0cd4188bd4866c5025c34f07735093938a5c201",
-    "Santi020kMono-Regular.woff2": "ec025cc7fc77c28f292afc66803597262e35a122abfefc1002b2629c2d8e324f",
-    "Santi020kText-Regular.ttf": "d52b3ea66d49d3d5da7368778a5d92e686fe6923c62cf902e7a7b76c9bdc6f37",
-    "Santi020kText-Regular.woff2": "a9e717163526ab2011dfe2f49324eb70fa0e49aff8054409f124e85f6408653f"
+    "Santi020kDisplay-Regular.ttf": "f33c85596377a980d6ccc514d814c1ea34e94ac9fa90422365f76fd9b638b11a",
+    "Santi020kDisplay-Regular.woff2": "f71f4d687323137de8ee34fc92b4dcb2ae9d719ea3ee9065b44e9dd7557a0c45",
+    "Santi020kMono-Regular.ttf": "57e5139ed312e08ce0f436388d5944ab1dc0c452d7673beaf49cd212fb1e8d1a",
+    "Santi020kMono-Regular.woff2": "8eef5698c00f682aca986593b28cfbbc683d7983f85683b389e1d5d9ee9ad8f0",
+    "Santi020kText-Regular.ttf": "c6aa7d0e9d239d373aea717ce4e0ccc14de958f8dd0cac7ee8f613a8c1dcaa23",
+    "Santi020kText-Regular.woff2": "8f0488d6bfff07b2b179d242269228d6f06f4b3c25328f044b0317c63895563c"
   }
 }

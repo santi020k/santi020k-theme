@@ -69,6 +69,10 @@
       .text { font-family: 'Santi020k Text', sans-serif; font-weight: 400; font-synthesis: none; }
       .reading { font-size: 18px; line-height: 1.85; }
       .reading p + p { margin-top: 20px; }
+      .reading-proof { margin-top: 32px; line-height: 1.7; overflow-wrap: anywhere; }
+      .reading-proof .size-14 { font-size: 14px; }
+      .reading-proof .size-16 { font-size: 16px; }
+      .spacing-proof { margin-top: 28px; font-size: 24px; line-height: 1.7; overflow-wrap: anywhere; }
       .alphabet { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 24px; line-height: 1.8; overflow-wrap: anywhere; }
       .mono { font-family: 'Santi020k Mono', monospace; font-weight: 400; font-synthesis: none; }
       .code-panel { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); min-width: 0; }
@@ -110,7 +114,7 @@
           <p class="eyebrow">An original family in progress</p>
           <h1>Quiet shapes.<br>Clear ideas.</h1>
           <p class="intro">Three related voices for the things we make: expressive headings, comfortable reading, and precise code.</p>
-          <div class="status"><span>Design prototype</span><span>Regular / 400</span><span>Display + Text + Mono</span></div>
+          <div class="status"><span>Prototype / 0.2</span><span>Regular / 400</span><span>Display + Text + Mono</span></div>
           <p class="notes">An early drawing and spacing study. This specimen is for evaluation; it does not establish production readiness or editor compatibility.</p>
         </div>
         <section aria-labelledby="display-heading">
@@ -127,6 +131,11 @@
             <div><p class="label">English / 18 px</p><p>Good tools leave room for the work. A clear line of text lets an idea travel from the page to the reader without asking for attention.</p><p>We write, revise, and return. Small details build a familiar rhythm: the space between letters, an open curve, a pause at the end of a sentence.</p></div>
             <div lang="es"><p class="label">Español / 18 px</p><p>Las buenas herramientas dejan espacio para pensar. Una línea clara nos ayuda a leer con calma, encontrar una idea y seguir adelante.</p><p>¿Qué queremos crear mañana? Diseño, código y pequeñas decisiones que hacen más cómodo el día. ¡Cada detalle cuenta!</p></div>
           </div>
+          <div class="columns text reading-proof">
+            <div><p class="label">Reading proof / 14 px</p><p class="size-14">A clear interface helps us find the right file, review a small change, and return to work with confidence.</p></div>
+            <div><p class="label">Reading proof / 16 px</p><p class="size-16">A clear interface helps us find the right file, review a small change, and return to work with confidence.</p></div>
+          </div>
+          <div class="text spacing-proof"><p class="label">Spacing and ligatures / 24 px</p><p>AV WA To Ta Yo office affinity</p></div>
           <p class="text alphabet" lang="es">ÁÉÍÓÚÜÑ áéíóúüñ ¿? ¡!<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; @ # $ % ( ) [ ] { }<br>! &quot; ' * + , - . / : ; &lt; = &gt; ? &#92; ^ _ ` | ~</p>
         </section>
         <section aria-labelledby="mono-heading">

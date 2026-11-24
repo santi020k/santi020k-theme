@@ -326,6 +326,11 @@ overrides:
       - codepoints
       - dflt
       - fonttools
+      - xfact
+      - yfact
+      - letterforms
+      - centerlines
+      - íìîï
       - GDEF
       - glyf
       - Harf

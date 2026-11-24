@@ -12,10 +12,12 @@ import unicodedata
 import unittest
 
 from fontTools.ttLib import TTFont
+from fontTools.pens.pointInsidePen import PointInsidePen
 import uharfbuzz as hb
 
 ROOT = Path(__file__).resolve().parent
 STYLES = ('Display', 'Text', 'Mono')
+MONO_CELL = 620
 OPERATORS = ('===', '!==', '==', '!=', '<=', '>=', '=>', '->', '<-')
 SPANISH = 'ÁÉÍÓÚÜÑáéíóúüñ¡¿'
 SAMPLES = (
@@ -45,6 +47,29 @@ def shape(font, text, **features):
         [position.x_advance for position in buffer.glyph_positions],
         [info.cluster for info in buffer.glyph_infos],
     )
+
+
+def glyph_contours(font, character):
+    glyph = font['glyf'][font.getBestCmap()[ord(character)]]
+    points, ends, _ = glyph.getCoordinates(font['glyf'])
+    contours = []
+    start = 0
+    for end in ends:
+        contours.append(list(points[start:end + 1]))
+        start = end + 1
+    return contours
+
+
+def contour_bounds(contour):
+    return (min(x for x, _ in contour), min(y for _, y in contour),
+            max(x for x, _ in contour), max(y for _, y in contour))
+
+
+def ink_at(font, character, point):
+    glyph_set = font.getGlyphSet()
+    pen = PointInsidePen(glyph_set, point)
+    glyph_set[font.getBestCmap()[ord(character)]].draw(pen)
+    return pen.getResult()
 
 
 class TypeFamilyTests(unittest.TestCase):
@@ -97,7 +122,7 @@ class TypeFamilyTests(unittest.TestCase):
     def test_embedding_and_revision(self):
         for font in self.fonts.values():
             self.assertEqual(font['OS/2'].fsType, 0)
-            self.assertAlmostEqual(font['head'].fontRevision, 0.1, places=4)
+            self.assertAlmostEqual(font['head'].fontRevision, 0.2, places=4)
 
     def test_metadata_and_bounds(self):
         for (style, extension), font in self.fonts.items():
@@ -126,7 +151,7 @@ class TypeFamilyTests(unittest.TestCase):
         for extension in ('ttf', 'woff2'):
             font = self.fonts[('Mono', extension)]
             for glyph_name in font.getBestCmap().values():
-                self.assertEqual(font['hmtx'][glyph_name][0], 680, glyph_name)
+                self.assertEqual(font['hmtx'][glyph_name][0], MONO_CELL, glyph_name)
             for operator in OPERATORS:
                 with self.subTest(extension=extension, operator=operator):
                     enabled, on_advances, _ = shape(font, operator, calt=True)
@@ -134,15 +159,15 @@ class TypeFamilyTests(unittest.TestCase):
                     self.assertEqual(len(enabled), 1)
                     self.assertEqual(len(disabled), len(operator))
                     self.assertNotIn(0, enabled + disabled)
-                    self.assertEqual(sum(on_advances), 680 * len(operator))
-                    self.assertEqual(off_advances, [680] * len(operator))
+                    self.assertEqual(sum(on_advances), MONO_CELL * len(operator))
+                    self.assertEqual(off_advances, [MONO_CELL] * len(operator))
                     self.assertNotEqual(enabled, disabled)
                     # OpenType caret positions preserve the source character grid.
                     ligature_name = font.getGlyphName(enabled[0])
                     carets = font['GDEF'].table.LigCaretList
                     index = carets.Coverage.glyphs.index(ligature_name)
                     positions = [value.Coordinate for value in carets.LigGlyph[index].CaretValue]
-                    self.assertEqual(positions, [680 * i for i in range(1, len(operator))])
+                    self.assertEqual(positions, [MONO_CELL * i for i in range(1, len(operator))])
             self.assertNotEqual(shape(font, '==')[0], shape(font, '===')[0])
             self.assertNotEqual(shape(font, '!=')[0], shape(font, '!==')[0])
             self.assertEqual(shape(font, '&& ||', calt=True), shape(font, '&& ||', calt=False))
@@ -173,37 +198,69 @@ class TypeFamilyTests(unittest.TestCase):
                     self.assertTrue(all(advance > 0 for advance in normal[1]))
 
     def test_accented_i_replaces_original_dot(self):
-        # The original i dot is at y710. Accents replace it, not stack on it.
-        # Check exported contours, so this catches the visible extra-dot regression.
+        # Probe the original dot's ink area. An accent must replace that dot,
+        # not preserve all its ink under an acute, grave or diaeresis drawing.
+        # This deliberately permits different contour topology and stroke caps.
         for (style, extension), font in self.fonts.items():
-            for character, expected_contours in (('í', 2), ('ì', 2), ('î', 2), ('ï', 3)):
+            with self.subTest(style=style, extension=extension):
+                x_height = font['OS/2'].sxHeight
+                dots = [contour for contour in glyph_contours(font, 'i')
+                        if min(y for _, y in contour) > x_height]
+                self.assertTrue(dots, 'unaccented i must have a separate dot')
+                left, bottom, right, top = contour_bounds(dots[0])
+                probes = [(left + (right - left) * x / 6,
+                           bottom + (top - bottom) * y / 6)
+                          for x in range(1, 6) for y in range(1, 6)]
+                ink_probes = [point for point in probes if ink_at(font, 'i', point)]
+                self.assertTrue(ink_probes)
+                for character in 'íìï':
+                    with self.subTest(character=character):
+                        self.assertTrue(any(not ink_at(font, character, point)
+                                            for point in ink_probes),
+                                        'original i dot survives beneath accent')
+                for character in 'íìîï':
+                    upper = [contour for contour in glyph_contours(font, character)
+                             if min(y for _, y in contour) > x_height]
+                    self.assertTrue(upper, 'accent has no separate visible outline')
+
+    def test_zero_has_role_specific_drawing(self):
+        for extension in ('ttf', 'woff2'):
+            normalized_outlines = {}
+            for style in STYLES:
+                font = self.fonts[(style, extension)]
+                glyph = font['glyf'][font.getBestCmap()[ord('0')]]
+                midpoint = ((glyph.xMin + glyph.xMax) / 2,
+                            (glyph.yMin + glyph.yMax) / 2)
+                with self.subTest(style=style, extension=extension):
+                    self.assertEqual(ink_at(font, '0', midpoint), style == 'Mono',
+                                     'only Mono should have a slash through the zero counter')
+                # Compare normalized outlines as well as ink occupancy, so a
+                # proportional rescaling of one shared drawing cannot pass.
+                width = glyph.xMax - glyph.xMin
+                height = glyph.yMax - glyph.yMin
+                normalized_outlines[style] = [
+                    [(round((x - glyph.xMin) / width, 4),
+                      round((y - glyph.yMin) / height, 4)) for x, y in contour]
+                    for contour in glyph_contours(font, '0')]
+            self.assertNotEqual(normalized_outlines['Text'], normalized_outlines['Mono'])
+            self.assertNotEqual(normalized_outlines['Display'], normalized_outlines['Mono'])
+
+    def test_dots_retain_visible_area_with_flat_caps(self):
+        for (style, extension), font in self.fonts.items():
+            for character in '.:…ij!?¡¿;':
                 with self.subTest(style=style, extension=extension, character=character):
-                    glyph = font['glyf'][font.getBestCmap()[ord(character)]]
-                    self.assertEqual(glyph.numberOfContours, expected_contours)
-                    points, ends, _ = glyph.getCoordinates(font['glyf'])
-                    contours = []
-                    start = 0
-                    for end in ends:
-                        contours.append(list(points[start:end + 1]))
-                        start = end + 1
-                    upper = [contour for contour in contours if min(y for _, y in contour) > 550]
-                    self.assertEqual(len(upper), expected_contours - 1)
-                    if character == 'ï':
-                        self.assertLess(max(y for contour in upper for _, y in contour), 710)
-                    if character in ('í', 'ì'):
-                        # An acute/grave is a round-ended straight stroke. Every
-                        # contour point must stay within its stroke radius of the
-                        # sloping axis; a retained original dot makes a side bump.
-                        radius = {'Display': 36, 'Text': 30, 'Mono': 28}[style]
-                        scale = 1.08 if style == 'Display' else 1
-                        center = font['hmtx'][font.getBestCmap()[ord(character)]][0] / 2
-                        direction = 1 if character == 'í' else -1
-                        x0, y0 = center - 50 * scale * direction, 640
-                        vx, vy = 95 * scale * direction, 90
-                        for x, y in upper[0]:
-                            t = max(0, min(1, ((x - x0) * vx + (y - y0) * vy) / (vx * vx + vy * vy)))
-                            distance = ((x - x0 - t * vx) ** 2 + (y - y0 - t * vy) ** 2) ** .5
-                            self.assertLessEqual(distance, radius + 1.1)
+                    contours = glyph_contours(font, character)
+                    if character in 'ij':
+                        contours = [contour for contour in contours
+                                    if min(y for _, y in contour) > font['OS/2'].sxHeight]
+                    if character in '!?¡¿;':
+                        contours = [contour for contour in contours
+                                    if contour_bounds(contour)[3] - contour_bounds(contour)[1] < 150]
+                    self.assertTrue(contours, 'missing dot outlines')
+                    for contour in contours:
+                        left, bottom, right, top = contour_bounds(contour)
+                        self.assertGreaterEqual(right - left, 35, 'dot collapsed horizontally')
+                        self.assertGreaterEqual(top - bottom, 35, 'dot collapsed vertically')
 
     def test_unsupported_operator_runs_stay_literal(self):
         cases = (
@@ -219,7 +276,7 @@ class TypeFamilyTests(unittest.TestCase):
                     disabled = shape(font, sample, calt=False)
                     self.assertEqual(enabled, disabled)
                     self.assertNotIn(0, enabled[0])
-                    self.assertEqual(enabled[1], [680] * len(sample))
+                    self.assertEqual(enabled[1], [MONO_CELL] * len(sample))
 
     def test_supported_operators_at_text_boundaries(self):
         for extension in ('ttf', 'woff2'):
@@ -230,16 +287,17 @@ class TypeFamilyTests(unittest.TestCase):
                     with self.subTest(extension=extension, sample=sample):
                         enabled, advances, _ = shape(font, sample, calt=True)
                         self.assertEqual(len(enabled), len(left) + 1 + len(right))
-                        self.assertEqual(sum(advances), 680 * len(sample))
-                        self.assertEqual(shape(font, sample, calt=False)[1], [680] * len(sample))
+                        self.assertEqual(sum(advances), MONO_CELL * len(sample))
+                        self.assertEqual(shape(font, sample, calt=False)[1], [MONO_CELL] * len(sample))
             sample = 'a==b; c!==d; item=>item; x<=y && y>=z'
             enabled, advances, _ = shape(font, sample, calt=True)
-            self.assertEqual(sum(advances), len(sample) * 680)
+            self.assertEqual(sum(advances), len(sample) * MONO_CELL)
             self.assertEqual(sum(font.getGlyphName(g).startswith('lig_') for g in enabled), 5)
 
     def test_manifest_integrity(self):
         manifest = json.loads((ROOT / 'manifest.json').read_text())
         self.assertEqual(manifest['stage'], 'prototype')
+        self.assertEqual(manifest['version'], '0.2.0')
         expected = {f'Santi020k{style}-Regular.{ext}' for style in STYLES for ext in ('ttf', 'woff2')}
         self.assertEqual(set(manifest['sha256']), expected)
         for filename, expected_hash in manifest['sha256'].items():

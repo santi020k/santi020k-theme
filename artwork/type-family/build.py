@@ -8,16 +8,19 @@ import unicodedata
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
-from shapely.geometry import LineString
+from shapely.geometry import LineString, box
+from shapely.affinity import scale as scale_geometry
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
-from sources.glyphs import GLYPHS
+from sources.glyphs import GLYPHS, MONO_GLYPHS
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'fonts'
 EPOCH = 3878323200  # Fixed OpenType timestamp for reproducible prototype builds.
 OPERATORS = ('===', '!==', '==', '!=', '<=', '>=', '=>', '->', '<-')
-STYLES = {'Display': (72, 1.08, 0), 'Text': (60, 1.0, 24), 'Mono': (56, 1.0, 0)}
+STYLES = {'Display': (90, 1.0, 0), 'Text': (82, 1.0, 8), 'Mono': (78, 1.0, 0)}
+MONO_ADVANCE = 620
+HORIZONTAL_RATIO = 0.89
 
 
 def name(char):
@@ -28,8 +31,9 @@ def translated(paths, dx=0, dy=0, sx=1, sy=1):
     return [[(x * sx + dx, y * sy + dy) for x, y in path] for path in paths]
 
 
-def repertoire():
-    result = {c: {'width': g['width'], 'paths': g['paths']} for c, g in GLYPHS.items()}
+def repertoire(style):
+    drawings = {**GLYPHS, **MONO_GLYPHS} if style == 'Mono' else GLYPHS
+    result = {c: {'width': g['width'], 'paths': g['paths']} for c, g in drawings.items()}
     for char in 'ÁÉÍÓÚÜÑáéíóúüñÀÈÌÒÙàèìòùÂÊÎÔÛâêîôûÄËÏÖŸäëïöÿÃÕãõÅåÇç':
         base, mark = unicodedata.normalize('NFD', char)
         glyph = result[base]
@@ -53,15 +57,32 @@ def repertoire():
     result['–'] = {'width': 620, 'paths': [[(65, 280), (555, 280)]]}
     result['—'] = {'width': 850, 'paths': [[(65, 280), (785, 280)]]}
     result['…'] = {'width': 640, 'paths': [[(x, 15), (x + 2, 15)] for x in (110, 320, 530)]}
-    for char, base in [('‘', "'"), ('’', "'"), ('“', '"'), ('”', '"')]:
-        result[char] = result[base]
+    # Directional marks have a compact head and curved tail, unlike straight quotes.
+    right_quote = [[(100, 685), (107, 656), (104, 622), (88, 596), (67, 580)]]
+    left_quote = translated(right_quote, 200, 1270, -1, -1)
+    result['’'] = {'width': 220, 'paths': right_quote}
+    result['‘'] = {'width': 220, 'paths': left_quote}
+    result['”'] = {'width': 370, 'paths': right_quote + translated(right_quote, 150)}
+    result['“'] = {'width': 370, 'paths': left_quote + translated(left_quote, 150)}
     return result
 
 
 def outline(paths, stroke):
     pen = TTGlyphPen(None)
     if paths:
-        shape = unary_union([LineString(path).buffer(stroke / 2, cap_style='round', join_style='round', quad_segs=8) for path in paths])
+        pieces = []
+        for path in paths:
+            xs, ys = zip(*path)
+            if max(xs) - min(xs) <= 3 and max(ys) - min(ys) <= 3:
+                # Dots retain a full square footprint with flat terminals.
+                x, y = sum(xs) / len(xs), sum(ys) / len(ys)
+                pieces.append(box(x - stroke / 2, y - stroke * HORIZONTAL_RATIO / 2,
+                                  x + stroke / 2, y + stroke * HORIZONTAL_RATIO / 2))
+            else:
+                normalized = [(x, y / HORIZONTAL_RATIO) for x, y in path]
+                expanded = LineString(normalized).buffer(stroke / 2, cap_style='flat', join_style='round', quad_segs=12)
+                pieces.append(scale_geometry(expanded, xfact=1, yfact=HORIZONTAL_RATIO, origin=(0, 0)))
+        shape = unary_union(pieces)
         polygons = [shape] if shape.geom_type == 'Polygon' else list(shape.geoms)
         for polygon in polygons:
             polygon = orient(polygon, sign=-1)
@@ -78,15 +99,17 @@ def outline(paths, stroke):
 
 
 def operator_paths(op, width):
-    left, right, center = 110, width - 110, width / 2
+    center = width / 2
+    span = 820 if len(op) == 3 else 680
+    left, right = center - span / 2, center + span / 2
     if op in ('==', '===', '!=', '!=='):
-        levels = (200, 360) if len(op) == 2 else (160, 280, 400)
+        levels = (230, 390) if len(op) == 2 else (160, 310, 460)
         paths = [[(left, y), (right, y)] for y in levels]
         if op.startswith('!'):
-            paths.append([(center - 150, 60), (center + 150, 500)])
+            paths.append([(center - 125, 80), (center + 125, 540)])
         return paths
     if op in ('<=', '>='):
-        paths = [[(right, 490), (left, 310), (right, 130)], [(left, 15), (right, 15)]]
+        paths = [[(right, 500), (left, 335), (right, 170)], [(left, 70), (right, 70)]]
         return paths if op == '<=' else translated(paths, width, 0, -1, 1)
     tip, wing = right, right - 240
     paths = [[(left, 280), (tip, 280)], [(wing, 470), (tip, 280), (wing, 90)]]
@@ -100,12 +123,12 @@ def build(style, drawings):
     stroke, scale, spacing = STYLES[style]
     mono = style == 'Mono'
     glyphs = {'.notdef': outline([[(90, 0), (90, 700), (510, 700), (510, 0), (90, 0)], [(90, 0), (510, 700)]], stroke)}
-    metrics = {'.notdef': (680, 60)}
+    metrics = {'.notdef': (MONO_ADVANCE, 60)}
     shapes = {}
     for char, drawing in drawings.items():
-        # A fixed grid still accommodates wide punctuation without clipping.
-        sx = min(1, 550 / drawing['width']) if mono else scale
-        width = 680 if mono else round(drawing['width'] * scale + spacing)
+        # Mono has its own narrow/wide drawings; only long Unicode dashes compress.
+        sx = min(1, 560 / drawing['width']) if mono and char in '–—…' else scale
+        width = MONO_ADVANCE if mono else round(drawing['width'] * scale + spacing)
         dx = (width - drawing['width'] * sx) / 2
         paths = translated(drawing['paths'], dx=dx, sx=sx)
         shapes[char] = paths
@@ -121,7 +144,7 @@ def build(style, drawings):
         rules = ['@operator = [' + ' '.join(name(c) for c in operator_symbols) + '];']
         for op in OPERATORS:
             lig = 'lig_' + '_'.join(f'{ord(c):04X}' for c in op)
-            width = len(op) * 680
+            width = len(op) * MONO_ADVANCE
             glyphs[lig] = outline(operator_paths(op, width), stroke)
             metrics[lig] = (width, 82)
             marked = ' '.join(name(c) + "'" for c in op)
@@ -132,7 +155,7 @@ def build(style, drawings):
                 f'  sub {marked} by {lig};',
                 f'}} contextual_{lig};',
             ])
-            carets.append(f'LigatureCaretByPos {lig} {" ".join(str(680 * i) for i in range(1, len(op)))};')
+            carets.append(f'LigatureCaretByPos {lig} {" ".join(str(MONO_ADVANCE * i) for i in range(1, len(op)))};')
         features.append('feature calt {\n' + '\n'.join(rules) + '\n} calt;')
     else:
         rules = []
@@ -141,14 +164,23 @@ def build(style, drawings):
             width = first_width + metrics[name(pair[1])][0]
             paths = shapes['f'] + translated(shapes[pair[1]], first_width)
             # Shared crossbar creates an actual joined drawing.
-            paths.append([(first_width * .40, 490), (first_width + metrics[name(pair[1])][0] * .50, 490)])
+            paths.append([(first_width * .40, 480), (first_width + metrics[name(pair[1])][0] * .50, 480)])
             lig = 'lig_' + pair
             glyphs[lig] = outline(paths, stroke)
             metrics[lig] = (width, metrics[name('f')][1])
             rules.append(f'sub {name("f")} {name(pair[1])} by {lig};')
             carets.append(f'LigatureCaretByPos {lig} {first_width};')
         features.append('feature liga {\n' + '\n'.join(rules) + '\n} liga;')
-        kern = [('A', 'V', -45), ('A', 'W', -35), ('T', 'o', -35), ('T', 'a', -35), ('V', 'a', -30), ('W', 'a', -25), ('Y', 'o', -40)]
+        kern = [
+            ('A', 'V', -50), ('A', 'W', -35), ('A', 'Y', -45), ('A', 'T', -35),
+            ('V', 'A', -50), ('W', 'A', -35), ('Y', 'A', -45), ('T', 'A', -35),
+            ('T', 'o', -40), ('T', 'a', -40), ('T', 'e', -40), ('T', 'u', -20),
+            ('T', 'y', -20), ('V', 'a', -30), ('V', 'o', -30), ('V', 'e', -30),
+            ('W', 'a', -20), ('W', 'o', -20), ('Y', 'o', -45), ('Y', 'a', -45),
+            ('Y', 'e', -45), ('F', 'o', -20), ('F', 'a', -20), ('L', 'T', -35),
+            ('L', 'V', -35), ('L', 'W', -25), ('L', 'Y', -40), ('P', 'a', -15),
+            ('r', '.', -25), ('r', ',', -25), ('V', '.', -35), ('T', '.', -35),
+        ]
         features.append('feature kern {\n' + '\n'.join(f'pos {name(a)} {name(b)} {value};' for a, b, value in kern) + '\n} kern;')
     features.append('table GDEF {\n' + '\n'.join(carets) + '\n} GDEF;')
     fb = FontBuilder(1000, isTTF=True)
@@ -159,12 +191,12 @@ def build(style, drawings):
     fb.setupHorizontalMetrics({g: (round(metrics[g][0]), getattr(glyph, 'xMin', 0)) for g, glyph in glyphs.items()})
     fb.setupHorizontalHeader(ascent=1020, descent=-280, lineGap=0)
     family = f'Santi020k {style}'
-    fb.setupNameTable({'familyName': family, 'styleName': 'Regular', 'uniqueFontIdentifier': f'Santi020k:{style}:0.1.0', 'fullName': f'{family} Regular', 'psName': f'Santi020k{style}-Regular', 'version': 'Version 0.100', 'copyright': 'Copyright 2026 Santiago Molina. Original prototype drawings.', 'manufacturer': 'Santiago Molina', 'designer': 'Santiago Molina', 'description': 'Original geometric type prototype. Regular upright only. Not yet production qualified.', 'vendorURL': 'https://santi020k.com', 'licenseDescription': 'MIT License. See LICENSE in the distribution.'})
+    fb.setupNameTable({'familyName': family, 'styleName': 'Regular', 'uniqueFontIdentifier': f'Santi020k:{style}:0.2.0', 'fullName': f'{family} Regular', 'psName': f'Santi020k{style}-Regular', 'version': 'Version 0.200', 'copyright': 'Copyright 2026 Santiago Molina. Original prototype drawings.', 'manufacturer': 'Santiago Molina', 'designer': 'Santiago Molina', 'description': 'Original geometric type prototype. Regular upright only. Not yet production qualified.', 'vendorURL': 'https://santi020k.com', 'licenseDescription': 'MIT License. See LICENSE in the distribution.'})
     fb.setupOS2(version=4, fsType=0, sTypoAscender=1020, sTypoDescender=-280, sTypoLineGap=0, usWinAscent=1020, usWinDescent=280, sxHeight=520, sCapHeight=700, usWeightClass=400, fsSelection=0xC0)
     fb.setupPost(isFixedPitch=int(mono))
     fb.setupMaxp()
     addOpenTypeFeaturesFromString(fb.font, '\n'.join(features))
-    fb.font['head'].fontRevision = 0.1
+    fb.font['head'].fontRevision = 0.2
     fb.font['head'].created = fb.font['head'].modified = EPOCH
     fb.font.recalcTimestamp = False
     stem = f'Santi020k{style}-Regular'
@@ -177,8 +209,7 @@ def build(style, drawings):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    drawings = repertoire()
-    report = {'version': '0.1.0', 'stage': 'prototype', 'styles': [build(s, drawings) for s in STYLES]}
+    report = {'version': '0.2.0', 'stage': 'prototype', 'styles': [build(s, repertoire(s)) for s in STYLES]}
     report['sha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.suffix in ('.ttf', '.woff2')}
     (ROOT / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
