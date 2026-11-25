@@ -1,13 +1,22 @@
 # Santi020k type family
 
-An original, editable 0.2.0 type-design prototype by Santiago Molina. The three
-Regular upright faces share redrawn humanist forms with flat terminals and
-modest stroke contrast:
+An original, editable 0.4.0 type-design prototype by Santiago Molina: a wide,
+circular geometric sans with flat-cut terminals, a two-storey `a`, and a
+one-storey `g`. Display and Text come in Regular (400) and Medium (500); Mono
+comes in Regular. These details mark it as Santi020k:
 
-- **Santi020k Display:** balanced wide capitals, open bowls, and stronger strokes for headings.
-- **Santi020k Text:** a double-storey `a`, open counters, and restrained spacing for reading.
-- **Santi020k Mono:** a 620-unit grid with dedicated narrow and wide letterforms,
-  slashed zero, distinct `I`, `l`, and `1`, and optional programming ligatures.
+- a **slashed zero**, so "Santi020k" never reads as "SantiO2Ok";
+- an **`l` with a tail** and a **flagged `1`**, so `I`, `l`, and `1` differ.
+
+The faces:
+
+- **Santi020k Display:** tight spacing and proportional figures for headings, and
+  the slashed zero by default.
+- **Santi020k Text:** open spacing, tabular figures, and an open zero for reading.
+  The `zero` feature switches to the slashed form.
+- **Santi020k Mono:** a 600-unit cell (the same advance as Fira Code), slab-footed
+  `i`, `j`, `l`, a serifed `I`, compact `m`, `w`, `M`, `W`, a slashed zero, and
+  optional programming ligatures.
 
 This is an initial drawing and spacing study, not a production-qualified typeface.
 Existing website typography stays unchanged. Review the specimen before adopting
@@ -15,13 +24,38 @@ these fonts in a product. There are no bold, italic, variable, or hinted masters
 
 ## Drawing revision
 
-Revision 0.2 redraws the alphabet rather than just changing its weight: broader
-bowls, balanced capitals, a double-storey `a`, flat terminals, and corrected
-baseline/cap alignment. Proportional zero is open; Mono retains its slash. Mono
-has dedicated forms for narrow and wide letters instead of squeezing the Text
-drawings into a grid. Operators are more compact, quotes are directional, and
-additional kerning pairs improve heading rhythm. These are optical refinements;
-the specimen is still intended for evaluation before production adoption.
+Revision 0.4 changes direction. It takes its overall proportions from wide
+geometric sans families such as Montserrat and Poppins, with near-circular
+rounds, a medium x-height, and generous spacing. Every outline is drawn here
+from parameters; no third-party outlines were traced or copied.
+
+- **Parametric drawings:** each letter is described by its ink box. The builder
+  computes centerlines per weight, so Regular and Medium land exactly on the
+  baseline, the x-height, the 700 cap height, the 745 ascender, and the -200
+  descender. Round forms overshoot by 8-10 units.
+- **Optical sizes:** Display keeps headline proportions (x-height 525, stems
+  74/97 in Regular/Medium). Text and Mono are drawn for interface sizes, with a
+  545 x-height and sturdier stems (Text 86/105, Mono 82).
+- **Stroke model:** an elliptical nib makes horizontals slightly thinner than
+  verticals. Ends are cut flat, apexes and vertices are trimmed to the guides,
+  arches thin where they leave a stem, and curves run tangentially into straight
+  strokes (for example in `2` and `&`).
+- **Spacing:** advance widths come from outline bounds and shape classes. Display
+  is tighter than Text. Text figures share one tabular advance; Display figures are
+  proportional.
+- **Kerning:** generated automatically. Each letter and punctuation pair is
+  measured against a neutral pair; irregular shapes (A, T, V, Y, L, P, and the
+  diagonal lowercase letters) and punctuation close up, straight and round pairs
+  are left alone, `r` and `f` kern only before a period or comma so "rn" never
+  reads as "m", and pairs that would touch are pushed apart. Accented letters
+  share their base letter's kerning through classes.
+- **Hinting:** the TrueType and WOFF2 files are autohinted with ttfautohint for
+  crisper small sizes on Windows; outlines are unchanged.
+- **Weights:** Medium matches the color of the Medium headings the theme sites
+  use today.
+
+Earlier revisions explored rounded monoline drawings (0.1 and 0.3) and a first
+flat-terminal redraw (0.2); this revision replaces them.
 
 ## Try the fonts
 
@@ -33,10 +67,10 @@ python3 -m http.server 8768 --bind 127.0.0.1 --directory artwork/type-family
 
 Visit `http://127.0.0.1:8768/specimen.html`. The specimen works offline, offers light
 and dark appearances, and allows editing code and toggling ligatures. Text is not
-saved or transmitted. CSS declares only the provided Regular weight.
+saved or transmitted. CSS declares the provided Regular (400) and Medium (500) weights.
 
-The `fonts/` directory contains installable TrueType files and WOFF2 web fonts.
-Open a `.ttf` in your operating system's font manager to install it. For websites,
+The `fonts/` directory contains installable TrueType files and WOFF2 web fonts for
+five faces. Open a `.ttf` in your operating system's font manager to install it. For websites,
 copy `fonts.css` and `fonts/` together and use the corresponding font-family name.
 
 After installing Mono, opt in through your editor's font settings. For example,
@@ -56,15 +90,16 @@ the build or specimen.
 
 ## Coverage and features
 
-All three faces cover 157 code points: printable ASCII, Spanish letters and
+All five faces cover 157 code points: printable ASCII, Spanish letters and
 punctuation, selected accented Latin letters, nonbreaking space, en/em dashes,
 ellipsis, and typographic quote code points. Directional quotation marks have
 their own drawings. This is not full Latin Extended or Unicode coverage.
 HarfBuzz normalizes supported decomposed Spanish sequences to their precomposed
 forms; arbitrary standalone combining marks are not supported.
 
-Display and Text have optional `fi` and `fl` ligatures under `liga` and a small
-initial `kern` table. Mono has nine substitutions under `calt`:
+Display and Text have optional `fi` and `fl` ligatures under `liga` and a
+generated `kern` table. Text also offers a slashed zero under `zero`; in CSS, use
+`font-variant-numeric: slashed-zero`. Mono has nine substitutions under `calt`:
 
 ```text
 ==  ===  !=  !==  <=  >=  =>  ->  <-
@@ -90,10 +125,11 @@ python3 -m venv /tmp/santi020k-font-venv
 /tmp/santi020k-font-venv/bin/python artwork/type-family/validate.py
 ```
 
-Edit `sources/glyphs.py` for letter skeletons and `build.py` for stroke weights,
-spacing, accent composition, kerning, and operator drawings. The builder unions
-flat-ended strokes with slightly lighter horizontals and full square dots, writes
-TrueType contours and OpenType features, and produces all six
+Edit `sources/glyphs.py` for the parametric letter drawings and spacing classes,
+and `build.py` for weights, spacing values, accent composition, kerning, and
+operator drawings. The builder sweeps an elliptical nib along each centerline with
+flat ends, tapers and clipping, unions the strokes with round dots, writes TrueType
+contours and OpenType features, and produces all ten
 font binaries plus `manifest.json` and the generated `sources/*.fea` files. Do not
 edit generated files by hand. Build dependencies are pinned; no font source is
 fetched at build time. Rebuilding twice in the same environment produces identical
@@ -101,7 +137,10 @@ font hashes. Tool/platform changes may require regenerating and reviewing output
 
 Validation uses actual HarfBuzz shaping for enabled and disabled features, checks
 TTF/WOFF2 parity, character coverage, Spanish normalization, visible outlines,
-vertical bounds, names, grid metrics, caret tables, kerning, and manifest hashes.
+vertical bounds, ink alignment to the vertical metrics, Medium stem weight,
+kerning behavior, hinting tables,
+tabular figures, names and weight classes,
+grid metrics, caret tables, kerning, and manifest hashes.
 It is a separate focused command; the repository's JS validation does not run it.
 
 Before wider adoption, refine spacing/kerning and optical balance, run extended

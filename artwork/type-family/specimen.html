@@ -53,7 +53,9 @@
       .eyebrow { font: 400 .75rem/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
       .hero { padding-block: clamp(56px, 9vw, 116px); }
       h1, h2, p { margin: 0; }
-      h1, h2, .display { font-family: 'Santi020k Display', sans-serif; font-weight: 400; font-synthesis: none; }
+      h1, h2, .display { font-family: 'Santi020k Display', sans-serif; font-weight: 500; font-synthesis: none; }
+      .regular { font-weight: 400; }
+      .medium { font-weight: 500; }
       h1 { max-width: 14ch; font-size: clamp(2.5rem, 7.5vw, 6rem); line-height: 1.15; margin-block: 22px 30px; }
       .intro { max-width: 48ch; color: var(--soft); font-size: 1rem; line-height: 1.8; }
       .notes { margin-top: 22px; font-size: .8rem; line-height: 1.7; color: var(--soft); }
@@ -73,6 +75,7 @@
       .reading-proof .size-14 { font-size: 14px; }
       .reading-proof .size-16 { font-size: 16px; }
       .spacing-proof { margin-top: 28px; font-size: 24px; line-height: 1.7; overflow-wrap: anywhere; }
+      .slashed-zero { font-variant-numeric: slashed-zero; }
       .alphabet { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 24px; line-height: 1.8; overflow-wrap: anywhere; }
       .mono { font-family: 'Santi020k Mono', monospace; font-weight: 400; font-synthesis: none; }
       .code-panel { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); min-width: 0; }
@@ -114,16 +117,17 @@
           <p class="eyebrow">An original family in progress</p>
           <h1>Quiet shapes.<br>Clear ideas.</h1>
           <p class="intro">Three related voices for the things we make: expressive headings, comfortable reading, and precise code.</p>
-          <div class="status"><span>Prototype / 0.2</span><span>Regular / 400</span><span>Display + Text + Mono</span></div>
-          <p class="notes">An early drawing and spacing study. This specimen is for evaluation; it does not establish production readiness or editor compatibility.</p>
+          <div class="status"><span>Prototype / 0.4</span><span>Regular 400 + Medium 500</span><span>Display + Text + Mono</span></div>
+          <p class="notes">An early drawing and spacing study: a wide geometric sans with flat terminals. This specimen is for evaluation; it does not establish production readiness or editor compatibility.</p>
         </div>
         <section aria-labelledby="display-heading">
           <div class="section-heading"><span class="number">01</span><h2 id="display-heading">Santi020k Display</h2></div>
           <div class="columns">
             <div><p class="label">Headings / large sizes</p><p class="display display-sample">Build with care.<br>Make room<br>for focus.</p></div>
-            <div><p class="label">Character and rhythm</p><p class="display display-sample">Aa Bb Gg<br>Rr Ss Qq<br>020k</p></div>
+            <div><p class="label">Character and rhythm</p><p class="display display-sample">Aa Bb Gg<br>Rr Ss Qq<br>020k Il1</p></div>
           </div>
-          <p class="display alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+          <p class="display alphabet regular">Regular · ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+          <p class="display alphabet medium">Medium · ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
         </section>
         <section aria-labelledby="text-heading">
           <div class="section-heading"><span class="number">02</span><h2 id="text-heading">Santi020k Text</h2></div>
@@ -133,9 +137,9 @@
           </div>
           <div class="columns text reading-proof">
             <div><p class="label">Reading proof / 14 px</p><p class="size-14">A clear interface helps us find the right file, review a small change, and return to work with confidence.</p></div>
-            <div><p class="label">Reading proof / 16 px</p><p class="size-16">A clear interface helps us find the right file, review a small change, and return to work with confidence.</p></div>
+            <div><p class="label">Reading proof / 16 px</p><p class="size-16">A clear interface helps us find the right file, review a small change, and return to work with confidence.</p><p class="size-16 medium">Medium: A clear interface helps us find the right file, review a small change, and return to work with confidence.</p></div>
           </div>
-          <div class="text spacing-proof"><p class="label">Spacing and ligatures / 24 px</p><p>AV WA To Ta Yo office affinity</p></div>
+          <div class="text spacing-proof"><p class="label">Spacing, ligatures and figures / 24 px</p><p>AV WA To Ta Yo office affinity</p><p>Release 3.10 on 2026-11-30 / <span class="slashed-zero">slashed 2026-11-30</span></p></div>
           <p class="text alphabet" lang="es">ÁÉÍÓÚÜÑ áéíóúüñ ¿? ¡!<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; @ # $ % ( ) [ ] { }<br>! &quot; ' * + , - . / : ; &lt; = &gt; ? &#92; ^ _ ` | ~</p>
         </section>
         <section aria-labelledby="mono-heading">

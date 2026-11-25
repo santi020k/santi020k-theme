@@ -1,9 +1,33 @@
 {
-  "version": "0.2.0",
+  "version": "0.4.0",
   "stage": "prototype",
   "styles": [
     {
       "family": "Santi020k Display",
+      "style": "Regular",
+      "weight": 400,
+      "glyphs": 159,
+      "codepoints": 157,
+      "ligatures": [
+        "fi",
+        "fl"
+      ]
+    },
+    {
+      "family": "Santi020k Display",
+      "style": "Medium",
+      "weight": 500,
+      "glyphs": 159,
+      "codepoints": 157,
+      "ligatures": [
+        "fi",
+        "fl"
+      ]
+    },
+    {
+      "family": "Santi020k Text",
+      "style": "Regular",
+      "weight": 400,
       "glyphs": 160,
       "codepoints": 157,
       "ligatures": [
@@ -13,6 +37,8 @@
     },
     {
       "family": "Santi020k Text",
+      "style": "Medium",
+      "weight": 500,
       "glyphs": 160,
       "codepoints": 157,
       "ligatures": [
@@ -22,7 +48,9 @@
     },
     {
       "family": "Santi020k Mono",
-      "glyphs": 167,
+      "style": "Regular",
+      "weight": 400,
+      "glyphs": 166,
       "codepoints": 157,
       "ligatures": [
         "===",
@@ -38,11 +66,15 @@
     }
   ],
   "sha256": {
-    "Santi020kDisplay-Regular.ttf": "f33c85596377a980d6ccc514d814c1ea34e94ac9fa90422365f76fd9b638b11a",
-    "Santi020kDisplay-Regular.woff2": "f71f4d687323137de8ee34fc92b4dcb2ae9d719ea3ee9065b44e9dd7557a0c45",
-    "Santi020kMono-Regular.ttf": "57e5139ed312e08ce0f436388d5944ab1dc0c452d7673beaf49cd212fb1e8d1a",
-    "Santi020kMono-Regular.woff2": "8eef5698c00f682aca986593b28cfbbc683d7983f85683b389e1d5d9ee9ad8f0",
-    "Santi020kText-Regular.ttf": "c6aa7d0e9d239d373aea717ce4e0ccc14de958f8dd0cac7ee8f613a8c1dcaa23",
-    "Santi020kText-Regular.woff2": "8f0488d6bfff07b2b179d242269228d6f06f4b3c25328f044b0317c63895563c"
+    "Santi020kDisplay-Medium.ttf": "b45e74f8e067fa96e831fde08cc2af6868313f01027ddc48de45a9dca0a21c4e",
+    "Santi020kDisplay-Medium.woff2": "ae0d788d47d3aa14118cf8da463441bfc7e76f2441a265717733099724980fe7",
+    "Santi020kDisplay-Regular.ttf": "3e42fd65dafcbc6931f804adae05a322dc4011f5d39846f28065da84ebb86f37",
+    "Santi020kDisplay-Regular.woff2": "683b19eea8d21e5a94861a1b19f67f08f6e549ca629aa9c3b8886936fce37a68",
+    "Santi020kMono-Regular.ttf": "d3f4bf698c1e4374e506c2955c69be6617c7d0270d3f4cb709cdc0eef033db61",
+    "Santi020kMono-Regular.woff2": "04f2ba01d8f82336cf1e9912b32e9728607e7b4a522aa79fa555735355757004",
+    "Santi020kText-Medium.ttf": "28bebed0fdb32b2bf5c58948caac20807fe40edc3e238399a693fdf3ba0af090",
+    "Santi020kText-Medium.woff2": "807e004c8f88b658b4fdd9d9570e96ed71f7e1482ecdcf07307a59c39c9adb90",
+    "Santi020kText-Regular.ttf": "ec055e34e952b494c88397de2791239d0a6a70656dfa4c86c42634a202a18d73",
+    "Santi020kText-Regular.woff2": "37d6fc2e44669e04cf4eb47713fb12531181e288727aa05c6c0f5e95d491d55f"
   }
 }

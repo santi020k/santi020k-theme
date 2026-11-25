@@ -17,7 +17,13 @@ import uharfbuzz as hb
 
 ROOT = Path(__file__).resolve().parent
 STYLES = ('Display', 'Text', 'Mono')
-MONO_CELL = 620
+FACES = (('Display', 'Regular'), ('Display', 'Medium'), ('Text', 'Regular'), ('Text', 'Medium'), ('Mono', 'Regular'))
+WEIGHT_CLASS = {'Regular': 400, 'Medium': 500}
+MONO_CELL = 600
+VERSION = '0.4.0'
+CAP_HEIGHT, ASCENDER, DESCENDER = 700, 745, -200
+# Optical sizes: Display keeps headline proportions, Text and Mono are taller.
+X_HEIGHTS = {'Display': 525, 'Text': 545, 'Mono': 545}
 OPERATORS = ('===', '!==', '==', '!=', '<=', '>=', '=>', '->', '<-')
 SPANISH = 'ÁÉÍÓÚÜÑáéíóúüñ¡¿'
 SAMPLES = (
@@ -65,6 +71,22 @@ def contour_bounds(contour):
             max(x for x, _ in contour), max(y for _, y in contour))
 
 
+def stem_width(font, character):
+    """Width of the first ink run across a glyph at 30% of the x-height."""
+    y = font['OS/2'].sxHeight * 0.3
+    glyph_set = font.getGlyphSet()
+    glyph_name = font.getBestCmap()[ord(character)]
+    start = None
+    for x in range(0, font['hmtx'][glyph_name][0]):
+        pen = PointInsidePen(glyph_set, (x, y))
+        glyph_set[glyph_name].draw(pen)
+        if pen.getResult() and start is None:
+            start = x
+        elif not pen.getResult() and start is not None:
+            return x - start
+    return 0
+
+
 def ink_at(font, character, point):
     glyph_set = font.getGlyphSet()
     pen = PointInsidePen(glyph_set, point)
@@ -75,24 +97,28 @@ def ink_at(font, character, point):
 class TypeFamilyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.fonts = {}
-        for style in STYLES:
+        # Keys are (style, extension) for Regular faces and (style, extension, weight) for all.
+        cls.fonts, cls.faces = {}, {}
+        for style, weight in FACES:
             for extension in ('ttf', 'woff2'):
-                path = ROOT / 'fonts' / f'Santi020k{style}-Regular.{extension}'
+                path = ROOT / 'fonts' / f'Santi020k{style}-{weight}.{extension}'
                 if not path.is_file():
                     raise FileNotFoundError(f'{path}: run build.py before validation')
-                cls.fonts[(style, extension)] = TTFont(path, recalcTimestamp=False)
+                font = TTFont(path, recalcTimestamp=False)
+                cls.faces[(style, extension, weight)] = font
+                if weight == 'Regular':
+                    cls.fonts[(style, extension)] = font
 
     @classmethod
     def tearDownClass(cls):
-        for font in cls.fonts.values():
+        for font in cls.faces.values():
             font.close()
 
     def test_export_equivalence(self):
-        for style in STYLES:
-            with self.subTest(style=style):
-                ttf = self.fonts[(style, 'ttf')]
-                web = self.fonts[(style, 'woff2')]
+        for style, weight in FACES:
+            with self.subTest(style=style, weight=weight):
+                ttf = self.faces[(style, 'ttf', weight)]
+                web = self.faces[(style, 'woff2', weight)]
                 self.assertEqual(ttf.getBestCmap(), web.getBestCmap())
                 self.assertEqual(ttf.getGlyphOrder(), web.getGlyphOrder())
                 self.assertEqual(ttf['hmtx'].metrics, web['hmtx'].metrics)
@@ -106,7 +132,7 @@ class TypeFamilyTests(unittest.TestCase):
 
     def test_repertoire_and_visible_outlines(self):
         required = set(range(32, 127)) | {ord(char) for char in SPANISH}
-        for key, font in self.fonts.items():
+        for key, font in self.faces.items():
             with self.subTest(font=key):
                 cmap = font.getBestCmap()
                 self.assertFalse(required - cmap.keys(), 'missing required characters')
@@ -120,18 +146,25 @@ class TypeFamilyTests(unittest.TestCase):
                 self.assertEqual(shape(font, 'Ω')[0], [0], 'unsupported Greek must be .notdef')
 
     def test_embedding_and_revision(self):
-        for font in self.fonts.values():
+        for font in self.faces.values():
             self.assertEqual(font['OS/2'].fsType, 0)
-            self.assertAlmostEqual(font['head'].fontRevision, 0.2, places=4)
+            self.assertAlmostEqual(font['head'].fontRevision, 0.4, places=4)
 
     def test_metadata_and_bounds(self):
-        for (style, extension), font in self.fonts.items():
-            with self.subTest(style=style, extension=extension):
-                self.assertEqual(font['name'].getDebugName(1), f'Santi020k {style}')
-                self.assertEqual(font['name'].getDebugName(2), 'Regular')
-                self.assertEqual(font['name'].getDebugName(6), f'Santi020k{style}-Regular')
+        for (style, extension, weight), font in self.faces.items():
+            with self.subTest(style=style, extension=extension, weight=weight):
+                names = font['name']
+                legacy = f'Santi020k {style}' if weight == 'Regular' else f'Santi020k {style} {weight}'
+                self.assertEqual(names.getDebugName(1), legacy)
+                self.assertEqual(names.getDebugName(2), 'Regular')
+                self.assertEqual(names.getDebugName(4), f'Santi020k {style} {weight}')
+                self.assertEqual(names.getDebugName(6), f'Santi020k{style}-{weight}')
+                if weight != 'Regular':
+                    self.assertEqual(names.getDebugName(16), f'Santi020k {style}')
+                    self.assertEqual(names.getDebugName(17), weight)
                 self.assertEqual(font['head'].unitsPerEm, 1000)
-                self.assertEqual(font['OS/2'].usWeightClass, 400)
+                self.assertEqual(font['OS/2'].usWeightClass, WEIGHT_CLASS[weight])
+                self.assertEqual(bool(font['OS/2'].fsSelection & 0x40), weight == 'Regular')
                 self.assertEqual(font['post'].isFixedPitch, int(style == 'Mono'))
                 self.assertFalse(font['OS/2'].fsSelection & 1, 'must not be marked italic')
                 for glyph_name in font.getGlyphOrder():
@@ -173,21 +206,21 @@ class TypeFamilyTests(unittest.TestCase):
             self.assertEqual(shape(font, '&& ||', calt=True), shape(font, '&& ||', calt=False))
 
     def test_typographic_ligatures_and_kerning(self):
-        for style in ('Display', 'Text'):
-            for extension in ('ttf', 'woff2'):
-                font = self.fonts[(style, extension)]
+        for (style, extension, weight), font in self.faces.items():
+            if style == 'Mono':
+                continue
+            with self.subTest(style=style, extension=extension, weight=weight):
                 for pair in ('fi', 'fl'):
-                    with self.subTest(style=style, extension=extension, pair=pair):
-                        enabled, on_advances, _ = shape(font, pair, liga=True)
-                        disabled, off_advances, _ = shape(font, pair, liga=False)
-                        self.assertEqual(len(enabled), 1)
-                        self.assertEqual(len(disabled), 2)
-                        self.assertEqual(sum(on_advances), sum(off_advances))
+                    enabled, on_advances, _ = shape(font, pair, liga=True)
+                    disabled, off_advances, _ = shape(font, pair, liga=False)
+                    self.assertEqual(len(enabled), 1)
+                    self.assertEqual(len(disabled), 2)
+                    self.assertEqual(sum(on_advances), sum(off_advances))
                 self.assertLess(sum(shape(font, 'AV', kern=True)[1]),
                                 sum(shape(font, 'AV', kern=False)[1]))
 
     def test_latin_shaping_and_normalization(self):
-        for key, font in self.fonts.items():
+        for key, font in self.faces.items():
             for sample in SAMPLES:
                 with self.subTest(font=key, sample=sample):
                     normal = shape(font, unicodedata.normalize('NFC', sample))
@@ -201,8 +234,8 @@ class TypeFamilyTests(unittest.TestCase):
         # Probe the original dot's ink area. An accent must replace that dot,
         # not preserve all its ink under an acute, grave or diaeresis drawing.
         # This deliberately permits different contour topology and stroke caps.
-        for (style, extension), font in self.fonts.items():
-            with self.subTest(style=style, extension=extension):
+        for (style, extension, weight), font in self.faces.items():
+            with self.subTest(style=style, extension=extension, weight=weight):
                 x_height = font['OS/2'].sxHeight
                 dots = [contour for contour in glyph_contours(font, 'i')
                         if min(y for _, y in contour) > x_height]
@@ -224,6 +257,9 @@ class TypeFamilyTests(unittest.TestCase):
                     self.assertTrue(upper, 'accent has no separate visible outline')
 
     def test_zero_has_role_specific_drawing(self):
+        # Display and Mono keep the slashed identity zero; Text reads with an
+        # open zero by default and offers the slashed form through 'zero'.
+        slashed = {'Display': True, 'Text': False, 'Mono': True}
         for extension in ('ttf', 'woff2'):
             normalized_outlines = {}
             for style in STYLES:
@@ -232,8 +268,8 @@ class TypeFamilyTests(unittest.TestCase):
                 midpoint = ((glyph.xMin + glyph.xMax) / 2,
                             (glyph.yMin + glyph.yMax) / 2)
                 with self.subTest(style=style, extension=extension):
-                    self.assertEqual(ink_at(font, '0', midpoint), style == 'Mono',
-                                     'only Mono should have a slash through the zero counter')
+                    self.assertEqual(ink_at(font, '0', midpoint), slashed[style],
+                                     'unexpected slash state through the zero counter')
                 # Compare normalized outlines as well as ink occupancy, so a
                 # proportional rescaling of one shared drawing cannot pass.
                 width = glyph.xMax - glyph.xMin
@@ -244,9 +280,15 @@ class TypeFamilyTests(unittest.TestCase):
                     for contour in glyph_contours(font, '0')]
             self.assertNotEqual(normalized_outlines['Text'], normalized_outlines['Mono'])
             self.assertNotEqual(normalized_outlines['Display'], normalized_outlines['Mono'])
+            text = self.fonts[('Text', extension)]
+            default, advances, _ = shape(text, '2026')
+            alternate, alternate_advances, _ = shape(text, '2026', zero=True)
+            self.assertNotEqual(default, alternate)
+            self.assertEqual(advances, alternate_advances)
+            self.assertEqual(text.getGlyphName(alternate[1]), 'zero.slash')
 
-    def test_dots_retain_visible_area_with_flat_caps(self):
-        for (style, extension), font in self.fonts.items():
+    def test_dots_retain_visible_area(self):
+        for (style, extension, weight), font in self.faces.items():
             for character in '.:…ij!?¡¿;':
                 with self.subTest(style=style, extension=extension, character=character):
                     contours = glyph_contours(font, character)
@@ -261,6 +303,76 @@ class TypeFamilyTests(unittest.TestCase):
                         left, bottom, right, top = contour_bounds(contour)
                         self.assertGreaterEqual(right - left, 35, 'dot collapsed horizontally')
                         self.assertGreaterEqual(top - bottom, 35, 'dot collapsed vertically')
+
+    def test_ink_meets_the_vertical_metrics(self):
+        # Flat-cut stems end exactly on the guides in every weight; round
+        # bowls overshoot by a few units.
+        for (style, extension, weight), font in self.faces.items():
+            x_height = X_HEIGHTS[style]
+            expectations = {
+                'H': (0, CAP_HEIGHT), 'E': (0, CAP_HEIGHT), 'T': (0, CAP_HEIGHT), 'x': (0, x_height),
+                'z': (0, x_height), 'v': (0, x_height), 'n': (0, None), 'h': (0, None),
+                'l': (None, ASCENDER), 'p': (DESCENDER, None), 'A': (0, CAP_HEIGHT), 'V': (0, CAP_HEIGHT),
+                '1': (0, CAP_HEIGHT), '.': (0, None),
+            }
+            self.assertEqual(font['OS/2'].sxHeight, x_height)
+            self.assertEqual(font['OS/2'].sCapHeight, CAP_HEIGHT)
+            glyphs = font['glyf']
+            cmap = font.getBestCmap()
+            for character, (bottom, top) in expectations.items():
+                with self.subTest(style=style, extension=extension, weight=weight, character=character):
+                    glyph = glyphs[cmap[ord(character)]]
+                    if bottom is not None:
+                        self.assertLessEqual(abs(glyph.yMin - bottom), 1)
+                    if top is not None:
+                        self.assertLessEqual(abs(glyph.yMax - top), 1)
+            for character, top in (('o', x_height), ('O', CAP_HEIGHT)):
+                with self.subTest(style=style, extension=extension, weight=weight, character=character):
+                    glyph = glyphs[cmap[ord(character)]]
+                    self.assertTrue(4 <= -glyph.yMin <= 16, 'round overshoot below baseline')
+                    self.assertTrue(4 <= glyph.yMax - top <= 16, 'round overshoot above guide')
+
+    def test_automatic_kerning(self):
+        # Irregular pairs close up; straight/round lowercase pairs such as "rn"
+        # must never tighten (they would read as "m").
+        for (style, extension, weight), font in self.faces.items():
+            if style == 'Mono':
+                continue
+            with self.subTest(style=style, extension=extension, weight=weight):
+                def kern(pair):
+                    return sum(shape(font, pair, kern=True)[1]) - sum(shape(font, pair, kern=False)[1])
+                for pair in ('To', 'AV', 'LT', 'Yo', 'P.', 'r.', "L'"):
+                    self.assertLessEqual(kern(pair), -30, pair)
+                for pair in ('rn', 'nn', 'oo', 'no', 'HH', 'HO'):
+                    self.assertGreaterEqual(kern(pair), 0, pair)
+                self.assertEqual(kern('TÓ'), kern('TO'), 'accented letters kern like their base')
+
+    def test_hinting_tables(self):
+        for key, font in self.faces.items():
+            with self.subTest(font=key):
+                for table in ('fpgm', 'prep', 'cvt ', 'gasp'):
+                    self.assertIn(table, font)
+
+    def test_medium_is_heavier_than_regular(self):
+        for style in ('Display', 'Text'):
+            regular = self.faces[(style, 'ttf', 'Regular')]
+            medium = self.faces[(style, 'ttf', 'Medium')]
+            with self.subTest(style=style):
+                self.assertGreater(stem_width(medium, 'l'), stem_width(regular, 'l') * 1.15)
+                self.assertGreater(stem_width(medium, 'H'), stem_width(regular, 'H') * 1.15)
+
+    def test_text_figures_are_tabular(self):
+        # Text figures are tabular for tables and code-adjacent UI; Display
+        # figures are proportional for headings.
+        for (style, extension, weight), font in self.faces.items():
+            if style != 'Text':
+                continue
+            cmap = font.getBestCmap()
+            advances = {font['hmtx'][cmap[ord(digit)]][0] for digit in '0123456789'}
+            with self.subTest(style=style, extension=extension, weight=weight):
+                self.assertEqual(len(advances), 1)
+                if style == 'Text':
+                    self.assertEqual(font['hmtx']['zero.slash'][0], advances.pop())
 
     def test_unsupported_operator_runs_stay_literal(self):
         cases = (
@@ -297,8 +409,8 @@ class TypeFamilyTests(unittest.TestCase):
     def test_manifest_integrity(self):
         manifest = json.loads((ROOT / 'manifest.json').read_text())
         self.assertEqual(manifest['stage'], 'prototype')
-        self.assertEqual(manifest['version'], '0.2.0')
-        expected = {f'Santi020k{style}-Regular.{ext}' for style in STYLES for ext in ('ttf', 'woff2')}
+        self.assertEqual(manifest['version'], VERSION)
+        expected = {f'Santi020k{style}-{weight}.{ext}' for style, weight in FACES for ext in ('ttf', 'woff2')}
         self.assertEqual(set(manifest['sha256']), expected)
         for filename, expected_hash in manifest['sha256'].items():
             actual = hashlib.sha256((ROOT / 'fonts' / filename).read_bytes()).hexdigest()

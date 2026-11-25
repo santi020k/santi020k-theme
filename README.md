@@ -92,8 +92,9 @@ The high-contrast variants strengthen borders and separation while retaining the
 
 Explore the original [Display, Text, and Mono fonts](artwork/type-family/README.md),
 with installable TrueType files, web fonts, and an editable local specimen.
-Mono includes optional coding ligatures. These Regular-weight fonts are an early
-design study; production website typography is unchanged.
+Display and Text come in Regular and Medium; Mono includes optional coding
+ligatures. These fonts are an early design study; production website typography
+is unchanged.
 
 ## Quick Start
 

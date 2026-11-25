@@ -346,6 +346,18 @@ overrides:
       - segs
       - SFNT
       - sidebearings
+      - sidebearing
+      - maxx
+      - monoline
+      - superellipse
+      - superellipses
+      - undotted
+      - autohint
+      - autohinted
+      - fpgm
+      - ttfautohint
+      - unioned
+      - xscale
       - uharfbuzz
       - upem
       - venv
