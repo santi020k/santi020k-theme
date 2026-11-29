@@ -39,7 +39,7 @@ const variants = appearances.flatMap(appearance => devices.map(device => ({ appe
           <ButtonLink class="mono-pill wallpaper-download" variant="unstyled" href={downloadHref(design.slug, 'dark', '2560x1440', 'webp-high') ?? ''} download data-wallpaper-download><RollText>Download wallpaper</RollText><Icon name="download" /></ButtonLink>
           <p class="wallpaper-selection" data-wallpaper-selection aria-live="polite">Dark · Desktop · 2560 × 1440 · WEBP · High quality</p>
         </form>
-        <p class="wallpaper-export-note">{design.medium === 'vector' ? 'Drawn as vector artwork and exported from a native 3840 × 2160 master. Smaller sizes are downscaled, never upscaled.' : 'All sizes are resized from AI-generated raster artwork. A 4K-size export fits a 4K screen; it does not add native detail.'}</p>
+        <p class="wallpaper-export-note">{design.medium === 'vector' ? 'Drawn as vector artwork and exported from native-size masters. Every size here is downscaled, never upscaled.' : 'All sizes are resized from AI-generated raster artwork. A 4K-size export fits a 4K screen; it does not add native detail.'}</p>
         <div class="wallpaper-appearance-links"><h3>Light to dark, automatically.</h3><p>On Mac, get both appearances in one paired file.</p><Link class="mono-text-link" variant="inherit" href={`/downloads/appearance/${design.slug}.heic`} download>Mac light + dark HEIC <Icon name="download" /></Link><Link class="mono-text-link" variant="inherit" href="/gallery/appearance/">Automatic switching guide <Icon name="arrow-right" /></Link></div>
         {!modal && <noscript><p>Use the complete download list below to choose another version without JavaScript.</p></noscript>}
       </aside>

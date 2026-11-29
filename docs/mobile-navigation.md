@@ -27,7 +27,9 @@ package before both implementations prove a reusable API.
   scrolling before Astro replaces a document; initialize each new document exactly once.
 - Opening uses a 260ms fade and slide; Close and Escape keep the modal and scroll lock active
   through a 180ms exit before restoring focus. Link activation, desktop resizing, and document
-  disposal close immediately. The desktop theme selector follows the same motion timing.
+  disposal close immediately. Mobile product rows rise 20ms apart. The desktop theme menu unrolls
+  over 420ms with rows rising in turn, exits in 200ms (inert while closing), and closes at once
+  when a link inside it is activated.
 - Motion must be brief and optional. Reduced-motion users receive the same navigation without
   movement. No animation is required to communicate open state.
 

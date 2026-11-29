@@ -150,8 +150,13 @@ const liftCurtain = (frame: HTMLElement, delay = 0): void => {
   ))
 
   // The image sharpens from a soft blur while it settles, after santi020k.com's work frames.
+  // Frames that scrub their own scale on scroll only sharpen, so the settle never snaps.
+  const settle = frame.hasAttribute('data-mono-expand') ?
+    [{ filter: 'blur(12px)' }, { filter: 'blur(0)' }] :
+    [{ scale: '1.15', filter: 'blur(12px)' }, { scale: '1', filter: 'blur(0)' }]
+
   for (const media of frame.querySelectorAll(':scope img, :scope picture, :scope [data-mono-curtain-media]')) {
-    track(media.animate([{ scale: '1.15', filter: 'blur(12px)' }, { scale: '1', filter: 'blur(0)' }], { duration: 1400, delay: delay + 100, easing: EASE, fill: 'backwards' }))
+    track(media.animate(settle, { duration: 1400, delay: delay + 100, easing: EASE, fill: 'backwards' }))
   }
 
   const remove = () => {
@@ -364,7 +369,10 @@ export const startMonoMotion = async (signal: AbortSignal): Promise<void> => {
 
   bindScroll(signal, true)
 
-  document.addEventListener('focusin', () => {
+  // Keyboard focus finishes any entrance still running; pointer clicks leave the motion alone.
+  document.addEventListener('focusin', event => {
+    if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return
+
     for (const animation of entrances) animation.finish()
   }, { signal })
 
