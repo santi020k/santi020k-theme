@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Santi020k Theme",
-  "version": "2.0.7",
+  "version": "2.1.0",
   "description": "Browser chrome aligned with the Santi020k VS Code theme - near-black neutral surfaces, soft ink text, and violet accents.",
   "homepage_url": "https://chrome.santi020k.com",
   "icons": {
