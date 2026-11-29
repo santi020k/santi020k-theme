@@ -80,13 +80,15 @@ const { page } = Astro.props
       else delete target.dataset.routeGlide
     }
 
-    void event.viewTransition.finished.finally(() => {
+    const clear = () => {
       if (move !== moveCount) return
 
       delete document.documentElement.dataset.routeMotion
 
       delete document.documentElement.dataset.routeGlide
-    })
+    }
+
+    void event.viewTransition.finished.then(clear, clear)
   })
 
   bindPageLifecycle('*', signal => {
@@ -111,7 +113,7 @@ const { page } = Astro.props
     view-transition-name: site-header;
   }
 
-  html[data-astro-transition] :is(.family-nav-link[aria-current="page"], .family-theme-menu.has-current-product > summary) .family-nav-dot {
+  html[data-astro-transition] [data-current-dot] {
     view-transition-name: site-nav-current;
   }
 

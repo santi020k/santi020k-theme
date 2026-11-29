@@ -3,7 +3,7 @@
  * pages nested under the current one rise over it, and going back reverses the move.
  */
 
-export type RouteMotion = 'next' | 'prev' | 'deeper' | 'up' | 'fade'
+type RouteMotion = 'next' | 'prev' | 'deeper' | 'up' | 'fade'
 
 export interface RouteMove {
   /** The header's current-page dot glides from the old link to the new one. */
