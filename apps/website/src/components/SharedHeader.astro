@@ -124,8 +124,8 @@ const isActive = (href: string) => {
     <nav class="family-mobile-products" aria-label="Theme products">
       <div class="family-mobile-section-heading"><h3 class="mono-kicker"><span class="mono-label">Choose your surface</span></h3><span>{products.length} themes</span></div>
       <div class="family-mobile-product-grid">
-        {products.map(item => (
-          <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined}>
+        {products.map((item, index) => (
+          <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined} style={`--row-index: ${index}`}>
             <span class="family-mobile-product-number" aria-hidden="true">{String(products.indexOf(item) + 1).padStart(2, '0')}</span>
             <span class="family-mobile-product-title">{item.name}</span>
             <span class="family-mobile-product-category">{item.slug === currentProduct ? 'You’re here' : item.category}</span>
@@ -1278,6 +1278,19 @@ bindPageLifecycle('*', signal => {
     .family-mobile-navigation[open] .family-mobile-explore { animation-delay: 90ms; }
 
     .family-mobile-navigation[open] .family-mobile-footer { animation-delay: 120ms; }
+
+    /* Rows rise in turn after the heading, 20ms apart, as on santi020k.com. */
+    .family-mobile-navigation[open] .family-mobile-product-grid > :global(a) {
+      animation: menu-row-enter 320ms var(--mono-ease) both;
+      animation-delay: calc(90ms + var(--row-index, 0) * 20ms);
+    }
+  }
+
+  @keyframes menu-row-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

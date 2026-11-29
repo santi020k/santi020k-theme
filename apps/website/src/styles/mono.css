@@ -25,6 +25,9 @@
   /* The two ends of the arc every rising sheet and the footer share. */
   --mono-arc-flat: clamp(1.5rem, 3vw, 3rem);
   --mono-arc-deep: clamp(4rem, 16vw, 15rem);
+  /* Lumen components (dialogs, selects, tabs) read --ui-font; keep them on the site's Inter,
+     as santi020k.com does, instead of Lumen's Montserrat default. */
+  --ui-font: var(--santi020k-font-sans);
 }
 
 :root[data-theme="dark"] {

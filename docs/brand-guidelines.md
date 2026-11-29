@@ -323,7 +323,13 @@ Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in
   footer closes every route on its own arc.
 - **Header**: transparent over the opening, then a blurred canvas bar after scrolling. The
   `>_` mark and wordmark form one lockup. Nav links get a small sliding dot on hover; the current
-  section keeps a violet dot. Without JavaScript the bar stays opaque.
+  section keeps a violet dot. Link counts read as an inline `(12)` lifted to superscript without
+  growing the line, as on santi020k.com. Without JavaScript the bar stays opaque.
+- **Theme menu**: a two-part panel centred under the bar: a short introduction with links to the
+  index and gallery on the stage surface, then the themes in the shared Editors & coding and
+  Workspace groups (`productGroups` in `data/products.js`, also used by the footer). Rows take the
+  pill's violet fill rising from below; the current product keeps a violet dot. Escape, an outside
+  click, or focus leaving the menu closes it.
 - **Column marks**: a row of `_` marks types in from the left and the last, violet one blinks as a
   caret no more than four times, then holds still.
 - **Footer**: the night sheet with the wordmark, tagline, dot-led link columns, and the visible
@@ -334,11 +340,19 @@ Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in
 Motion follows the v6 rhythm with CSS, the Web Animations API, and IntersectionObserver. Do not
 add GSAP, Lenis, or other motion dependencies to the theme sites.
 
-- Poster titles rise letter by letter in masks; introductions and groups fade up in a short
-  stagger; preview frames reveal under a curtain in the surrounding color while the image
-  settles from a slight scale.
-- Astro view transitions move between routes; rebind page controls on `astro:page-load` and
-  dispose document/media listeners before swaps.
+- Poster titles rise letter by letter in masks, with the stagger capped so a long title finishes
+  within half a second; introductions and groups fade up in a short stagger; preview frames
+  reveal under a curtain in the surrounding color while the image settles from a slight scale
+  and a soft blur. Keyboard focus finishes any entrance still running.
+- Page changes move as one connected map (`utils/route-motion.ts`): header sections pan in menu
+  order, product pages pan in product order, nested pages rise over their parent, and a history
+  step back replays the original move in reverse. The header stays still and the current-page
+  dot glides to the new link. Rebind page controls on `astro:page-load` and dispose
+  document/media listeners before swaps.
+- The home still life opens as an inset card and widens to the full measure as it scrolls
+  (`data-mono-expand`); without the engine it stays at full width.
+- Lumen components read `--ui-font`; `mono.css` maps it to the site's Inter so dialogs, selects,
+  and tabs never fall back to Lumen's Montserrat default.
 - Everything is fully visible without JavaScript. Reduced motion shows every element at rest and
   only cross-fades color changes; forced colors and print get the settled page. A failsafe must
   restore content if a script never runs. Blinking stops after four cycles (under WCAG's five
