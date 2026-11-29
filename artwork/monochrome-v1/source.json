@@ -1,0 +1,19 @@
+{
+  "tool": "Figma",
+  "file": "https://www.figma.com/design/iRIVre1Apdb8E7c73cQVZK",
+  "exportScale": 1,
+  "nodes": {
+    "arc-light-desktop": "3:6",
+    "arc-dark-desktop": "3:24",
+    "arc-light-mobile": "3:42",
+    "arc-dark-mobile": "3:60",
+    "crosshair-light-desktop": "3:79",
+    "crosshair-dark-desktop": "3:99",
+    "crosshair-light-mobile": "3:119",
+    "crosshair-dark-mobile": "3:138",
+    "crest-light-wide": "5:93",
+    "crest-dark-wide": "5:111",
+    "crest-light-square": "5:129",
+    "crest-dark-square": "5:147"
+  }
+}

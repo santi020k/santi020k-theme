@@ -98,12 +98,13 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
 
     <main id="top" class="gallery-page">
       <MonoStage label={archive ? 'The earlier collection' : 'Gallery & downloads'} title={archive ? 'The Classic archive.' : 'A quieter kind of screen.'} count={assetCount} headingId="gallery-hero-title">
-        <p>{archive ? 'Earlier wallpapers, banners, and logos, kept here for anyone who still enjoys them. Previous downloads remain available.' : 'Wallpapers for your screens. Banners and covers for the spaces you share. Ten considered designs, each in light and dark.'}</p>
+        <p>{archive ? 'Earlier wallpapers, banners, and logos, kept here for anyone who still enjoys them. Previous downloads remain available.' : 'Wallpapers for your screens. Banners and covers for the spaces you share. Thirteen considered designs, each in light and dark.'}</p>
         <Fragment slot="actions">
           <ButtonLink class="mono-pill" variant="unstyled" href={archive ? '/gallery/' : '#asset-library'}><RollText>{archive ? 'Explore current designs' : 'Explore the artwork'}</RollText><Icon name={archive ? 'arrow-right' : 'arrow-down'} /></ButtonLink>
           <ul class="collection-downloads" aria-label="Collection downloads">
             {!archive && (
               <>
+                <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-monochrome-wallpapers-v1.zip" download><RollText>Monochrome WEBP pack</RollText><Icon name="download" /></ButtonLink></li>
                 <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-minimal-wallpapers-v2.zip" download><RollText>Minimal WEBP pack</RollText><Icon name="download" /></ButtonLink></li>
                 <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-signature-wallpapers-v2.zip" download><RollText>Signature WEBP pack</RollText><Icon name="download" /></ButtonLink></li>
                 <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-sculpted-wallpapers-v2.zip" download><RollText>Sculpted WEBP pack</RollText><Icon name="download" /></ButtonLink></li>

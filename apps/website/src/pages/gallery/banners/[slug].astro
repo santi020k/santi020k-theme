@@ -5,7 +5,7 @@ import '../../../styles/banners.css'
 import { Breadcrumb, Icon, Link } from '@santi020k/lumen-astro'
 
 import { bannerDesigns, bannerDownloadHref, bannerHref, bannerLayouts, bannerPreviewHref, bannerSocialHref } from '../../../../../../artwork/banner-catalog.mjs'
-import { appearances, exportProfiles } from '../../../../../../artwork/wallpaper-catalog.mjs'
+import { appearances, artworkCredit, exportProfiles } from '../../../../../../artwork/wallpaper-catalog.mjs'
 import BannerWorkspace from '../../../components/BannerWorkspace.astro'
 import MonoHeading from '../../../components/MonoHeading.astro'
 import MonoStage from '../../../components/MonoStage.astro'
@@ -35,7 +35,7 @@ encodingFormat: 'image/webp',
     width: variant.layout.width / 2,
 height: variant.layout.height / 2,
     creator: { '@type': 'Person', name: 'Santiago Molina', url: 'https://santi020k.com' },
-    creditText: 'Santi020k · AI-generated artwork directed by Santiago Molina'
+    creditText: artworkCredit(design.medium)
   }))
 }
 ---
