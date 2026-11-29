@@ -1,6 +1,8 @@
 version: "0.2"
 language: en
 words:
+  # Chromium switch used by the VS Code preview capture guide.
+  - backgrounding
   # Dependency identifiers used by scoped security updates.
   - emnapi
   - minimatch
