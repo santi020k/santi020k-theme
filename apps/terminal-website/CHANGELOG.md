@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2
+
+### Patch Changes
+
+- Serve the v4 neutral iTerm2 presets from the terminal website; the downloadable copies still used the v3 violet-tinted background.
+
 ## 1.3.1
 
 ### Patch Changes
