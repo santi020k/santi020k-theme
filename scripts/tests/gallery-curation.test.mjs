@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
 import { getGalleryAssets } from '../../apps/website/src/data/gallery-assets.js'
-import { downloadHref, wallpaperDesigns, wallpaperHref } from '../../artwork/wallpaper-catalog.mjs'
+import { bannerDesigns } from '../../artwork/banner-catalog.mjs'
+import { artworkCredit, downloadHref, wallpaperDesigns, wallpaperHref } from '../../artwork/wallpaper-catalog.mjs'
 
 describe('Gallery curation', () => {
-  it('shows only the eight current wallpaper designs once each', () => {
+  it('shows only the ten current wallpaper designs once each', () => {
     const assets = getGalleryAssets()
 
-    expect(assets.map(asset => asset.design?.name)).toEqual(['Halo', 'Contour', 'Glass', 'Satin', 'Ceramic', 'Tide', 'Dune', 'Veil'])
+    expect(assets.map(asset => asset.design?.name)).toEqual(['Arc', 'Crosshair', 'Halo', 'Contour', 'Glass', 'Satin', 'Ceramic', 'Tide', 'Dune', 'Veil'])
 
     expect(assets.every(asset => asset.category === 'wallpapers')).toBe(true)
 
@@ -38,5 +39,17 @@ describe('Gallery curation', () => {
     expect(downloadHref(slug, 'dark', '1920x1080', 'webp-high')).toContain(`/wallpapers-v1/${slug}/`)
 
     expect(downloadHref(slug, 'light', '1170x2532', 'png-lossless')).toContain(`${slug}-light-mobile`)
+  })
+})
+
+describe('Artwork credits', () => {
+  it('credits Monochrome vector artwork truthfully and keeps generated artwork labeled', () => {
+    expect(wallpaperDesigns.filter(design => design.medium === 'vector').map(design => design.slug)).toEqual(['arc', 'crosshair'])
+
+    expect(bannerDesigns.filter(design => design.medium === 'vector').map(design => design.slug)).toEqual(['crest'])
+
+    expect(artworkCredit('vector')).not.toMatch(/AI-generated/)
+
+    expect(artworkCredit('imagegen')).toMatch(/AI-generated/)
   })
 })

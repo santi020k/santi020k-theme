@@ -38,7 +38,7 @@ const variants = appearances.flatMap(appearance => bannerLayouts.map(layout => (
       <ButtonLink class="mono-pill wallpaper-download" variant="unstyled" href={defaultDownload} download data-banner-download><RollText>Download artwork</RollText><Icon name="download" /></ButtonLink>
       <p class="wallpaper-selection" data-banner-selection aria-live="polite">Dark · Wide banner · 2160 × 720 · WEBP · High quality</p>
     </form>
-    <p class="wallpaper-export-note">Wide banners and square covers are composed separately. AI-generated artwork, exported within its original resolution.</p>
+    <p class="wallpaper-export-note">Wide banners and square covers are composed separately. {design.medium === 'vector' ? 'Vector artwork, exported at its exact size.' : 'AI-generated artwork, exported within its original resolution.'}</p>
     {!modal && <noscript><p>Use the complete download list below to choose another version without JavaScript.</p></noscript>}
   </aside>
   {!modal && <section class="wallpaper-artwork-story" aria-labelledby={`${prefix}-story-heading`}><p class="mono-kicker"><span class="mono-label">Behind the artwork</span></p><h2 id={`${prefix}-story-heading`}>{design.tagline}</h2><p>{design.story}</p></section>}
