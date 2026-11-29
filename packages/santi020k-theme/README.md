@@ -104,7 +104,7 @@ The screenshots use a ligature-ready editor setup. To get a similar look:
 
 ```json
 {
-  "editor.fontFamily": "'Fira Code', 'Montserrat', monospace",
+  "editor.fontFamily": "'Fira Code', Menlo, monospace",
   "editor.fontLigatures": true,
   "editor.fontWeight": "500",
   "editor.lineHeight": 1.9,

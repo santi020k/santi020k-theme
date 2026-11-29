@@ -1,0 +1,227 @@
+---
+/**
+ * The v4 opening shared by the hub and product routes, after santi020k.com's MonoStage: a
+ * whitesmoke stage that slides under the transparent header, with a parenthetical label, a
+ * poster title with a violet period and an optional superscript count, a soft second line, the
+ * introduction and actions, the column marks (the `_` of the `>_` mark), and a meta row. The
+ * next section rises over it as a `.mono-sheet`.
+ *
+ * Slots: default (the introduction), `actions` (pills and text links), `aside` (left column,
+ * under the label), `meta` (a row under the marks), and `media` (a frame after the title).
+ * The title letters rise once on load; without JavaScript or with reduced motion it is at rest.
+ */
+import { titleParts } from '../utils/title-parts'
+
+interface Props {
+  /** Parenthetical kicker, such as "Theme family". */
+  label: string
+  /** The title; a final period takes the violet stop. */
+  title: string
+  /** A second title line in soft ink. */
+  subtitle?: string | undefined
+  /** A superscript count beside the title. */
+  count?: number | undefined
+  headingId?: string
+  /** `poster` (default) for short titles; `display` for longer ones. */
+  size?: 'display' | 'poster'
+  class?: string | undefined
+  /** Extra attributes for anchors that target the stage. */
+  id?: string | undefined
+}
+
+const { class: className, count, headingId = 'page-heading', id, label, size = 'poster', subtitle, title } = Astro.props
+const main = titleParts(title)
+const soft = subtitle === undefined ? undefined : titleParts(subtitle)
+// The poster size follows the longest word, so no word ever leaves the stage.
+const longestWord = Math.max(...[title, subtitle ?? ''].flatMap(line => line.split(/\s+/u)).map(word => Array.from(word).length), 4)
+const hasAside = Astro.slots.has('aside')
+const hasActions = Astro.slots.has('actions')
+const hasMeta = Astro.slots.has('meta')
+const hasIntro = Astro.slots.has('default')
+const hasMedia = Astro.slots.has('media')
+---
+
+<section class:list={['mono-stage', className]} data-mono-stage data-size={size} aria-labelledby={headingId} id={id}>
+  <div class="mono-stage-grid mono-shell" style={`--title-word: ${longestWord}`}>
+    {/* The title comes first in reading order; the grid draws it across the foot of the stage. */}
+    <h1 id={headingId} class="mono-title mono-stage-title" data-mono-split>
+      {subtitle === undefined ?
+(
+        <Fragment>{main.head}<span class="mono-keep">{main.last}{main.stop && <span data-mono-stop>.</span>}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}</span></Fragment>
+      ) :
+(
+        <Fragment>{title}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}{' '}<span class="mono-soft">{soft?.head}<span class="mono-keep">{soft?.last}{soft?.stop && <span data-mono-stop>.</span>}</span></span></Fragment>
+      )}
+    </h1>
+
+    <div class="mono-stage-lead" data-mono-rise>
+      <p class="mono-kicker"><span class="mono-label">{label}</span></p>
+      {hasAside && <div class="mono-stage-aside"><slot name="aside" /></div>}
+    </div>
+
+    {(hasIntro || hasActions) && (
+      <div class="mono-stage-intro" data-mono-rise>
+        {hasIntro && <div class="mono-stage-copy"><slot /></div>}
+        {hasActions && <div class="mono-stage-actions"><slot name="actions" /></div>}
+      </div>
+    )}
+
+    <div class="mono-stage-marks" aria-hidden="true" data-mono-marks><span></span><span></span><span></span><span></span></div>
+
+    {hasMeta && <div class="mono-stage-meta" data-mono-rise><slot name="meta" /></div>}
+
+    {hasMedia && <div class="mono-stage-media"><slot name="media" /></div>}
+  </div>
+</section>
+
+<style>
+  .mono-stage {
+    padding-bottom: calc(var(--mono-arc-flat) + clamp(2.5rem, 6vw, 5rem));
+    container-type: inline-size;
+  }
+
+  .mono-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--mono-gutter);
+    align-items: start;
+  }
+
+  .mono-stage-lead {
+    grid-row: 1;
+    grid-column: 1 / 3;
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .mono-stage-intro {
+    grid-row: 1;
+    grid-column: 3 / -1;
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .mono-stage-copy :global(p) {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--site-ink);
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  .mono-stage-copy :global(p + p) {
+    margin-top: 0.75rem;
+    color: var(--site-ink-soft);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: -0.006em;
+  }
+
+  .mono-stage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .mono-stage-aside {
+    color: var(--site-ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .mono-stage-marks {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-block: clamp(2.5rem, 6vh, 4.5rem) clamp(1.25rem, 3vh, 2rem);
+  }
+
+  .mono-stage-meta {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem var(--mono-gutter);
+    margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+    color: var(--site-ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  .mono-stage-meta :global(ul) {
+    display: contents;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mono-stage-title {
+    grid-row: 4;
+    grid-column: 1 / -1;
+    min-width: 0;
+    font-size: min(7.5rem, 11cqi, calc(100cqi / (var(--title-word) * 0.58)));
+    overflow-wrap: break-word;
+  }
+
+  .mono-stage[data-size="display"] .mono-stage-title {
+    font-size: min(5.5rem, 8cqi, calc(100cqi / (var(--title-word) * 0.58)));
+    line-height: 0.96;
+  }
+
+  .mono-stage-media {
+    grid-row: 5;
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  @media (max-width: 52rem) {
+    .mono-stage-lead,
+    .mono-stage-intro {
+      grid-column: 1 / -1;
+    }
+
+    .mono-stage-intro {
+      grid-row: 2;
+    }
+
+    .mono-stage-marks {
+      grid-row: 3;
+    }
+
+    .mono-stage-meta {
+      grid-row: 4;
+    }
+
+    .mono-stage-title {
+      grid-row: 5;
+    }
+
+    .mono-stage-media {
+      grid-row: 6;
+    }
+
+    .mono-stage-intro {
+      margin-top: 1.5rem;
+    }
+
+    .mono-stage-marks {
+      margin-block: 2.5rem 1.25rem;
+    }
+
+    .mono-stage-title {
+      font-size: min(5rem, 15cqi, calc(100cqi / (var(--title-word) * 0.58)));
+    }
+
+    .mono-stage[data-size="display"] .mono-stage-title {
+      font-size: min(3.5rem, 11cqi, calc(100cqi / (var(--title-word) * 0.58)));
+    }
+  }
+</style>

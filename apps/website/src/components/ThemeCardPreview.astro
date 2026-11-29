@@ -132,7 +132,7 @@ const previewCaption = captions[slug] ?? 'Illustrative preview'
   .family-preview { font-weight: 400; --preview-bg: var(--preview-dark-bg); --preview-surface: var(--preview-dark-surface); --preview-ink: var(--preview-dark-ink); --preview-accent: var(--preview-dark-accent); --preview-line: var(--preview-dark-line); --preview-selection: var(--preview-dark-selection); --preview-success: var(--preview-dark-success); }
   :global([data-theme="light"]) .family-preview { --preview-bg: var(--preview-light-bg); --preview-surface: var(--preview-light-surface); --preview-ink: var(--preview-light-ink); --preview-accent: var(--preview-light-accent); --preview-line: var(--preview-light-line); --preview-selection: var(--preview-light-selection); --preview-success: var(--preview-light-success); }
   .family-preview-stage { display: grid; align-items: center; width: 100%; min-width: 0; aspect-ratio: 3 / 2; min-height: 250px; }
-  .family-window, .family-capture { overflow: hidden; width: 100%; border: 1px solid var(--preview-line); border-radius: 10px; background: var(--preview-bg); color: var(--preview-ink); box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--site-ink) 30%, transparent); }
+  .family-window, .family-capture { overflow: hidden; width: 100%; border: 1px solid var(--preview-line); border-radius: 10px; background: var(--preview-bg); color: var(--preview-ink); }
   .family-capture :global(img) { width: 100%; height: auto; display: block; }
   .family-capture :global(.capture-light) { display: none; }
   :global([data-theme="light"]) .family-capture :global(.capture-dark) { display: none; }
@@ -141,7 +141,7 @@ const previewCaption = captions[slug] ?? 'Illustrative preview'
   .family-title-bar { display: flex; align-items: center; justify-content: space-between; height: 27px; padding: 0 10px; background: var(--preview-surface); border-bottom: 1px solid var(--preview-line); }
   .family-dots { display: flex; gap: 4px; }
   .family-dots i { width: 5px; height: 5px; background: var(--preview-accent); opacity: .6; border-radius: 50%; }
-  .family-preview-caption { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; color: var(--site-ink-soft); font-size: .6875rem; }
+  .family-preview-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin-top: 12px; color: var(--site-ink-soft); font-size: .75rem; font-weight: 500; }
   .family-window p { margin: 0; font-size: inherit; line-height: inherit; }
   .family-muted { opacity: .72; }
   .family-success, .family-code em { color: var(--preview-success); font-style: normal; }

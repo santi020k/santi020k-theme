@@ -1,0 +1,61 @@
+---
+/**
+ * The santi020k `>_` mark: a violet tile with a prompt and a caret, the only colored element in
+ * the shell. The glyph takes the page tone, so it reads as cut out of the tile. A twin glyph
+ * waits one tile below for the hover roll in Brand.astro. Decorative: the link names it.
+ */
+---
+
+<svg aria-hidden="true" class="mono-logo" data-mono-logo focusable="false" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <rect data-mono-logo-tile width="80" height="80" rx="18" />
+  <g data-mono-logo-glyph>
+    <path data-mono-logo-prompt d="M26 28 40 40 26 52" pathLength="1" />
+    <line data-mono-logo-caret x1="48" y1="52" x2="62" y2="52" />
+    <path d="M26 108 40 120 26 132M48 132H62" />
+  </g>
+</svg>
+
+<style>
+  .mono-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    clip-path: inset(0 round 22.5%);
+  }
+
+  [data-mono-logo-tile] {
+    fill: var(--site-brand-solid);
+  }
+
+  [data-mono-logo-glyph] {
+    fill: none;
+    stroke: #fff;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 8;
+  }
+
+  [data-mono-logo-tile],
+  [data-mono-logo-caret] {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+  }
+
+  [data-mono-logo-prompt] {
+    stroke-dasharray: 1 1.2;
+  }
+
+  @media (forced-colors: active) {
+    .mono-logo {
+      forced-color-adjust: none;
+    }
+
+    [data-mono-logo-tile] {
+      fill: CanvasText;
+    }
+
+    [data-mono-logo-glyph] {
+      stroke: Canvas;
+    }
+  }
+</style>

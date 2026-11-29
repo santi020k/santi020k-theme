@@ -28,22 +28,105 @@ const { page } = Astro.props
     document.documentElement.setAttribute(SITE_THEME_ATTRIBUTE, preference)
   })()
 </script>
+<!-- On a document load with motion allowed, the stage waits for the motion engine to place its
+     opening. If the engine never arrives (blocked or failed scripts), the failsafe shows the page
+     at rest. Client-side navigation never waits. -->
+<script is:inline>
+  (function () {
+    var root = document.documentElement
+
+    if (window.santi020kMotionBooted || !window.matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches) return
+
+    window.santi020kMotionBooted = true
+
+    root.setAttribute('data-motion', 'pending')
+
+    window.setTimeout(() => {
+      if (root.getAttribute('data-motion') === 'pending') root.setAttribute('data-motion', 'off')
+    }, 2500)
+  })()
+</script>
 <ClientRouter fallback="swap" />
 <script>
   import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
+  import { startMonoMotion } from '../utils/mono-motion'
+  import { bindPageLifecycle } from '../utils/page-lifecycle'
+
   document.addEventListener('astro:before-swap', (event: TransitionBeforeSwapEvent) => {
-    // Keep the current appearance through every navigation without a light/dark flash.
+    const next = event.newDocument.documentElement
+  // Keep the current appearance through every navigation without a light/dark flash.
     const theme = document.documentElement.dataset.theme
 
-    if (theme) event.newDocument.documentElement.dataset.theme = theme
+    if (theme) next.dataset.theme = theme
+
+    // The bar and the stage title stay still after a client-side navigation.
+    next.setAttribute('data-client-navigation', '')
+  })
+
+  bindPageLifecycle('*', signal => {
+    void startMonoMotion(signal)
+
+    return undefined
   })
 </script>
 <style is:global>
-  @media (prefers-reduced-motion: no-preference) {
-    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+  /* Page changes move as one: the header stays, the leaving page clears quickly, and the new one
+     rises over it and settles. Reduced motion keeps a short cross-fade at most. */
+  :root {
+    --route-rise: clamp(2rem, 7vh, 4.5rem);
   }
+
+  html[data-astro-transition] .family-header-stack {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(site-header) {
+    z-index: 2;
+    animation: none;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  @keyframes route-leave {
+    to { opacity: 0; transform: translateY(calc(var(--route-rise) * -0.35)); }
+  }
+
+  @keyframes route-arrive {
+    from { opacity: 0; }
+  }
+
+  @keyframes route-rise {
+    from { transform: translateY(var(--route-rise)); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root) {
+      animation: route-leave 220ms cubic-bezier(0.4, 0, 1, 1) both;
+    }
+
+    ::view-transition-new(root) {
+      animation:
+        route-arrive 300ms ease-out 90ms both,
+        route-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation-duration: 120ms !important;
+      animation-name: route-arrive !important;
+    }
+
+    ::view-transition-old(*) {
+      animation-direction: reverse !important;
+    }
   }
 </style>

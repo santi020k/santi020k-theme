@@ -1,17 +1,36 @@
 ---
 import '../styles.css'
 
-import { Button, Card, Link } from '@santi020k/lumen-astro'
+import { Button, ButtonLink, Icon, Link } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 
 import chromePackage from '../../../../packages/santi020k-chrome-theme/package.json'
+import MonoHeading from '../../../website/src/components/MonoHeading.astro'
+import MonoStage from '../../../website/src/components/MonoStage.astro'
 import PageTransitions from '../../../website/src/components/PageTransitions.astro'
 import PaletteGrid from '../../../website/src/components/PaletteGrid.astro'
-import ProductAction from '../../../website/src/components/ProductAction.astro'
+import RollText from '../../../website/src/components/RollText.astro'
 import SharedFooter from '../../../website/src/components/SharedFooter.astro'
 import SharedHeader from '../../../website/src/components/SharedHeader.astro'
 import ThemeCardPreview from '../../../website/src/components/ThemeCardPreview.astro'
 import { chromePalette } from '../../../website/src/product-palettes'
+
+const storeLinks = {
+  dark: 'https://chromewebstore.google.com/detail/cljcifjjgolaplmemjcnjhkjfoneadgj',
+  light: 'https://chromewebstore.google.com/detail/ekehaoadgcihpkajlnbpkankaginojci'
+}
+
+const principles = [
+  { title: 'Token-mapped', body: 'Every Chrome color key traces back to a named VS Code token. No hand-tuned guesses — if the VS Code theme changes, the sync script updates the manifest.' },
+  { title: 'No permissions', body: 'Themes ship as declarative JSON — no content scripts, no background workers, no host permissions. Zero attack surface. The extension can be audited in under a minute.' },
+  { title: 'Privacy first', body: 'Incognito windows get a dedicated, slightly deeper frame variant rather than the same color as normal mode. This dark privacy signature is maintained even when using the light theme for visual consistency.' },
+  { title: 'Open source', body: 'Every color decision is documented in manifest.json. Fork it, adjust a token, reload unpacked — no build step needed.' }
+]
+
+const installOptions = [
+  { edition: 'Dark', title: 'Near-black, quiet contrast.', body: 'Near-black neutral surfaces and soft ink text across your tabs, toolbar, and New Tab page, with violet accents.', href: storeLinks.dark, action: 'Install dark theme' },
+  { edition: 'Light', title: 'White and whitesmoke, clear focus.', body: 'White and whitesmoke surfaces and deep violet accents with the same coordinated palette.', href: storeLinks.light, action: 'Install light theme' }
+]
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -23,7 +42,7 @@ const structuredData = {
   softwareVersion: chromePackage.version,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   url: 'https://theme.santi020k.com/chrome/',
-  description: 'A Chrome browser theme matching the Santi020k VS Code palette — deep violet surfaces, muted lavender text, and violet accents.',
+  description: 'A Chrome browser theme matching the Santi020k VS Code palette — near-black neutral surfaces, soft ink text, and violet accents.',
   screenshot: 'https://theme.santi020k.com/chrome/og-image.png',
   author: {
     '@type': 'Person',
@@ -46,7 +65,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
-    <meta name="description" content="A professional Chrome browser theme with a deep violet palette, muted lavender text, and elegant violet accents. Mapped directly from the Santi020k VS Code theme for a consistent developer experience." />
+    <meta name="description" content="A Chrome browser theme with near-black neutral surfaces, soft ink text, and violet accents, in dark and light. Mapped directly from the Santi020k VS Code theme for a consistent developer experience." />
     <meta name="author" content="Santiago Molina" />
     <meta name="language" content="en" />
     <meta name="keywords" content="Chrome theme, browser theme, dark theme, violet theme, Santi020k, developer theme, VS Code theme, minimalist theme" />
@@ -55,14 +74,14 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <link rel="canonical" href="https://theme.santi020k.com/chrome/" />
     <link rel="icon" href="/chrome/icons/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/chrome/site.webmanifest" />
-    <meta name="theme-color" content="#110c1d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8f6fd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://theme.santi020k.com/chrome/" />
     <meta property="og:site_name" content="Santi020k Theme" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Santi020k Theme — Chrome Browser Theme" />
-    <meta property="og:description" content="A professional Chrome browser theme with a deep violet palette. Mapped directly from the Santi020k VS Code theme for a consistent developer experience." />
+    <meta property="og:description" content="A Chrome browser theme with neutral surfaces and one violet accent. Mapped directly from the Santi020k VS Code theme for a consistent developer experience." />
     <meta property="og:image" content="https://theme.santi020k.com/chrome/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -72,7 +91,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta name="twitter:creator" content="@santi020k" />
     <meta name="twitter:url" content="https://theme.santi020k.com/chrome/" />
     <meta name="twitter:title" content="Santi020k Theme — Chrome Browser Theme" />
-    <meta name="twitter:description" content="A professional Chrome browser theme with a deep violet palette. Mapped directly from the Santi020k VS Code theme." />
+    <meta name="twitter:description" content="A Chrome browser theme with neutral surfaces and one violet accent. Mapped directly from the Santi020k VS Code theme." />
     <meta name="twitter:image" content="https://theme.santi020k.com/chrome/og-image.png" />
     <meta name="twitter:image:alt" content="Santi020k Theme - Chrome Browser Theme" />
     <script is:inline type="application/ld+json" set:html={structuredDataJson}></script>
@@ -80,190 +99,146 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
   <body>
     <SharedHeader currentProduct="chrome" productLinks={[{ href: '/chrome/', label: 'Overview' }, { href: '/chrome/#preview', label: 'Preview' }, { href: '/chrome/#palette', label: 'Palette' }, { href: '/chrome/#why', label: 'Why Chrome' }, { href: '/chrome/#install', label: 'Install' }]} />
 
-    <main id="top" class="documentation-page">
-      <!-- ── Hero ──────────────────────────────────────────────────────────── -->
-      <section class="hero">
-        <div class="hero-wallpaper" aria-hidden="true"></div>
-        <div class="site-shell hero-inner">
-          <div class="hero-copy">
-            <p class="eyebrow">Chrome browser theme</p>
-            <h1>A calmer view of the web.</h1>
-            <p class="lede">
-              Familiar violet from the first tab to the next idea. Light and dark themes bring the same quiet palette to your toolbar, tabs, and New Tab page.
-            </p>
-            <div class="actions" aria-label="Theme actions">
-              <ProductAction href="https://chromewebstore.google.com/detail/cljcifjjgolaplmemjcnjhkjfoneadgj" newTab>
-                Install dark theme
-              </ProductAction>
-              <ProductAction href="https://chromewebstore.google.com/detail/ekehaoadgcihpkajlnbpkankaginojci" newTab variant="secondary">
-                Install light theme
-              </ProductAction>
-              <ProductAction href="https://github.com/santi020k/santi020k-theme" newTab variant="secondary">
-                GitHub
-              </ProductAction>
-            </div>
-            <p class="install-note">Available on the Chrome Web Store. Choose dark or light to install in desktop Chrome.</p>
-          </div>
-          <figure class="hero-preview" aria-label="Chrome theme screenshots"><ThemeCardPreview slug="chrome" name="Chrome" hero featured /></figure>
-        </div>
-      </section>
+    <main id="top" class="chrome-page">
+      <MonoStage label="Chrome browser theme" title="A calmer view of the web." headingId="chrome-title">
+        <p>Familiar violet from the first tab to the next idea.</p>
+        <p>Light and dark themes bring the same quiet palette to your toolbar, tabs, and New Tab page. Available on the Chrome Web Store for desktop Chrome.</p>
+        <Fragment slot="actions">
+          <ButtonLink class="mono-pill" variant="unstyled" href={storeLinks.dark} newTab><RollText>Install dark theme</RollText><Icon name="arrow-up-right" /></ButtonLink>
+          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href={storeLinks.light} newTab><RollText>Install light theme</RollText><Icon name="arrow-up-right" /></ButtonLink>
+          <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme" newTab>GitHub <Icon name="arrow-up-right" /></Link>
+        </Fragment>
+        <ul slot="meta" aria-label="Chrome theme at a glance">
+          <li>Dark &amp; light</li>
+          <li>Chrome Web Store</li>
+          <li>No permissions</li>
+          <li>Version {chromePackage.version}</li>
+        </ul>
+      </MonoStage>
 
-      <!-- ── Browser preview ───────────────────────────────────────────────── -->
-      <section id="preview" class="site-shell preview-section">
-        <div class="preview-header">
-          <p class="eyebrow">Preview</p>
-          <h2>Every surface, matched.</h2>
-          <p class="section-lede">The same token-level precision as the VS Code theme — no approximations, no guesswork.</p>
-          <div class="preview-controls" aria-label="Browser preview mode">
-            <Button class="preview-control is-active" type="button" data-preview-theme="dark" aria-pressed="true">Dark</Button>
-            <Button class="preview-control" type="button" data-preview-theme="light" aria-pressed="false">Light</Button>
-            <Button class="preview-control" type="button" data-preview-theme="incognito" aria-pressed="false">Incognito</Button>
+      <div class="mono-sheet chrome-sheet">
+        <figure class="mono-shell chrome-hero-art" aria-label="Chrome theme screenshots">
+          <div class="mono-frame chrome-hero-frame" data-mono-curtain-frame>
+            <ThemeCardPreview slug="chrome" name="Chrome" hero featured />
           </div>
-        </div>
+        </figure>
 
-        <div class="browser-mockup" data-preview-variant="dark" aria-label="Chrome browser mockup with Santi020k theme">
-          <div class="bm-frame">
-            <div class="bm-tabstrip">
-              <div class="bm-tab bm-tab--active">
-                <span class="bm-tab-line"></span>
-                <svg class="bm-tab-favicon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                <span class="bm-tab-label">New Tab</span>
-                <span class="bm-tab-close" aria-hidden="true">×</span>
-              </div>
-              <div class="bm-tab bm-tab--inactive">
-                <svg class="bm-tab-favicon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                <span class="bm-tab-label">GitHub</span>
-                <span class="bm-tab-close" aria-hidden="true">×</span>
-              </div>
-              <div class="bm-tab bm-tab--inactive">
-                <svg class="bm-tab-favicon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span class="bm-tab-label">Docs</span>
-                <span class="bm-tab-close" aria-hidden="true">×</span>
-              </div>
-              <Button class="bm-tab-new" aria-label="New tab" aria-hidden="true">+</Button>
-            </div>
-            <div class="bm-toolbar">
-              <div class="bm-nav-btns" aria-hidden="true">
-                <span>‹</span><span>›</span><span>↻</span>
-              </div>
-              <div class="bm-omnibox">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <span class="bm-omnibox-url"><span class="bm-url-scheme">chrome.santi020k.com</span>/</span>
-              </div>
-              <div class="bm-toolbar-actions" aria-hidden="true">
-                <span class="bm-icon-btn">⋮</span>
-              </div>
-            </div>
-            <div class="bm-bookmarks" aria-hidden="true">
-              <span class="bm-bookmark">★ VS Code Theme</span>
-              <span class="bm-bookmark">★ Marketplace</span>
-              <span class="bm-bookmark">★ GitHub</span>
-            </div>
-            <div class="bm-page">
-              <div class="bm-ntp">
-                <div class="bm-ntp-search">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                  <span>Search or type a URL</span>
+        <!-- Browser preview -->
+        <section id="preview" class="mono-shell chrome-section" aria-labelledby="preview-title">
+          <MonoHeading label="Preview" title="Every surface, matched." count={3} headingId="preview-title">The same token-level precision as the VS Code theme — no approximations, no guesswork.</MonoHeading>
+          <div class="chrome-preview-controls" role="group" aria-label="Browser preview mode">
+            <Button class="mono-pill chrome-preview-control is-active" data-size="small" data-tone="outline" type="button" data-preview-theme="dark" aria-pressed="true">Dark</Button>
+            <Button class="mono-pill chrome-preview-control" data-size="small" data-tone="outline" type="button" data-preview-theme="light" aria-pressed="false">Light</Button>
+            <Button class="mono-pill chrome-preview-control" data-size="small" data-tone="outline" type="button" data-preview-theme="incognito" aria-pressed="false">Incognito</Button>
+          </div>
+
+          <div class="mono-frame chrome-preview-frame" data-mono-curtain-frame>
+            <div class="browser-mockup" data-preview-variant="dark" role="img" aria-label="Chrome browser mockup with the Santi020k theme">
+              <div class="bm-frame">
+                <div class="bm-tabstrip">
+                  <div class="bm-tab bm-tab--active">
+                    <span class="bm-tab-line"></span>
+                    <svg class="bm-tab-favicon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span class="bm-tab-label">New Tab</span>
+                    <span class="bm-tab-close" aria-hidden="true">×</span>
+                  </div>
+                  <div class="bm-tab bm-tab--inactive">
+                    <svg class="bm-tab-favicon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span class="bm-tab-label">GitHub</span>
+                    <span class="bm-tab-close" aria-hidden="true">×</span>
+                  </div>
+                  <div class="bm-tab bm-tab--inactive">
+                    <svg class="bm-tab-favicon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span class="bm-tab-label">Docs</span>
+                    <span class="bm-tab-close" aria-hidden="true">×</span>
+                  </div>
+                  <span class="bm-tab-new" aria-hidden="true">+</span>
                 </div>
-                <div class="bm-ntp-shortcuts">
-                  <div class="bm-shortcut">
-                    <div class="bm-shortcut-icon">G</div>
-                    <span>GitHub</span>
+                <div class="bm-toolbar">
+                  <div class="bm-nav-btns" aria-hidden="true">
+                    <span>‹</span><span>›</span><span>↻</span>
                   </div>
-                  <div class="bm-shortcut">
-                    <div class="bm-shortcut-icon">M</div>
-                    <span>Marketplace</span>
+                  <div class="bm-omnibox">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <span class="bm-omnibox-url"><span class="bm-url-scheme">chrome.santi020k.com</span>/</span>
                   </div>
-                  <div class="bm-shortcut">
-                    <div class="bm-shortcut-icon">D</div>
-                    <span>Docs</span>
+                  <div class="bm-toolbar-actions" aria-hidden="true">
+                    <span class="bm-icon-btn">⋮</span>
+                  </div>
+                </div>
+                <div class="bm-bookmarks" aria-hidden="true">
+                  <span class="bm-bookmark">★ VS Code Theme</span>
+                  <span class="bm-bookmark">★ Marketplace</span>
+                  <span class="bm-bookmark">★ GitHub</span>
+                </div>
+                <div class="bm-page">
+                  <div class="bm-ntp">
+                    <div class="bm-ntp-search">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                      <span>Search or type a URL</span>
+                    </div>
+                    <div class="bm-ntp-shortcuts">
+                      <div class="bm-shortcut">
+                        <div class="bm-shortcut-icon">G</div>
+                        <span>GitHub</span>
+                      </div>
+                      <div class="bm-shortcut">
+                        <div class="bm-shortcut-icon">M</div>
+                        <span>Marketplace</span>
+                      </div>
+                      <div class="bm-shortcut">
+                        <div class="bm-shortcut-icon">D</div>
+                        <span>Docs</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ── Why section ────────────────────────────────────────────────────── -->
-      <section id="why" class="site-shell why-section">
-        <div>
-          <p class="eyebrow">Philosophy</p>
-          <h2>One palette. Every surface.</h2>
-          <p class="section-lede">The Chrome theme is not a port — it is the same palette, mapped with the same token discipline as the VS Code extension.</p>
-        </div>
-        <div class="why-grid">
-          <Card as="article" class="why-card">
-            <div class="why-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
-            </div>
-            <h3>Token-mapped</h3>
-            <p>Every Chrome color key traces back to a named VS Code token. No hand-tuned guesses — if the VS Code theme changes, the sync script updates the manifest.</p>
-          </Card>
-          <Card as="article" class="why-card">
-            <div class="why-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>No permissions</h3>
-            <p>Themes ship as declarative JSON — no content scripts, no background workers, no host permissions. Zero attack surface. The extension can be audited in under a minute.</p>
-          </Card>
-          <Card as="article" class="why-card">
-            <div class="why-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-            </div>
-            <h3>Privacy first</h3>
-            <p>Incognito windows get a dedicated, slightly deeper frame variant rather than the same color as normal mode. This dark privacy signature is maintained even when using the light theme for visual consistency.</p>
-          </Card>
-          <Card as="article" class="why-card">
-            <div class="why-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3>Open source</h3>
-            <p>Every color decision is documented in <code>manifest.json</code>. Fork it, adjust a token, reload unpacked — no build step needed.</p>
-          </Card>
-        </div>
-      </section>
+        <!-- Why -->
+        <section id="why" class="mono-shell chrome-section" aria-labelledby="why-title">
+          <MonoHeading label="Philosophy" title="One palette. Every surface." count={principles.length} headingId="why-title">The Chrome theme is not a port — it is the same palette, mapped with the same token discipline as the VS Code extension.</MonoHeading>
+          <ol class="chrome-rows" data-mono-reveal="stagger">
+            {principles.map((principle, index) => (
+              <li class="chrome-row">
+                <span class="mono-index" aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+                <h3>{principle.title}</h3>
+                <p>{principle.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      <!-- ── Palette ────────────────────────────────────────────────────────── -->
-      <section id="palette" class="site-shell palette-section">
-        <div>
-          <p class="eyebrow">Palette</p>
-          <h2>Violets for focus, depth for calm.</h2>
-          <p class="section-lede">Colors from the Chrome theme. Switch the page appearance to explore light and dark, and open any swatch for its color codes.</p>
-        </div>
-        <PaletteGrid colors={chromePalette} label="Chrome theme palette" />
-      </section>
+        <!-- Palette -->
+        <section id="palette" class="mono-shell chrome-section" aria-labelledby="palette-title">
+          <MonoHeading label="Palette" title="Neutral surfaces. One violet accent." headingId="palette-title">Colors from the Chrome theme. Switch the page appearance to explore light and dark, and open any swatch for its color codes.</MonoHeading>
+          <div data-mono-reveal>
+            <PaletteGrid colors={chromePalette} label="Chrome theme palette" />
+          </div>
+        </section>
 
-      <!-- ── Install ────────────────────────────────────────────────────────── -->
-      <section id="install" class="site-shell install-section">
-        <div>
-          <p class="eyebrow">Install</p>
-          <h2>Choose your Chrome theme.</h2>
-          <p class="section-lede">Two published themes. Install your preferred appearance from the Chrome Web Store.</p>
-        </div>
-        <div class="install-grid">
-          <Card as="article" class="install-card">
-            <div class="install-step-badge">01 / DARK</div>
-            <h3>Deep violet, quiet contrast.</h3>
-            <p class="install-card-body">Dark surfaces and lavender text across your tabs, toolbar, and New Tab page.</p>
-            <ProductAction href="https://chromewebstore.google.com/detail/cljcifjjgolaplmemjcnjhkjfoneadgj" newTab class="install-store-btn">
-              Install dark theme
-            </ProductAction>
-          </Card>
-          <Card as="article" class="install-card">
-            <div class="install-step-badge">02 / LIGHT</div>
-            <h3>Soft lavender, clear focus.</h3>
-            <p class="install-card-body">Light surfaces and deep violet accents with the same coordinated palette.</p>
-            <ProductAction href="https://chromewebstore.google.com/detail/ekehaoadgcihpkajlnbpkankaginojci" newTab variant="secondary" class="install-store-btn">
-              Install light theme
-            </ProductAction>
-          </Card>
-        </div>
-        <div class="install-guidance">
-          <p class="install-note">Open either listing in desktop Chrome and select <strong>Add to Chrome</strong>. To switch appearances, install the other theme.</p>
-          <p class="install-note">Developing the theme? Follow the <Link href="https://github.com/santi020k/santi020k-theme/tree/main/packages/santi020k-chrome-theme#local-development" newTab>local development guide</Link> to prepare either variant for unpacked testing.</p>
-        </div>
-      </section>
+        <!-- Install -->
+        <section id="install" class="mono-shell chrome-section" aria-labelledby="install-title">
+          <MonoHeading label="Install" title="Choose your Chrome theme." count={installOptions.length} headingId="install-title">Two published themes. Install your preferred appearance from the Chrome Web Store.</MonoHeading>
+          <ul class="chrome-install-grid" data-mono-reveal="stagger">
+            {installOptions.map((option, index) => (
+              <li class="chrome-install-option">
+                <p class="chrome-install-meta"><span class="mono-index">({String(index + 1).padStart(2, '0')})</span><span>{option.edition}</span></p>
+                <h3>{option.title}</h3>
+                <p>{option.body}</p>
+                <ButtonLink class="mono-pill" data-tone={index === 0 ? undefined : 'outline'} variant="unstyled" href={option.href} newTab><RollText>{option.action}</RollText><Icon name="arrow-up-right" /></ButtonLink>
+              </li>
+            ))}
+          </ul>
+          <div class="chrome-install-guidance">
+            <p>Open either listing in desktop Chrome and select <strong>Add to Chrome</strong>. To switch appearances, install the other theme.</p>
+            <p>Developing the theme? Follow the <Link class="chrome-inline-link" href="https://github.com/santi020k/santi020k-theme/tree/main/packages/santi020k-chrome-theme#local-development" newTab>local development guide</Link> to prepare either variant for unpacked testing.</p>
+          </div>
+        </section>
+      </div>
     </main>
 
     <SharedFooter />

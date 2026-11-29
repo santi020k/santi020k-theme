@@ -50,7 +50,7 @@ Use this package when a website, app, or theme surface needs the public Santi020
 
 ## Visual direction
 
-The Sculpted direction follows the personal website v4: locally served Montserrat, a 72rem grid, medium-weight headings, solid surfaces, neutral primary actions, and violet focus. Use the [canonical visual guide](../../docs/brand-guidelines.md) and [live specimens](https://theme.santi020k.com/design/) when composing a new surface.
+The Monochrome direction follows the santi020k.com v6 site: self-hosted Inter Variable, an 84rem grid, large tight headings, neutral surfaces, ink pill actions, and violet as the single accent. Use the [canonical visual guide](../../docs/brand-guidelines.md) and [live specimens](https://theme.santi020k.com/design/) when composing a new surface.
 
 Current wallpapers live under `assets/wallpapers/sculpted-v2/`: Tide (flowing satin), Dune
 (violet landscapes), and Veil (frosted glass), each with light/dark desktop and phone artwork.
@@ -98,7 +98,7 @@ This package is ESM-only and expects Node `>=22.18.0`.
 | `@santi020k/theme`                               | JS tokens, metadata, asset lookup, Chrome theme helpers |
 | `@santi020k/theme/site`                          | Shared website theme and navigation helpers             |
 | `@santi020k/theme/site.css`                      | Shared website-ready color and typography variables     |
-| `@santi020k/theme/typography.css`                | Shared Montserrat font-family variables                 |
+| `@santi020k/theme/typography.css`                | Shared Inter Variable font import and family variables  |
 | `@santi020k/theme/tokens.css`                    | CSS custom properties and Tailwind v4 `@theme` values   |
 | `@santi020k/theme/tokens.json`                   | Raw token data                                          |
 | `@santi020k/theme/shiki`                         | Typed dark/light and high-contrast Shiki theme exports  |
@@ -150,7 +150,7 @@ Use `data-santi020k-site="hub"` on the root element for the family hub palette o
 
 ## Typography
 
-Montserrat is the canonical Santi020k web font. Import the typography-only CSS when a project only needs the shared font variables:
+Inter Variable is the canonical Santi020k web font. Import the typography-only CSS when a project only needs the shared font variables:
 
 ```css
 @import '@santi020k/theme/typography.css';
@@ -160,7 +160,7 @@ html {
 }
 ```
 
-Consumers should load Montserrat from their preferred delivery path, such as Google Fonts or a self-hosted copy. The package exposes the family stacks, not renamed or repackaged font files. Tailwind v4 font mappings remain available through `@santi020k/theme/tokens.css`.
+`typography.css` self-hosts Inter Variable through `@fontsource-variable/inter` (SIL OFL 1.1) and exposes the family stacks. Tailwind v4 font mappings remain available through `@santi020k/theme/tokens.css`.
 
 ## JavaScript
 

@@ -1,16 +1,66 @@
 ---
-import { Link } from '@santi020k/lumen-astro'
+import { ButtonLink, Icon, Link } from '@santi020k/lumen-astro'
 
-import ProductAction from '../../../website/src/components/ProductAction.astro'
+import MonoHeading from '../../../website/src/components/MonoHeading.astro'
+import MonoStage from '../../../website/src/components/MonoStage.astro'
+import RollText from '../../../website/src/components/RollText.astro'
 import TerminalPreview from '../components/TerminalPreview.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 
 const canonical = 'https://theme.santi020k.com/terminal/'
 const description = 'One calm violet terminal theme for iTerm2 colors and a Santi020k Powerline prompt for Starship.'
 const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Santi020k Terminal Theme', url: canonical, description, hasPart: [{ '@type': 'SoftwareApplication', name: 'Santi020k Zsh setup', url: `${canonical}docs/zsh/` }, { '@type': 'SoftwareApplication', name: 'Santi020k terminal colors', url: `${canonical}docs/terminal-colors/` }, { '@type': 'SoftwareApplication', name: 'Santi020k for Starship', url: `${canonical}docs/starship/` }] }
+
+const layers = [
+  { href: '/terminal/docs/zsh/', title: 'Complete Zsh setup', description: 'Install the Santi020k CLI, prompt, completions, suggestions, fuzzy search, and modern command-line tools through Homebrew.', action: 'Read the Zsh guide' },
+  { href: '/terminal/docs/terminal-colors/', title: 'Terminal colors', description: 'Install neutral surfaces, readable ANSI roles, selection colors, and a violet cursor across supported terminals.', action: 'Choose your terminal' },
+  { href: '/terminal/docs/starship/', title: 'Starship prompt', description: 'Install the complete setup or add only the focused Powerline prompt to your existing shell.', action: 'Configure the prompt' }
+]
 ---
 <SiteLayout title="Santi020k Terminal Theme — iTerm2 and Starship" {description} {canonical} {schema}>
-  <section class="shell hero"><div class="hero-copy"><p class="eyebrow">One terminal theme</p><h1>Color and prompt, finally in sync.</h1><p class="lede">Install the complete Homebrew-managed Zsh setup, or choose only the Santi020k colors and Starship prompt you need.</p><div class="actions"><ProductAction href="/terminal/docs/#install">Install complete setup</ProductAction><ProductAction href="/terminal/docs/" variant="secondary">Read the documentation</ProductAction></div><p class="compatibility"><span></span> macOS · Zsh · Homebrew · free and open source</p></div><TerminalPreview prompt id="preview" /></section>
-  <section class="shell section" id="components"><div class="section-heading"><p class="eyebrow">Three coordinated layers</p><h2>Choose what your terminal needs.</h2><p>The Homebrew setup combines the Zsh layer and Starship prompt. The color presets remain separate so you can apply them to the terminal application you use.</p></div><div class="tool-grid tool-grid-three"><Link className="tool-card" href="/terminal/docs/zsh/"><span class="tool-number">01</span><h3>Complete Zsh setup</h3><p>Install the Santi020k CLI, prompt, completions, suggestions, fuzzy search, and modern command-line tools through Homebrew.</p><b>Read the Zsh guide →</b></Link><Link className="tool-card" href="/terminal/docs/terminal-colors/"><span class="tool-number">02</span><h3>Terminal colors</h3><p>Install deep indigo surfaces, readable ANSI roles, selection colors, and a violet cursor across supported terminals.</p><b>Choose your terminal →</b></Link><Link className="tool-card" href="/terminal/docs/starship/"><span class="tool-number">03</span><h3>Starship prompt</h3><p>Install the complete setup or add only the focused Powerline prompt to your existing shell.</p><b>Configure the prompt →</b></Link></div></section>
-  <section class="install-section"><div class="shell split-callout"><div><p class="eyebrow">Configuration</p><h2>Choose your setup before installing.</h2></div><div><p>Pick a shell, terminal, palette, prompt density, and runtime modules with a live preview.</p><div class="actions"><ProductAction href="/terminal/configure/">Open the configurator</ProductAction><ProductAction href="/terminal/docs/" variant="secondary">Read the documentation</ProductAction></div></div></div></section>
+  <MonoStage label="Terminal theme" title="Color and prompt, finally in sync." headingId="terminal-title">
+    <p>Install the complete Homebrew-managed Zsh setup, or choose only the Santi020k colors and Starship prompt you need.</p>
+    <Fragment slot="actions">
+      <ButtonLink class="mono-pill" variant="unstyled" href="/terminal/docs/#install"><RollText>Install complete setup</RollText><Icon name="arrow-right" /></ButtonLink>
+      <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/terminal/docs/"><RollText>Read the documentation</RollText></ButtonLink>
+    </Fragment>
+    <ul slot="meta" aria-label="Terminal theme at a glance">
+      <li>macOS</li>
+      <li>Zsh</li>
+      <li>Homebrew</li>
+      <li>Free &amp; open source</li>
+    </ul>
+  </MonoStage>
+
+  <div class="mono-sheet terminal-sheet">
+    <figure class="mono-shell terminal-hero" aria-label="Terminal theme preview with a dark and light switch">
+      <div class="mono-frame terminal-stage-frame" data-mono-curtain-frame>
+        <TerminalPreview prompt id="preview" />
+      </div>
+    </figure>
+
+    <section class="mono-shell terminal-section" id="components" aria-labelledby="components-title">
+      <MonoHeading label="Three coordinated layers" title="Choose what your terminal needs." count={layers.length} headingId="components-title">The Homebrew setup combines the Zsh layer and Starship prompt. The color presets remain separate so you can apply them to the terminal application you use.</MonoHeading>
+      <ul class="terminal-index" data-mono-reveal="stagger">
+        {layers.map((layer, position) => (
+          <li>
+            <Link className="terminal-index-link" variant="inherit" href={layer.href}>
+              <span class="mono-index">({String(position + 1).padStart(2, '0')})</span>
+              <h3>{layer.title}</h3>
+              <p>{layer.description}</p>
+              <span class="terminal-index-action">{layer.action}<span class="terminal-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mono-shell terminal-section terminal-closing" aria-labelledby="configure-title">
+      <MonoHeading label="Configuration" title="Choose your setup before installing." headingId="configure-title">Pick a shell, terminal, palette, prompt density, and runtime modules with a live preview.</MonoHeading>
+      <div class="terminal-actions" data-mono-reveal>
+        <ButtonLink class="mono-pill" variant="unstyled" href="/terminal/configure/"><RollText>Open the configurator</RollText><Icon name="arrow-right" /></ButtonLink>
+        <Link class="mono-text-link" variant="inherit" href="/terminal/docs/">Read the documentation</Link>
+      </div>
+    </section>
+  </div>
 </SiteLayout>

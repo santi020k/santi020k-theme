@@ -57,6 +57,7 @@
     "validate": "pnpm run build"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "catalog:",
     "@santi020k/theme-core": "workspace:^"
   },
   "publishConfig": {

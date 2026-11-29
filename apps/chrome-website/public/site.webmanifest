@@ -1,7 +1,7 @@
 {
   "name": "Santi020k Theme",
   "short_name": "Santi020k",
-  "description": "Premium Chrome browser theme with a deep violet palette.",
+  "description": "Chrome browser theme with near-black neutral surfaces and violet accents.",
   "icons": [
     {
       "src": "/chrome/icons/icon.svg",
@@ -11,6 +11,6 @@
   ],
   "start_url": "/chrome/",
   "display": "standalone",
-  "background_color": "#110c1d",
-  "theme_color": "#110c1d"
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a"
 }

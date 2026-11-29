@@ -1,9 +1,11 @@
 ---
 import '../../styles/wallpapers.css'
 
-import { Breadcrumb, Eyebrow, Icon } from '@santi020k/lumen-astro'
+import { Breadcrumb, Icon, Link } from '@santi020k/lumen-astro'
 
 import { appearances, devices, downloadHref, exportProfiles, previewHref, resolutions, socialPreviewHref, wallpaperDesigns, wallpaperHref } from '../../../../../artwork/wallpaper-catalog.mjs'
+import MonoHeading from '../../components/MonoHeading.astro'
+import MonoStage from '../../components/MonoStage.astro'
 import WallpaperWorkspace from '../../components/WallpaperWorkspace.astro'
 import ArtworkLayout from '../../layouts/ArtworkLayout.astro'
 
@@ -12,6 +14,7 @@ interface Props { design: (typeof wallpaperDesigns)[number] }
 export const getStaticPaths = () => wallpaperDesigns.map(design => ({ params: { slug: design.slug }, props: { design } }))
 
 const { design } = Astro.props
+const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 const pathname = wallpaperHref(design.slug)
 const canonical = `https://theme.santi020k.com${pathname}`
 const title = `${design.name} Wallpaper — Light & Dark Downloads | Santi020k`
@@ -48,19 +51,36 @@ const structuredData = {
 }
 ---
 <ArtworkLayout {title} description={design.description} {pathname} image={socialPreviewHref(design.slug)} imageAlt={design.alt} {structuredData}>
-  <div class="site-shell wallpaper-detail">
-    <Breadcrumb class="wallpaper-breadcrumb">
+  <MonoStage label={`${capitalize(design.collection)} collection · Wallpaper`} title={`${design.name}.`} headingId="wallpaper-title">
+    <p>{design.tagline}</p>
+    <Fragment slot="actions">
+      <Link class="mono-text-link" variant="inherit" href="#all-downloads">All versions &amp; downloads <Icon name="arrow-down" /></Link>
+    </Fragment>
+    <Breadcrumb slot="aside" class="wallpaper-breadcrumb">
       <ol>
         <li><a href="/gallery/">Gallery</a></li>
         <li aria-current="page"><span>{design.name}</span></li>
       </ol>
     </Breadcrumb>
-    <header class="wallpaper-heading"><div><Eyebrow>{design.collection} collection · Wallpaper</Eyebrow><h1>{design.name}<span>.</span></h1></div><div class="wallpaper-heading-copy"><p>{design.tagline}</p><p class="wallpaper-heading-meta">Light + dark · Desktop + phone · Free download</p></div></header>
-    <WallpaperWorkspace {design} />
-    <section class="wallpaper-files" id="all-downloads" aria-labelledby="files-heading">
-      <div><Eyebrow>Every option</Eyebrow><h2 id="files-heading">Find your fit.</h2><p>WEBP keeps files compact. JPG offers broad compatibility. PNG preserves the export without lossy compression. Use your screen’s closest size; its wallpaper settings can adjust the crop.</p></div>
-      <div class="wallpaper-file-groups">{variants.map(variant => <details><summary>{variant.appearance === 'dark' ? 'Dark' : 'Light'} · {variant.device === 'mobile' ? 'Phone' : 'Desktop'}<Icon name="plus" /></summary><img class="wallpaper-file-preview" src={variant.src} alt={variant.alt} width={variant.device === 'desktop' ? 1920 : 1080} height={variant.device === 'desktop' ? 1080 : 2340} loading="lazy" />{resolutions.filter(size => size.device === variant.device).map(size => <div class="wallpaper-file-row"><h3>{size.label}</h3><div>{exportProfiles.map(profile => <a href={downloadHref(design.slug, variant.appearance, size.id, profile.id)} download>{profile.label}<span class="sr-only"> — {design.name}, {variant.appearance}, {size.label}</span></a>)}</div></div>)}</details>)}</div>
+    <ul slot="meta" aria-label="Wallpaper at a glance">
+      <li>Light &amp; dark</li>
+      <li>Desktop &amp; phone</li>
+      <li>{exportProfiles.length} formats</li>
+      <li>Free download</li>
+    </ul>
+  </MonoStage>
+
+  <div class="mono-sheet wallpaper-detail">
+    <div class="mono-shell">
+      <WallpaperWorkspace {design} />
+    </div>
+    <section class="mono-shell wallpaper-files" id="all-downloads" aria-labelledby="files-heading">
+      <MonoHeading label="Every option" title="Find your fit." count={variants.length} headingId="files-heading">WEBP keeps files compact. JPG offers broad compatibility. PNG preserves the export without lossy compression. Use your screen’s closest size; its wallpaper settings can adjust the crop.</MonoHeading>
+      <div class="wallpaper-file-groups">{variants.map((variant, position) => <details><summary><span class="mono-index" aria-hidden="true">({String(position + 1).padStart(2, '0')})</span><span>{variant.appearance === 'dark' ? 'Dark' : 'Light'} · {variant.device === 'mobile' ? 'Phone' : 'Desktop'}</span><Icon name="plus" /></summary><div class="wallpaper-file-body"><img class="wallpaper-file-preview" src={variant.src} alt={variant.alt} width={variant.device === 'desktop' ? 1920 : 1080} height={variant.device === 'desktop' ? 1080 : 2340} loading="lazy" />{resolutions.filter(size => size.device === variant.device).map(size => <div class="wallpaper-file-row"><h3>{size.label}</h3><div>{exportProfiles.map(profile => <a class="mono-pill" data-tone="outline" data-size="small" href={downloadHref(design.slug, variant.appearance, size.id, profile.id)} download>{profile.label}<span class="sr-only"> — {design.name}, {variant.appearance}, {size.label}</span></a>)}</div></div>)}</div></details>)}</div>
     </section>
-    <section class="wallpaper-related" aria-labelledby="related-heading"><Eyebrow>Keep exploring</Eyebrow><h2 id="related-heading">More for your screen.</h2><div>{related.map(item => <a href={wallpaperHref(item.slug)}><img src={previewHref(item.slug)} width="1920" height="1080" loading="lazy" alt={item.alt} /><h3>{item.name}<Icon name="arrow-up-right" /></h3><p>{item.tagline}</p></a>)}</div></section>
+    <section class="mono-shell wallpaper-related" aria-labelledby="related-heading">
+      <MonoHeading label="Keep exploring" title="More for your screen." count={related.length} headingId="related-heading" />
+      <ul data-mono-reveal="stagger">{related.map(item => <li><a href={wallpaperHref(item.slug)}><div class="mono-frame" data-mono-curtain-frame><img src={previewHref(item.slug)} width="1920" height="1080" loading="lazy" alt={item.alt} /><span class="mono-chip" aria-hidden="true">{capitalize(item.collection)}</span></div><div class="wallpaper-related-heading"><h3>{item.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div><p>{item.tagline}</p></a></li>)}</ul>
+    </section>
   </div>
 </ArtworkLayout>

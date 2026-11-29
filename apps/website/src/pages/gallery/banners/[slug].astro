@@ -2,11 +2,13 @@
 import '../../../styles/wallpapers.css'
 import '../../../styles/banners.css'
 
-import { Breadcrumb, Eyebrow, Icon } from '@santi020k/lumen-astro'
+import { Breadcrumb, Icon, Link } from '@santi020k/lumen-astro'
 
 import { bannerDesigns, bannerDownloadHref, bannerHref, bannerLayouts, bannerPreviewHref, bannerSocialHref } from '../../../../../../artwork/banner-catalog.mjs'
 import { appearances, exportProfiles } from '../../../../../../artwork/wallpaper-catalog.mjs'
 import BannerWorkspace from '../../../components/BannerWorkspace.astro'
+import MonoHeading from '../../../components/MonoHeading.astro'
+import MonoStage from '../../../components/MonoStage.astro'
 import ArtworkLayout from '../../../layouts/ArtworkLayout.astro'
 
 interface Props { design: (typeof bannerDesigns)[number] }
@@ -38,19 +40,36 @@ height: variant.layout.height / 2,
 }
 ---
 <ArtworkLayout {title} description={design.description} {pathname} image={bannerSocialHref(design.slug)} imageAlt={design.alt} {structuredData}>
-  <div class="site-shell wallpaper-detail">
-    <Breadcrumb class="wallpaper-breadcrumb">
+  <MonoStage label="Banners & covers" title={`${design.name}.`} headingId="banner-title">
+    <p>{design.tagline}</p>
+    <Fragment slot="actions">
+      <Link class="mono-text-link" variant="inherit" href="#all-downloads">All versions &amp; downloads <Icon name="arrow-down" /></Link>
+    </Fragment>
+    <Breadcrumb slot="aside" class="wallpaper-breadcrumb">
       <ol>
         <li><a href="/gallery/">Gallery</a></li>
         <li aria-current="page"><span>{design.name}</span></li>
       </ol>
     </Breadcrumb>
-    <header class="wallpaper-heading"><div><Eyebrow>Banners &amp; covers</Eyebrow><h1>{design.name}<span>.</span></h1></div><div class="wallpaper-heading-copy"><p>{design.tagline}</p><p class="wallpaper-heading-meta">Light + dark · Wide + square · Free download</p></div></header>
-    <BannerWorkspace {design} />
-    <section class="wallpaper-files" id="all-downloads" aria-labelledby="files-heading">
-      <div><Eyebrow>Every option</Eyebrow><h2 id="files-heading">Find your fit.</h2><p>Use a wide banner for a profile or project header, or a square cover for a post or collection. WEBP keeps files compact, JPG is widely supported, and PNG preserves the export without lossy compression.</p></div>
-      <div class="wallpaper-file-groups">{variants.map(variant => <details><summary>{variant.appearance === 'dark' ? 'Dark' : 'Light'} · {variant.layout.name}<Icon name="plus" /></summary><img class="wallpaper-file-preview" src={variant.src} alt={`${design.alt}, ${variant.appearance} ${variant.layout.name.toLowerCase()}`} width={variant.layout.width / 2} height={variant.layout.height / 2} loading="lazy" /><div class="wallpaper-file-row"><h3>{variant.layout.width} × {variant.layout.height}</h3><div>{exportProfiles.map(profile => <a href={bannerDownloadHref(design.slug, variant.appearance, variant.layout.id, profile.id)} download>{profile.label}<span class="sr-only"> — {design.name}, {variant.appearance}, {variant.layout.name}</span></a>)}</div></div></details>)}</div>
+    <ul slot="meta" aria-label="Banner at a glance">
+      <li>Light &amp; dark</li>
+      <li>Wide &amp; square</li>
+      <li>{exportProfiles.length} formats</li>
+      <li>Free download</li>
+    </ul>
+  </MonoStage>
+
+  <div class="mono-sheet wallpaper-detail">
+    <div class="mono-shell">
+      <BannerWorkspace {design} />
+    </div>
+    <section class="mono-shell wallpaper-files" id="all-downloads" aria-labelledby="files-heading">
+      <MonoHeading label="Every option" title="Find your fit." count={variants.length} headingId="files-heading">Use a wide banner for a profile or project header, or a square cover for a post or collection. WEBP keeps files compact, JPG is widely supported, and PNG preserves the export without lossy compression.</MonoHeading>
+      <div class="wallpaper-file-groups">{variants.map((variant, position) => <details><summary><span class="mono-index" aria-hidden="true">({String(position + 1).padStart(2, '0')})</span><span>{variant.appearance === 'dark' ? 'Dark' : 'Light'} · {variant.layout.name}</span><Icon name="plus" /></summary><div class="wallpaper-file-body"><img class="wallpaper-file-preview" src={variant.src} alt={`${design.alt}, ${variant.appearance} ${variant.layout.name.toLowerCase()}`} width={variant.layout.width / 2} height={variant.layout.height / 2} loading="lazy" /><div class="wallpaper-file-row"><h3>{variant.layout.width} × {variant.layout.height}</h3><div>{exportProfiles.map(profile => <a class="mono-pill" data-tone="outline" data-size="small" href={bannerDownloadHref(design.slug, variant.appearance, variant.layout.id, profile.id)} download>{profile.label}<span class="sr-only"> — {design.name}, {variant.appearance}, {variant.layout.name}</span></a>)}</div></div></div></details>)}</div>
     </section>
-    <section class="wallpaper-related" aria-labelledby="related-heading"><Eyebrow>Keep exploring</Eyebrow><h2 id="related-heading">Another point of view.</h2><div>{bannerDesigns.filter(item => item.slug !== design.slug).map(item => <a href={bannerHref(item.slug)}><img src={bannerPreviewHref(item.slug)} width="1080" height="360" loading="lazy" alt={item.alt} /><h3>{item.name}<Icon name="arrow-up-right" /></h3><p>{item.tagline}</p></a>)}</div></section>
+    <section class="mono-shell wallpaper-related" aria-labelledby="related-heading">
+      <MonoHeading label="Keep exploring" title="Another point of view." headingId="related-heading" />
+      <ul data-mono-reveal="stagger">{bannerDesigns.filter(item => item.slug !== design.slug).map(item => <li><a href={bannerHref(item.slug)}><div class="mono-frame wallpaper-related-banner" data-mono-curtain-frame><img src={bannerPreviewHref(item.slug)} width="1080" height="360" loading="lazy" alt={item.alt} /></div><div class="wallpaper-related-heading"><h3>{item.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div><p>{item.tagline}</p></a></li>)}</ul>
+    </section>
   </div>
 </ArtworkLayout>

@@ -98,7 +98,7 @@ This is the public design-system package. It owns:
 - `@santi020k/theme/tokens.css` for raw HSL CSS custom properties and Tailwind v4 `@theme` mappings.
 - `@santi020k/theme/site.css` for website-ready CSS color variables such as `--theme-bg`, `--surface`, `--ink`, `--brand`, `--accent`, and shared typography variables.
 - `@santi020k/theme/site` for shared website behavior helpers such as theme toggling and navigation state.
-- `@santi020k/theme/typography.css` for shared Montserrat font-family variables.
+- `@santi020k/theme/typography.css` for shared Inter Variable font-family variables and the self-hosted font import.
 - `@santi020k/theme/assets/*` for reusable logos, favicons, wallpapers, previews, and package assets.
 
 Use `site.css` in the product websites because those apps use `var(--ink)` and `var(--surface)` as CSS-ready colors. Use `tokens.css` when a consumer wants raw HSL channels and Tailwind mappings.

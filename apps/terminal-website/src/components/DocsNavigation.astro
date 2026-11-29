@@ -9,11 +9,11 @@ interface Props {
 
 const { path } = Astro.props
 ---
-<nav aria-label="Terminal documentation guides">
+<nav class="docs-nav" aria-label="Terminal documentation guides">
   {docsSections.map(section => (
     <div class="docs-nav-group">
-      <span>{section.label}</span>
-      {section.items.map(item => <Link href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}{item.href === path && <small aria-hidden="true">Current</small>}</Link>)}
+      <p class="mono-kicker"><span class="mono-label">{section.label}</span></p>
+      {section.items.map(item => <Link variant="inherit" href={item.href} aria-current={item.href === path ? 'page' : undefined}><span class="docs-dot" aria-hidden="true"></span>{item.label}</Link>)}
     </div>
   ))}
 </nav>
