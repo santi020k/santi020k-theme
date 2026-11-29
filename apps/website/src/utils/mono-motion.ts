@@ -79,7 +79,7 @@ const wordMask = (text: string, letters: HTMLElement[]): HTMLElement => {
 }
 
 /** Split a heading's words into masks of letters and return the letters in reading order. */
-export const splitHeading = (heading: HTMLElement): HTMLElement[] => {
+const splitHeading = (heading: HTMLElement): HTMLElement[] => {
   if (heading.dataset.monoSplitDone === 'true') return Array.from(heading.querySelectorAll<HTMLElement>('.mono-letter'))
 
   nameHeading(heading)

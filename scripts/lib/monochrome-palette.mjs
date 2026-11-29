@@ -28,7 +28,7 @@ const linearToSrgb = value => {
 }
 
 /** @param {string} hex six-digit hex */
-export const hexToOklch = hex => {
+const hexToOklch = hex => {
   const [r, g, b] = [1, 3, 5].map(offset => srgbToLinear(Number.parseInt(hex.slice(offset, offset + 2), 16)))
   const l = Math.cbrt(0.412_221_470_8 * r + 0.536_332_536_3 * g + 0.051_445_992_9 * b)
   const m = Math.cbrt(0.211_903_498_2 * r + 0.680_699_545_1 * g + 0.107_396_956_6 * b)
