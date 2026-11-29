@@ -55,6 +55,30 @@ import HaloLightDesktopWebp from '../../../../packages/theme/assets/wallpapers/m
 import HaloLightMobilePng from '../../../../packages/theme/assets/wallpapers/minimal-v2/halo-light-mobile.png?url'
 import HaloLightMobile from '../../../../packages/theme/assets/wallpapers/minimal-v2/halo-light-mobile.webp'
 import HaloLightMobileWebp from '../../../../packages/theme/assets/wallpapers/minimal-v2/halo-light-mobile.webp?url'
+import ArcDarkDesktopPng from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-dark-desktop.png?url'
+import ArcDarkDesktop from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-dark-desktop.webp'
+import ArcDarkDesktopWebp from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-dark-desktop.webp?url'
+import ArcDarkMobilePng from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-dark-mobile.png?url'
+import ArcDarkMobile from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-dark-mobile.webp'
+import ArcDarkMobileWebp from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-dark-mobile.webp?url'
+import ArcLightDesktopPng from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-light-desktop.png?url'
+import ArcLightDesktop from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-light-desktop.webp'
+import ArcLightDesktopWebp from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-light-desktop.webp?url'
+import ArcLightMobilePng from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-light-mobile.png?url'
+import ArcLightMobile from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-light-mobile.webp'
+import ArcLightMobileWebp from '../../../../packages/theme/assets/wallpapers/monochrome-v1/arc-light-mobile.webp?url'
+import CrosshairDarkDesktopPng from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-dark-desktop.png?url'
+import CrosshairDarkDesktop from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-dark-desktop.webp'
+import CrosshairDarkDesktopWebp from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-dark-desktop.webp?url'
+import CrosshairDarkMobilePng from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-dark-mobile.png?url'
+import CrosshairDarkMobile from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-dark-mobile.webp'
+import CrosshairDarkMobileWebp from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-dark-mobile.webp?url'
+import CrosshairLightDesktopPng from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-light-desktop.png?url'
+import CrosshairLightDesktop from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-light-desktop.webp'
+import CrosshairLightDesktopWebp from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-light-desktop.webp?url'
+import CrosshairLightMobilePng from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-light-mobile.png?url'
+import CrosshairLightMobile from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-light-mobile.webp'
+import CrosshairLightMobileWebp from '../../../../packages/theme/assets/wallpapers/monochrome-v1/crosshair-light-mobile.webp?url'
 import DuneDarkDesktopPng from '../../../../packages/theme/assets/wallpapers/sculpted-v2/dune-dark-desktop.png?url'
 import DuneDarkDesktop from '../../../../packages/theme/assets/wallpapers/sculpted-v2/dune-dark-desktop.webp'
 import DuneDarkDesktopWebp from '../../../../packages/theme/assets/wallpapers/sculpted-v2/dune-dark-desktop.webp?url'
@@ -225,6 +249,14 @@ const logo = (title, variant, dimensions, image, base, png, svg, webp) => ({
 })
 
 const galleryAssets = [
+  { ...wallpaper('Arc · dark', 'Desktop', '3840 × 2160', ArcDarkDesktop, 'santi020k-arc-dark-desktop', ArcDarkDesktopPng, ArcDarkDesktopWebp, false), collection: 'monochrome' },
+  { ...wallpaper('Arc · dark', 'Mobile', '1170 × 2532', ArcDarkMobile, 'santi020k-arc-dark-mobile', ArcDarkMobilePng, ArcDarkMobileWebp, true), collection: 'monochrome' },
+  { ...wallpaper('Arc · light', 'Desktop', '3840 × 2160', ArcLightDesktop, 'santi020k-arc-light-desktop', ArcLightDesktopPng, ArcLightDesktopWebp, false), collection: 'monochrome' },
+  { ...wallpaper('Arc · light', 'Mobile', '1170 × 2532', ArcLightMobile, 'santi020k-arc-light-mobile', ArcLightMobilePng, ArcLightMobileWebp, true), collection: 'monochrome' },
+  { ...wallpaper('Crosshair · dark', 'Desktop', '3840 × 2160', CrosshairDarkDesktop, 'santi020k-crosshair-dark-desktop', CrosshairDarkDesktopPng, CrosshairDarkDesktopWebp, false), collection: 'monochrome' },
+  { ...wallpaper('Crosshair · dark', 'Mobile', '1170 × 2532', CrosshairDarkMobile, 'santi020k-crosshair-dark-mobile', CrosshairDarkMobilePng, CrosshairDarkMobileWebp, true), collection: 'monochrome' },
+  { ...wallpaper('Crosshair · light', 'Desktop', '3840 × 2160', CrosshairLightDesktop, 'santi020k-crosshair-light-desktop', CrosshairLightDesktopPng, CrosshairLightDesktopWebp, false), collection: 'monochrome' },
+  { ...wallpaper('Crosshair · light', 'Mobile', '1170 × 2532', CrosshairLightMobile, 'santi020k-crosshair-light-mobile', CrosshairLightMobilePng, CrosshairLightMobileWebp, true), collection: 'monochrome' },
   { ...wallpaper('Halo · dark', 'Desktop', '3840 × 2160', HaloDarkDesktop, 'santi020k-halo-dark-desktop', HaloDarkDesktopPng, HaloDarkDesktopWebp, false), collection: 'minimal' },
   { ...wallpaper('Halo · dark', 'Mobile', '1170 × 2532', HaloDarkMobile, 'santi020k-halo-dark-mobile', HaloDarkMobilePng, HaloDarkMobileWebp, true), collection: 'minimal' },
   { ...wallpaper('Halo · light', 'Desktop', '3840 × 2160', HaloLightDesktop, 'santi020k-halo-light-desktop', HaloLightDesktopPng, HaloLightDesktopWebp, false), collection: 'minimal' },

@@ -2,6 +2,24 @@
   "generator": "e78ce3447d75513e19ccd0b10e5ea5490da8a77890bbba6b0a04663fec084994",
   "entries": [
     {
+      "slug": "arc",
+      "file": "arc.heic",
+      "sourceHashes": [
+        "6204ca2db4ee8419900e4548ec482fb4c5c34efe67046329f36171030b3a404c",
+        "e571b46cf1c422b6a52af32673181b5b9ec71dd82f0ac26b54fd7bb2e8d3d3b9"
+      ],
+      "sha256": "675ccb39655a4c6c0bc05a3e949759a41ec4576f39b419fa11e71fdaef04779b"
+    },
+    {
+      "slug": "crosshair",
+      "file": "crosshair.heic",
+      "sourceHashes": [
+        "27b6209b65dd68ad2a6f4d0cc188c2eecf99dc8da84881e6ec6d289737dda2ee",
+        "f0dc9e27e4bc73afa2b19a84d02a4f5e1eb7ea04a39daa3313a4b4e139b0c743"
+      ],
+      "sha256": "ff2b395016759a05ca5017f4738d77c3476829518b520a751bfef7369e982850"
+    },
+    {
       "slug": "halo",
       "file": "halo.heic",
       "sourceHashes": [

@@ -28,7 +28,7 @@ describe('Banner and cover downloads', () => {
 
     for (const appearance of appearances) {
       for (const layout of bannerLayouts) {
-        const master = await sharp(fileURLToPath(new URL(`../../artwork/banners-v1/${design.slug}-${appearance}-${layout.id}.png`, import.meta.url))).metadata()
+        const master = await sharp(fileURLToPath(new URL(`../../artwork/${design.directory}/${design.slug}-${appearance}-${layout.id}.png`, import.meta.url))).metadata()
 
         expect(master.width).toBeGreaterThanOrEqual(layout.width)
 

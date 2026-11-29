@@ -168,13 +168,18 @@ The [iPhone setup guide](docs/iphone-setup.md) pairs existing Halo and Contour p
 
 ### Light and dark wallpaper pairs
 
-The [gallery](https://theme.santi020k.com/gallery/) also includes Studio and Orbit banners
-and square covers, each in light and dark. Their separately composed artwork downloads as
-2160 × 720 wide banners or 1200 × 1200 covers in PNG, JPG, or WEBP. Masters and prompts live
-in `artwork/banners-v1/`; `scripts/generate-banner-downloads.mjs` generates website exports.
-All eight current wallpaper designs, including Dune and Veil, remain in the main gallery.
+The **Monochrome collection** follows the santi020k.com v6 design: **Arc** (one rising curve
+with a violet glow) and **Crosshair** (the site's guide lines meeting at a violet dot), plus the
+**Crest** banner and cover. They are vector artwork from a Figma file; masters are exported at native size into
+`artwork/monochrome-v1/` and display sizes are downscaled, never upscaled; see its [README](artwork/monochrome-v1/README.md).
 
-All eight paired gallery designs include a paired macOS HEIC download. Visit the
+The [gallery](https://theme.santi020k.com/gallery/) also includes Studio, Orbit, and Crest banners
+and square covers, each in light and dark. Their separately composed artwork downloads as
+2160 × 720 wide banners or 1200 × 1200 covers in PNG, JPG, or WEBP. Studio and Orbit masters and prompts live
+in `artwork/banners-v1/`, Crest masters in `artwork/monochrome-v1/`; `scripts/generate-banner-downloads.mjs` generates website exports.
+All ten current wallpaper designs, including Dune and Veil, remain in the main gallery.
+
+All ten paired gallery designs include a paired macOS HEIC download. Visit the
 [appearance guide](https://theme.santi020k.com/gallery/appearance/) for Mac setup and iPhone
 Shortcuts instructions. iPhone switching uses locally saved wallpaper pairs; it is not installed
 by the Mac file. On macOS, regenerate with `pnpm run generate:appearance` and validate with

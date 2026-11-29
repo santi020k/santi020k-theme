@@ -382,7 +382,7 @@ it removes the parameter without adding history entries.
 ### Wallpaper generations
 
 Keep historical assets available as the **Classic collection**. Current artwork belongs to the
-**Sculpted**, **Signature**, or **Minimal collection**, with descriptive file names and collection metadata. Never
+**Monochrome**, **Sculpted**, **Signature**, or **Minimal collection**, with descriptive file names and collection metadata. Never
 replace an existing downloadable asset with different artwork at the same URL. New wallpapers
 use violet identity, generous negative space, and a restrained focal form; they are artwork,
 not alternate product logos. Pair dark and light options and preserve clear collection labels
@@ -440,16 +440,30 @@ compression option as a separate page. Use meaningful image descriptions, artwor
 social previews, canonical URLs, and truthful ImageObject metadata. Download options include
 PNG, JPG, and WEBP at practical desktop and phone sizes; distinguish lossless PNG from smaller
 and higher-quality WEBP compression. Explain that display exports resize generated raster
-masters, so a 3840 × 2160 file does not imply native 4K detail.
+masters, so a 3840 × 2160 file does not imply native 4K detail. The Monochrome collection is the
+exception: its vector masters are exported at native size.
+
+The **Monochrome collection** carries the santi020k.com v6 visual line into artwork. **Arc** raises
+one sheet on a shallow curve, with violet light behind the crest and the prompt tile resting on
+it. **Crosshair** places the site's two hairlines and brand dot slightly off center; phone editions
+keep only the vertical line, as the site does. Use the v4 neutrals for stages and sheets, the
+canonical `#5a0fdb` prompt tile, and violet only for the glow, rim, dot, and final column mark.
+Leave the upper phone canvas clear for the clock. The editable source is a Figma file with
+Light and Dark variable modes and shared Mark, Lockup, and Column marks components; the PNG
+masters and node references live in `artwork/monochrome-v1/`. Desktop masters are 3840 × 2160,
+phone masters 1179 × 2556, so these display exports are not upscaled.
 
 **Studio** and **Orbit** extend the current gallery with wide banners and square covers.
 Studio uses ceramic arches, violet glass, and a small terminal tile; Orbit uses a glass
 sphere and thin rings. Keep one card per design and compose each square separately from
 its wide banner. Pair light and dark appearances without changing the arrangement. The
-gallery filters are Wallpapers, Banners, and Covers; all eight current wallpapers remain.
+gallery filters are Wallpapers, Banners, and Covers; all ten current wallpapers remain.
 Masters and exact prompts live in `artwork/banners-v1/`. Export 2160 × 720 banners and
 1200 × 1200 covers within the masters' native resolution. Preserve older banners and the
 earlier Sculpted Orbit wallpaper in the Classic archive at their existing URLs.
+**Crest** reshapes Arc as a Monochrome banner and cover, with masters at their exact
+2160 × 720 and 1200 × 1200 sizes in `artwork/monochrome-v1/`. Each banner design names its
+master directory in `artwork/banner-catalog.mjs`.
 
 ## Voice And Copy
 

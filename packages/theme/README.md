@@ -76,6 +76,11 @@ a quiet matte surface. PNG and WEBP exports live under `assets/wallpapers/minima
 a separate four-file WEBP pack. These use the same display sizes, resized from native masters.
 See [Minimal artwork sources and prompts](../../artwork/minimal-v1/README.md).
 
+The **Monochrome collection** adds **Arc** and **Crosshair** under `assets/wallpapers/monochrome-v1/`,
+drawn as vector artwork in the santi020k.com v6 style. Masters are exported at native size;
+display sizes are downscaled, never upscaled. See
+[Monochrome sources](../../artwork/monochrome-v1/README.md).
+
 **Halo** adds four circular compositions under `assets/wallpapers/minimal-v2/`. The second
 Minimal pack includes Halo and Contour. See [Halo sources and prompts](../../artwork/minimal-v2/README.md).
 The website gives each current design a page with PNG/JPG/WEBP format and quality choices,
