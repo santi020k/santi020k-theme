@@ -1,7 +1,7 @@
 ---
 import { Button, ButtonLink, Dialog, Icon, Link, ThemeToggle } from '@santi020k/lumen-astro'
 
-import { products } from '../data/products.js'
+import { productGroups, products } from '../data/products.js'
 
 import Brand from './Brand.astro'
 import RollText from './RollText.astro'
@@ -41,23 +41,39 @@ const isActive = (href: string) => {
       <details class:list={['family-theme-menu', { 'has-current-product': product }]}>
         <summary aria-label={product ? `Change theme. Current theme: ${product.name}` : 'Choose a theme'}>
           <span class="family-nav-dot" aria-hidden="true"></span>
-          <span class="family-theme-selector-copy">{product ? product.name : <Fragment>Themes<sup class="mono-count" aria-hidden="true">{products.length}</sup></Fragment>}</span>
-          <Icon name="chevron-down" />
+          <span class="family-theme-selector-copy"><RollText>{product ? product.name : 'Themes'}</RollText></span>
+          {!product && <span class="family-nav-count" aria-hidden="true">({products.length})</span>}
+          <span class="family-theme-chevron" aria-hidden="true"><Icon name="chevron-down" /></span>
         </summary>
-        <div class="family-theme-panel">
-          <div class="family-theme-panel-heading">
-            <p class="mono-kicker"><span class="mono-label">Choose a surface</span></p>
-            <small>Carry the same palette into your next tool.</small>
+        <div class="family-theme-panel" data-theme-panel>
+          <div class="family-theme-panel-intro">
+            <p class="mono-kicker"><span class="mono-label">Theme family</span></p>
+            <p class="family-theme-panel-title">Twelve surfaces. <span>One violet<span data-mono-stop>.</span></span></p>
+            <p class="family-theme-panel-copy">Carry the same calm palette into your next tool, in dark and light.</p>
+            <ul class="family-theme-panel-links">
+              <li><Link variant="inherit" href="/#themes"><span>Compare every theme</span><Icon name="arrow-right" /></Link></li>
+              <li><Link variant="inherit" href="/gallery/"><span>Wallpapers &amp; banners</span><Icon name="arrow-right" /></Link></li>
+            </ul>
           </div>
-          <div class="family-theme-panel-grid">
-            {products.map((item, index) => (
-              <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined}>
-                <span class="family-theme-item-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <span class="family-theme-item-heading">
-                  <strong>{item.name}</strong>
-                  <i>{item.slug === currentProduct ? 'Current' : item.category}</i>
-                </span>
-              </Link>
+          <div class="family-theme-panel-groups">
+            {productGroups.map(group => (
+              <div class="family-theme-panel-group">
+                <p class="family-theme-group-label" id={`family-theme-group-${group.id}`}><span class="mono-label">{group.label}</span><span class="family-theme-group-count" aria-hidden="true">{String(group.products.length).padStart(2, '0')}</span></p>
+                <ul class="family-theme-panel-list" aria-labelledby={`family-theme-group-${group.id}`}>
+                  {group.products.map((item, index) => (
+                    <li style={`--row-index: ${index + 1}`}>
+                      <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined}>
+                        <span class="family-theme-item-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                        <span class="family-theme-item-heading">
+                          <strong>{item.name}</strong>
+                          <i>{item.slug === currentProduct ? 'You’re here' : item.category}</i>
+                        </span>
+                        <span class="family-theme-item-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
@@ -108,8 +124,8 @@ const isActive = (href: string) => {
     <nav class="family-mobile-products" aria-label="Theme products">
       <div class="family-mobile-section-heading"><h3 class="mono-kicker"><span class="mono-label">Choose your surface</span></h3><span>{products.length} themes</span></div>
       <div class="family-mobile-product-grid">
-        {products.map(item => (
-          <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined}>
+        {products.map((item, index) => (
+          <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined} style={`--row-index: ${index}`}>
             <span class="family-mobile-product-number" aria-hidden="true">{String(products.indexOf(item) + 1).padStart(2, '0')}</span>
             <span class="family-mobile-product-title">{item.name}</span>
             <span class="family-mobile-product-category">{item.slug === currentProduct ? 'You’re here' : item.category}</span>
@@ -140,35 +156,56 @@ import { bindContextNavigation, bindHeaderScrollOffset } from '../utils/context-
 import { createMenuMotion } from '../utils/menu-motion'
 import { bindPageLifecycle } from '../utils/page-lifecycle'
 
+const THEME_PANEL_EXIT_MS = 200
+
+/** The theme panel opens with CSS keyframes and closes on a short exit before `open` clears. */
 const bindThemeMenu = (signal: AbortSignal) => {
   const themeMenu = document.querySelector<HTMLDetailsElement>('.family-theme-menu')
-  const themePanel = themeMenu?.querySelector<HTMLElement>('.family-theme-panel')
-  const themeMotion = themePanel ? createMenuMotion(themePanel, -8) : undefined
-  let themeClosing = false
+  const summary = themeMenu?.querySelector<HTMLElement>('summary')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let closeTimer = 0
 
-  const closeThemeMenu = () => {
-    if (!themeMenu?.open || themeClosing) return
+  const finishClose = () => {
+    window.clearTimeout(closeTimer)
 
-    themeClosing = true
+    closeTimer = 0
 
-    themeMotion?.play(false, () => {
-      themeMenu.open = false
+    if (!themeMenu) return
 
-      themeClosing = false
-    })
+    themeMenu.removeAttribute('data-closing')
+
+    themeMenu.open = false
   }
 
-  themeMenu?.querySelector('summary')?.addEventListener('click', event => {
+  const closeThemeMenu = () => {
+    if (!themeMenu?.open || themeMenu.hasAttribute('data-closing')) return
+
+    if (reducedMotion.matches) {
+      finishClose()
+
+      return
+    }
+
+    themeMenu.setAttribute('data-closing', '')
+
+    closeTimer = window.setTimeout(finishClose, THEME_PANEL_EXIT_MS)
+  }
+
+  const openThemeMenu = () => {
+    if (!themeMenu) return
+
+    window.clearTimeout(closeTimer)
+
+    themeMenu.removeAttribute('data-closing')
+
+    themeMenu.open = true
+  }
+
+  summary?.addEventListener('click', event => {
     event.preventDefault()
 
-    if (themeMenu.open && !themeClosing) closeThemeMenu()
-    else {
-      themeClosing = false
-
-      themeMenu.open = true
-
-      themeMotion?.play(true)
-    }
+    if (themeMenu?.open && !themeMenu.hasAttribute('data-closing')) closeThemeMenu()
+    else openThemeMenu()
   }, { signal })
 
   document.addEventListener('click', event => {
@@ -179,14 +216,17 @@ const bindThemeMenu = (signal: AbortSignal) => {
     if (event.key === 'Escape' && themeMenu?.open) {
       closeThemeMenu()
 
-      themeMenu.querySelector('summary')?.focus()
+      summary?.focus()
     }
   }, { signal })
 
-  return () => {
-    themeMotion?.cancel()
+  // Leaving the menu with the keyboard closes it, so focus never sits behind a hidden panel.
+  themeMenu?.addEventListener('focusout', event => {
+    if (event.relatedTarget instanceof Node && !themeMenu.contains(event.relatedTarget)) closeThemeMenu()
+  }, { signal })
 
-    if (themeMenu) themeMenu.open = false
+  return () => {
+    finishClose()
   }
 }
 
@@ -432,12 +472,31 @@ bindPageLifecycle('*', signal => {
     background: var(--site-brand);
   }
 
-  /* ─── Theme menu ───────────────────────────────────────────────────────── */
+  /* The count reads "(12)" beside the label, lifted without growing the line, as on santi020k.com. */
+  .family-nav-count {
+    margin-left: -0.25rem;
+    color: var(--site-brand);
+    font-size: 0.6875em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 0;
+    vertical-align: super;
+  }
+
+  :global(:root[data-theme="dark"]) .family-nav-count {
+    color: var(--site-accent);
+  }
+
+  /* ─── Theme menu ─────────────────────────────────────────────────────────
+   * A two-part panel centred under the bar: a short introduction on the stage surface, then the
+   * twelve themes in their two groups. Rows take the pill's violet fill rising from below. */
   .family-theme-menu {
-    position: relative;
+    position: static;
   }
 
   .family-theme-menu > summary {
+    position: relative;
     list-style: none;
   }
 
@@ -449,96 +508,337 @@ bindPageLifecycle('*', signal => {
     white-space: nowrap;
   }
 
-  .family-theme-menu > summary :global(svg) {
-    width: 14px;
+  .family-theme-chevron {
+    display: inline-grid;
+    width: 1.375rem;
+    height: 1.375rem;
+    place-items: center;
+    margin-left: -0.125rem;
+    border-radius: 50%;
     color: var(--site-ink-soft);
-    transition: rotate 0.3s var(--mono-ease);
+    transition:
+      rotate 420ms var(--mono-ease),
+      background-color 220ms ease,
+      color 220ms ease;
   }
 
-  .family-theme-menu[open] > summary :global(svg) {
+  .family-theme-chevron :global(svg) {
+    width: 0.8125rem;
+    height: 0.8125rem;
+  }
+
+  .family-theme-menu > summary:is(:hover, :focus-visible) .family-theme-chevron,
+  .family-theme-menu[open]:not([data-closing]) > summary .family-theme-chevron {
+    background: var(--site-surface-strong);
+    color: var(--site-ink);
+  }
+
+  .family-theme-menu[open]:not([data-closing]) > summary .family-theme-chevron {
     rotate: 180deg;
   }
 
   .family-theme-panel {
+    --panel-pad: 0.625rem;
     position: absolute;
-    top: calc(100% + 0.875rem);
+    top: calc(100% + 0.75rem);
     left: 50%;
     display: grid;
-    width: min(40rem, calc(100vw - 2 * var(--site-shell-gutter)));
-    gap: 0.75rem;
-    padding: 1.25rem;
-    border: 1px solid var(--site-line);
-    border-radius: 1.25rem;
+    width: min(54rem, calc(100vw - 2 * var(--site-shell-gutter)));
+    grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 2fr);
+    gap: var(--panel-pad);
+    padding: var(--panel-pad);
+    border: 1px solid color-mix(in srgb, var(--site-line) 80%, transparent);
+    border-radius: 1.75rem;
     background: var(--theme-bg);
-    box-shadow: 0 1.5rem 4rem -1.5rem rgb(0 0 0 / 0.28);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--site-ink) 4%, transparent),
+      0 2.25rem 5rem -2rem rgb(0 0 0 / 0.32);
+    transform-origin: 50% 0;
     translate: -50% 0;
   }
 
-  .family-theme-panel-heading {
+  .family-theme-panel-intro {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1.25rem;
-    padding: 0 0.25rem 0.875rem;
-    border-bottom: 1px solid var(--site-line);
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.375rem 1.375rem 1.125rem;
+    border-radius: calc(1.75rem - var(--panel-pad));
+    background: var(--site-surface);
   }
 
-  .family-theme-panel-heading small {
+  .family-theme-panel-title {
+    margin: 0.25rem 0 0;
+    color: var(--site-ink);
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .family-theme-panel-title > span {
+    display: block;
+    color: var(--site-ink-muted);
+  }
+
+  .family-theme-panel-copy {
+    margin: 0;
     color: var(--site-ink-soft);
     font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    line-height: 1.6;
   }
 
-  .family-theme-panel-grid {
+  .family-theme-panel-links {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.25rem;
+    margin: auto 0 0;
+    padding: 0.5rem 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--site-line) 70%, transparent);
+    list-style: none;
   }
 
-  .family-theme-panel-grid a {
+  .family-theme-panel-links :global(a) {
     display: flex;
     min-height: 44px;
-    align-items: baseline;
-    gap: 0.625rem;
-    padding: 0.625rem 0.75rem;
-    border-radius: 0.625rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     color: var(--site-ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
     text-decoration: none;
-    transition: background-color 220ms ease;
   }
 
-  .family-theme-panel-grid a:is(:hover, :focus-visible),
-  .family-theme-panel-grid a[aria-current='page'] {
-    background: var(--site-surface);
+  .family-theme-panel-links :global(a + a),
+  .family-theme-panel-links li + li {
+    border-top: 1px solid color-mix(in srgb, var(--site-line) 55%, transparent);
+  }
+
+  .family-theme-panel-links :global(svg) {
+    width: 0.875rem;
+    color: var(--site-ink-soft);
+    transition: translate 420ms var(--mono-ease), color 220ms ease;
+  }
+
+  .family-theme-panel-links :global(a:is(:hover, :focus-visible) svg) {
+    color: var(--site-brand);
+    translate: 0.25rem 0;
+  }
+
+  .family-theme-panel-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.75rem;
+    padding: 0.875rem 0.5rem 0.5rem;
+  }
+
+  .family-theme-group-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 0.375rem;
+    padding: 0 0.75rem 0.625rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--site-line) 70%, transparent);
+    color: var(--site-ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .family-theme-group-count {
+    color: var(--site-ink-soft);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .family-theme-panel-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .family-theme-panel-list :global(a) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    min-height: 3rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.375rem 0.5rem 0.375rem 0.75rem;
+    border-radius: 0.875rem;
+    color: var(--site-ink);
+    text-decoration: none;
+    transition: color 140ms ease 40ms;
+  }
+
+  /* The violet fill rises from below on a shallow arc, like the pill. */
+  .family-theme-panel-list :global(a)::before {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: -10%;
+    width: 120%;
+    height: 220%;
+    border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+    background: var(--site-brand-solid);
+    content: "";
+    translate: 0 50%;
+    transition: translate 520ms var(--mono-ease);
+  }
+
+  .family-theme-panel-list :global(a:is(:hover, :focus-visible)) {
+    color: #fff;
+  }
+
+  .family-theme-panel-list :global(a:is(:hover, :focus-visible))::before {
+    translate: 0 -30%;
+  }
+
+  .family-theme-panel-list :global(a:focus-visible) {
+    outline: 2px solid var(--site-brand);
+    outline-offset: 2px;
   }
 
   .family-theme-item-index {
     color: var(--site-ink-soft);
     font-size: 0.6875rem;
     font-variant-numeric: tabular-nums;
+    transition: color 140ms ease 40ms;
   }
 
   .family-theme-item-heading {
-    display: grid;
-    gap: 0.125rem;
+    display: flex;
     min-width: 0;
+    align-items: baseline;
+    gap: 0.5rem;
   }
 
   .family-theme-item-heading strong {
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
   }
 
   .family-theme-item-heading i {
+    overflow: hidden;
     color: var(--site-ink-soft);
     font-size: 0.75rem;
     font-style: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 140ms ease 40ms;
   }
 
-  .family-theme-panel-grid a[aria-current='page'] .family-theme-item-index,
-  .family-theme-panel-grid a[aria-current='page'] i {
+  .family-theme-item-arrow {
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--site-ink);
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 220ms ease,
+      scale 420ms var(--mono-ease),
+      background-color 220ms ease;
+  }
+
+  .family-theme-item-arrow :global(svg) {
+    width: 0.8125rem;
+    height: 0.8125rem;
+  }
+
+  .family-theme-panel-list :global(a:is(:hover, :focus-visible)) :is(.family-theme-item-index, .family-theme-item-heading i) {
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .family-theme-panel-list :global(a:is(:hover, :focus-visible)) .family-theme-item-arrow {
+    background: #fff;
+    color: #0a0a0a;
+    opacity: 1;
+    scale: 1;
+  }
+
+  .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-index,
+  .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-heading i {
     color: var(--site-brand);
+  }
+
+  .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-arrow {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    margin-right: 0.625rem;
+    background: var(--site-brand);
+    opacity: 1;
+    scale: 1;
+  }
+
+  .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-arrow :global(svg) {
+    display: none;
+  }
+
+  /* Opening: the panel unrolls from the bar while rows rise in turn. Closing is shorter. */
+  @keyframes theme-panel-in {
+    from { opacity: 0; clip-path: inset(0 0 calc(100% - 3rem) 0 round 1.75rem); transform: translateY(-0.5rem); }
+    to { opacity: 1; clip-path: inset(0 0 0 0 round 1.75rem); transform: translateY(0); }
+  }
+
+  @keyframes theme-panel-out {
+    to { opacity: 0; transform: translateY(-0.375rem); }
+  }
+
+  @keyframes theme-row-in {
+    from { opacity: 0; transform: translateY(0.5rem); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .family-theme-menu[open] .family-theme-panel {
+      animation: theme-panel-in 420ms var(--mono-ease) both;
+    }
+
+    .family-theme-menu[open] :is(.family-theme-panel-intro > *, .family-theme-group-label, .family-theme-panel-list li) {
+      animation: theme-row-in 380ms var(--mono-ease) both;
+      animation-delay: calc(70ms + var(--row-index, 0) * 18ms);
+    }
+
+    .family-theme-menu[open] .family-theme-panel-intro > :nth-child(2) { --row-index: 1; }
+    .family-theme-menu[open] .family-theme-panel-intro > :nth-child(3) { --row-index: 2; }
+    .family-theme-menu[open] .family-theme-panel-intro > :nth-child(4) { --row-index: 3; }
+
+    .family-theme-menu[data-closing] .family-theme-panel {
+      animation: theme-panel-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    }
+  }
+
+  @media (max-width: 1240px) {
+    .family-theme-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .family-theme-panel-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 0.5rem 2rem;
+    }
+
+    .family-theme-panel-intro > .mono-kicker,
+    .family-theme-panel-title,
+    .family-theme-panel-copy {
+      grid-column: 1;
+    }
+
+    .family-theme-panel-links {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      min-width: 13rem;
+      border-top: 0;
+    }
   }
 
   /* ─── Utilities ──────────────────────────────────────────────────────────
@@ -978,11 +1278,26 @@ bindPageLifecycle('*', signal => {
     .family-mobile-navigation[open] .family-mobile-explore { animation-delay: 90ms; }
 
     .family-mobile-navigation[open] .family-mobile-footer { animation-delay: 120ms; }
+
+    /* Rows rise in turn after the heading, 20ms apart, as on santi020k.com. */
+    .family-mobile-navigation[open] .family-mobile-product-grid > :global(a) {
+      animation: menu-row-enter 320ms var(--mono-ease) both;
+      animation-delay: calc(90ms + var(--row-index, 0) * 20ms);
+    }
+  }
+
+  @keyframes menu-row-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .family-nav-dot,
-    .family-theme-menu > summary :global(svg),
+    .family-theme-chevron,
+    .family-theme-item-arrow,
+    .family-theme-panel-list :global(a)::before,
     .family-mobile-product-title {
       transition: none;
     }
@@ -996,6 +1311,14 @@ bindPageLifecycle('*', signal => {
     .family-header::before,
     .family-context-navigation::before {
       border: 1px solid CanvasText;
+    }
+
+    .family-theme-panel-list :global(a)::before {
+      display: none;
+    }
+
+    .family-theme-panel-list :global(a:is(:hover, :focus-visible)) {
+      outline: 2px solid Highlight;
     }
   }
 
