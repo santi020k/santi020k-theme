@@ -28,7 +28,7 @@
 **What to capture (recommended sequence):**
 
 1. **Toolbar + tabs** — several open tabs showing active vs inactive distinction and the purple `tab_line` accent. Include the omnibox with text typed.
-2. **New Tab page** — NTP showing the dark `#110c1d` background with links and section headers.
+2. **New Tab page** — NTP showing the near-black `#070707` background with links and section headers.
 3. **Incognito window** — slightly darker frame variant.
 4. **Side-by-side with VS Code** — optional, shows palette alignment.
 5. **Multiple tabs + bookmarks bar** — shows `bookmark_text` color and tab strip at scale.

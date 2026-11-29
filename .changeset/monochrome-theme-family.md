@@ -17,13 +17,13 @@
 Adopt the v4 Monochrome design, matching the santi020k.com v6 era. Every theme moves its
 interface surfaces, lines, and ink from violet-tinted neutrals to true neutrals (near-black
 night and white/whitesmoke paper), and keeps violet as the single accent for focus, cursor,
-selection, active states, badges, and links. Syntax and status hues are unchanged, so code keeps
-its distinctions. The light VS Code status bar, activity bar, and inactive tab text are now
+selection, active states, badges, and links. Accent, syntax, and status hues are kept, so code
+keeps its distinctions; comments and other low-chroma ink move to neutral grays. The light VS Code status bar, activity bar, and inactive tab text are now
 neutral.
 
 Breaking for `@santi020k/theme` consumers: shared color tokens are neutral, and `typography`
 switches from Montserrat (Google Fonts, `importUrl`) to self-hosted Inter Variable
-(`source: 'self-hosted'`, no `importUrl`). Load `@santi020k/theme/typography.css` to get the font.
+(`source: 'self-hosted'`, no `importUrl`). Load `@santi020k/theme/typography.css` through a bundler to get the font.
 
 Migration: no settings change. Reinstall or update each theme; anyone who customized colors with
 `workbench.colorCustomizations` against the old lavender surfaces should review those overrides.

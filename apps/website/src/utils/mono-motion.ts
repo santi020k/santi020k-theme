@@ -20,7 +20,13 @@ const MOTION_QUERY = '(prefers-reduced-motion: no-preference) and (forced-colors
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 const EASE_IN_OUT = 'cubic-bezier(0.785, 0.135, 0.15, 0.86)'
 const motionAllowed = (): boolean => window.matchMedia(MOTION_QUERY).matches && typeof Element.prototype.animate === 'function'
-const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' })
+
+// Older browsers without Intl.Segmenter split by code point instead of failing the whole engine.
+const splitGraphemes = (text: string): string[] => (
+  typeof Intl.Segmenter === 'function' ?
+    Array.from(new Intl.Segmenter('und', { granularity: 'grapheme' }).segment(text), ({ segment }) => segment) :
+    Array.from(text)
+)
 
 /** Name the heading from its visible words, leaving out decorative counts. */
 const nameHeading = (heading: HTMLElement): void => {
@@ -57,7 +63,7 @@ const wordMask = (text: string, letters: HTMLElement[]): HTMLElement => {
 
   word.setAttribute('aria-hidden', 'true')
 
-  for (const { segment } of graphemes.segment(text)) {
+  for (const segment of splitGraphemes(text)) {
     const letter = document.createElement('span')
 
     letter.className = 'mono-letter'

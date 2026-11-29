@@ -457,7 +457,7 @@ Use clear developer-facing language.
 
 Do:
 
-- "A deep indigo-black dark theme built for long sessions."
+- "A near-black, monochrome dark theme with one violet accent, built for long sessions."
 - "Install from the Visual Studio Marketplace."
 - "Chrome theme matching the VS Code palette."
 - "Purple-forward, not purple-loud."

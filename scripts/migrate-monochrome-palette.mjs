@@ -6,7 +6,9 @@
  * Rewrites violet-tinted neutrals to true neutrals (see `scripts/lib/monochrome-palette.mjs`) in
  * every palette source that is not generated from the VS Code base themes. Running it again is a
  * no-op, because migrated colors are already neutral. `--check` exits non-zero when a source
- * still holds a tinted neutral, so the v4 palette cannot silently drift back.
+ * still holds a tinted neutral, so the v4 palette cannot silently drift back. It guards the
+ * hand-authored sources listed below; Zed, Obsidian, Neovim, Chrome, and terminal outputs are
+ * generated from the VS Code base themes and are checked by their own validators.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

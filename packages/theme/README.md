@@ -160,7 +160,7 @@ html {
 }
 ```
 
-`typography.css` self-hosts Inter Variable through `@fontsource-variable/inter` (SIL OFL 1.1) and exposes the family stacks. Tailwind v4 font mappings remain available through `@santi020k/theme/tokens.css`.
+`typography.css` self-hosts Inter Variable through `@fontsource-variable/inter` (SIL OFL 1.1) and exposes the family stacks. Its bare package `@import` needs a bundler (Vite, Astro, or PostCSS import resolution); plain `<link>` consumers should load Inter themselves and use the variables. Tailwind v4 font mappings remain available through `@santi020k/theme/tokens.css`.
 
 ## JavaScript
 

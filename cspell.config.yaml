@@ -226,6 +226,10 @@ words:
   - rgba
   - RRGGBBAA
   - whitesmoke
+  - fontsource
+  - opsz
+  - nums
+  - GSAP
   - roboto
   - santi
   - santi020k
@@ -313,3 +317,7 @@ ignorePaths:
   - packages/*/dist/**
   - packages/theme/docs/**
   - packages/santi020k-theme/*.vsix
+
+# Six-digit hex color values (JetBrains schemes store them without '#').
+ignoreRegExpList:
+  - '/\b[0-9A-Fa-f]{6}\b/g'
