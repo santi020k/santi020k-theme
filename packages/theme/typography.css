@@ -1,11 +1,12 @@
 /* Santi020k typography tokens.
  * Inter Variable (SIL OFL 1.1) is self-hosted through @fontsource-variable/inter with the
- * optical-size and weight axes, so display type sets tight and body copy stays open. Each
+ * optical-size and weight axes in roman and italic, so display type sets tight and body copy stays open. Each
  * subset ships with its unicode-range, so browsers download only the scripts a page uses.
  * Code keeps the monospace stack.
  */
 
 @import '@fontsource-variable/inter/opsz.css';
+@import '@fontsource-variable/inter/opsz-italic.css';
 
 :root {
   --santi020k-font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -40,10 +40,10 @@ mkdirSync(imagesDir, { recursive: true })
 
 // Render the SVG and flatten alpha to produce an opaque RGB PNG.
 // Chrome's theme engine does not support RGBA images for theme_ntp_background.
-// The background color matches the canvas gradient midpoint (#f8f6fd).
+// The flatten color matches the light paper canvas.
 await sharp(src)
   .resize({ fit: 'cover', height, width })
-  .flatten({ background: { r: 248, g: 246, b: 253 } })
+  .flatten({ background: '#ffffff' })
   .removeAlpha()
   .toColorspace('srgb')
   .png({ adaptiveFiltering: false, compressionLevel: 9, palette: false })

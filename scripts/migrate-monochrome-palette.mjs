@@ -18,6 +18,7 @@ import { classify, toMonochrome } from './lib/monochrome-palette.mjs'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const check = process.argv.includes('--check')
 const hexPattern = /#[\da-f]{6}(?:[\da-f]{2})?\b/gi
+const shortHexPattern = /#([\da-f])([\da-f])([\da-f])\b(?![\da-f])/gi
 const bareHexPattern = /(value=")([\da-f]{6})(")/gi
 const hslPattern = /\b(\d{1,3}(?:\.\d+)?) (\d{1,3}(?:\.\d+)?)% (\d{1,3}(?:\.\d+)?)%/g
 
@@ -51,6 +52,16 @@ const mapChunk = (text, appearance, { hsl = false } = {}) => {
     if (classify(match.slice(0, 7)) === 'tinted') tintedLeft += 1
 
     return next
+  })
+
+  output = output.replace(shortHexPattern, (match, r, g, b) => {
+    const hex = `#${r}${r}${g}${g}${b}${b}`
+
+    if (classify(hex) !== 'tinted') return match
+
+    tintedLeft += 1
+
+    return toMonochrome(hex, appearance)
   })
 
   output = output.replace(bareHexPattern, (_, open, value, close) => {
@@ -107,12 +118,19 @@ const mapAppearanceList = text => {
 const mapKeyedJson = text => text.replace(/("(light|dark)(?:Contrast)?":\s*")([^"]+)(")/g,
   (_, open, appearance, value, close) => `${open}${mapChunk(value, appearance, { hsl: true })}${close}`)
 
-/** Explicit per-line appearance for generators that hold both palettes side by side. */
-const mapLines = lines => text => text.split(/(?<=\n)/).map((line, index) => {
-  const appearance = lines[index + 1]
+/** A `marker` line followed by one dark palette line and then one light palette line. */
+const mapDarkLightAfter = marker => text => {
+  const lines = text.split(/(?<=\n)/)
+  const index = lines.findIndex(line => line.includes(marker))
 
-  return appearance ? mapChunk(line, appearance) : line
-}).join('')
+  if (index === -1 || index + 2 >= lines.length) throw new Error(`Expected ${marker}`)
+
+  lines[index + 1] = mapChunk(lines[index + 1], 'dark')
+
+  lines[index + 2] = mapChunk(lines[index + 2], 'light')
+
+  return lines.join('')
+}
 
 /** Map a dark/light pair written as `variant === 'light' ? '<light>' : '<dark>'`. */
 const mapTernary = text => text.replace(/(=== 'light' \? ')(#[\da-f]{6})(' : ')(#[\da-f]{6})/gi,
@@ -162,10 +180,11 @@ const sources = [
   ['packages/santi020k-chrome-theme/scripts/generate-store-assets.mjs', dark],
   ['packages/santi020k-chrome-theme/scripts/generate-store-assets-light.mjs', light],
   ['packages/santi020k-chrome-theme/scripts/generate-ntp-image.mjs', dark],
+  ['packages/santi020k-chrome-theme/scripts/generate-ntp-image-light.mjs', light],
   ['packages/santi020k-chrome-theme/incognito-screenshot.svg', dark],
   ['packages/santi020k-terminal-theme/palettes.mjs', mapDarkThenLight('\n  light: {')],
-  ['packages/santi020k-terminal-theme/scripts/build.mjs', mapLines({ 91: 'dark', 92: 'light' })],
-  ['packages/santi020k-terminal-theme/scripts/preview-assets.mjs', mapLines({ 9: 'dark', 10: 'light' })],
+  ['packages/santi020k-terminal-theme/scripts/build.mjs', mapDarkLightAfter('const colors = dark ?')],
+  ['packages/santi020k-terminal-theme/scripts/preview-assets.mjs', mapDarkLightAfter('Object.entries(dark ?')],
   ['scripts/generate-og-images.mjs', dark],
   ['docs/assets/readme/hero-dark.svg', dark],
   ['docs/assets/readme/hero-light.svg', light],

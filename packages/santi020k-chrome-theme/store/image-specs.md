@@ -61,7 +61,7 @@ Design guide:
 | Format | PNG or JPEG |
 | Content | Same visual language as promo tile, wider composition |
 
-Use a horizontal gradient from `#0b0712` → `#1c1528` as the base.
+Use a horizontal gradient from `#070707` → `#141414` as the base.
 
 ## Generated assets
 

@@ -321,6 +321,13 @@ export const startMonoMotion = async (signal: AbortSignal): Promise<void> => {
 
   if (signal.aborted) return
 
+  // The failsafe already revealed the page; replaying the opening would hide shown content.
+  if (root.dataset.motion === 'off') {
+    bindScroll(signal, false)
+
+    return
+  }
+
   playOpening(clientNavigation)
 
   // The opening owns the first frame now; the failsafe in PageTransitions.astro stands down.

@@ -24,6 +24,8 @@ neutral.
 Breaking for `@santi020k/theme` consumers: shared color tokens are neutral, and `typography`
 switches from Montserrat (Google Fonts, `importUrl`) to self-hosted Inter Variable
 (`source: 'self-hosted'`, no `importUrl`). Load `@santi020k/theme/typography.css` through a bundler to get the font.
+The Montserrat files under `@santi020k/theme/assets/fonts/` are removed; import
+`typography.css` instead.
 
 Migration: no settings change. Reinstall or update each theme; anyone who customized colors with
 `workbench.colorCustomizations` against the old lavender surfaces should review those overrides.
