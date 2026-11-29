@@ -10,7 +10,7 @@
 
 ### Patch Changes
 
-- Updated dependencies [`90fd795`]:
+- Updated dependencies [`78e47b1`]:
   - @santi020k/theme@4.1.0
 
 ## 2.0.0
