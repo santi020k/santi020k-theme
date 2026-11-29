@@ -88,13 +88,6 @@ The high-contrast variants strengthen borders and separation while retaining the
 | `apps/website`                       | Consolidated theme family site for `theme.santi020k.com`, including every product route and Terminal documentation                |
 | `apps/*-website`                     | Product page source modules retained during consolidation; these are composed into `apps/website` and are not deployed separately |
 
-## Original type family prototype
-
-Explore the original [Display, Text, and Mono fonts](artwork/type-family/README.md),
-with installable TrueType files, web fonts, and an editable local specimen.
-Mono includes optional coding ligatures. These Regular-weight fonts are an early
-design study; production website typography is unchanged.
-
 ## Quick Start
 
 ```bash
