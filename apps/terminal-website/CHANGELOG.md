@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.3
+
+### Patch Changes
+
+- Point the documentation install action at the docs index install section so the deploy link check resolves it.
+
 ## 1.3.2
 
 ### Patch Changes
