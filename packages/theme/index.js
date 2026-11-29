@@ -147,7 +147,7 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
   const tabInactiveFg = hex('tab.inactiveForeground')
   const tabAccent = hex('tab.activeBorder')
   const unfocusedFg = hex('tab.unfocusedInactiveForeground')
-  const tabBackgroundText = variant === 'light' ? '#604c8a' : '#a19da8'
+  const tabBackgroundText = variant === 'light' ? '#494949' : '#949494'
 
   const colors = {
     bookmark_text: hexToRgb(editorFg),
@@ -156,8 +156,8 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
 
     frame: hexToRgb(frame),
     frame_inactive: darkenHex(frame, 0.85),
-    frame_incognito: variant === 'dark' ? darkenHex(frame, 0.72) : [35, 29, 48],
-    frame_incognito_inactive: variant === 'dark' ? darkenHex(frame, 0.2) : [28, 21, 40],
+    frame_incognito: variant === 'dark' ? darkenHex(frame, 0.72) : [25, 25, 25],
+    frame_incognito_inactive: variant === 'dark' ? darkenHex(frame, 0.2) : [20, 20, 20],
 
     background_tab: hexToRgb(tabInactiveBg),
 
@@ -176,8 +176,9 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
     tab_background_separator: hexToRgb(tabBorder),
     tab_background_text: hexToRgb(tabBackgroundText),
     tab_background_text_inactive: hexToRgb(tabInactiveFg),
-    tab_background_text_incognito: hexToRgb(tabInactiveFg),
-    tab_background_text_incognito_inactive: hexToRgb(unfocusedFg),
+    // Light incognito keeps a night frame, so its tab text uses the night ink scale.
+    tab_background_text_incognito: variant === 'dark' ? hexToRgb(tabInactiveFg) : [172, 172, 172],
+    tab_background_text_incognito_inactive: variant === 'dark' ? hexToRgb(unfocusedFg) : [126, 126, 126],
     tab_line: hexToRgb(tabAccent),
     tab_text: hexToRgb(tabActiveFg),
 
@@ -253,11 +254,10 @@ export const colors = [
 ]
 
 export const typography = {
-  display: '"Montserrat", "Avenir Next", sans-serif',
-  body: '"Montserrat", "Avenir Next", "Segoe UI", sans-serif',
+  display: '"Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif',
+  body: '"Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   mono: '"Fira Code", "SFMono-Regular", "SF Mono", monospace',
-  source: 'google-fonts',
-  importUrl: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap',
+  source: 'self-hosted',
   weights: [100, 200, 300, 400, 500, 600, 700, 800, 900]
 }
 

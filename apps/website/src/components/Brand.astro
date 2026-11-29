@@ -1,28 +1,156 @@
 ---
 import { Link } from '@santi020k/lumen-astro'
+
+import LogoMark from './LogoMark.astro'
+
+interface Props {
+  /** `header` plays the first-load entrance and the hover roll; `plain` stays still. */
+  variant?: 'header' | 'plain'
+}
+
+const { variant = 'plain' } = Astro.props
+
+const letters = [
+  ...Array.from('santi', letter => ({ letter, tone: 'ink' })),
+  ...Array.from('020k', letter => ({ letter, tone: 'suffix' })),
+  { letter: ' ', tone: 'space' },
+  ...Array.from('themes', letter => ({ letter, tone: 'ink' })),
+  { letter: '.', tone: 'stop' }
+]
 ---
 
-<Link class="family-brand-lockup" variant="inherit" href="/" aria-label="Santi020k Themes home">
-  <img src="/favicon.svg" width="34" height="34" alt="" />
-  <span>Santi020k <b>Themes</b></span>
+<Link class="family-brand-lockup" variant="inherit" href="/" aria-label="Santi020k Themes home" data-brand={variant}>
+  <span class="family-brand-mark"><LogoMark /></span>
+  <span class="family-brand-name" aria-hidden="true">{letters.map(({ letter, tone }, index) => (
+    <span data-brand-letter={tone} style={`--letter-index: ${index}`}>{letter === ' ' ? ' ' : letter}</span>
+  ))}</span>
 </Link>
 
 <style>
   .family-brand-lockup {
+    --logo-size: 1.875rem;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: calc(0.3125 * var(--logo-size));
     min-width: 0;
     min-height: 44px;
+    border-radius: 999px;
     color: var(--site-ink);
-    font: 500 1rem/1.35 var(--santi020k-font-sans);
-    letter-spacing: -.025em;
     text-decoration: none;
   }
-  .family-brand-lockup img { display: block; width: 34px; height: 34px; flex: 0 0 34px; }
-  .family-brand-lockup b { color: var(--site-brand); font-weight: 600; }
-  @media (max-width: 600px) {
-    .family-brand-lockup { font-size: .8rem; gap: 8px; }
-    .family-brand-lockup b { display: block; }
+
+  .family-brand-mark {
+    display: block;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    flex-shrink: 0;
+  }
+
+  /* The name's cap height equals the prompt's height, so `>_ santi020k themes.` reads as one line. */
+  .family-brand-name {
+    font: 650 calc(0.55 * var(--logo-size)) / 1.2 var(--santi020k-font-sans);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+    clip-path: inset(0 -0.25em);
+  }
+
+  [data-brand-letter] {
+    display: inline-block;
+  }
+
+  [data-brand-letter="space"] {
+    width: 0.28em;
+  }
+
+  [data-brand-letter="suffix"] {
+    color: var(--site-ink-soft);
+  }
+
+  [data-brand-letter="stop"] {
+    color: var(--site-brand-solid);
+  }
+
+  :global(:root[data-theme="dark"]) [data-brand-letter="stop"] {
+    color: var(--site-brand);
+  }
+
+  @media (min-width: 640px) {
+    .family-brand-lockup {
+      --logo-size: 2rem;
+    }
+  }
+
+  @keyframes brand-rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes brand-draw {
+    from {
+      stroke-dashoffset: 1.1;
+    }
+  }
+
+  @keyframes brand-type {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes brand-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Entrance, once per document load: the tile rises, the name follows letter by letter, the
+     prompt draws, and the caret types in and blinks four times. Client-side navigation keeps the
+     bar still; reduced motion, print, and forced colors show it at rest. */
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :global(html:not([data-client-navigation])) [data-brand="header"] :global([data-mono-logo-tile]) {
+      animation: brand-rise 900ms var(--mono-ease) both;
+    }
+
+    :global(html:not([data-client-navigation])) [data-brand="header"] :global([data-mono-logo-prompt]) {
+      animation: brand-draw 520ms var(--mono-ease) 380ms both;
+    }
+
+    :global(html:not([data-client-navigation])) [data-brand="header"] :global([data-mono-logo-caret]) {
+      animation:
+        brand-type 360ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 700ms both,
+        brand-blink 1060ms steps(1, end) 1100ms 4;
+    }
+
+    :global(html:not([data-client-navigation])) [data-brand="header"] [data-brand-letter] {
+      animation: brand-rise 900ms var(--mono-ease) calc(100ms + var(--letter-index, 0) * 30ms) both;
+    }
+  }
+
+  /* Hover and keyboard focus: the glyph scrolls up a line inside the tile like a terminal and
+     the letters follow in a wave, each replaced by a text-shadow twin. Fine pointers only. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .family-brand-lockup :global([data-mono-logo-glyph]) {
+      transition: translate 560ms var(--mono-ease);
+    }
+
+    [data-brand-letter] {
+      text-shadow: 0 1.2em currentColor;
+      transition: translate 560ms var(--mono-ease) calc(40ms + var(--letter-index, 0) * 18ms);
+    }
+
+    .family-brand-lockup:is(:hover, :focus-visible) :global([data-mono-logo-glyph]) {
+      translate: 0 -80px;
+    }
+
+    .family-brand-lockup:is(:hover, :focus-visible) [data-brand-letter] {
+      translate: 0 -1.2em;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .family-brand-lockup {
+      --logo-size: 1.625rem;
+    }
   }
 </style>

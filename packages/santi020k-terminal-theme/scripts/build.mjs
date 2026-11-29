@@ -88,8 +88,8 @@ export const renderStarship = (palette, variantKey = 'rich') => {
     .join('\n')
 
   const colors = dark ?
-    { os: '#602cba', directory: '#752df0', git: '#945df4', runtime: '#89b8c8', time: '#302545', lightText: '#ffffff', darkText: '#17141d', error: '#ea6962' } :
-    { os: '#5a14b0', directory: '#6319be', git: '#9451cf', runtime: '#a8d6e5', time: '#ddd8f0', lightText: '#ffffff', darkText: '#17141d', error: '#c0392b' }
+    { os: '#602cba', directory: '#752df0', git: '#945df4', runtime: '#89b8c8', time: '#212121', lightText: '#ffffff', darkText: '#0a0a0a', error: '#ea6962' } :
+    { os: '#5a14b0', directory: '#6319be', git: '#9451cf', runtime: '#a8d6e5', time: '#e9e9e9', lightText: '#ffffff', darkText: '#0a0a0a', error: '#c0392b' }
 
   return `"$schema" = "https://starship.rs/config-schema.json"
 

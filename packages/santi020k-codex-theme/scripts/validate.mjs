@@ -5,12 +5,12 @@ const presets = [
   {
     file: 'santi020k-light.codex-theme.json',
     variant: 'light',
-    colors: { accent: '#6319be', ink: '#302e36', surface: '#f8f6fd', diffAdded: '#28a745', diffRemoved: '#c0392b', skill: '#6319be' }
+    colors: { accent: '#6319be', ink: '#161616', surface: '#ffffff', diffAdded: '#28a745', diffRemoved: '#c0392b', skill: '#6319be' }
   },
   {
     file: 'santi020k-dark.codex-theme.json',
     variant: 'dark',
-    colors: { accent: '#752df0', ink: '#dfdde3', surface: '#0d0a15', diffAdded: '#7daea3', diffRemoved: '#ea6962', skill: '#9b69f6' }
+    colors: { accent: '#752df0', ink: '#dadada', surface: '#070707', diffAdded: '#7daea3', diffRemoved: '#ea6962', skill: '#9b69f6' }
   }
 ]
 

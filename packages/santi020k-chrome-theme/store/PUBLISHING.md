@@ -18,7 +18,7 @@ Log in at <https://chrome.google.com/webstore/devconsole> and fill in:
 | Field | Value |
 |-------|-------|
 | **Name** | Santi020k Theme |
-| **Summary** | Deep violet browser theme matching the Santi020k VS Code color scheme — dark surfaces, muted lavender, violet accents. |
+| **Summary** | Monochrome browser theme matching the Santi020k VS Code color scheme — neutral surfaces with violet accents. |
 | **Category** | Themes |
 | **Language** | English (United States) |
 | **Homepage URL** | https://chrome.santi020k.com |

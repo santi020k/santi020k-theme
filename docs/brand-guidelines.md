@@ -1,6 +1,6 @@
 # Santi020k Theme Brand Guidelines
 
-**Canonical source of truth.** Last updated: October 2026. Owner: Santiago Molina, `@santi020k`.
+**Canonical source of truth.** Last updated: November 2026 (v4 Monochrome). Owner: Santiago Molina, `@santi020k`.
 
 Use this guide for every Santi020k theme-family surface:
 
@@ -23,11 +23,11 @@ When brand direction, tokens, assets, product copy, or visual rules change, upda
 
 ## Brand Essence
 
-Santi020k Theme is a quiet, purple-forward theme family for long technical sessions. It should feel focused, polished, and resilient rather than loud or decorative.
+Santi020k Theme is a quiet, monochrome theme family with a single violet accent, built for long technical sessions. It should feel focused, polished, and resilient rather than loud or decorative.
 
 Core promise:
 
-> Calm contrast, durable focus, and a consistent violet color language across every developer surface.
+> Ink and paper for the interface, violet for what has your attention, consistent across every developer surface.
 
 Personality:
 
@@ -72,11 +72,16 @@ Theme variant names stay lowercase in VS Code UI contexts:
 
 ## Visual Identity
 
-The identity is purple/indigo, not generic blue, neon purple, or monochrome gray.
+v4 follows the santi020k.com v6 Monochrome era: the interface is true neutral ink on white and
+whitesmoke, or light ink on near-black, and violet is the one accent. Violet is not decoration;
+it marks the logo, focus, cursor, selection, active state, badges, links, and the violet period
+on poster titles. Syntax keeps a restrained, violet-led set of semantic hues so code stays
+readable.
 
 Non-negotiables:
 
-- Preserve the purple/indigo identity unless the task is explicitly a redesign.
+- Keep workbench, browser, and app chrome surfaces, lines, and ink neutral (no violet tint).
+- Keep violet for accent roles only; do not reintroduce tinted lavender or indigo surfaces.
 - Keep dark, light, high-contrast, bold, and italic variants in the same color language.
 - Use semantic tokens and shared sources before adding one-off colors.
 - Favor calm separation and readable hierarchy over decorative gradients or glow.
@@ -113,9 +118,9 @@ Core palette language:
 
 | Role           | Dark direction                                                          | Light direction                                         |
 | -------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
-| Canvas         | deep indigo-black                                                       | purple-tinted white                                     |
-| Surfaces       | layered indigo/violet surfaces                                          | soft lavender-tinted surfaces                           |
-| Brand accent   | violet/purple, centered around active editor and UI states              | rich violet for interaction and status                  |
+| Canvas         | night, near-black neutral (`#070707` editor, `#0a0a0a` canvas)          | white paper                                             |
+| Surfaces       | layered neutral grays up to 20% lightness for lines                     | whitesmoke stages and neutral 89% lines                 |
+| Brand accent   | violet, only for focus, cursor, selection, active, badges, and links    | rich violet for the same accent roles                   |
 | Syntax support | muted semantic hues for strings, numbers, errors, warnings, and success | stronger semantic hues where light contrast requires it |
 | High contrast  | same family with stronger borders and clearer separation                | white canvas, black structure, saturated accents        |
 
@@ -123,9 +128,9 @@ Current known anchor colors from package and website docs:
 
 | Token purpose                    | Example colors                             |
 | -------------------------------- | ------------------------------------------ |
-| Dark canvas                      | `#110c1d`, `#0d0718`                       |
+| Dark canvas                      | `#0a0a0a`, `#070707` editor                |
 | Dark accent                      | `#752df0`, `#945df4`                       |
-| Light canvas                     | `#f8f6fd`, `#ffffff` for high contrast     |
+| Light canvas                     | `#ffffff`, `#f5f5f5` stage                 |
 | Light accent                     | `#6319be`, `#5a14b0`, `#7730b8`            |
 | High-contrast dark border/accent | `#602cba`, `#60c8e0`, `#ffc060`, `#ff7070` |
 
@@ -139,14 +144,14 @@ these tables document the reusable core colors exposed by `packages/theme/site.c
 
 | Role and default usage             | Shared CSS token        | HEX       | RGB                 | HSL                  |
 | ---------------------------------- | ----------------------- | --------- | ------------------- | -------------------- |
-| Canvas — page or editor base       | `--theme-bg`            | `#110c1d` | `rgb(17 12 29)`     | `hsl(258 41% 8%)`    |
-| Surface — cards and primary panels | `--site-surface`        | `#1c1528` | `rgb(28 21 40)`     | `hsl(262 31% 12%)`   |
-| Surface muted — quiet regions      | `--site-surface-muted`  | `#231d30` | `rgb(35 29 48)`     | `hsl(259 25% 15%)`   |
-| Surface strong — raised regions    | `--site-surface-strong` | `#322b40` | `rgb(50 43 64)`     | `hsl(260 20% 21%)`   |
-| Line — borders and dividers        | `--site-line`           | `#494158` | `rgb(73 65 88)`     | `hsl(261 15% 30%)`   |
-| Ink — primary text                 | `--site-ink`            | `#dfdde3` | `rgb(223 221 227)`  | `hsl(260 10% 88%)`   |
-| Ink soft — supporting text         | `--site-ink-soft`       | `#b6b2bd` | `rgb(182 178 189)`  | `hsl(262 8% 72%)`    |
-| Ink muted — metadata               | `--site-ink-muted`      | `#8d8896` | `rgb(141 136 150)`  | `hsl(261 6% 56%)`    |
+| Canvas — page or editor base       | `--theme-bg`            | `#0a0a0a` | `rgb(10 10 10)`     | `hsl(0 0% 4%)`       |
+| Surface — cards and primary panels | `--site-surface`        | `#141414` | `rgb(20 20 20)`     | `hsl(0 0% 8%)`       |
+| Surface muted — quiet regions      | `--site-surface-muted`  | `#191919` | `rgb(25 25 25)`     | `hsl(0 0% 10%)`      |
+| Surface strong — raised regions    | `--site-surface-strong` | `#232323` | `rgb(35 35 35)`     | `hsl(0 0% 14%)`      |
+| Line — borders and dividers        | `--site-line`           | `#333333` | `rgb(51 51 51)`     | `hsl(0 0% 20%)`      |
+| Ink — primary text                 | `--site-ink`            | `#dadada` | `rgb(218 218 218)`  | `hsl(0 0% 85%)`      |
+| Ink soft — supporting text         | `--site-ink-soft`       | `#acacac` | `rgb(172 172 172)`  | `hsl(0 0% 67%)`      |
+| Ink muted — metadata               | `--site-ink-muted`      | `#7e7e7e` | `rgb(126 126 126)`  | `hsl(0 0% 49%)`      |
 | Brand — links and focus            | `--site-brand`          | `#945df4` | `rgb(148 93 244)`   | `hsl(262 87% 66%)`   |
 | Brand solid — primary controls     | `--site-brand-solid`    | `#5a0fdb` | `rgb(90 15 219)`    | `hsl(262 87% 46%)`   |
 | Brand hover — active controls      | `--site-brand-hover`    | `#752df0` | `rgb(117 45 240)`   | `hsl(262 87% 56%)`   |
@@ -159,14 +164,14 @@ these tables document the reusable core colors exposed by `packages/theme/site.c
 
 | Role and default usage             | Shared CSS token        | HEX       | RGB                 | HSL                  |
 | ---------------------------------- | ----------------------- | --------- | ------------------- | -------------------- |
-| Canvas — page or editor base       | `--theme-bg`            | `#f8f6fd` | `rgb(248 246 253)`  | `hsl(257 64% 98%)`   |
-| Surface — cards and primary panels | `--site-surface`        | `#f0edf9` | `rgb(240 237 249)`  | `hsl(255 50% 95%)`   |
-| Surface muted — quiet regions      | `--site-surface-muted`  | `#eae7f5` | `rgb(234 231 245)`  | `hsl(253 41% 93%)`   |
-| Surface strong — raised regions    | `--site-surface-strong` | `#e3dff0` | `rgb(227 223 240)`  | `hsl(254 36% 91%)`   |
-| Line — borders and dividers        | `--site-line`           | `#d3cde6` | `rgb(211 205 230)`  | `hsl(254 33% 85%)`   |
-| Ink — primary text                 | `--site-ink`            | `#302e36` | `rgb(48 46 54)`     | `hsl(255 8% 20%)`    |
-| Ink soft — supporting text         | `--site-ink-soft`       | `#403850` | `rgb(64 56 80)`     | `hsl(260 18% 27%)`   |
-| Ink muted — metadata               | `--site-ink-muted`      | `#9880c0` | `rgb(152 128 192)`  | `hsl(263 34% 63%)`   |
+| Canvas — page or editor base       | `--theme-bg`            | `#ffffff` | `rgb(255 255 255)`  | `hsl(0 0% 100%)`     |
+| Surface — cards and primary panels | `--site-surface`        | `#f5f5f5` | `rgb(245 245 245)`  | `hsl(0 0% 96%)`      |
+| Surface muted — quiet regions      | `--site-surface-muted`  | `#f2f2f2` | `rgb(242 242 242)`  | `hsl(0 0% 95%)`      |
+| Surface strong — raised regions    | `--site-surface-strong` | `#ededed` | `rgb(237 237 237)`  | `hsl(0 0% 93%)`      |
+| Line — borders and dividers        | `--site-line`           | `#e3e3e3` | `rgb(227 227 227)`  | `hsl(0 0% 89%)`      |
+| Ink — primary text                 | `--site-ink`            | `#161616` | `rgb(22 22 22)`     | `hsl(0 0% 9%)`       |
+| Ink soft — supporting text         | `--site-ink-soft`       | `#262626` | `rgb(38 38 38)`     | `hsl(0 0% 15%)`      |
+| Ink muted — metadata               | `--site-ink-muted`      | `#5c5c5c` | `rgb(92 92 92)`     | `hsl(0 0% 36%)`      |
 | Brand — links and focus            | `--site-brand`          | `#6319be` | `rgb(99 25 190)`    | `hsl(267 77% 42%)`   |
 | Brand solid — primary controls     | `--site-brand-solid`    | `#5a14b0` | `rgb(90 20 176)`    | `hsl(267 80% 38%)`   |
 | Brand hover — active controls      | `--site-brand-hover`    | `#7730b8` | `rgb(119 48 184)`   | `hsl(271 59% 45%)`   |
@@ -191,6 +196,9 @@ Rules:
 - Add related UI states as a set: background, foreground, border, hover, focus, inactive, and unfocused.
 - When changing shared palette semantics, update VS Code theme JSON, Chrome mappings/manifests, website variables, screenshots, and docs together.
 - Do not introduce a new hue until existing violet, cyan, amber, green, red, or neutral roles cannot express the state.
+- Interface neutrals are exact grays. `node scripts/migrate-monochrome-palette.mjs --check` (part of
+  the full validation gate) rejects violet-tinted neutrals in palette sources; the migration
+  documents how v3 colors map onto the v4 scale.
 - Validate contrast for any new foreground/background pair.
 
 ## Product Surfaces
@@ -207,7 +215,7 @@ Maintain:
 - syntax distinction without rainbow noise
 - marketplace screenshots that show real editor usage and the actual palette
 
-Product-page screenshot galleries may place these captures on sculpted, AI-generated studio backdrops. Keep artwork decorative and separate from the original image, preserve the complete editor window and its palette, and provide full-size capture links. Use restrained depth and a consistent large capture with accessible mode tabs; do not generate replacement editor UI or add a second window border.
+Product-page screenshot galleries may place these captures on neutral studio stages or existing wallpaper artwork. Keep artwork decorative and separate from the original image, preserve the complete editor window and its palette, and provide full-size capture links. Use restrained depth and a consistent large capture with accessible mode tabs; do not generate replacement editor UI or add a second window border.
 
 ### Chrome
 
@@ -261,68 +269,82 @@ Typography rules:
 - Avoid oversized hero text inside compact tools, cards, or previews.
 - Do not use decorative typography to compensate for weak hierarchy.
 
-## Sculpted visual line
+## Monochrome visual line (v4)
 
-The website v4 redesign establishes the current visual line for the theme family. The visual
-reference is the personal website's `docs/sculpted-style-guide.md` on `release/v4.0.0`. This guide
-adapts that direction to developer tools: quiet, precise, personal, and immediately useful.
-The interactive examples at [the visual guide](https://theme.santi020k.com/design/) use the real
-shared tokens and the same navigation, controls, and appearance switch as product pages.
+The santi020k.com v6 Monochrome era sets the current visual line for the theme family. The
+reference is the personal website's `docs/monochrome-style-guide.md`; the v3 Sculpted line is
+retired. This guide adapts it to developer tools: a quiet studio index where the themes, their
+previews, and the install paths carry the page. The interactive examples at
+[the visual guide](https://theme.santi020k.com/design/) use the real shared tokens and the same
+navigation, controls, and appearance switch as product pages.
+
+### Character
+
+- Ink on white and whitesmoke, light ink on near-black. Type is set large and tight; spacing is
+  generous and even. Decoration is limited to fine rules, parenthetical labels, superscript
+  counts, and one arc.
+- Color is reserved for content: theme previews, palette swatches, wallpaper artwork, and the
+  violet `>_` mark. In the shell, violet appears only on the mark, focus, the active dot, the
+  pill hover fill, links, and the violet period that ends poster titles.
+- Use whitesmoke stages for openings, white sheets for content, and the night surface for the
+  footer. Prefer one frame per item; do not nest cards.
+- Editor and app ports translate the same rule: neutral workbench chrome, violet for accent
+  roles, and restrained semantic hues for syntax and status.
 
 ### Hierarchy and typography
 
-Serve the shared Montserrat variable font locally. Keep technical commands in the existing
-monospace face; do not substitute display typography inside terminal or editor previews.
-Sentence case, complete titles, and medium-weight headings create hierarchy without shouting.
+Serve Inter Variable (SIL OFL 1.1) locally through `@fontsource-variable/inter`, imported by
+`packages/theme/typography.css`; `typography` in `@santi020k/theme` and `tokens.json` describe the
+same stacks. Keep technical commands in the existing monospace face; never substitute display
+typography inside terminal or editor previews. Sentence case and complete titles still apply.
 
 | Role | Size | Weight | Leading and tracking |
 | --- | --- | --- | --- |
-| Product hero | Responsive, up to 5.5rem | 600 | 1.02; tight tracking |
-| Section heading | 2.25–3.75rem | 500 | 1.08; −0.065em |
-| Card or project title | 1.5–2rem | 500 | 1.2; −0.055em |
-| Reading body | 0.9375rem | 400 | 1.85 |
-| Supporting copy | 0.8125–0.875rem | 400 | 1.65–1.8 |
-| Metadata | 0.6875–0.75rem | 400–500 | Readable `--site-ink-soft` |
-| Eyebrow | 0.625rem | 600 | Uppercase; 0.13em tracking |
+| Poster title | Container-sized, up to about 7.5rem | 600 | 0.92; −0.05em, violet period |
+| Section heading | 2.25–3.75rem | 600 | 1.0; −0.04em, superscript count |
+| Statement | 1.75–3.25rem | 500 | −0.035em |
+| Label | 0.8125rem | 500 | Parenthetical, `(Themes)` |
+| Reading body | 0.875–0.9375rem | 400 | −0.006em; 1.7–1.85 |
+| Metadata | 0.75rem | 400–500 | `--site-ink-muted`, AA on its surface |
 
-Long-form documentation may use 1rem body text for comfort. Keep headings in `--site-ink`,
-paragraphs and metadata in `--site-ink-soft`, and violet as an identity and interaction accent.
-Never use muted display-only colors for essential text. The semantic palette tables above remain
-the reusable core authority; the hub's existing contextual tokens may retain their mapped values.
+Display sizes use container units so enlarged text and narrow screens never clip a word.
+Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in
+`--site-ink-muted`. Never use a decorative color for essential text.
 
-### Grid, rhythm, and surfaces
+### Primitives and shell
 
-| Shared token | Value | Purpose |
-| --- | --- | --- |
-| `--site-shell-max-width` | 72rem | One alignment for navigation, hero, sections, and footer |
-| `--site-section-space` | 7rem desktop; 4.5rem mobile | Section rhythm |
-| `--site-heading-gap` | 2.5rem | Heading to content |
-| `--site-grid-gap` | 1.5rem | Repeated content |
-| `--site-editorial-gap` | 2.5–4rem | Reading and feature columns |
-| `--site-card-radius` | 1.5rem | Independent grouped surfaces |
-| `--site-panel-radius` | 1.75rem | Large community or collection panels |
-| `--site-control-radius` | 1rem | Buttons and inputs |
-| `--site-arrow-radius` | 0.75rem | Primary action arrow compartment |
-| `--site-control-min-height` | 44px | Minimum interactive target |
+- **Labels and counts**: parenthetical labels draw their parentheses decoratively, so assistive
+  technology reads only the word. Superscript counts are `aria-hidden`; the heading keeps its
+  plain accessible name.
+- **Pills**: the primary action is an ink pill with canvas text (`ProductAction.astro`). Pills
+  never move; on hover or keyboard focus a violet fill rises from below on a shallow arc while
+  the label rolls. Secondary actions use the outline pill or a quiet underlined link.
+- **Sheets**: content sections rise over the opening on a full-width shallow arc; the night
+  footer closes every route on its own arc.
+- **Header**: transparent over the opening, then a blurred canvas bar after scrolling. The
+  `>_` mark and wordmark form one lockup. Nav links get a small sliding dot on hover; the current
+  section keeps a violet dot. Without JavaScript the bar stays opaque.
+- **Column marks**: a row of `_` marks types in from the left and the last, violet one blinks as a
+  caret no more than four times, then holds still.
+- **Footer**: the night sheet with the wordmark, tagline, dot-led link columns, and the visible
+  link to [santi020k.com](https://santi020k.com).
 
-Use a solid reading canvas and fine dividers, usually around 65% opacity. Prefer open numbered
-rows to repeated decorative cards. Group related content on one surface; do not nest ornamental
-panels. Depth belongs to the sculpted navbar, artwork, and actual product previews. Avoid
-page-wide glow, persistent grid textures, excessive glass, and continuously moving decoration.
-Below 768px, collapse editorial columns in reading order and retain every install action.
+### Motion
 
-The hub home page features VS Code with a larger real preview, followed by numbered tool
-rows with fine rules and full-row links. Keep the remaining previews distinct and label
-illustrative scenes. Present package examples on one solid code surface, and let wallpaper
-artwork stand on the canvas with open captions. Home compositions live in
-`apps/website/src/styles/home.css`; retain the shared navigation and product-page owners.
+Motion follows the v6 rhythm with CSS, the Web Animations API, and IntersectionObserver. Do not
+add GSAP, Lenis, or other motion dependencies to the theme sites.
 
-The home hero uses light and dark versions of the same violet glass and ceramic still life,
-including the prompt tile, following site appearance without changing composition. This is artwork,
-not a software screenshot. Gallery cards pair desktop and phone compositions; opening a current
-design shows its preview and download controls in a modal, with an explicit new-tab link to the
-permanent design page. A `wallpaper` query parameter (or `banner` for banners and covers) identifies the open preview for sharing and
-restores it on arrival. Dismissing it removes that parameter without adding history entries.
+- Poster titles rise letter by letter in masks; introductions and groups fade up in a short
+  stagger; preview frames reveal under a curtain in the surrounding color while the image
+  settles from a slight scale.
+- Astro view transitions move between routes; rebind page controls on `astro:page-load` and
+  dispose document/media listeners before swaps.
+- Everything is fully visible without JavaScript. Reduced motion shows every element at rest and
+  only cross-fades color changes; forced colors and print get the settled page. A failsafe must
+  restore content if a script never runs. Blinking stops after four cycles (under WCAG's five
+  seconds).
+- Verify mobile and desktop, light and dark, keyboard focus, and no horizontal overflow at 320px
+  or with 200% text.
 
 ### Mobile navigation
 
@@ -332,57 +354,30 @@ Keep it distinct from the personal website's section menu. Share the interaction
 [`mobile-navigation.md`](mobile-navigation.md), including modal focus, visible Close controls,
 scroll preservation, appearance controls, short-screen scrolling, and reduced motion.
 
-### Controls, documentation, and motion
+### Controls and documentation
 
 Use Lumen `Select` for custom selection lists and `Combobox` for searchable choices. Reserve
 `NativeSelect` and raw selects for an explicitly requested native platform interaction. Keep the
 custom control's native fallback for JavaScript-free access, and verify the enhanced list with
 keyboard, pointer, mobile, and both appearances. The theme website's ESLint policy enforces this
-choice. Do not remove native fallback support from the shared library.
+choice. Use Lumen primitives and public style hooks; show visible 2px focus rings with an
+offset; keep full linked rows keyboard accessible, and do not give decorative arrows a second
+accessible name.
 
-Wallpaper details place the complete desktop artwork directly on its preview surface, with the
-artwork story below and a separate download column. Phone previews retain their full portrait
-composition. Desktop and phone resolution lists are separate Lumen Select controls, so changing
-screen type never exposes incompatible sizes and retains the last size chosen for each screen.
+Documentation uses a calm sidebar, open heading, ruled reading sections, and a light table of
+contents. Preserve command copy, code tabs, installation instructions, pagination, and anchor
+navigation. `apps/website/src/styles/documentation.css` owns the common product typography and
+documentation rows, scoped to `.documentation-page`. Theme previews must show actual product
+colors rather than website colors.
 
-Use Lumen primitives and public style hooks. Primary actions use neutral `--site-ink` backgrounds with `--theme-bg` text and a distinct
-arrow compartment. Violet remains the identity and focus accent. In native editor ports, map these
-roles to supported action and focus tokens; do not claim website typography or corner controls
-are available where the host does not support them. Secondary actions are quiet links or outlined controls with
-clear hit areas. Show visible 2px focus rings with an offset. Keep full linked rows and cards
-keyboard accessible; decorative arrows do not add a second accessible name.
+Color sections use the shared `PaletteGrid.astro`: large swatches, short role descriptions, and
+a native Lumen disclosure for HEX, RGB, and HSL values. Native product colors come from
+generated theme files in `product-palettes.ts`; never copy stale hex labels into page markup.
 
-Documentation uses a calm sidebar, open heading, divided reading sections, and a light table
-of contents. Preserve command copy, code tabs, installation instructions, pagination, and anchor
-navigation when restyling. Sidebars may become a horizontal mobile navigation strip. Theme
-previews must continue to show actual product colors rather than decorative website colors.
-
-Product and guide actions share `ProductAction.astro`, a Lumen link with the neutral primary
-surface and arrow compartment used on the VS Code page. Use quiet secondary links, and keep
-external-link and download semantics explicit. `apps/website/src/styles/documentation.css`
-owns the common product typography, underline preview/command tabs, and open documentation
-rows. Load it through the shared Astro page boundary; scope it to `.documentation-page` so
-home and gallery compositions remain independent. Preserve Lumen's tab, focus, and copy behavior.
-
-Color sections use the shared `PaletteGrid.astro` from the visual guide: large swatches,
-short role descriptions, and a native Lumen disclosure for HEX, RGB, and HSL values. Native
-product colors come from generated theme files in `product-palettes.ts`; never copy stale
-hex labels into page markup. Chrome and VS Code follow the page appearance, while explicit
-dark/light comparisons retain their preset colors. Keep preview chrome and decorative color
-strips distinct from these explanatory sections.
-
-Use Lumen 4 `ScrollReveal` for a short, one-time content entrance and `RevealGroup` for a
-35ms stagger between theme previews. Keep reading content visible without JavaScript.
-Astro `ClientRouter` uses a 180ms fade with an immediate swap fallback, preserving appearance
-and native browser history. Rebind page controls on `astro:page-load` and dispose document/media
-listeners before swaps. Do not persist navigation with stale active links.
-
-The personal bubble signature uses Lumen `Particles` at low density, confined to the home and
-visual-guide heroes. Slow ambient drift is the only exception to the still-canvas rule. Keep it
-behind content, out of the accessibility tree, and away from documentation/code. Do not introduce
-pointer trails or page-wide parallax. Transitions last 180–300ms. Do not lift entire cards.
-Reduced motion disables decorative transitions, scaling, blinking, and smooth scrolling.
-Verify mobile and desktop, light and dark, keyboard focus, and horizontal overflow.
+Wallpaper details place the complete artwork on its preview surface, with the story below and a
+separate download column. Desktop and phone resolution lists are separate Lumen Select controls.
+A `wallpaper` query parameter (or `banner`) identifies an open preview for sharing; dismissing
+it removes the parameter without adding history entries.
 
 ### Wallpaper generations
 
@@ -462,7 +457,7 @@ Use clear developer-facing language.
 
 Do:
 
-- "A deep indigo-black dark theme built for long sessions."
+- "A near-black, monochrome dark theme with one violet accent, built for long sessions."
 - "Install from the Visual Studio Marketplace."
 - "Chrome theme matching the VS Code palette."
 - "Purple-forward, not purple-loud."

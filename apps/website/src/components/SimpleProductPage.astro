@@ -1,10 +1,13 @@
 ---
-import '../styles/ports.css'
-
-import { Eyebrow, Icon } from '@santi020k/lumen-astro'
-
+/**
+ * The shared shape for the smaller ports (Raycast, Slack, JetBrains, Xcode): a MonoStage with
+ * the illustrative preview, then one sheet with the install steps and the coverage as ruled
+ * rows. The ids #install and #coverage are targets of the header's product links.
+ */
 import ProductLayout from '../layouts/ProductLayout.astro'
 
+import MonoHeading from './MonoHeading.astro'
+import MonoStage from './MonoStage.astro'
 import ProductAction from './ProductAction.astro'
 import ThemeCardPreview from './ThemeCardPreview.astro'
 
@@ -33,27 +36,45 @@ const {
 
 const sourceUrl = `https://github.com/santi020k/santi020k-theme/tree/main/packages/${packagePath}`
 const mainAction = primaryAction ?? { href: '#install', label: `Install for ${name}` }
+// A two-sentence title sets its second sentence as the soft line.
+const sentenceBreak = title.indexOf('. ')
+const stageTitle = sentenceBreak === -1 ? title : title.slice(0, sentenceBreak + 1)
+const stageSubtitle = sentenceBreak === -1 ? undefined : title.slice(sentenceBreak + 2)
+const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 ---
 
 <ProductLayout {name} {slug} title={`Santi020k Theme — ${name}`} {description}>
-  <section class="site-shell port-hero">
-    <div>
-      <Eyebrow class="eyebrow">{eyebrow}</Eyebrow>
-      <h1>{title}</h1>
-      <p class="lede">{description}</p>
-      <div class="port-meta" aria-label="Theme status"><span>{availability}</span><span>Dark + light</span><span>Open source</span></div>
-      <div class="port-actions"><ProductAction href={mainAction.href}>{mainAction.label}</ProductAction><ProductAction href={sourceUrl} newTab variant="secondary">View package source</ProductAction></div>
-    </div>
-    <figure class="port-figure" aria-label={`${name} illustrative preview`}>
-      <ThemeCardPreview {slug} {name} hero />
+  <MonoStage label={eyebrow} title={stageTitle} subtitle={stageSubtitle} size="display" headingId="product-title">
+    <p>{description}</p>
+    <Fragment slot="actions">
+      <ProductAction href={mainAction.href}>{mainAction.label}</ProductAction>
+      <ProductAction href={sourceUrl} newTab variant="secondary">View package source</ProductAction>
+    </Fragment>
+    <ul slot="meta" aria-label="Theme status">
+      <li>{availability}</li>
+      <li>Dark &amp; light</li>
+      <li>Open source</li>
+    </ul>
+    <figure slot="media" class="port-capture" aria-label={`${name} illustrative preview`}>
+      <div class="mono-frame port-preview" data-mono-curtain-frame>
+        <ThemeCardPreview {slug} {name} hero />
+      </div>
     </figure>
-  </section>
-  <section id="install" class="site-shell port-section">
-    <div class="port-section-heading"><Eyebrow class="eyebrow">Install</Eyebrow><h2>Bring the palette into {name}.</h2></div>
-    <ol class="port-steps port-steps-wide">{steps.map(step => <li><div><h3>{step.title}</h3><p>{step.detail}</p></div></li>)}</ol>
-  </section>
-  <section id="coverage" class="site-shell port-section port-columns">
-    <div><Eyebrow class="eyebrow">Coverage</Eyebrow><h2>Familiar colors. In every detail.</h2><p class="lede">The same violet accents and considered contrast, adapted to the parts of {name} you use every day.</p></div>
-    <ul class="port-features">{features.map(feature => <li><Icon name="check" /><span>{feature}</span></li>)}</ul>
-  </section>
+  </MonoStage>
+
+  <div class="mono-sheet port-sheet">
+    <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
+      <MonoHeading label="Install" title={`Bring the palette into ${name}.`} count={steps.length} headingId="install-title" />
+      <ol class="port-rows" data-mono-reveal="stagger">
+        {steps.map((step, position) => <li><span class="mono-index" aria-hidden="true">{index(position)}</span><h3>{step.title}</h3><p>{step.detail}</p></li>)}
+      </ol>
+    </section>
+
+    <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
+      <MonoHeading label="Coverage" title="Familiar colors. In every detail." count={features.length} headingId="coverage-title">The same violet accents and considered contrast, adapted to the parts of {name} you use every day.</MonoHeading>
+      <ul class="port-rows" data-mono-reveal="stagger">
+        {features.map((feature, position) => <li><span class="mono-index" aria-hidden="true">{index(position)}</span><span>{feature}</span></li>)}
+      </ul>
+    </section>
+  </div>
 </ProductLayout>

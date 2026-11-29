@@ -1,6 +1,6 @@
 {
   "name": "santi020k-jetbrains-theme",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Santi020k dark and light UI themes for JetBrains IDEs and Android Studio.",
   "private": true,
   "type": "module",

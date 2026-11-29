@@ -106,7 +106,7 @@ Run commands from the repository root.
 - The home hero uses paired light/dark violet glass and ceramic artwork from `artwork/hub-hero-v3/`,
   with optimized responsive WEBP output following site appearance. Header, mobile menu, and footer share `Brand.astro` and the
   canonical favicon mark.
-- The Sculpted home page pairs an open hero with a workspace detail strip, a featured VS Code preview, numbered tool rows, one package code surface, and image-led wallpaper downloads. Featured wallpapers pair Ceramic light, Satin dark, and Dune light in their full desktop proportions, with edition-specific downloads. Home styles stay scoped to `.home-page`; shared navigation and product pages keep their own composition.
+- The v4 Monochrome home page follows the santi020k.com v6 era: Inter Variable type, parenthetical labels, ink pills with a violet fill, and motion from `src/utils/mono-motion.ts` with `src/styles/mono.css`. Every reveal has a no-JS and reduced-motion fallback. Home styles stay scoped to `.home-page`; shared navigation and product pages keep their own composition.
 - The home theme cards use `src/components/ThemeCardPreview.astro`: canonical VS Code screenshots, generated Chrome store artwork, and labeled illustrative previews for other tools. Preview colors derive from the paired VS Code theme sources and follow site appearance. Keep illustrative scenes free of private data and do not present them as native captures.
 - Read [`../../docs/brand-guidelines.md`](../../docs/brand-guidelines.md) before changing copy, color, imagery, or product naming.
 

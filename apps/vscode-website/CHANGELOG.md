@@ -1,5 +1,20 @@
 # @santi020k/santi020k-vscode-theme-website
 
+## 1.2.0
+
+### Minor Changes
+
+- Redesign theme.santi020k.com for the v6 Monochrome era: Inter Variable, a neutral studio shell
+  with the `>_` lockup, parenthetical labels, poster titles with a violet period, ink pills with a
+  rising violet fill, arc sheets, a night footer, and progressive motion (letter rises, curtain
+  reveals, column marks with a caret, and view transitions) that stays fully visible without
+  JavaScript and rests under reduced motion.
+
+### Patch Changes
+
+- Updated dependencies [`bc882c1`]:
+  - @santi020k/theme@4.0.0
+
 ## 1.1.3
 
 ### Patch Changes

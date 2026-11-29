@@ -56,7 +56,7 @@ Prefer `pnpm run validate` before finishing any user-visible change. It parses t
 ## Theme Editing Rules
 
 - Update both `packages/santi020k-theme/themes/santi020k-dark-color-theme.json` and `packages/santi020k-theme/themes/santi020k-light-color-theme.json` together unless the user explicitly asks for one variant.
-- Keep the purple/indigo visual identity intact unless the request is a redesign.
+- Keep the v4 Monochrome identity intact unless the request is a redesign: neutral surfaces, lines, and ink, with violet only for accent roles. `pnpm run check:palette` rejects violet-tinted neutrals.
 - When adding UI color coverage, add related state tokens together: background, foreground, border, hover, focus, inactive/unfocused.
 - Modal-like surfaces usually depend on shared tokens such as `foreground`, `descriptionForeground`, `editorWidget.*`, `widget.*`, `textLink.*`, `input*`, `button*`, `checkbox*`, `dropdown*`, `quickInput*`, and notification tokens.
 - For syntax and editor intelligence, check both TextMate `tokenColors` and `semanticTokenColors`.

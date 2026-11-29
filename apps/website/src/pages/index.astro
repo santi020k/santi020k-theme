@@ -4,7 +4,7 @@ import { Image } from 'astro:assets'
 import '../styles.css'
 import '../styles/home.css'
 
-import { ButtonLink, Card, Eyebrow, Icon, Link, Particles, RevealGroup, ScrollReveal } from '@santi020k/lumen-astro'
+import { ButtonLink, Icon, Link } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 
 import duneWallpaper from '../../../../packages/theme/assets/wallpapers/sculpted-v2/dune-light-desktop.webp'
@@ -15,7 +15,10 @@ import satinWallpaper from '../../../../packages/theme/assets/wallpapers/signatu
 import satinDownload from '../../../../packages/theme/assets/wallpapers/signature-v2/satin-dark-desktop.webp?url'
 import heroArtwork from '../assets/hub-hero-sculpted.webp'
 import heroArtworkDark from '../assets/hub-hero-sculpted-dark.webp'
+import MonoHeading from '../components/MonoHeading.astro'
+import MonoStage from '../components/MonoStage.astro'
 import PageTransitions from '../components/PageTransitions.astro'
+import RollText from '../components/RollText.astro'
 import SharedFooter from '../components/SharedFooter.astro'
 import SharedHeader from '../components/SharedHeader.astro'
 import ThemeCardPreview from '../components/ThemeCardPreview.astro'
@@ -103,8 +106,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="https://theme.santi020k.com/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#110c1d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8f6fd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://theme.santi020k.com/" />
     <meta property="og:site_name" content="Santi020k Themes" />
@@ -129,92 +132,85 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader />
 
     <main id="top" class="home-page">
-      <section class="site-shell home-hero" aria-labelledby="home-title">
-        <Particles class="home-bubbles" density="low" />
-        <ScrollReveal class="home-hero-copy" animation="slide-up" duration="standard" threshold={0}>
-          <Eyebrow class="home-eyebrow"><span>01</span> / A considered workspace</Eyebrow>
-          <h1 id="home-title">A calmer place<br />to <span>create.</span></h1>
-          <p class="home-lede">One violet palette for the editors, terminals, and tools you make things with. Thoughtful contrast, wherever you work.</p>
-          <div class="home-actions" aria-label="Primary theme links">
-            <ButtonLink class="home-button home-button-primary" variant="unstyled" href="#themes">Browse themes <span class="home-arrow"><Icon name="arrow-up-right" /></span></ButtonLink>
-            <ButtonLink class="home-button home-text-link" variant="unstyled" href="/gallery/">Explore the gallery <Icon name="arrow-right" /></ButtonLink>
-          </div>
-        </ScrollReveal>
-        <figure class="home-hero-art">
-          <Image class="home-hero-light" src={heroArtwork} alt="Violet glass and pale ceramic forms around the Santi020k terminal prompt" widths={[640, 960, 1440]} sizes="(max-width: 767px) 92vw, 48vw" loading="eager" fetchpriority="high" />
-          <Image class="home-hero-dark" src={heroArtworkDark} alt="Violet glass and charcoal ceramic forms around the Santi020k terminal prompt in a softly lit dark studio" widths={[640, 960, 1440]} sizes="(max-width: 767px) 92vw, 48vw" loading="eager" fetchpriority="high" />
-          <figcaption><span>Santi020k Theme</span><span>One palette. Many surfaces.</span></figcaption>
-        </figure>
-        <ul class="home-workspace-details" aria-label="Theme family at a glance">
-          <li><span>{String(products.length).padStart(2, '0')}</span> surfaces, one palette</li>
-          <li><Icon name="sun-moon" /> Dark &amp; light</li>
-          <li><Icon name="palette" /> One violet foundation</li>
+      <MonoStage label="Theme family" title="A calmer place to create." count={products.length} headingId="home-title">
+        <p>One violet palette for the editors, terminals, and tools you make things with.</p>
+        <p>Thoughtful contrast, wherever you work. Dark and light, from the first sketch to the final surface.</p>
+        <Fragment slot="actions">
+          <ButtonLink class="mono-pill" variant="unstyled" href="#themes"><RollText>Browse themes</RollText><Icon name="arrow-down" /></ButtonLink>
+          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/gallery/"><RollText>Explore the gallery</RollText></ButtonLink>
+        </Fragment>
+        <ul slot="meta" aria-label="Theme family at a glance">
+          <li>{String(products.length).padStart(2, '0')} surfaces, one palette</li>
+          <li>Dark &amp; light</li>
+          <li>One violet foundation</li>
+          <li>Free &amp; open source</li>
         </ul>
-      </section>
+      </MonoStage>
 
-      <section id="themes" class="site-shell home-section" aria-labelledby="themes-title">
-        <div class="home-section-heading">
-          <div>
-            <Eyebrow class="home-eyebrow"><span>02</span> / The theme family</Eyebrow>
-            <h2 id="themes-title">Different tools.<br />The same feeling.</h2>
+      <div class="mono-sheet home-sheet">
+        <figure class="mono-shell home-hero-art">
+          <div class="mono-frame home-hero-frame" data-mono-curtain-frame>
+            <Image class="home-hero-light" src={heroArtwork} alt="Violet glass and pale ceramic forms around the Santi020k terminal prompt" widths={[640, 960, 1440, 1920]} sizes="(max-width: 767px) 92vw, 84rem" loading="eager" fetchpriority="high" />
+            <Image class="home-hero-dark" src={heroArtworkDark} alt="Violet glass and charcoal ceramic forms around the Santi020k terminal prompt in a softly lit dark studio" widths={[640, 960, 1440, 1920]} sizes="(max-width: 767px) 92vw, 84rem" loading="eager" fetchpriority="high" />
+            <figcaption class="mono-chip"><span>Santi020k Theme</span><span>One palette. Many surfaces.</span></figcaption>
           </div>
-          <p class="home-section-intro">Start with your editor. Bring the same considered palette to the rest of your workspace.</p>
-        </div>
-        <RevealGroup class="home-theme-grid" animation="fade" duration="standard" stagger={35} threshold={0}>
-          {products.map((product, index) => (
-            <Card as="article" variant="unstyled" class:list={['home-tool', { 'home-tool-featured': index === 0 }]} data-product={product.slug}>
-              <Link class="home-tool-link" variant="inherit" href={`/${product.slug}/`} aria-label={`View the ${product.name} theme`}>
-                <div class="home-tool-preview"><ThemeCardPreview slug={product.slug} name={product.name} featured={index === 0} /></div>
-                <div class="home-tool-copy">
-                  <div class="home-tool-meta"><span>{String(index + 1).padStart(2, '0')} / {product.category}</span>{index === 0 && <span>The original theme</span>}</div>
-                  <h3>{product.name}</h3>
-                  <p>{product.summary}</p>
-                  <span class="home-tool-action">View {product.name} <Icon name="arrow-up-right" /></span>
+        </figure>
+
+        <section id="themes" class="mono-shell home-section" aria-labelledby="themes-title">
+          <MonoHeading label="The theme family" title="Different tools. The same feeling." count={products.length} headingId="themes-title">Start with your editor. Bring the same considered palette to the rest of your workspace.</MonoHeading>
+          <ul class="home-theme-grid" data-mono-reveal="stagger">
+            {products.map((product, index) => (
+              <li class:list={['home-tool', { 'home-tool-featured': index === 0 }]} data-product={product.slug}>
+                <Link class="home-tool-link" variant="inherit" href={`/${product.slug}/`} aria-label={`View the ${product.name} theme`}>
+                  <div class="mono-frame home-tool-preview"><ThemeCardPreview slug={product.slug} name={product.name} featured={index === 0} /></div>
+                  <div class="home-tool-copy">
+                    <p class="home-tool-meta"><span class="mono-index">({String(index + 1).padStart(2, '0')})</span><span>{product.category}</span>{index === 0 && <span>The original theme</span>}</p>
+                    <h3>{product.name}</h3>
+                    <p>{product.summary}</p>
+                    <span class="home-tool-action" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="packages" class="mono-shell home-section" aria-labelledby="packages-title">
+          <div class="home-package-layout">
+            <div class="home-package-copy">
+              <MonoHeading label="Make it your own" title="The foundation. Your next idea." headingId="packages-title" />
+              <p data-mono-reveal>Use the same colors, typography, and brand assets in your own interface. One shared package, from the first sketch to the final surface.</p>
+              <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme" newTab>Explore the source <Icon name="arrow-up-right" /></Link>
+            </div>
+            <ol class="home-package-code" aria-label="Package install and import examples" data-mono-reveal="stagger">
+              <li><span class="mono-index">(01) Install</span><code>pnpm add @santi020k/theme</code></li>
+              <li><span class="mono-index">(02) Set the palette</span><code>@import '@santi020k/theme/tokens.css';</code></li>
+              <li><span class="mono-index">(03) Build on it</span><code>import &#123; config, projects &#125;<br />  from '@santi020k/theme'</code></li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="assets" class="mono-shell home-section home-assets" aria-labelledby="assets-title">
+          <MonoHeading label="Beyond the window" title="A little more yours." count={featuredWallpapers.length} headingId="assets-title">Sculptural ceramic, deep violet satin, and sunlit dunes. Three favorites to bring a little of the palette to your desktop.</MonoHeading>
+          <ul class="home-wallpaper-grid" data-mono-reveal="stagger">
+            {featuredWallpapers.map((wallpaper, index) => (
+              <li class="home-wallpaper">
+                <Link class="mono-frame home-wallpaper-image" variant="inherit" href={wallpaper.download} download={wallpaper.filename} aria-label={`Download ${wallpaper.name} ${wallpaper.edition.toLowerCase()} desktop wallpaper`} data-mono-curtain-frame>
+                  <Image src={wallpaper.image} alt={wallpaper.description} widths={[480, 800, 1200]} sizes="(max-width: 767px) 92vw, 30vw" loading="lazy" />
+                  <span class="mono-chip" aria-hidden="true">{wallpaper.collection}<span>{wallpaper.edition}</span></span>
+                </Link>
+                <div class="home-wallpaper-heading">
+                  <span class="mono-index">({String(index + 1).padStart(2, '0')})</span>
+                  <h3>{wallpaper.name}</h3>
+                  <ButtonLink class="home-wallpaper-download" variant="unstyled" href={wallpaper.download} download={wallpaper.filename} aria-label={`Download ${wallpaper.name} ${wallpaper.edition.toLowerCase()} desktop wallpaper`}><Icon name="download" /></ButtonLink>
                 </div>
-              </Link>
-            </Card>
-          ))}
-        </RevealGroup>
-      </section>
-
-      <section id="packages" class="site-shell home-section" aria-labelledby="packages-title">
-        <div class="home-package-layout">
-          <div class="home-package-copy">
-            <Eyebrow class="home-eyebrow"><span>03</span> / Make it your own</Eyebrow>
-            <h2 id="packages-title">The foundation.<br />Your next idea.</h2>
-            <p>Use the same colors, typography, and brand assets in your own interface. One shared package, from the first sketch to the final surface.</p>
-            <ButtonLink class="home-button home-text-link" variant="unstyled" href="https://github.com/santi020k/santi020k-theme" newTab>Explore the source <Icon name="arrow-up-right" /></ButtonLink>
-          </div>
-          <Card as="article" variant="unstyled" class="home-package-code" aria-label="Package install and import examples">
-            <div class="home-code-heading"><span>@santi020k/theme</span><span>CSS / JavaScript</span></div>
-            <div class="home-code-block"><span>01 / Install</span><code>pnpm add @santi020k/theme</code></div>
-            <div class="home-code-block"><span>02 / Set the palette</span><code>@import '@santi020k/theme/tokens.css';</code></div>
-            <div class="home-code-block"><span>03 / Build on it</span><code>import &#123; config, projects &#125;<br />  from '@santi020k/theme'</code></div>
-          </Card>
-        </div>
-      </section>
-
-      <section id="assets" class="site-shell home-section home-assets" aria-labelledby="assets-title">
-        <div class="home-section-heading">
-          <div>
-            <Eyebrow class="home-eyebrow"><span>04</span> / Beyond the window</Eyebrow>
-            <h2 id="assets-title">A little violet.<br />A little more yours.</h2>
-          </div>
-          <p class="home-section-intro">Sculptural ceramic, deep violet satin, and sunlit dunes. Three favorites to bring a little of the palette to your desktop.</p>
-        </div>
-        <div class="home-wallpaper-grid">
-          {featuredWallpapers.map((wallpaper, index) => (
-            <Card as="article" variant="unstyled" class="home-wallpaper">
-              <Link class="home-wallpaper-image" variant="inherit" href={wallpaper.download} download={wallpaper.filename} aria-label={`Download ${wallpaper.name} ${wallpaper.edition.toLowerCase()} desktop wallpaper`}>
-                <Image src={wallpaper.image} alt={wallpaper.description} widths={[480, 800, 1200]} sizes="(max-width: 767px) 92vw, 30vw" loading="lazy" />
-              </Link>
-              <div class="home-wallpaper-heading"><span>{String(index + 1).padStart(2, '0')}</span><h3>{wallpaper.name}</h3><ButtonLink class="home-wallpaper-download" variant="unstyled" href={wallpaper.download} download={wallpaper.filename} aria-label={`Download ${wallpaper.name} ${wallpaper.edition.toLowerCase()} desktop wallpaper`}><Icon name="download" /></ButtonLink></div>
-              <p>{wallpaper.collection} · {wallpaper.edition} desktop · 3840 × 2160 · WEBP</p>
-            </Card>
-          ))}
-        </div>
-        <div class="home-assets-footer"><p>Explore every collection, both light and dark editions, and phone compositions in the gallery.</p><ButtonLink class="home-button home-text-link" variant="unstyled" href="/gallery/">Browse all assets <Icon name="arrow-right" /></ButtonLink></div>
-      </section>
+                <p>{wallpaper.collection} · {wallpaper.edition} desktop · 3840 × 2160 · WEBP</p>
+              </li>
+            ))}
+          </ul>
+          <div class="home-assets-footer"><p>Explore every collection, both light and dark editions, and phone compositions in the gallery.</p><ButtonLink class="mono-pill" variant="unstyled" href="/gallery/"><RollText>Browse all assets</RollText><Icon name="arrow-right" /></ButtonLink></div>
+        </section>
+      </div>
     </main>
 
     <SharedFooter />

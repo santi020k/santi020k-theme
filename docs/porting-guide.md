@@ -1,6 +1,6 @@
 # Create a Santi020k theme port
 
-Use the starter under `templates/theme-port` when bringing the violet system to another application.
+Use the starter under `templates/theme-port` when bringing the Monochrome system to another application.
 
 1. Copy the starter directory and rename it for the target application.
 2. Read `docs/brand-guidelines.md` and import colors from `packages/theme/tokens/tokens.json` or `packages/santi020k-terminal-theme/palettes.mjs`.
@@ -10,4 +10,4 @@ Use the starter under `templates/theme-port` when bringing the violet system to 
 6. Document installation and run the target application's validator or parser.
 7. Open a pull request with screenshots, installation instructions, and the generated files.
 
-Official ports must preserve the purple/indigo identity, meet the contrast requirements in the brand guide, and avoid one-off colors when a shared semantic role exists.
+Official ports must keep neutral interface surfaces with violet as the single accent, meet the contrast requirements in the brand guide, and avoid one-off colors when a shared semantic role exists.

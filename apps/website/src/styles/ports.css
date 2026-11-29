@@ -1,53 +1,273 @@
-/* Product pages share the visual guide's type, spacing, and solid surfaces. */
-.port-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 72px); padding-block: clamp(56px, 7vw, 100px); }
-.port-hero > div { min-width: 0; }
-.port-hero h1 { font-size: clamp(2.75rem, 4.4vw, 4.5rem); line-height: 1.08; letter-spacing: var(--site-title-tracking); font-weight: 500; margin-block: 20px 24px; max-width: 15ch; text-wrap: balance; }
-.port-hero .lede { max-width: 48ch; font-size: var(--site-body-size); color: var(--site-ink-soft); line-height: var(--site-body-line-height); }
-.port-hero .ui-eyebrow, .port-section .ui-eyebrow { color: var(--site-brand); font-size: .625rem; font-weight: 600; letter-spacing: .13em; }
-.port-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-block: 24px; color: var(--site-ink-soft); font-size: .75rem; }
-.port-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 24px; }
-.port-hero > div > p:last-child:not(.lede) { font-size: .75rem; color: var(--site-ink-soft); }
-.port-section { padding-block: var(--site-section-space); border-top: 1px solid var(--section-divider); scroll-margin-top: 9rem; }
-.port-section h2 { max-width: 19ch; font-size: var(--site-section-title-size); font-weight: 500; letter-spacing: var(--site-title-tracking); line-height: var(--site-section-title-line-height); margin-block: 20px var(--site-heading-gap); text-wrap: balance; }
-.port-section h3 { font-size: 1.125rem; line-height: 1.4; letter-spacing: -.025em; font-weight: 500; color: var(--site-ink); }
-.port-section p, .port-section li { color: var(--site-ink-soft); font-size: var(--site-body-size); line-height: var(--site-body-line-height); }
-.port-section code { overflow-wrap: anywhere; }
-.port-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
-.port-card { padding: clamp(24px, 3vw, 36px); border-radius: var(--site-card-radius); background: var(--site-surface); min-width: 0; }
-.port-card p { margin-block: 12px; }
-.port-code { min-width: 0; }
-.port-steps { padding: 0; margin: 0; list-style: none; counter-reset: port-step; }
-.port-steps > li { min-width: 0; overflow-wrap: anywhere; position: relative; counter-increment: port-step; padding: 24px 0 24px 40px; border-top: 1px solid var(--section-divider); }
-.port-steps > li::before { content: counter(port-step, decimal-leading-zero); position: absolute; left: 0; top: 28px; color: var(--site-brand); font: 500 .75rem/1.4 var(--santi020k-font-mono); }
-.port-steps h3 { margin-bottom: 8px; }
-.port-steps p { margin-bottom: 0; }
-.port-steps-wide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--site-grid-gap); }
-.port-features { list-style: none; margin: 0; padding: 0; }
-.port-features li { display: flex; gap: 16px; align-items: baseline; padding-block: 20px; border-top: 1px solid var(--section-divider); }
-.port-features .ui-icon { flex-shrink: 0; color: var(--site-brand); }
-.port-figure { margin: 0; min-width: 0; }
-/* Only the outer caption gets spacing; Lumen Code has its own figcaption header. */
-.port-figure > figcaption { color: var(--site-ink-soft); font-size: .75rem; line-height: 1.6; margin-top: 20px; }
-.port-figure > .ui-code { margin: 0; }
-.port-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; max-width: 420px; margin-inline: auto; }
-.port-phones figure { margin: 0; }
-.port-phones img { width: 100%; height: auto; aspect-ratio: 1170 / 2532; object-fit: cover; border-radius: var(--site-card-radius); border: 1px solid var(--site-line); }
-.port-phones figcaption { margin-top: 16px; font-size: .6875rem; line-height: 1.7; color: var(--site-ink-soft); }
-.port-phones figure:nth-child(2) { margin-top: 40px; }
-.port-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 20px; }
-.port-resources { display: grid; gap: 8px; margin-top: 20px; }
-.port-resources a { display: inline-flex; align-items: center; min-height: var(--site-control-min-height); font-size: .8125rem; }
-.port-related { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
-.port-related a { display: inline-flex; align-items: center; min-height: var(--site-control-min-height); }
-.port-native-preview img { width: 100%; height: auto; border: 1px solid var(--site-line); border-radius: var(--site-card-radius); }
-.port-preview-light { display: none; }
-[data-theme="light"] .port-preview-dark { display: none; }
-[data-theme="light"] .port-preview-light { display: block; }
-.port-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--site-control-min-height); padding: 12px 20px; border: 1px solid transparent; border-radius: var(--site-control-radius); font-size: .8125rem; font-weight: 500; text-decoration: none; }
-.port-button-primary { background: var(--site-ink); color: var(--theme-bg); }
-.port-button-primary:hover { background: var(--site-ink-soft); }
-.port-button-secondary { background: transparent; color: var(--site-ink); border-color: var(--site-line); }
-.port-button-secondary:hover { background: var(--site-surface); }
-.port-button:focus-visible { outline: 2px solid var(--site-brand); outline-offset: 4px; }
-@media (max-width: 800px) { .port-hero, .port-columns, .port-steps-wide { grid-template-columns: 1fr; } .port-hero h1 { max-width: 17ch; } .port-hero { gap: 40px; } .port-steps-wide { gap: 0; } }
-@media (max-width: 440px) { .port-actions { flex-direction: column; align-items: stretch; } .port-actions a { text-align: center; } }
+/* Hub product and guide routes (Raycast, Slack, JetBrains, Xcode, iPhone, Obsidian, Neovim, the
+   appearance guide, the visual guide, and support) in the v4 studio shape: a MonoStage opening,
+   then one white sheet whose sections start with a MonoHeading and read as ruled rows with
+   parenthetical indexes. Previews and wallpapers keep their own color inside neutral frames. */
+
+.port-sheet {
+  padding-block: clamp(1.5rem, 4vw, 3rem) calc(var(--mono-arc-flat) + clamp(4rem, 8vw, 7rem));
+}
+
+.port-section {
+  padding-top: clamp(4.5rem, 9vw, 8rem);
+  scroll-margin-top: 6rem;
+}
+
+.port-sheet > .port-section:first-child {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.port-section p,
+.port-section li {
+  color: var(--site-ink-soft);
+  font-size: var(--site-body-size);
+  line-height: 1.7;
+}
+
+.port-section code {
+  overflow-wrap: anywhere;
+  color: var(--site-ink);
+  font-size: 0.875em;
+}
+
+/* Ruled rows: (01) index, title, detail. */
+.port-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--site-line);
+  list-style: none;
+}
+
+.port-rows > li {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, 0.35fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: baseline;
+  gap: 0.5rem var(--mono-gutter);
+  min-width: 0;
+  padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-bottom: 1px solid var(--site-line);
+  overflow-wrap: anywhere;
+}
+
+.port-rows h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.port-rows > li > p,
+.port-rows > li > div > p {
+  margin: 0;
+}
+
+.port-rows > li > div {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* A single-value row, such as a coverage feature. */
+.port-rows > li > span:not(.mono-index) {
+  grid-column: 2 / -1;
+  color: var(--site-ink);
+  font-size: clamp(1.0625rem, 1.8vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.port-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+/* Narrow rows inside a two-column layout: the detail sits under the title. */
+.port-columns .port-rows > li {
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+}
+
+.port-columns .port-rows > li > :is(p, div) {
+  grid-column: 2;
+}
+
+/* An aside note: a rule in ink, a small title, and quiet copy. No box. */
+.port-note {
+  display: grid;
+  gap: 0.875rem;
+  min-width: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--site-ink);
+}
+
+.port-note h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.port-note p {
+  margin: 0;
+}
+
+.port-note > div {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.port-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.port-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.port-resources {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+/* Previews in the stage media slot. */
+.port-preview {
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  background: var(--site-surface-strong);
+}
+
+.port-capture {
+  margin: 0;
+}
+
+.port-capture .mono-frame img {
+  height: auto;
+  object-fit: contain;
+}
+
+.port-caption {
+  margin: 0.875rem 0 0;
+  color: var(--site-ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.port-code-frame {
+  max-width: 48rem;
+  margin: 0 0 0 auto;
+}
+
+.port-code-frame > .mono-frame {
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--site-surface-strong);
+}
+
+.port-code {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.port-code h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.port-code p {
+  margin: 0;
+}
+
+.port-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--mono-gutter);
+  max-width: 34rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.port-phones figure {
+  margin: 0;
+}
+
+.port-phones li:nth-child(2) {
+  margin-top: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.port-phones .mono-frame {
+  aspect-ratio: 1170 / 2532;
+}
+
+.port-phones figcaption {
+  margin-top: 0.75rem;
+  color: var(--site-ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Dark and light captures swap with the page appearance. `:root` lifts these above the
+   frame's `.mono-frame img` display. */
+:root .port-preview-light {
+  display: none;
+}
+
+:root[data-theme="light"] .port-preview-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .port-preview-light {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .port-preview-dark {
+    display: none;
+  }
+
+  :root:not([data-theme]) .port-preview-light {
+    display: block;
+  }
+}
+
+@media (max-width: 52rem) {
+  .port-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .port-rows > li {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .port-rows > li > :is(p, div),
+  .port-rows > li > span:not(.mono-index) {
+    grid-column: 2;
+  }
+
+  .port-phones,
+  .port-code-frame {
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .port-rows > li,
+  .port-columns .port-rows > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .port-rows > li > :is(p, div, h3),
+  .port-rows > li > span:not(.mono-index),
+  .port-columns .port-rows > li > :is(p, div) {
+    grid-column: 1;
+  }
+}

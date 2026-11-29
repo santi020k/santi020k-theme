@@ -2,7 +2,7 @@
   "name": "@santi020k/santi020k-theme-root",
   "version": "0.0.0",
   "private": true,
-  "description": "Calm violet themes and design tokens for editors, browsers, terminals, and the web.",
+  "description": "Monochrome themes with a violet accent, and design tokens for editors, browsers, terminals, and the web.",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.34.6",
@@ -16,7 +16,7 @@
     "build:chrome-theme": "pnpm --filter santi020k-chrome-theme run build",
     "build:themes": "pnpm --filter santi020k-theme run build",
     "build:zed": "pnpm --filter santi020k-zed-theme run build",
-    "validate": "pnpm run test:ci && pnpm run check:dependency-security && pnpm run check:brand-assets && pnpm run typecheck && pnpm run build && pnpm run lint:spell && pnpm run validate:themes && pnpm run validate:marketplace && pnpm run validate:chrome && pnpm run validate:terminal && pnpm run validate:zed && pnpm run validate:codex && pnpm run validate:raycast && pnpm run validate:slack && pnpm run validate:jetbrains && pnpm run validate:xcode && pnpm run validate:obsidian && pnpm run validate:neovim && pnpm run report:accessibility && pnpm run validate:seo && pnpm run test && pnpm run lint && pnpm run lint:knip && pnpm run validate:eslint-config && pnpm run package:extension",
+    "validate": "pnpm run test:ci && pnpm run check:dependency-security && pnpm run check:brand-assets && pnpm run check:palette && pnpm run typecheck && pnpm run build && pnpm run lint:spell && pnpm run validate:themes && pnpm run validate:marketplace && pnpm run validate:chrome && pnpm run validate:terminal && pnpm run validate:zed && pnpm run validate:codex && pnpm run validate:raycast && pnpm run validate:slack && pnpm run validate:jetbrains && pnpm run validate:xcode && pnpm run validate:obsidian && pnpm run validate:neovim && pnpm run report:accessibility && pnpm run validate:seo && pnpm run test && pnpm run lint && pnpm run lint:knip && pnpm run validate:eslint-config && pnpm run package:extension",
     "pretest": "pnpm run build:themes && node scripts/generate-wallpaper-downloads.mjs && node scripts/generate-banner-downloads.mjs && node scripts/build-theme-downloads.mjs",
     "test": "vitest run scripts/tests packages/*/tests apps/*/tests",
     "sync:website-version": "node apps/vscode-website/scripts/sync-website-version.mjs",
@@ -44,7 +44,7 @@
     "publish": "pnpm --filter santi020k-theme run publish",
     "publish:npm": "node scripts/publish-npm-packages.mjs",
     "publish:chrome": "pnpm --filter santi020k-chrome-theme run publish:webstore",
-    "release": "pnpm run validate && pnpm run publish:npm && pnpm --filter santi020k-theme run release && node scripts/report-vscode-release.mjs",
+    "release": "pnpm run audit:dependencies && pnpm run validate && pnpm run publish:npm && pnpm --filter santi020k-theme run release:validated && node scripts/report-vscode-release.mjs",
     "release:npm": "pnpm run publish:npm",
     "release:chrome": "pnpm --filter santi020k-chrome-theme run release",
     "release:tag": "pnpm --filter santi020k-theme run release:tag",
@@ -53,6 +53,7 @@
     "generate:og:force": "santi-og generate --config scripts/generate-og-images.mjs --force",
     "check:og": "santi-og check --config scripts/generate-og-images.mjs",
     "check:brand-assets": "node scripts/sync-brand-assets.mjs --check",
+    "check:palette": "node scripts/migrate-monochrome-palette.mjs --check",
     "generate:brand-assets": "node scripts/sync-brand-assets.mjs",
     "generate:wallpapers": "node scripts/generate-wallpaper-assets.mjs && node scripts/export-raster-wallpapers.mjs",
     "generate:vscode-previews": "node scripts/generate-vscode-preview-assets.mjs",
@@ -114,6 +115,6 @@
     ]
   },
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.23.4"
   }
 }

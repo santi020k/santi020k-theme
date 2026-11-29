@@ -1,8 +1,8 @@
 ---
-import '../../styles/ports.css'
+import { Code, CodeTabs, Link } from '@santi020k/lumen-astro'
 
-import { Badge, Code, CodeTabs, Eyebrow, Link } from '@santi020k/lumen-astro'
-
+import MonoHeading from '../../components/MonoHeading.astro'
+import MonoStage from '../../components/MonoStage.astro'
 import ProductAction from '../../components/ProductAction.astro'
 import ProductLayout from '../../layouts/ProductLayout.astro'
 
@@ -14,7 +14,62 @@ const configurations = [
 ]
 ---
 <ProductLayout name="Neovim" slug="neovim" title="Santi020k Theme for Neovim — Focus in every buffer" {description}>
-  <section class="site-shell port-hero"><div><Eyebrow>For the way you work</Eyebrow><h1>A familiar palette. In every buffer.</h1><p class="lede">Quiet surfaces and clear syntax for your terminal editor. Follow a thought through code, diagnostics, and diffs without losing the thread.</p><div class="port-meta"><Badge variant="outline">Native colorscheme</Badge><span>Neovim 0.10+</span><span>Dark + light</span></div><div class="port-actions"><ProductAction href="/downloads/ports/santi020k-neovim.zip" download>Download Neovim theme</ProductAction><ProductAction href="#install" variant="secondary">Installation guide</ProductAction></div></div><figure class="port-figure"><Code label="init.lua" variant="block" code={'local workspace = {\n  theme = "santi020k",\n  appearance = "dark",\n}\n\n-- A little less noise.\nvim.cmd.colorscheme(workspace.theme)'} language="lua" theme="santi020k" /><figcaption>Code color preview · Neovim uses your own terminal and font</figcaption></figure></section>
-  <section id="install" class="site-shell port-section"><Eyebrow>One file to get started</Eyebrow><h2>Keep your configuration. Add the palette.</h2><div class="port-columns"><ol class="port-steps"><li><h3>Find your configuration directory</h3><p>In Neovim, run <code>:echo stdpath('config')</code>. This locates the correct directory on macOS, Linux, and Windows.</p></li><li><h3>Copy the colorscheme</h3><p>Extract the ZIP. Copy <code>colors/santi020k.lua</code> into the <code>colors</code> directory inside your configuration directory, creating it if needed. Keep your other files.</p></li><li><h3>Activate it</h3><p>Add the configuration shown here after your plugin setup, then restart Neovim. Use <code>:set background=light</code> or <code>:set background=dark</code> to change appearance.</p></li></ol><div class="port-code"><h3>Choose your configuration format</h3><CodeTabs items={configurations} ariaLabel="Neovim configuration format" theme="santi020k" /><p>True-color terminal support is recommended. Appearance follows Neovim’s background setting.</p><Link href="/downloads/ports/santi020k.lua" download>Download the Lua file only</Link></div></div></section>
-  <section id="coverage" class="site-shell port-section"><Eyebrow>Beyond the main buffer</Eyebrow><h2>The details belong together.</h2><div class="port-columns"><div><h3>Code and editor intelligence</h3><p>Native syntax, Tree-sitter captures, LSP semantic tokens, diagnostic underlines, inlay hints, and references. Tree-sitter and LSP colors apply when those features are configured.</p><h3>Everyday navigation</h3><p>Selections, search, floating windows, completion menus, tabs, diffs, and 16 terminal colors. No runtime plugin dependency.</p></div><div class="port-card"><h3>Update or restore</h3><p>Replace the single Lua file to update. To remove it, choose another colorscheme, remove the Santi020k activation line, and delete the file.</p><p>The first version covers native Neovim groups. Third-party plugins may need their own integrations. Use the ZIP installation; this monorepo’s root is not a plugin-manager entry point.</p></div></div><div class="port-related"><Link href="/terminal/">Match your terminal colors</Link><Link href="/obsidian/">Keep your notes in the same palette</Link></div></section>
+  <MonoStage label="For the way you work" title="A familiar palette." subtitle="In every buffer." headingId="product-title">
+    <p>Quiet surfaces and clear syntax for your terminal editor.</p>
+    <p>Follow a thought through code, diagnostics, and diffs without losing the thread.</p>
+    <Fragment slot="actions">
+      <ProductAction href="/downloads/ports/santi020k-neovim.zip" download>Download Neovim theme</ProductAction>
+      <ProductAction href="#install" variant="secondary">Installation guide</ProductAction>
+    </Fragment>
+    <ul slot="meta" aria-label="Theme status">
+      <li>Native colorscheme</li>
+      <li>Neovim 0.10+</li>
+      <li>Dark &amp; light</li>
+      <li>No runtime plugin</li>
+    </ul>
+    <figure slot="media" class="port-code-frame">
+      <div class="mono-frame" data-mono-curtain-frame>
+        <Code label="init.lua" variant="block" code={'local workspace = {\n  theme = "santi020k",\n  appearance = "dark",\n}\n\n-- A little less noise.\nvim.cmd.colorscheme(workspace.theme)'} language="lua" theme="santi020k" />
+      </div>
+      <figcaption class="port-caption">Code color preview · Neovim uses your own terminal and font</figcaption>
+    </figure>
+  </MonoStage>
+
+  <div class="mono-sheet port-sheet">
+    <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
+      <MonoHeading label="One file to get started" title="Keep your configuration. Add the palette." count={3} headingId="install-title" />
+      <div class="port-columns">
+        <ol class="port-rows" data-mono-reveal="stagger">
+          <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Find your configuration directory</h3><p>In Neovim, run <code>:echo stdpath('config')</code>. This locates the correct directory on macOS, Linux, and Windows.</p></li>
+          <li><span class="mono-index" aria-hidden="true">(02)</span><h3>Copy the colorscheme</h3><p>Extract the ZIP. Copy <code>colors/santi020k.lua</code> into the <code>colors</code> directory inside your configuration directory, creating it if needed. Keep your other files.</p></li>
+          <li><span class="mono-index" aria-hidden="true">(03)</span><h3>Activate it</h3><p>Add the configuration shown here after your plugin setup, then restart Neovim. Use <code>:set background=light</code> or <code>:set background=dark</code> to change appearance.</p></li>
+        </ol>
+        <div class="port-code port-note" data-mono-reveal>
+          <h3>Choose your configuration format</h3>
+          <CodeTabs items={configurations} ariaLabel="Neovim configuration format" theme="santi020k" />
+          <p>True-color terminal support is recommended. Appearance follows Neovim’s background setting.</p>
+          <div class="port-resources"><Link class="mono-text-link" variant="inherit" href="/downloads/ports/santi020k.lua" download>Download the Lua file only</Link></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
+      <MonoHeading label="Beyond the main buffer" title="The details belong together." headingId="coverage-title" />
+      <div class="port-columns">
+        <ul class="port-rows" data-mono-reveal="stagger">
+          <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Code and editor intelligence</h3><p>Native syntax, Tree-sitter captures, LSP semantic tokens, diagnostic underlines, inlay hints, and references. Tree-sitter and LSP colors apply when those features are configured.</p></li>
+          <li><span class="mono-index" aria-hidden="true">(02)</span><h3>Everyday navigation</h3><p>Selections, search, floating windows, completion menus, tabs, diffs, and 16 terminal colors. No runtime plugin dependency.</p></li>
+        </ul>
+        <aside class="port-note" aria-labelledby="restore-title" data-mono-reveal>
+          <h3 id="restore-title">Update or restore</h3>
+          <p>Replace the single Lua file to update. To remove it, choose another colorscheme, remove the Santi020k activation line, and delete the file.</p>
+          <p>The first version covers native Neovim groups. Third-party plugins may need their own integrations. Use the ZIP installation; this monorepo’s root is not a plugin-manager entry point.</p>
+        </aside>
+      </div>
+      <nav class="port-related" aria-label="Related setups">
+        <Link class="mono-text-link" variant="inherit" href="/terminal/">Match your terminal colors</Link>
+        <Link class="mono-text-link" variant="inherit" href="/obsidian/">Keep your notes in the same palette</Link>
+      </nav>
+    </section>
+  </div>
 </ProductLayout>

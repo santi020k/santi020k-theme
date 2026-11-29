@@ -1,12 +1,15 @@
 ---
 import '../styles.css'
+import '../styles/ports.css'
 
-import { Badge, Card, Icon, Link } from '@santi020k/lumen-astro'
+import { Icon, Link } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 import MetadataHead from '@santi020k/og/astro/head'
 import { personSchema, serializeJsonLd } from '@santi020k/og/schema'
 import { defineSite } from '@santi020k/og/site'
 
+import MonoHeading from '../components/MonoHeading.astro'
+import MonoStage from '../components/MonoStage.astro'
 import PageTransitions from '../components/PageTransitions.astro'
 import ProductAction from '../components/ProductAction.astro'
 import SharedFooter from '../components/SharedFooter.astro'
@@ -55,40 +58,56 @@ const options = [
     <meta name="author" content="Santiago Molina" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#110c1d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8f6fd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
     <script is:inline type="application/ld+json" set:html={structuredData}></script>
   </head>
   <body>
     <SharedHeader />
-    <main class="site-shell support-page documentation-page">
-      <section class="support-intro" aria-labelledby="support-title">
-        <Badge variant="outline">Build the theme family together</Badge>
-        <h1 id="support-title">Feedback &amp; support</h1>
-        <p class="lede">Help make your next session calmer. Show us what needs fixing, or bring an idea for your favorite tool.</p>
+    <main class="support-page documentation-page">
+      <MonoStage label="Build the theme family together" title="Feedback & support." headingId="support-title" size="display">
+        <p>Help make your next session calmer. Show us what needs fixing, or bring an idea for your favorite tool.</p>
         <p>Browse existing reports first. GitHub keeps questions, reproductions, and follow-up in one place; sign in to post or subscribe.</p>
-        <Link href={`${repository}/issues`} newTab>Search existing issues <Icon name="arrow-up-right" /></Link>
-      </section>
-      <div class="support-options">
-        {options.map(option => (
-          <Card as="section" class="support-option">
-            <Icon name={option.icon} size="lg" />
-            <h2>{option.title}</h2>
-            <p>{option.description}</p>
-            <ProductAction href={`${repository}/issues/new?template=${option.template}`} variant="secondary" newTab>{option.title}</ProductAction>
-          </Card>
-        ))}
-      </div>
-      <div class="support-details">
-        <section aria-labelledby="progress-title">
-          <h2 id="progress-title">Follow a change to release</h2>
-          <p>Subscribe to an issue for updates and linked pull requests. A closed issue or merged pull request can still be waiting for publication; check the release notes for the version that includes it.</p>
-          <Link href={`${repository}/releases`} newTab>Read published releases <Icon name="arrow-up-right" /></Link>
+        <Fragment slot="actions">
+          <ProductAction href={`${repository}/issues`} newTab>Search existing issues</ProductAction>
+        </Fragment>
+        <ul slot="meta" aria-label="Ways to help">
+          {options.map(option => <li>{option.title}</li>)}
+          <li>Private security reports</li>
+        </ul>
+      </MonoStage>
+
+      <div class="mono-sheet port-sheet">
+        <section class="mono-shell port-section" aria-labelledby="options-title">
+          <MonoHeading label="Open an issue" title="Start with a template." count={options.length} headingId="options-title">Each template asks for the details that make a report easy to reproduce and follow.</MonoHeading>
+          <ul class="port-rows support-options" data-mono-reveal="stagger">
+            {options.map((option, position) => (
+              <li>
+                <span class="mono-index" aria-hidden="true">({String(position + 1).padStart(2, '0')})</span>
+                <h3 class="support-option-title"><Icon name={option.icon} decorative />{option.title}</h3>
+                <div>
+                  <p>{option.description}</p>
+                  <div><ProductAction href={`${repository}/issues/new?template=${option.template}`} variant="secondary" data-size="small" newTab>{option.title}</ProductAction></div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
-        <section aria-labelledby="security-title">
-          <h2 id="security-title">Private security reports</h2>
-          <p>Public reports are visible to everyone. Remove credentials, private code, and personal details from screenshots and reproductions. Report suspected vulnerabilities through the project's private reporting channel.</p>
-          <Link href={`${repository}/security/advisories/new`} newTab>Report a vulnerability privately <Icon name="arrow-up-right" /></Link>
+
+        <section class="mono-shell port-section" aria-labelledby="follow-title">
+          <MonoHeading label="After you post" title="Follow it through." headingId="follow-title" />
+          <div class="support-details" data-mono-reveal="stagger">
+            <section class="port-note" aria-labelledby="progress-title">
+              <h3 id="progress-title">Follow a change to release</h3>
+              <p>Subscribe to an issue for updates and linked pull requests. A closed issue or merged pull request can still be waiting for publication; check the release notes for the version that includes it.</p>
+              <div class="port-resources"><Link class="mono-text-link" variant="inherit" href={`${repository}/releases`} newTab>Read published releases <Icon name="arrow-up-right" /></Link></div>
+            </section>
+            <section class="port-note" aria-labelledby="security-title">
+              <h3 id="security-title">Private security reports</h3>
+              <p>Public reports are visible to everyone. Remove credentials, private code, and personal details from screenshots and reproductions. Report suspected vulnerabilities through the project's private reporting channel.</p>
+              <div class="port-resources"><Link class="mono-text-link" variant="inherit" href={`${repository}/security/advisories/new`} newTab>Report a vulnerability privately <Icon name="arrow-up-right" /></Link></div>
+            </section>
+          </div>
         </section>
       </div>
     </main>
@@ -99,18 +118,9 @@ const options = [
   </body>
 </html>
 <style>
-  .support-page { padding-block: clamp(48px, 7vw, 96px); }
-  .support-intro { max-width: 760px; }
-  h1 { margin-block: 20px; font-size: clamp(2.3rem, 5vw, 4rem); letter-spacing: -.04em; line-height: 1.1; }
-  h2 { color: var(--site-ink); font-size: 1.2rem; letter-spacing: -.02em; }
-  p { color: var(--site-ink-soft); line-height: 1.7; }
-  .support-page :global(a:not(.ui-button-link)) { color: var(--site-brand); }
-  .support-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 48px; }
-  .support-options :global(.support-option) { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border: 1px solid var(--site-line); background: var(--site-surface); border-radius: 16px; }
-  .support-option :global(.ui-icon) { color: var(--site-brand); }
-  .support-option p { flex: 1; margin-bottom: 24px; }
-  .support-option :global(.ui-button-link) { max-width: 100%; }
-  .support-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; border-top: 1px solid var(--section-divider); padding-top: 24px; }
-  @media (max-width: 900px) { .support-options { grid-template-columns: 1fr; } }
-  @media (max-width: 600px) { .support-details { grid-template-columns: 1fr; gap: 24px; } }
+  .support-option-title { display: flex; align-items: center; gap: .75rem; margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.1; letter-spacing: -.035em; }
+  .support-option-title :global(.ui-icon) { flex-shrink: 0; width: 1.25rem; height: 1.25rem; color: var(--site-brand); }
+  :global(:root[data-theme="dark"]) .support-option-title :global(.ui-icon) { color: var(--site-accent); }
+  .support-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem) var(--mono-gutter); }
+  @media (max-width: 52rem) { .support-details { grid-template-columns: minmax(0, 1fr); } }
 </style>

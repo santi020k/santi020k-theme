@@ -2,6 +2,10 @@
 import { Button } from '@santi020k/lumen-astro'
 
 import { promptSegments } from '../../../../packages/santi020k-terminal-theme/prompt-presets.mjs'
+import starshipDark from '../../../../packages/santi020k-terminal-theme/starship/santi020k-dark.toml?raw'
+import starshipLight from '../../../../packages/santi020k-terminal-theme/starship/santi020k-light.toml?raw'
+import terminalDark from '../../../../packages/santi020k-terminal-theme/windows-terminal/santi020k-dark.json'
+import terminalLight from '../../../../packages/santi020k-terminal-theme/windows-terminal/santi020k-light.json'
 import AppleIcon from '../../../../packages/theme/components/AppleIcon.svg'
 
 interface Props {
@@ -11,16 +15,79 @@ interface Props {
 
 const { prompt = false, id } = Astro.props
 const segment = Object.fromEntries(promptSegments.map(item => [item.key, item.preview]))
+
+type TerminalPalette = typeof terminalDark
+
+interface PromptPalette {
+  dark: string
+  dir: string
+  git: string
+  light: string
+  os: string
+  runtime: string
+  time: string
+}
+
+// The mock demonstrates the theme, so every color comes from the generated presets: the ANSI
+// roles from the terminal palette and the Powerline segments from the Starship palette.
+const readPromptPalette = (toml: string): PromptPalette => {
+  const block = toml.split('[palettes.santi020k]')[1]?.split(/\n\[/u)[0] ?? ''
+  const values = new Map([...block.matchAll(/^(\w+)\s*=\s*"(#[\da-f]{6})"/gimu)].map(([, key = '', value = '']) => [key, value]))
+
+  const role = (name: string): string => {
+    const value = values.get(name)
+
+    if (value === undefined) throw new Error(`Missing Starship palette role: ${name}`)
+
+    return value
+  }
+
+  return {
+    os: role('os'),
+    dir: role('directory'),
+    git: role('git'),
+    runtime: role('runtime'),
+    time: role('time'),
+    light: role('light_text'),
+    dark: role('dark_text')
+  }
+}
+
+const paletteVariables = (mode: 'dark' | 'light', terminal: TerminalPalette, toml: string): string => {
+  const starship = readPromptPalette(toml)
+
+  const variables: [string, string][] = [
+    ['bg', terminal.background],
+    ['fg', terminal.foreground],
+    ['cursor', terminal.cursorColor],
+    ['red', terminal.red],
+    ['green', terminal.green],
+    ['yellow', terminal.yellow],
+    ['purple', terminal.purple],
+    ['cyan', terminal.cyan],
+    ['os', starship.os],
+    ['dir', starship.dir],
+    ['git', starship.git],
+    ['runtime', starship.runtime],
+    ['time', starship.time],
+    ['light-text', starship.light],
+    ['dark-text', starship.dark]
+  ]
+
+  return variables.map(([name, value]) => `--term-${mode}-${name}:${value}`).join(';')
+}
+
+const style = `${paletteVariables('dark', terminalDark, starshipDark)};${paletteVariables('light', terminalLight, starshipLight)}`
 ---
-<div class="terminal-wrap" id={id}><div class="terminal" data-terminal-theme="dark">
-  <div class="terminal-bar"><span class="dots"><i></i><i></i><i></i></span><span>santi020k — zsh — 92×26</span><span></span></div>
+<div class="terminal-wrap" id={id}><div class="terminal" data-terminal-theme="dark" style={style}>
+  <div class="terminal-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>santi020k — zsh — 92×26</span><span></span></div>
   <div class:list={['terminal-body', { 'powerline-preview': prompt }]} aria-label="Terminal theme preview">
     {prompt ?
       (
         <>
           <p class="powerline"><span class="cap start" aria-hidden="true"></span><span class="segment os" aria-label="macOS"><AppleIcon /></span><span class="join os-dir" aria-hidden="true"></span><span class="segment dir">{segment.directory}</span><span class="join dir-git" aria-hidden="true"></span><span class="segment git">{segment.git} +2</span><span class="join git-runtime" aria-hidden="true"></span><span class="segment runtime">{segment.runtime}</span><span class="join runtime-time" aria-hidden="true"></span><span class="segment time">{segment.time}</span><span class="cap end" aria-hidden="true"></span></p>
-          <p><b class="purple">❯</b> pnpm run focus</p><p class="muted">Calm contrast. Durable focus.</p><p>&nbsp;</p>
-          <p class="powerline"><span class="cap start" aria-hidden="true"></span><span class="segment os" aria-label="macOS"><AppleIcon /></span><span class="join os-dir" aria-hidden="true"></span><span class="segment dir">{segment.directory}</span><span class="join dir-git" aria-hidden="true"></span><span class="segment git">{segment.git}</span><span class="join git-runtime" aria-hidden="true"></span><span class="segment runtime">{segment.runtime}</span><span class="join runtime-time" aria-hidden="true"></span><span class="segment time">14:33</span><span class="cap end" aria-hidden="true"></span></p><p><b class="purple">❯</b> <span class="cursor">&nbsp;</span></p>
+          <p><b class="prompt-symbol">❯</b> pnpm run focus</p><p class="muted">Calm contrast. Durable focus.</p><p>&nbsp;</p>
+          <p class="powerline"><span class="cap start" aria-hidden="true"></span><span class="segment os" aria-label="macOS"><AppleIcon /></span><span class="join os-dir" aria-hidden="true"></span><span class="segment dir">{segment.directory}</span><span class="join dir-git" aria-hidden="true"></span><span class="segment git">{segment.git}</span><span class="join git-runtime" aria-hidden="true"></span><span class="segment runtime">{segment.runtime}</span><span class="join runtime-time" aria-hidden="true"></span><span class="segment time">14:33</span><span class="cap end" aria-hidden="true"></span></p><p><b class="prompt-symbol">❯</b> <span class="cursor">&nbsp;</span></p>
         </>
       ) :
       (
@@ -29,6 +96,6 @@ const segment = Object.fromEntries(promptSegments.map(item => [item.key, item.pr
         </>
       )}
   </div>
-  <div class="terminal-switch"><Button className="is-active" variant="ghost" data-preset="dark" aria-pressed="true">Dark</Button><Button variant="ghost" data-preset="light" aria-pressed="false">Light</Button></div>
+  <div class="terminal-switch" role="group" aria-label="Terminal palette"><Button className="is-active" variant="ghost" data-preset="dark" aria-pressed="true">Dark</Button><Button variant="ghost" data-preset="light" aria-pressed="false">Light</Button></div>
 </div>
 </div>

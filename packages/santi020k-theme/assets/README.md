@@ -19,9 +19,10 @@ Assets in this package are organized by how the VS Code Marketplace consumes the
 | `../icon.svg` | Icon source | Source-only. Excluded from the packaged VSIX. |
 
 The canonical captures are `source/previews/preview-{dark,light,hc-dark,hc-light}.png`.
-They were captured on macOS in Visual Studio Code 1.139.1 with the installed
-Santi020k Theme 2.1.4, showing `packages/theme-core/utils.js`. These show the
-installed extension, rather than claiming to preview an unpublished release candidate.
+They were captured on macOS in Visual Studio Code 1.148.0 with the v4 release
+candidate VSIX installed in an isolated profile, showing the sample in
+`source/previews/README.md`. The v4 palette is not on the Marketplace yet, so these
+previews show the release candidate.
 The same window size, file, scroll position, and layout are used for all four modes.
 The user's font and Explorer placement are retained; no editor UI is fabricated.
 
@@ -37,6 +38,6 @@ SVG wrappers; update screenshot imports from `.svg` to `.png`.
 
 ## Brand Rules
 
-- Keep rendered previews in the theme palette: indigo-black or purple-tinted surfaces with violet accents.
+- Keep rendered previews in the theme palette: near-black or white neutral surfaces with violet accents.
 - Keep source files in `assets/source/` so the packaged extension contains only marketplace-ready raster assets.
 - Update this guide, `README.md`, and `scripts/check-marketplace-readiness.mjs` whenever adding, removing, or renaming package assets.

@@ -16,7 +16,7 @@ Primary scope:
 
 Working rules:
 - Keep dark and light theme variants in sync unless the user explicitly asks for one variant.
-- Preserve the purple/indigo identity unless the task is a redesign.
+- Preserve the v4 Monochrome identity (neutral surfaces, single violet accent) unless the task is a redesign.
 - Add related VS Code state tokens together: background, foreground, border, hover, focus, inactive, and unfocused states.
 - Check both tokenColors and semanticTokenColors for syntax and editor intelligence work.
 - Do not edit generated VSIX artifacts.

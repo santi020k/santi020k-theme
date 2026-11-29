@@ -7,7 +7,7 @@
 ## Summary (≤132 chars — paste into "Short description" field)
 
 ```text
-Deep violet browser theme matching the Santi020k VS Code color scheme — dark surfaces, muted lavender, violet accents.
+Monochrome browser theme matching the Santi020k VS Code color scheme — neutral surfaces with violet accents.
 ```
 Character count: 119 ✓
 
@@ -22,11 +22,11 @@ Santi020k Theme brings the exact color palette from the popular Santi020k VS Cod
 
 Every surface maps directly to a VS Code token — no guesswork, no approximations:
 
-• Toolbar and tab strip: #1c1528 (sideBar.background)
-• Inactive tabs: #0b0712 (tab.inactiveBackground) — blend into the frame
+• Toolbar and tab strip: #0f0f0f (sideBar.background)
+• Inactive tabs: #070707 (tab.inactiveBackground) — blend into the frame
 • Active tab accent line: #752df0 (tab.activeBorder)
-• New Tab page background: #110c1d (editor.background)
-• Omnibox / address bar: #110c1d with #dfdde3 text
+• New Tab page background: #070707 (editor.background)
+• Omnibox / address bar: #070707 with #dadada text
 • Links and accents: #945df4 / #b48df7 (textLink.foreground)
 • Incognito: a slightly deeper frame variant of the same palette
 

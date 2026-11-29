@@ -75,16 +75,19 @@ bindPageLifecycle('vscode', signal => {
 
     if (!(button instanceof HTMLButtonElement)) return
 
+    // The pill keeps its roll and icon; only the label text changes.
+    const label = button.querySelector('.settings-copy-label') ?? button
+
     try {
       await navigator.clipboard.writeText(buildSettingsRecipe())
 
-      button.textContent = 'Copied'
+      label.textContent = 'Copied'
     } catch {
-      button.textContent = 'Could not copy'
+      label.textContent = 'Could not copy'
     }
 
     window.setTimeout(() => {
-      if (button.isConnected) button.textContent = 'Copy settings'
+      if (label.isConnected) label.textContent = 'Copy settings'
     }, 1800)
   })
 
@@ -340,7 +343,7 @@ bindPageLifecycle('vscode', signal => {
     if (settingsBtn) {
       settingsBtn.addEventListener('click', async () => {
         const settings = {
-          'editor.fontFamily': '\'Fira Code\', \'Montserrat\', monospace',
+          'editor.fontFamily': '\'Fira Code\', Menlo, monospace',
           'editor.fontLigatures': true,
           'editor.fontWeight': '500',
           'editor.lineHeight': 1.9,

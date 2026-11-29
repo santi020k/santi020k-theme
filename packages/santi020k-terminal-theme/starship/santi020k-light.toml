@@ -20,9 +20,9 @@ os = "#5a14b0"
 directory = "#6319be"
 git = "#9451cf"
 runtime = "#a8d6e5"
-time = "#ddd8f0"
+time = "#e9e9e9"
 light_text = "#ffffff"
-dark_text = "#17141d"
+dark_text = "#0a0a0a"
 error = "#c0392b"
 
 [os]

@@ -83,6 +83,9 @@
     "packages/theme": {
       "entry": [
         "package.json"
+      ],
+      "ignoreDependencies": [
+        "@fontsource-variable/inter"
       ]
     },
     "packages/theme-core": {
