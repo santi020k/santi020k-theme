@@ -2,6 +2,7 @@
 import { Button, ButtonLink, Dialog, Icon, Link, ThemeToggle } from '@santi020k/lumen-astro'
 
 import { productGroups, products } from '../data/products.js'
+import { getHeaderCurrent } from '../utils/header-current'
 
 import Brand from './Brand.astro'
 import RollText from './RollText.astro'
@@ -25,6 +26,11 @@ if (contextualLinks.length === 0 && product) {
   contextualLinks = [{ href: `/${product.slug}/`, label: 'Overview' }]
 }
 
+const countWords = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen']
+const surfaceCount = countWords[products.length] ?? String(products.length)
+// Exactly one dot carries the view-transition name; a site link wins over the product menu.
+const { home: homeCurrent, links: siteLinks, product: productDotCurrent } = getHeaderCurrent(pathname, Boolean(product))
+
 const isActive = (href: string) => {
   if (href.includes('#')) return false
 
@@ -37,18 +43,18 @@ const isActive = (href: string) => {
     <Brand variant="header" />
 
     <nav id="family-primary-navigation" class="family-primary-navigation" aria-label="Primary navigation">
-      <Link class="family-nav-link" variant="inherit" href="/" aria-current={pathname === '/' ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true"></span><RollText>Home</RollText></Link>
+      <Link class="family-nav-link" variant="inherit" href="/" aria-current={homeCurrent ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true" data-current-dot={homeCurrent ? '' : undefined}></span><RollText>Home</RollText></Link>
       <details class:list={['family-theme-menu', { 'has-current-product': product }]}>
         <summary aria-label={product ? `Change theme. Current theme: ${product.name}` : 'Choose a theme'}>
-          <span class="family-nav-dot" aria-hidden="true"></span>
+          <span class="family-nav-dot" aria-hidden="true" data-current-dot={productDotCurrent ? '' : undefined}></span>
           <span class="family-theme-selector-copy"><RollText>{product ? product.name : 'Themes'}</RollText></span>
           {!product && <span class="family-nav-count" aria-hidden="true">({products.length})</span>}
           <span class="family-theme-chevron" aria-hidden="true"><Icon name="chevron-down" /></span>
         </summary>
-        <div class="family-theme-panel" data-theme-panel>
+        <div class="family-theme-panel">
           <div class="family-theme-panel-intro">
             <p class="mono-kicker"><span class="mono-label">Theme family</span></p>
-            <p class="family-theme-panel-title">Twelve surfaces. <span>One violet<span data-mono-stop>.</span></span></p>
+            <p class="family-theme-panel-title">{surfaceCount} surfaces. <span>One violet<span data-mono-stop>.</span></span></p>
             <p class="family-theme-panel-copy">Carry the same calm palette into your next tool, in dark and light.</p>
             <ul class="family-theme-panel-links">
               <li><Link variant="inherit" href="/#themes"><span>Compare every theme</span><Icon name="arrow-right" /></Link></li>
@@ -78,10 +84,9 @@ const isActive = (href: string) => {
           </div>
         </div>
       </details>
-      <Link class="family-nav-link" variant="inherit" href="/gallery/" aria-current={pathname === '/gallery/' ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true"></span><RollText>Gallery</RollText></Link>
-      <Link class="family-nav-link" variant="inherit" href="/design/" aria-current={pathname === '/design/' ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true"></span><RollText>Design</RollText></Link>
-      <Link class="family-nav-link" variant="inherit" href="/terminal/docs/" aria-current={pathname.startsWith('/terminal/docs/') ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true"></span><RollText>Terminal docs</RollText></Link>
-      <Link class="family-nav-link" variant="inherit" href="/support/" aria-current={pathname === '/support/' ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true"></span><RollText>Support</RollText></Link>
+      {siteLinks.map(link => (
+        <Link class="family-nav-link" variant="inherit" href={link.href} aria-current={link.current ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true" data-current-dot={link.current ? '' : undefined}></span><RollText>{link.label}</RollText></Link>
+      ))}
     </nav>
 
     <div class="family-header-actions">
@@ -162,6 +167,7 @@ const THEME_PANEL_EXIT_MS = 200
 const bindThemeMenu = (signal: AbortSignal) => {
   const themeMenu = document.querySelector<HTMLDetailsElement>('.family-theme-menu')
   const summary = themeMenu?.querySelector<HTMLElement>('summary')
+  const panel = themeMenu?.querySelector<HTMLElement>('.family-theme-panel')
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   let closeTimer = 0
 
@@ -175,6 +181,8 @@ const bindThemeMenu = (signal: AbortSignal) => {
     themeMenu.removeAttribute('data-closing')
 
     themeMenu.open = false
+
+    if (panel) panel.inert = false
   }
 
   const closeThemeMenu = () => {
@@ -188,6 +196,9 @@ const bindThemeMenu = (signal: AbortSignal) => {
 
     themeMenu.setAttribute('data-closing', '')
 
+    // A closing panel never takes focus during its short exit.
+    if (panel) panel.inert = true
+
     closeTimer = window.setTimeout(finishClose, THEME_PANEL_EXIT_MS)
   }
 
@@ -197,6 +208,8 @@ const bindThemeMenu = (signal: AbortSignal) => {
     window.clearTimeout(closeTimer)
 
     themeMenu.removeAttribute('data-closing')
+
+    if (panel) panel.inert = false
 
     themeMenu.open = true
   }
@@ -210,6 +223,11 @@ const bindThemeMenu = (signal: AbortSignal) => {
 
   document.addEventListener('click', event => {
     if (themeMenu?.open && event.target instanceof Node && !themeMenu.contains(event.target)) closeThemeMenu()
+  }, { signal })
+
+  // Activating a link closes the menu at once, including same-page links such as /#themes.
+  panel?.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a[href]')) finishClose()
   }, { signal })
 
   document.addEventListener('keydown', event => {
@@ -553,6 +571,9 @@ bindPageLifecycle('*', signal => {
     box-shadow:
       0 1px 0 color-mix(in srgb, var(--site-ink) 4%, transparent),
       0 2.25rem 5rem -2rem rgb(0 0 0 / 0.32);
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transform-origin: 50% 0;
     translate: -50% 0;
   }
@@ -610,7 +631,6 @@ bindPageLifecycle('*', signal => {
     text-decoration: none;
   }
 
-  .family-theme-panel-links :global(a + a),
   .family-theme-panel-links li + li {
     border-top: 1px solid color-mix(in srgb, var(--site-line) 55%, transparent);
   }
@@ -798,7 +818,7 @@ bindPageLifecycle('*', signal => {
 
   @media (prefers-reduced-motion: no-preference) {
     .family-theme-menu[open] .family-theme-panel {
-      animation: theme-panel-in 420ms var(--mono-ease) both;
+      animation: theme-panel-in 420ms var(--mono-ease) backwards;
     }
 
     .family-theme-menu[open] :is(.family-theme-panel-intro > *, .family-theme-group-label, .family-theme-panel-list li) {
