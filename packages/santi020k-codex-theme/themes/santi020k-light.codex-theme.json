@@ -7,14 +7,14 @@
       "code": null,
       "ui": null
     },
-    "ink": "#302e36",
+    "ink": "#161616",
     "opaqueWindows": false,
     "semanticColors": {
       "diffAdded": "#28a745",
       "diffRemoved": "#c0392b",
       "skill": "#6319be"
     },
-    "surface": "#f8f6fd"
+    "surface": "#ffffff"
   },
   "variant": "light"
 }

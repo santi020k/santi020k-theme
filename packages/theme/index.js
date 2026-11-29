@@ -147,7 +147,7 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
   const tabInactiveFg = hex('tab.inactiveForeground')
   const tabAccent = hex('tab.activeBorder')
   const unfocusedFg = hex('tab.unfocusedInactiveForeground')
-  const tabBackgroundText = variant === 'light' ? '#604c8a' : '#a19da8'
+  const tabBackgroundText = variant === 'light' ? '#494949' : '#949494'
 
   const colors = {
     bookmark_text: hexToRgb(editorFg),

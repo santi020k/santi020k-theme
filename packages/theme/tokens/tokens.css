@@ -10,34 +10,34 @@
   --santi020k-font-sans: "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
   --santi020k-font-display: "Montserrat", "Avenir Next", sans-serif;
   --santi020k-font-mono: "Fira Code", "SFMono-Regular", "SF Mono", monospace;
-  --theme-bg: 268 20% 98%;
-  --surface: 268 20% 100%;
-  --surface-muted: 268 20% 96%;
-  --surface-strong: 268 15% 90%;
-  --line: 268 15% 84%;
-  --ink: 268 10% 20%;
-  --ink-soft: 268 8% 36%;
-  --ink-muted: 268 6% 28%;
+  --theme-bg: 0 0% 100%;
+  --surface: 0 0% 100%;
+  --surface-muted: 0 0% 98%;
+  --surface-strong: 0 0% 93%;
+  --line: 0 0% 89%;
+  --ink: 0 0% 9%;
+  --ink-soft: 0 0% 27%;
+  --ink-muted: 0 0% 19%;
   --brand: 264 92% 47%;
   --brand-solid: 264 92% 42%;
-  --brand-soft: 264 60% 94%;
+  --brand-soft: 0 0% 95%;
   --accent: 264 95% 57%;
   --glow: 264 95% 70%;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --theme-bg: 260 43% 8%;
-  --surface: 260 30% 12%;
-  --surface-muted: 260 25% 15%;
-  --surface-strong: 260 20% 21%;
-  --line: 260 15% 30%;
-  --ink: 260 10% 88%;
-  --ink-soft: 260 8% 72%;
-  --ink-muted: 260 6% 56%;
+  --theme-bg: 0 0% 4%;
+  --surface: 0 0% 8%;
+  --surface-muted: 0 0% 10%;
+  --surface-strong: 0 0% 14%;
+  --line: 0 0% 20%;
+  --ink: 0 0% 85%;
+  --ink-soft: 0 0% 67%;
+  --ink-muted: 0 0% 49%;
   --brand: 264 90% 58%;
   --brand-solid: 264 90% 52%;
-  --brand-soft: 264 45% 18%;
+  --brand-soft: 0 0% 11%;
   --accent: 264 90% 68%;
   --glow: 264 85% 50%;
 }
@@ -45,25 +45,25 @@
 @media (prefers-contrast: more) {
   :root,
   :root[data-theme="light"] {
-    --surface-muted: 268 18% 94%;
-    --surface-strong: 268 14% 88%;
-    --line: 268 18% 66%;
-    --ink-soft: 268 12% 24%;
-    --ink-muted: 268 10% 18%;
+    --surface-muted: 0 0% 96%;
+    --surface-strong: 0 0% 92%;
+    --line: 0 0% 64%;
+    --ink-soft: 0 0% 13%;
+    --ink-muted: 0 0% 8%;
     --brand: 264 92% 40%;
     --brand-solid: 264 92% 38%;
-    --brand-soft: 264 60% 92%;
+    --brand-soft: 0 0% 93%;
   }
 
   :root[data-theme="dark"] {
-    --surface-muted: 260 25% 15%;
-    --surface-strong: 260 20% 20%;
-    --line: 260 15% 48%;
-    --ink-soft: 260 10% 84%;
-    --ink-muted: 260 8% 76%;
+    --surface-muted: 0 0% 10%;
+    --surface-strong: 0 0% 13%;
+    --line: 0 0% 38%;
+    --ink-soft: 0 0% 81%;
+    --ink-muted: 0 0% 72%;
     --brand: 264 90% 62%;
     --brand-solid: 264 90% 55%;
-    --brand-soft: 264 45% 22%;
+    --brand-soft: 0 0% 13%;
   }
 }
 

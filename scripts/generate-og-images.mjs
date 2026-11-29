@@ -78,7 +78,7 @@ export default definePresetConfig({
         <rect x="154" y="192" width="90" height="14" rx="7" fill="${theme.foreground}" opacity="0.60"/>
         <rect x="154" y="224" width="64" height="11" rx="5.5" fill="${theme.foreground}" opacity="0.26"/>
       </g>`,
-    theme: { accent: '#945df4', background: '#0d0718', panel: '#1c1528' }
+    theme: { accent: '#945df4', background: '#070707', panel: '#141414' }
   },
   root
 })
