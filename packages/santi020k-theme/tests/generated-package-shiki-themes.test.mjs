@@ -38,7 +38,7 @@ describe('generated package Shiki themes', () => {
 
     expect(darkTheme).toMatchObject({
       colors: {
-        'editor.background': '#0d0a15'
+        'editor.background': '#070707'
       },
       name: 'santi020k dark',
       semanticHighlighting: true,
@@ -49,7 +49,7 @@ describe('generated package Shiki themes', () => {
 
     expect(hcDarkTheme).toMatchObject({
       colors: {
-        'editor.background': '#0d0718'
+        'editor.background': '#070707'
       },
       name: 'santi020k hc dark',
       semanticHighlighting: true,
@@ -60,7 +60,7 @@ describe('generated package Shiki themes', () => {
 
     expect(hcLightTheme).toMatchObject({
       colors: {
-        'editor.background': '#f8f6fd'
+        'editor.background': '#ffffff'
       },
       name: 'santi020k hc light',
       semanticHighlighting: true,
@@ -71,7 +71,7 @@ describe('generated package Shiki themes', () => {
 
     expect(lightTheme).toMatchObject({
       colors: {
-        'editor.background': '#f8f6fd'
+        'editor.background': '#ffffff'
       },
       name: 'santi020k light',
       semanticHighlighting: true,
