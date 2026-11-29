@@ -1,5 +1,11 @@
 # @santi020k/theme
 
+## 4.1.0
+
+### Minor Changes
+
+- Add the Monochrome artwork collection: Arc and Crosshair wallpapers and the Crest banner and cover, in light and dark, drawn as vector artwork in the santi020k.com v6 style. Masters are native size, display sizes are never upscaled, and the gallery credits them as vector artwork rather than AI-generated. The gallery, theme package assets, macOS appearance downloads, and a new Monochrome WEBP pack include them; existing downloads keep their URLs.
+
 ## 4.0.0
 
 ### Major Changes

@@ -1,6 +1,6 @@
 {
   "name": "@santi020k/santi020k-codex-theme-website",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "packageManager": "pnpm@10.34.6",
   "private": true,
   "type": "module",

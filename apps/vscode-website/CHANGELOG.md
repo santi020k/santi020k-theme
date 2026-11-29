@@ -1,5 +1,13 @@
 # @santi020k/santi020k-vscode-theme-website
 
+## 1.2.1
+
+### Patch Changes
+
+- Polish the theme websites: the Themes count now sits inline like santi020k.com, the theme menu is a grouped two-part panel with a staggered opening, page changes pan and rise in a direction that follows the menu (with the current-page dot gliding between links), entrances are quicker, the home still life widens as it scrolls, the theme index sets three across with a request tile, and Lumen dialogs, selects, and tabs use the site's Inter instead of Montserrat.
+- Updated dependencies [`90fd795`]:
+  - @santi020k/theme@4.1.0
+
 ## 1.2.0
 
 ### Minor Changes

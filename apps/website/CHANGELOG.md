@@ -1,5 +1,18 @@
 # @santi020k/santi020k-theme-website
 
+## 2.1.0
+
+### Minor Changes
+
+- Add the Monochrome artwork collection: Arc and Crosshair wallpapers and the Crest banner and cover, in light and dark, drawn as vector artwork in the santi020k.com v6 style. Masters are native size, display sizes are never upscaled, and the gallery credits them as vector artwork rather than AI-generated. The gallery, theme package assets, macOS appearance downloads, and a new Monochrome WEBP pack include them; existing downloads keep their URLs.
+
+- Polish the theme websites: the Themes count now sits inline like santi020k.com, the theme menu is a grouped two-part panel with a staggered opening, page changes pan and rise in a direction that follows the menu (with the current-page dot gliding between links), entrances are quicker, the home still life widens as it scrolls, the theme index sets three across with a request tile, and Lumen dialogs, selects, and tabs use the site's Inter instead of Montserrat.
+
+### Patch Changes
+
+- Updated dependencies [`90fd795`]:
+  - @santi020k/theme@4.1.0
+
 ## 2.0.0
 
 ### Major Changes
