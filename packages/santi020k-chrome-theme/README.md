@@ -38,7 +38,7 @@
 
 </details>
 
-Chrome browser themes that match the Santi020k VS Code palette. The dark listing uses deep violet browser chrome, editor-like surfaces, and bright violet accents. The light listing carries the same language into purple-tinted light surfaces.
+Chrome browser themes that match the Santi020k VS Code palette. The dark listing uses near-black neutral browser chrome, editor-like surfaces, and bright violet accents. The light listing carries the same language into white and whitesmoke surfaces.
 
 Website: [chrome.santi020k.com](https://chrome.santi020k.com)
 

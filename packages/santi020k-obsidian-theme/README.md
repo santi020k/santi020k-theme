@@ -1,6 +1,6 @@
 # Santi020k for Obsidian
 
-A calm violet theme for notes, links, code, navigation, tables, and graphs. Dark and light appearances share the canonical VS Code palette. Native fonts, user text sizing, mobile toolbars, and keyboard behavior are preserved. No plugin or network resource is required.
+A monochrome theme with a violet accent for notes, links, code, navigation, tables, and graphs. Dark and light appearances share the canonical VS Code palette. Native fonts, user text sizing, mobile toolbars, and keyboard behavior are preserved. No plugin or network resource is required.
 
 ## Install on desktop
 

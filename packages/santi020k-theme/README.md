@@ -41,7 +41,7 @@
 
 <!-- Badge URLs: do NOT change these. For VS Marketplace version use badgen.net (shields.io visual-studio-marketplace is retired). shields.io is used for Open VSX and CI. vsmarketplacebadges.dev is dead. See AGENTS.md §README Rules. -->
 
-A coordinated VS Code theme family with deep indigo-black dark variants, purple-tinted light variants, high-contrast siblings, and optional bold or italic syntax styles. It is built for long technical sessions: calm contrast, semantic highlighting, and one consistent violet color language.
+A coordinated VS Code theme family with near-black neutral dark variants, white light variants, high-contrast siblings, and optional bold or italic syntax styles. It is built for long technical sessions: calm contrast, semantic highlighting, and violet as the single accent.
 
 **Website:** [vscode.santi020k.com](https://vscode.santi020k.com)
 
@@ -59,7 +59,7 @@ A coordinated VS Code theme family with deep indigo-black dark variants, purple-
 
 - 12 shipped variants across dark, light, high-contrast dark, and high-contrast light profiles.
 - Base, bold, and italic styles for different typography preferences.
-- Purple-forward accents without neon noise.
+- Neutral interface with one violet accent, without neon noise.
 - Semantic highlighting enabled for richer editor intelligence.
 - Validated theme JSON and marketplace metadata in CI.
 - Compatible with VS Code, Cursor, Windsurf, VSCodium, GitHub Codespaces, and other VS Code extension hosts.
@@ -85,8 +85,8 @@ Open VSX listing: [open-vsx.org/extension/santi020k/santi020k-theme](https://ope
 
 | Variant                     | UI theme            | Notes                                                          |
 | --------------------------- | ------------------- | -------------------------------------------------------------- |
-| `santi020k dark`            | Dark                | Deep indigo-black canvas with muted violet accents             |
-| `santi020k light`           | Light               | Purple-tinted whites with a stronger violet interaction color  |
+| `santi020k dark`            | Dark                | Near-black neutral canvas with violet accents                  |
+| `santi020k light`           | Light               | White paper and whitesmoke chrome with a rich violet accent     |
 | `santi020k hc dark`         | High contrast dark  | Stronger borders and clearer separation on near-black surfaces |
 | `santi020k hc light`        | High contrast light | White canvas, black structure, saturated syntax accents        |
 | `santi020k dark bold`       | Dark                | Dark palette with bold syntax tokens                           |

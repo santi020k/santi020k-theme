@@ -37,6 +37,6 @@ SVG wrappers; update screenshot imports from `.svg` to `.png`.
 
 ## Brand Rules
 
-- Keep rendered previews in the theme palette: indigo-black or purple-tinted surfaces with violet accents.
+- Keep rendered previews in the theme palette: near-black or white neutral surfaces with violet accents.
 - Keep source files in `assets/source/` so the packaged extension contains only marketplace-ready raster assets.
 - Update this guide, `README.md`, and `scripts/check-marketplace-readiness.mjs` whenever adding, removing, or renaming package assets.

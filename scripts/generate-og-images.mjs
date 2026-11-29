@@ -8,16 +8,16 @@ import { definePresetConfig } from '@santi020k/og/presets'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 const catalog = [
-  ['website', 'og-image', 'Theme family', 'theme.santi020k.com', 'Theme Family', 'One violet system across every surface.', '#945df4'],
+  ['website', 'og-image', 'Theme family', 'theme.santi020k.com', 'Theme Family', 'One monochrome system, one violet accent.', '#945df4'],
   ['vscode-website', 'og-image', 'VS Code color theme', 'theme.santi020k.com/vscode/', 'VS Code Theme', 'Six focused variants for long sessions.', '#945df4'],
   ['chrome-website', 'og-image', 'Chrome browser theme', 'theme.santi020k.com/chrome/', 'Chrome Theme', 'Dark and light browser chrome.', '#b48df7'],
-  ['zed-website', 'og-image', 'Zed theme', 'theme.santi020k.com/zed/', 'Zed Theme', 'Calm violet variants for a fast editor.', '#945df4'],
+  ['zed-website', 'og-image', 'Zed theme', 'theme.santi020k.com/zed/', 'Zed Theme', 'Monochrome variants for a fast editor.', '#945df4'],
   ['codex-website', 'og-image', 'Codex custom themes', 'theme.santi020k.com/codex/', 'Codex Theme', 'Dark and light. One-line import.', '#945df4'],
   ['website', 'og-raycast', 'Raycast Theme', 'theme.santi020k.com/raycast/', 'Raycast Theme', 'Dark and light. One-click import.', '#945df4'],
-  ['website', 'og-slack', 'Slack Theme', 'theme.santi020k.com/slack/', 'Slack Theme', 'Calm violet workspace colors.', '#945df4'],
+  ['website', 'og-slack', 'Slack Theme', 'theme.santi020k.com/slack/', 'Slack Theme', 'Monochrome workspace colors.', '#945df4'],
   ['website', 'og-jetbrains', 'JetBrains Theme', 'theme.santi020k.com/jetbrains/', 'JetBrains Theme', 'UI and editor colors, together.', '#945df4'],
   ['website', 'og-xcode', 'Xcode Theme', 'theme.santi020k.com/xcode/', 'Xcode Theme', 'Native editor and console colors.', '#945df4'],
-  ['website', 'og-obsidian', 'Obsidian Theme', 'theme.santi020k.com/obsidian/', 'Obsidian Theme', 'A calm violet space for your notes.', '#945df4'],
+  ['website', 'og-obsidian', 'Obsidian Theme', 'theme.santi020k.com/obsidian/', 'Obsidian Theme', 'A monochrome space for your notes.', '#945df4'],
   ['website', 'og-neovim', 'Neovim Theme', 'theme.santi020k.com/neovim/', 'Neovim Theme', 'Syntax, diagnostics, and terminal colors.', '#945df4'],
   ['website', 'og-iphone', 'iPhone Setup', 'theme.santi020k.com/iphone/', 'iPhone Setup', 'Wallpapers and a coordinated Home Screen.', '#945df4'],
   ['website', 'og-appearance', 'Wallpaper Appearance', 'theme.santi020k.com/gallery/appearance/', 'Wallpaper Appearance', 'Paired light and dark wallpaper setup.', '#945df4'],
@@ -78,7 +78,7 @@ export default definePresetConfig({
         <rect x="154" y="192" width="90" height="14" rx="7" fill="${theme.foreground}" opacity="0.60"/>
         <rect x="154" y="224" width="64" height="11" rx="5.5" fill="${theme.foreground}" opacity="0.26"/>
       </g>`,
-    theme: { accent: '#945df4', background: '#0d0718', panel: '#1c1528' }
+    theme: { accent: '#945df4', background: '#070707', panel: '#141414' }
   },
   root
 })

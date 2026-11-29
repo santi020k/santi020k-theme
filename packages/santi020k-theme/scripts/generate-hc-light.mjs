@@ -66,9 +66,9 @@ const hcOverrides = {
   'menubar.selectionBorder': '#6319bec0',
   // Stronger peekView border for HC
   'peekView.border': '#6319be',
-  'peekViewTitle.background': '#d8d0f0',
+  'peekViewTitle.background': '#e6e6e6',
   // Breadcrumb inactive foreground — should NOT be accent in HC either
-  'breadcrumb.foreground': '#302e36',
+  'breadcrumb.foreground': '#161616',
   // Explicit HC border token
   'widget.border': '#6319be60'
 }
@@ -82,7 +82,7 @@ if (theme.tokenColors) {
   for (const token of theme.tokenColors) {
     if (token.name === 'Punctuation' && token.settings?.foreground) {
       // Shift punctuation toward a warmer grey-purple rather than the comment's cool purple
-      token.settings.foreground = '#5c4a7a'
+      token.settings.foreground = '#434343'
     }
   }
 }

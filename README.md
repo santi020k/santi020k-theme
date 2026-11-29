@@ -20,7 +20,7 @@
   <a href="https://open-vsx.org/extension/santi020k/santi020k-theme"><img src="https://img.shields.io/open-vsx/v/santi020k/santi020k-theme" alt="Open VSX"></a>
 </p>
 
-Monorepo for the Santi020k Theme family: a calm violet theme system spanning VS Code, Zed, Chrome, Codex, JetBrains IDEs, Raycast, Slack, Xcode, terminals, shared brand packages, and static product websites.
+Monorepo for the Santi020k Theme family: a monochrome theme system with a single violet accent, spanning VS Code, Zed, Chrome, Codex, JetBrains IDEs, Raycast, Slack, Xcode, terminals, shared brand packages, and static product websites.
 
 [Theme family](https://theme.santi020k.com) ·
 [VS Code](https://theme.santi020k.com/vscode/) ·

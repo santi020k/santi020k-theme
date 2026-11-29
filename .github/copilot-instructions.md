@@ -5,7 +5,7 @@ This repository contains a VS Code color theme extension with dark and light var
 ## Priorities
 
 - Treat `docs/brand-guidelines.md` as the canonical brand source of truth for palette, product names, voice, assets, screenshots, and website consistency.
-- Preserve the existing santi020k purple/indigo palette unless a redesign is requested.
+- Preserve the v4 Monochrome palette (neutral interface, single violet accent) unless a redesign is requested; see docs/brand-guidelines.md.
 - Keep dark and light theme files aligned.
 - Prefer official VS Code theme color token names.
 - Add release-worthy changesets for user-visible changes.

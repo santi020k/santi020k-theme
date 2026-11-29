@@ -9,8 +9,8 @@ export const SITE_DESKTOP_NAV_QUERY = '(min-width: 941px)'
 export const SITE_HUB_DESKTOP_NAV_QUERY = '(min-width: 900px)'
 export const SITE_TOUCH_POINTER_QUERY = '(hover: none) and (pointer: coarse)'
 export const SITE_REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
-export const SITE_REVEAL_DARK_BACKGROUND = '#110c1d'
-export const SITE_REVEAL_LIGHT_BACKGROUND = '#f8f6fd'
+export const SITE_REVEAL_DARK_BACKGROUND = '#0a0a0a'
+export const SITE_REVEAL_LIGHT_BACKGROUND = '#ffffff'
 
 export const SITE_URLS = {
   production: {

@@ -7,7 +7,7 @@
 ## Summary (≤132 chars — paste into "Short description" field)
 
 ```text
-Deep violet browser theme matching the Santi020k VS Code color scheme — dark surfaces, muted lavender, violet accents.
+Monochrome browser theme matching the Santi020k VS Code color scheme — neutral surfaces with violet accents.
 ```
 Character count: 119 ✓
 

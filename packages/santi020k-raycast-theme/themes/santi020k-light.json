@@ -5,9 +5,9 @@
   "name": "Santi020k Light",
   "appearance": "light",
   "colors": {
-    "background": "#F8F6FD",
-    "backgroundSecondary": "#E3DFF0",
-    "text": "#302E36",
+    "background": "#FFFFFF",
+    "backgroundSecondary": "#EDEDED",
+    "text": "#161616",
     "selection": "#6319BE",
     "loader": "#6319BE",
     "red": "#C0392B",

@@ -225,6 +225,7 @@ words:
   - readwrite
   - rgba
   - RRGGBBAA
+  - whitesmoke
   - roboto
   - santi
   - santi020k

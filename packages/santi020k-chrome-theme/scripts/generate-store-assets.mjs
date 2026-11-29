@@ -24,24 +24,24 @@ const html = ({ width, height, body }) => `<!doctype html>
   <meta name="viewport" content="width=${width},height=${height},initial-scale=1">
   <style>
     :root {
-      --ink: #dfdde3;
-      --muted: #a19da8;
-      --soft: #0d0a15;
-      --panel: #15121f;
-      --panel-2: #231d30;
-      --line: #231d30;
+      --ink: #dadada;
+      --muted: #949494;
+      --soft: #070707;
+      --panel: #0f0f0f;
+      --panel-2: #191919;
+      --line: #191919;
       --accent: #752df0;
       --accent-2: #945df4;
       --accent-3: #b48df7;
-      --deeper: #09070f;
-      --deeper-2: #06050b;
+      --deeper: #050505;
+      --deeper-2: #040404;
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { width: ${width}px; height: ${height}px; margin: 0; overflow: hidden; background: var(--soft); }
     body { letter-spacing: 0; }
-    .asset { width: ${width}px; height: ${height}px; position: relative; overflow: hidden; background: linear-gradient(135deg, #0d0a15 0%, #110c1d 56%, #15121f 100%); }
+    .asset { width: ${width}px; height: ${height}px; position: relative; overflow: hidden; background: linear-gradient(135deg, #070707 0%, #0a0a0a 56%, #0f0f0f 100%); }
     .subtle-grid {
       position: absolute;
       inset: 0;
@@ -78,13 +78,13 @@ const html = ({ width, height, body }) => `<!doctype html>
     .side-panel { position: absolute; left: 72px; top: 176px; width: 310px; }
     .side-title { font-size: 42px; line-height: 1; margin: 0 0 14px; color: var(--ink); font-weight: 780; }
     .side-copy { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.45; }
-    .incognito .chrome-bar { background: var(--deeper); border-bottom-color: #1a1729; }
+    .incognito .chrome-bar { background: var(--deeper); border-bottom-color: #151515; }
     .incognito .tabs { background: var(--deeper-2); }
-    .incognito .tab { background: var(--deeper-2); color: #6e687a; }
-    .incognito .tab.active { background: var(--deeper); color: #b6b2bd; border-color: #1a1729; border-bottom-color: var(--deeper); }
-    .incognito .toolbar .dot { background: #2a2436; }
-    .incognito .omnibox { background: var(--deeper-2); border-color: #1a1729; color: #b6b2bd; }
-    .incognito .bookmark-row { background: var(--deeper); color: #6e687a; border-bottom-color: #1a1729; }
+    .incognito .tab { background: var(--deeper-2); color: #5c5c5c; }
+    .incognito .tab.active { background: var(--deeper); color: #acacac; border-color: #151515; border-bottom-color: var(--deeper); }
+    .incognito .toolbar .dot { background: #1e1e1e; }
+    .incognito .omnibox { background: var(--deeper-2); border-color: #151515; color: #acacac; }
+    .incognito .bookmark-row { background: var(--deeper); color: #5c5c5c; border-bottom-color: #151515; }
   </style>
 </head>
 <body>${body}</body>
@@ -93,7 +93,7 @@ const html = ({ width, height, body }) => `<!doctype html>
 const swatches = (colors, size = 38) => colors.map(color => `<span class="swatch" style="width:${size}px;height:${size}px;background:${color}"></span>`).join('')
 
 const tile = index => {
-  const colors = ['#752df0', '#945df4', '#b48df7', '#231d30']
+  const colors = ['#752df0', '#945df4', '#b48df7', '#191919']
 
   return `<div class="tile"><div class="tile-icon" style="background:${colors[index % colors.length]}"></div><div class="tile-line"></div></div>`
 }
@@ -118,7 +118,7 @@ const promoTile = () => `<main class="asset">
     <div class="brand" style="font-size:46px;color:var(--ink)">Santi020k</div>
     <p class="copy" style="font-size:15px;margin:16px 0 24px">Deep violet chrome with luminous accent hues.</p>
     <div class="swatches">
-      ${swatches(['#0d0a15', '#15121f', '#231d30', '#752df0', '#dfdde3'])}
+      ${swatches(['#070707', '#0f0f0f', '#191919', '#752df0', '#dadada'])}
     </div>
   </section>
   <div class="ntp-mark" style="right:24px;top:58px;width:112px;height:112px;font-size:36px;border-width:2px">&gt;_</div>
@@ -131,7 +131,7 @@ const marqueeBanner = () => `<main class="asset">
     <div class="brand" style="font-size:94px;color:var(--ink)">Santi020k</div>
     <p class="copy" style="font-size:24px;margin:28px 0 38px">A deep browser frame tuned to the Santi020k palette.</p>
     <div class="swatches" style="gap:14px">
-      ${swatches(['#0d0a15', '#15121f', '#231d30', '#752df0', '#945df4', '#b48df7', '#dfdde3'], 54)}
+      ${swatches(['#070707', '#0f0f0f', '#191919', '#752df0', '#945df4', '#b48df7', '#dadada'], 54)}
     </div>
   </section>
   <div class="chrome" style="right:72px;top:92px;width:650px;height:376px;border-radius:10px">
