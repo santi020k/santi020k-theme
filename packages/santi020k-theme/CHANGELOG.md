@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1.0
+
+### Minor Changes
+
+- Release the theme family as 4.1.0 alongside the Monochrome artwork collection and the theme website polish. The extension's colors and themes are unchanged from 4.0.0.
+
 ## 4.0.0
 
 ### Major Changes
