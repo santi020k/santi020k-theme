@@ -50,18 +50,45 @@ const { page } = Astro.props
 <script>
   import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
+  import { products } from '../data/products.js'
   import { startMonoMotion } from '../utils/mono-motion'
   import { bindPageLifecycle } from '../utils/page-lifecycle'
+  import { getRouteMove } from '../utils/route-motion'
+
+  const productSlugs = products.map(product => product.slug)
+  let moveCount = 0
 
   document.addEventListener('astro:before-swap', (event: TransitionBeforeSwapEvent) => {
     const next = event.newDocument.documentElement
+    const root = document.documentElement
     // Keep the current appearance through every navigation without a light/dark flash.
-    const theme = document.documentElement.dataset.theme
+    const theme = root.dataset.theme
 
     if (theme) next.dataset.theme = theme
 
     // The bar and the stage title stay still after a client-side navigation.
     next.setAttribute('data-client-navigation', '')
+
+    // The direction of the move is read by the view-transition styles below.
+    const { glide, motion } = getRouteMove({ direction: event.direction === 'back' ? 'back' : 'forward', from: event.from.pathname, to: event.to.pathname, products: productSlugs })
+    const move = ++moveCount
+
+    for (const target of [root, next]) {
+      target.dataset.routeMotion = motion
+
+      if (glide) target.dataset.routeGlide = ''
+      else delete target.dataset.routeGlide
+    }
+
+    const clear = () => {
+      if (move !== moveCount) return
+
+      delete document.documentElement.dataset.routeMotion
+
+      delete document.documentElement.dataset.routeGlide
+    }
+
+    void event.viewTransition.finished.then(clear, clear)
   })
 
   bindPageLifecycle('*', signal => {
@@ -71,14 +98,23 @@ const { page } = Astro.props
   })
 </script>
 <style is:global>
-  /* Page changes move as one: the header stays, the leaving page clears quickly, and the new one
-     rises over it and settles. Reduced motion keeps a short cross-fade at most. */
+  /* Page changes move as one connected map, after santi020k.com: the header stays still while
+     sections pan in menu order, nested pages rise over their parent, and the current-page dot
+     glides to the chosen link. Reduced motion keeps a short cross-fade. */
   :root {
+    --route-pan: clamp(2.5rem, 6vw, 5.5rem);
     --route-rise: clamp(2rem, 7vh, 4.5rem);
+    --route-recede: calc(var(--route-rise) * -0.35);
+    --route-leave-ease: cubic-bezier(0.4, 0, 1, 1);
+    --route-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html[data-astro-transition] .family-header-stack {
     view-transition-name: site-header;
+  }
+
+  html[data-astro-transition] [data-current-dot] {
+    view-transition-name: site-nav-current;
   }
 
   ::view-transition-group(site-header) {
@@ -94,39 +130,95 @@ const { page } = Astro.props
     animation: none;
   }
 
-  @keyframes route-leave {
-    to { opacity: 0; transform: translateY(calc(var(--route-rise) * -0.35)); }
+  ::view-transition-group(site-nav-current) {
+    z-index: 3;
   }
 
-  @keyframes route-arrive {
-    from { opacity: 0; }
-  }
-
-  @keyframes route-rise {
-    from { transform: translateY(var(--route-rise)); }
-  }
+  @keyframes route-fade-out { to { opacity: 0; } }
+  @keyframes route-fade-in { from { opacity: 0; } }
+  @keyframes route-pan-out-next { to { transform: translateX(calc(var(--route-pan) * -1)); } }
+  @keyframes route-pan-in-next { from { transform: translateX(var(--route-pan)); } }
+  @keyframes route-pan-out-prev { to { transform: translateX(var(--route-pan)); } }
+  @keyframes route-pan-in-prev { from { transform: translateX(calc(var(--route-pan) * -1)); } }
+  @keyframes route-recede { to { transform: translateY(var(--route-recede)) scale(0.985); } }
+  @keyframes route-rise { from { transform: translateY(var(--route-rise)); } }
+  @keyframes route-drop { to { transform: translateY(var(--route-rise)); } }
+  @keyframes route-surface { from { transform: translateY(var(--route-recede)) scale(0.985); } }
+  @keyframes route-dot-stretch { 50% { transform: scaleX(2.4); } }
+  @keyframes route-dot-in { from { opacity: 0; transform: scale(0); } }
+  @keyframes route-dot-out { to { opacity: 0; transform: scale(0); } }
 
   @media (prefers-reduced-motion: no-preference) {
     ::view-transition-old(root) {
-      animation: route-leave 220ms cubic-bezier(0.4, 0, 1, 1) both;
+      animation: route-fade-out 140ms ease-out both;
     }
 
     ::view-transition-new(root) {
-      animation:
-        route-arrive 300ms ease-out 90ms both,
-        route-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+      animation: route-fade-in 300ms ease-out 60ms both;
+    }
+
+    html[data-route-motion="next"]::view-transition-old(root) {
+      animation: route-fade-out 150ms ease-out both, route-pan-out-next 260ms var(--route-leave-ease) both;
+    }
+
+    html[data-route-motion="next"]::view-transition-new(root) {
+      animation: route-fade-in 280ms ease-out 100ms both, route-pan-in-next 640ms var(--route-ease) 100ms both;
+    }
+
+    html[data-route-motion="prev"]::view-transition-old(root) {
+      animation: route-fade-out 150ms ease-out both, route-pan-out-prev 260ms var(--route-leave-ease) both;
+    }
+
+    html[data-route-motion="prev"]::view-transition-new(root) {
+      animation: route-fade-in 280ms ease-out 100ms both, route-pan-in-prev 640ms var(--route-ease) 100ms both;
+    }
+
+    html[data-route-motion="deeper"]::view-transition-old(root) {
+      animation: route-fade-out 160ms ease-out both, route-recede 300ms var(--route-leave-ease) both;
+    }
+
+    html[data-route-motion="deeper"]::view-transition-new(root) {
+      animation: route-fade-in 280ms ease-out 90ms both, route-rise 620ms var(--route-ease) 90ms both;
+    }
+
+    html[data-route-motion="up"]::view-transition-old(root) {
+      animation: route-fade-out 160ms ease-out both, route-drop 300ms var(--route-leave-ease) both;
+    }
+
+    html[data-route-motion="up"]::view-transition-new(root) {
+      animation: route-fade-in 280ms ease-out 90ms both, route-surface 620ms var(--route-ease) 90ms both;
+    }
+
+    ::view-transition-group(site-nav-current) {
+      animation-duration: 560ms;
+      animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    html[data-route-glide]::view-transition-image-pair(site-nav-current) {
+      animation: route-dot-stretch 560ms cubic-bezier(0.76, 0, 0.24, 1) both;
+    }
+
+    ::view-transition-new(site-nav-current):only-child {
+      animation: route-dot-in 420ms var(--route-ease) 120ms both;
+    }
+
+    ::view-transition-old(site-nav-current):only-child {
+      animation: route-dot-out 200ms var(--route-leave-ease) both;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-      animation-duration: 120ms !important;
-      animation-name: route-arrive !important;
+    ::view-transition-group(*),
+    ::view-transition-image-pair(*) {
+      animation: none !important;
     }
 
     ::view-transition-old(*) {
-      animation-direction: reverse !important;
+      animation: route-fade-out 120ms ease-out both !important;
+    }
+
+    ::view-transition-new(*) {
+      animation: route-fade-in 120ms ease-out both !important;
     }
   }
 </style>

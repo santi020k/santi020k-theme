@@ -36,7 +36,7 @@ for (const design of bannerDesigns) {
   await mkdir(destination(`/downloads/banners-v1/${design.slug}/`), { recursive: true })
 
   for (const { appearance, layout } of variants) {
-    const source = await readFile(resolve(root, 'artwork/banners-v1', `${design.slug}-${appearance}-${layout.id}.png`))
+    const source = await readFile(resolve(root, 'artwork', design.directory, `${design.slug}-${appearance}-${layout.id}.png`))
     const metadata = await sharp(source).metadata()
 
     if (!metadata.width || !metadata.height || metadata.width < layout.width || metadata.height < layout.height || Math.abs(metadata.width / metadata.height - layout.width / layout.height) > 0.01) {
@@ -73,7 +73,7 @@ for (const design of bannerDesigns) {
   }
 
   // A dedicated landscape social crop leaves the downloadable compositions intact.
-  await sharp(resolve(root, 'artwork/banners-v1', `${design.slug}-light-square.png`)).resize(1200, 630).webp({ quality: 90 }).toFile(destination(bannerSocialHref(design.slug)))
+  await sharp(resolve(root, 'artwork', design.directory, `${design.slug}-light-square.png`)).resize(1200, 630).webp({ quality: 90 }).toFile(destination(bannerSocialHref(design.slug)))
 }
 
-console.log(`Generated ${created} banner downloads and 2 social previews; unchanged downloads reused.`)
+console.log(`Generated ${created} banner downloads and ${bannerDesigns.length} social previews; unchanged downloads reused.`)

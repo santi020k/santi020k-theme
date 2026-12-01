@@ -19,7 +19,8 @@ const collections = [
   { directory: 'signature-v1', families: ['signature'], archive: 'santi020k-signature-wallpapers-v1.zip', include: [] },
   { directory: 'signature-v2', families: ['satin', 'ceramic'], archive: 'santi020k-signature-wallpapers-v2.zip', include: ['signature-v1'] },
   { directory: 'minimal-v1', families: ['contour'], archive: 'santi020k-minimal-wallpapers-v1.zip', include: [] },
-  { directory: 'minimal-v2', families: ['halo'], archive: 'santi020k-minimal-wallpapers-v2.zip', include: ['minimal-v1'] }
+  { directory: 'minimal-v2', families: ['halo'], archive: 'santi020k-minimal-wallpapers-v2.zip', include: ['minimal-v1'] },
+  { directory: 'monochrome-v1', families: ['arc', 'crosshair'], archive: 'santi020k-monochrome-wallpapers-v1.zip', include: [] }
 ]
 
 /** @param {string[]} families */

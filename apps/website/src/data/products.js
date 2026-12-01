@@ -17,3 +17,13 @@ export const products = [
   { slug: 'obsidian', name: 'Obsidian', category: 'Notes', summary: 'Calm dark and light notes, code, and navigation for desktop and mobile.' },
   { slug: 'neovim', name: 'Neovim', category: 'Editor', summary: 'Native syntax, Tree-sitter, LSP diagnostics, diffs, and terminal colors.' }
 ]
+
+/** @typedef {(typeof products)[number]} Product */
+
+const editorSlugs = new Set(['vscode', 'zed', 'jetbrains', 'xcode', 'codex', 'neovim'])
+
+/** The two groups shared by the header menu, the mobile menu, and the footer. */
+export const productGroups = [
+  { id: 'editors', label: 'Editors & coding', products: products.filter(product => editorSlugs.has(product.slug)) },
+  { id: 'workspace', label: 'Workspace', products: products.filter(product => !editorSlugs.has(product.slug)) }
+]

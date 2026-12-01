@@ -70,4 +70,4 @@ for (const design of wallpaperDesigns) {
   await sharp(source).resize(1200, 630, { fit: 'cover' }).webp({ quality: 90 }).toFile(destination)
 }
 
-console.log(`Generated ${created} wallpaper downloads and 8 social previews; unchanged downloads reused.`)
+console.log(`Generated ${created} wallpaper downloads and ${wallpaperDesigns.length} social previews; unchanged downloads reused.`)

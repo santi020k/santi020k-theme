@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.3
+
+### Patch Changes
+
+- Point the documentation install action at the docs index install section so the deploy link check resolves it.
+
+## 1.3.2
+
+### Patch Changes
+
+- Serve the v4 neutral iTerm2 presets from the terminal website; the downloadable copies still used the v3 violet-tinted background.
+
+## 1.3.1
+
+### Patch Changes
+
+- Polish the theme websites: the Themes count now sits inline like santi020k.com, the theme menu is a grouped two-part panel with a staggered opening, page changes pan and rise in a direction that follows the menu (with the current-page dot gliding between links), entrances are quicker, the home still life widens as it scrolls, the theme index sets three across with a request tile, and Lumen dialogs, selects, and tabs use the site's Inter instead of Montserrat.
+- Updated dependencies [`78e47b1`]:
+  - @santi020k/theme@4.1.0
+
 ## 1.3.0
 
 ### Minor Changes

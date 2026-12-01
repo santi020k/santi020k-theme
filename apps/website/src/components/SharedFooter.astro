@@ -1,11 +1,11 @@
 ---
 import { Icon, Link } from '@santi020k/lumen-astro'
 
-import { products } from '../data/products.js'
+import { productGroups } from '../data/products.js'
 
-const editorSlugs = new Set(['vscode', 'zed', 'jetbrains', 'xcode', 'codex', 'neovim'])
-const editorThemes = products.filter(product => editorSlugs.has(product.slug))
-const workspaceThemes = products.filter(product => !editorSlugs.has(product.slug))
+const [editorGroup, workspaceGroup] = productGroups
+const editorThemes = editorGroup?.products ?? []
+const workspaceThemes = workspaceGroup?.products ?? []
 const pathname = Astro.url.pathname
 const current = (href: string) => (pathname === href ? 'page' : undefined)
 

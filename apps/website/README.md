@@ -66,7 +66,7 @@ Run commands from the repository root.
 
 ## Maintenance Notes
 
-- `/gallery/` features eight current wallpaper designs: Halo, Contour, Glass, Satin, Ceramic, Tide, Dune, and Veil. Paired desktop/phone
+- `/gallery/` features ten current wallpaper designs: Arc, Crosshair, Halo, Contour, Glass, Satin, Ceramic, Tide, Dune, and Veil. Paired desktop/phone
   cards open a Lumen modal with appearance, device, resolution, and format controls. Each modal
   offers an explicit new-tab link; modified clicks and JavaScript-free links retain native page
   navigation. The modal and permanent page share `WallpaperWorkspace.astro`. Each design has

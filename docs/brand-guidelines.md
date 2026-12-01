@@ -323,7 +323,13 @@ Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in
   footer closes every route on its own arc.
 - **Header**: transparent over the opening, then a blurred canvas bar after scrolling. The
   `>_` mark and wordmark form one lockup. Nav links get a small sliding dot on hover; the current
-  section keeps a violet dot. Without JavaScript the bar stays opaque.
+  section keeps a violet dot. Link counts read as an inline `(12)` lifted to superscript without
+  growing the line, as on santi020k.com. Without JavaScript the bar stays opaque.
+- **Theme menu**: a two-part panel centred under the bar: a short introduction with links to the
+  index and gallery on the stage surface, then the themes in the shared Editors & coding and
+  Workspace groups (`productGroups` in `data/products.js`, also used by the footer). Rows take the
+  pill's violet fill rising from below; the current product keeps a violet dot. Escape, an outside
+  click, or focus leaving the menu closes it.
 - **Column marks**: a row of `_` marks types in from the left and the last, violet one blinks as a
   caret no more than four times, then holds still.
 - **Footer**: the night sheet with the wordmark, tagline, dot-led link columns, and the visible
@@ -334,11 +340,19 @@ Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in
 Motion follows the v6 rhythm with CSS, the Web Animations API, and IntersectionObserver. Do not
 add GSAP, Lenis, or other motion dependencies to the theme sites.
 
-- Poster titles rise letter by letter in masks; introductions and groups fade up in a short
-  stagger; preview frames reveal under a curtain in the surrounding color while the image
-  settles from a slight scale.
-- Astro view transitions move between routes; rebind page controls on `astro:page-load` and
-  dispose document/media listeners before swaps.
+- Poster titles rise letter by letter in masks, with the stagger capped so a long title finishes
+  within half a second; introductions and groups fade up in a short stagger; preview frames
+  reveal under a curtain in the surrounding color while the image settles from a slight scale
+  and a soft blur. Keyboard focus finishes any entrance still running.
+- Page changes move as one connected map (`utils/route-motion.ts`): header sections pan in menu
+  order, product pages pan in product order, nested pages rise over their parent, and a history
+  step back replays the original move in reverse. The header stays still and the current-page
+  dot glides to the new link. Rebind page controls on `astro:page-load` and dispose
+  document/media listeners before swaps.
+- The home still life opens as an inset card and widens to the full measure as it scrolls
+  (`data-mono-expand`); without the engine it stays at full width.
+- Lumen components read `--ui-font`; `mono.css` maps it to the site's Inter so dialogs, selects,
+  and tabs never fall back to Lumen's Montserrat default.
 - Everything is fully visible without JavaScript. Reduced motion shows every element at rest and
   only cross-fades color changes; forced colors and print get the settled page. A failsafe must
   restore content if a script never runs. Blinking stops after four cycles (under WCAG's five
@@ -382,7 +396,7 @@ it removes the parameter without adding history entries.
 ### Wallpaper generations
 
 Keep historical assets available as the **Classic collection**. Current artwork belongs to the
-**Sculpted**, **Signature**, or **Minimal collection**, with descriptive file names and collection metadata. Never
+**Monochrome**, **Sculpted**, **Signature**, or **Minimal collection**, with descriptive file names and collection metadata. Never
 replace an existing downloadable asset with different artwork at the same URL. New wallpapers
 use violet identity, generous negative space, and a restrained focal form; they are artwork,
 not alternate product logos. Pair dark and light options and preserve clear collection labels
@@ -440,16 +454,30 @@ compression option as a separate page. Use meaningful image descriptions, artwor
 social previews, canonical URLs, and truthful ImageObject metadata. Download options include
 PNG, JPG, and WEBP at practical desktop and phone sizes; distinguish lossless PNG from smaller
 and higher-quality WEBP compression. Explain that display exports resize generated raster
-masters, so a 3840 × 2160 file does not imply native 4K detail.
+masters, so a 3840 × 2160 file does not imply native 4K detail. The Monochrome collection is the
+exception: its vector masters are exported at native size.
+
+The **Monochrome collection** carries the santi020k.com v6 visual line into artwork. **Arc** raises
+one sheet on a shallow curve, with violet light behind the crest and the prompt tile resting on
+it. **Crosshair** places the site's two hairlines and brand dot slightly off center; phone editions
+keep only the vertical line, as the site does. Use the v4 neutrals for stages and sheets, the
+canonical `#5a0fdb` prompt tile, and violet only for the glow, rim, dot, and final column mark.
+Leave the upper phone canvas clear for the clock. The editable source is a Figma file with
+Light and Dark variable modes and shared Mark, Lockup, and Column marks components; the PNG
+masters and node references live in `artwork/monochrome-v1/`. Desktop masters are 3840 × 2160,
+phone masters 1179 × 2556, so these display exports are not upscaled.
 
 **Studio** and **Orbit** extend the current gallery with wide banners and square covers.
 Studio uses ceramic arches, violet glass, and a small terminal tile; Orbit uses a glass
 sphere and thin rings. Keep one card per design and compose each square separately from
 its wide banner. Pair light and dark appearances without changing the arrangement. The
-gallery filters are Wallpapers, Banners, and Covers; all eight current wallpapers remain.
+gallery filters are Wallpapers, Banners, and Covers; all ten current wallpapers remain.
 Masters and exact prompts live in `artwork/banners-v1/`. Export 2160 × 720 banners and
 1200 × 1200 covers within the masters' native resolution. Preserve older banners and the
 earlier Sculpted Orbit wallpaper in the Classic archive at their existing URLs.
+**Crest** reshapes Arc as a Monochrome banner and cover, with masters at their exact
+2160 × 720 and 1200 × 1200 sizes in `artwork/monochrome-v1/`. Each banner design names its
+master directory in `artwork/banner-catalog.mjs`.
 
 ## Voice And Copy
 

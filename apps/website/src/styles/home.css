@@ -12,6 +12,18 @@
   aspect-ratio: 16 / 9;
 }
 
+/* The still life opens as an inset card under the title and widens to the full measure as it
+   climbs, the way santi020k.com's stage settles. Without the engine it stays at full width. */
+.home-hero-frame[data-mono-expand] {
+  --expand-rest: calc(1 - var(--mono-expand, 1));
+  clip-path: inset(0 calc(var(--expand-rest) * 7%) round calc(var(--mono-radius) + var(--expand-rest) * 1.25rem));
+}
+
+.home-hero-frame[data-mono-expand] img {
+  scale: calc(1 + var(--expand-rest) * 0.06);
+  transition: none;
+}
+
 .home-hero-art .home-hero-light { display: none; }
 :root[data-theme="light"] .home-hero-art .home-hero-light { display: block; }
 :root[data-theme="light"] .home-hero-art .home-hero-dark { display: none; }
@@ -268,10 +280,65 @@
   font-size: 0.9375rem;
 }
 
+/* Wide screens set the index three across under the featured editor, so the family reads as one
+   set instead of a long scroll. The request tile closes the last row. */
+@media (min-width: 64.01rem) {
+  .home-theme-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-theme-grid .home-tool:not(.home-tool-featured) h3 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+  }
+
+  .home-theme-grid .home-tool:not(.home-tool-featured) .home-tool-copy > p:not(.home-tool-meta) {
+    font-size: 0.875rem;
+  }
+}
+
 @media (max-width: 64rem) {
   .home-tool-featured .home-tool-link {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.home-request-preview {
+  display: grid;
+  height: 100%;
+  min-height: 12rem;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--site-brand) 22%, transparent), transparent) center / 70% 90% no-repeat,
+    var(--mono-stage);
+}
+
+.home-request-link {
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.home-request-prompt {
+  display: inline-flex;
+  gap: 0.25em;
+  color: var(--site-ink);
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.home-request-caret {
+  color: var(--site-brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-request-link:is(:hover, :focus-visible) .home-request-caret {
+    animation: home-caret-blink 1060ms steps(1, end) 4;
+  }
+}
+
+@keyframes home-caret-blink {
+  50% { opacity: 0; }
 }
 
 @media (max-width: 47.99rem) {

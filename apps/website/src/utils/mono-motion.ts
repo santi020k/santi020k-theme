@@ -9,6 +9,7 @@
  * - `[data-mono-curtain-frame]` frames lift a curtain in the surrounding color while the image
  *   settles from 1.15x.
  * - `.mono-sheet` arcs and the footer's `--footer-rise` flatten as they climb the viewport.
+ * - `[data-mono-expand]` frames widen from an inset card to the full measure as they climb.
  * - The header's bar turns solid after scrolling.
  *
  * Everything is progressive: content is fully visible without JavaScript, with reduced motion,
@@ -102,15 +103,35 @@ const splitHeading = (heading: HTMLElement): HTMLElement[] => {
   return letters
 }
 
-const riseLetters = (letters: HTMLElement[], delay = 0): Animation[] => letters.map((letter, index) => letter.animate(
-  [{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }],
-  { duration: 900, delay: delay + Math.min(index, 40) * 22, easing: EASE, fill: 'backwards' }
-))
+/** Animations that belong to an entrance; keyboard focus finishes them so focus is never hidden. */
+const entrances = new Set<Animation>()
 
-const fadeUp = (element: Element, delay = 0, distance = 24): Animation => element.animate(
+const track = (animation: Animation): Animation => {
+  entrances.add(animation)
+
+  const release = () => {
+    entrances.delete(animation)
+  }
+
+  void animation.finished.then(release, release)
+
+  return animation
+}
+
+// Long titles keep the whole word in under half a second of stagger, as on santi020k.com.
+const riseLetters = (letters: HTMLElement[], delay = 0): Animation[] => {
+  const stagger = Math.min(20, 500 / Math.max(letters.length, 1))
+
+  return letters.map((letter, index) => track(letter.animate(
+    [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }],
+    { duration: 900, delay: delay + index * stagger, easing: EASE, fill: 'backwards' }
+  )))
+}
+
+const fadeUp = (element: Element, delay = 0, distance = 24): Animation => track(element.animate(
   [{ opacity: 0, transform: `translateY(${distance}px)` }, { opacity: 1, transform: 'translateY(0)' }],
-  { duration: 800, delay, easing: EASE, fill: 'backwards' }
-)
+  { duration: 760, delay, easing: EASE, fill: 'backwards' }
+))
 
 const liftCurtain = (frame: HTMLElement, delay = 0): void => {
   if (frame.querySelector(':scope > [data-mono-curtain]')) return
@@ -123,13 +144,19 @@ const liftCurtain = (frame: HTMLElement, delay = 0): void => {
 
   frame.append(curtain)
 
-  const lift = curtain.animate(
+  const lift = track(curtain.animate(
     [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }],
-    { duration: 1100, delay, easing: EASE_IN_OUT, fill: 'both' }
-  )
+    { duration: 1000, delay, easing: EASE_IN_OUT, fill: 'both' }
+  ))
+
+  // The image sharpens from a soft blur while it settles, after santi020k.com's work frames.
+  // Frames that scrub their own scale on scroll only sharpen, so the settle never snaps.
+  const settle = frame.hasAttribute('data-mono-expand') ?
+    [{ filter: 'blur(12px)' }, { filter: 'blur(0)' }] :
+    [{ scale: '1.15', filter: 'blur(12px)' }, { scale: '1', filter: 'blur(0)' }]
 
   for (const media of frame.querySelectorAll(':scope img, :scope picture, :scope [data-mono-curtain-media]')) {
-    media.animate([{ scale: '1.15' }, { scale: '1' }], { duration: 1500, delay, easing: EASE, fill: 'backwards' })
+    track(media.animate(settle, { duration: 1400, delay: delay + 100, easing: EASE, fill: 'backwards' }))
   }
 
   const remove = () => {
@@ -195,7 +222,7 @@ const observeReveals = (signal: AbortSignal): void => {
     if (isBelowFold(frame)) arm(frame, target => {
       liftCurtain(target)
     })
-    else liftCurtain(frame, 500)
+    else liftCurtain(frame, 320)
   }
 
   // Printing or a closed observer never leaves a block hidden.
@@ -224,12 +251,12 @@ const playOpening = (clientNavigation: boolean): void => {
 
     const letters = splitHeading(title)
 
-    if (!clientNavigation) riseLetters(letters, 120)
+    if (!clientNavigation) riseLetters(letters, 80)
   }
 
   const parts = Array.from(stage.querySelectorAll('[data-mono-rise]'))
 
-  parts.forEach((part, index) => fadeUp(part, (clientNavigation ? 80 : 360) + index * 110, clientNavigation ? 12 : 24))
+  parts.forEach((part, index) => fadeUp(part, (clientNavigation ? 60 : 180) + index * 70, clientNavigation ? 12 : 18))
 }
 
 /** Scrub each sheet's arc and the footer rise as they climb the viewport. */
@@ -237,6 +264,7 @@ const bindScroll = (signal: AbortSignal, scrub: boolean): void => {
   const header = document.querySelector<HTMLElement>('.family-header-stack')
   const sheets = scrub ? Array.from(document.querySelectorAll<HTMLElement>('.mono-sheet')) : []
   const footer = scrub ? document.querySelector<HTMLElement>('[data-site-footer]') : null
+  const expanders = scrub ? Array.from(document.querySelectorAll<HTMLElement>('[data-mono-expand]')) : []
   let frame = 0
 
   const progressFor = (element: HTMLElement, settleAt: number): number => {
@@ -254,6 +282,8 @@ const bindScroll = (signal: AbortSignal, scrub: boolean): void => {
     if (header) header.dataset.scrolled = String(window.scrollY > 8)
 
     for (const sheet of sheets) sheet.style.setProperty('--mono-arc-progress', progressFor(sheet, 0.15).toFixed(3))
+
+    for (const frame of expanders) frame.style.setProperty('--mono-expand', (1 - progressFor(frame, 0.2)).toFixed(3))
 
     if (footer) {
       const viewport = window.innerHeight
@@ -289,6 +319,8 @@ const bindScroll = (signal: AbortSignal, scrub: boolean): void => {
     resize.disconnect()
 
     for (const sheet of sheets) sheet.style.removeProperty('--mono-arc-progress')
+
+    for (const frame of expanders) frame.style.removeProperty('--mono-expand')
 
     footer?.style.removeProperty('--footer-rise')
   })
@@ -336,4 +368,15 @@ export const startMonoMotion = async (signal: AbortSignal): Promise<void> => {
   observeReveals(signal)
 
   bindScroll(signal, true)
+
+  // Keyboard focus finishes any entrance still running; pointer clicks leave the motion alone.
+  document.addEventListener('focusin', event => {
+    if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return
+
+    for (const animation of entrances) animation.finish()
+  }, { signal })
+
+  signal.addEventListener('abort', () => {
+    entrances.clear()
+  })
 }

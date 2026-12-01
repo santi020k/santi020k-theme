@@ -149,7 +149,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
 
       <div class="mono-sheet home-sheet">
         <figure class="mono-shell home-hero-art">
-          <div class="mono-frame home-hero-frame" data-mono-curtain-frame>
+          <div class="mono-frame home-hero-frame" data-mono-curtain-frame data-mono-expand>
             <Image class="home-hero-light" src={heroArtwork} alt="Violet glass and pale ceramic forms around the Santi020k terminal prompt" widths={[640, 960, 1440, 1920]} sizes="(max-width: 767px) 92vw, 84rem" loading="eager" fetchpriority="high" />
             <Image class="home-hero-dark" src={heroArtworkDark} alt="Violet glass and charcoal ceramic forms around the Santi020k terminal prompt in a softly lit dark studio" widths={[640, 960, 1440, 1920]} sizes="(max-width: 767px) 92vw, 84rem" loading="eager" fetchpriority="high" />
             <figcaption class="mono-chip"><span>Santi020k Theme</span><span>One palette. Many surfaces.</span></figcaption>
@@ -172,6 +172,19 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
                 </Link>
               </li>
             ))}
+            <li class="home-tool home-tool-request">
+              <Link class="home-tool-link home-request-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme/issues/new?template=feature_request.yml" newTab aria-label="Request a theme on GitHub (opens in a new tab)">
+                <div class="mono-frame home-tool-preview home-request-preview" aria-hidden="true">
+                  <span class="home-request-prompt"><span>&gt;</span><span class="home-request-caret">_</span></span>
+                </div>
+                <div class="home-tool-copy">
+                  <p class="home-tool-meta"><span class="mono-index">({String(products.length + 1).padStart(2, '0')})</span><span>Your next tool</span></p>
+                  <h3>Request a theme</h3>
+                  <p>Missing the tool you use every day? Suggest the next surface for the family.</p>
+                  <span class="home-tool-action" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+                </div>
+              </Link>
+            </li>
           </ul>
         </section>
 

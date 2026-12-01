@@ -3,7 +3,7 @@ import '../../styles/wallpapers.css'
 
 import { Breadcrumb, Icon, Link } from '@santi020k/lumen-astro'
 
-import { appearances, devices, downloadHref, exportProfiles, previewHref, resolutions, socialPreviewHref, wallpaperDesigns, wallpaperHref } from '../../../../../artwork/wallpaper-catalog.mjs'
+import { appearances, artworkCredit, devices, downloadHref, exportProfiles, previewHref, resolutions, socialPreviewHref, wallpaperDesigns, wallpaperHref } from '../../../../../artwork/wallpaper-catalog.mjs'
 import MonoHeading from '../../components/MonoHeading.astro'
 import MonoStage from '../../components/MonoStage.astro'
 import WallpaperWorkspace from '../../components/WallpaperWorkspace.astro'
@@ -30,7 +30,7 @@ const imageObjects = variants.map(variant => ({
   width: variant.device === 'desktop' ? 1920 : 1080,
   height: variant.device === 'desktop' ? 1080 : 2340,
   creator: { '@type': 'Person', name: 'Santiago Molina', url: 'https://santi020k.com' },
-  creditText: 'Santi020k · AI-generated artwork directed by Santiago Molina'
+  creditText: artworkCredit(design.medium)
 }))
 
 const structuredData = {
