@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "website-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@santi020k/santi020k-theme-website", "run", "preview"],
+      "port": 4174
+    }
+  ]
+}
