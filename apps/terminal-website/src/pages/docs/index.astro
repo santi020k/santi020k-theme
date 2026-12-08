@@ -3,7 +3,7 @@ import { Callout, Code, CodeTabs, Link } from '@santi020k/lumen-astro'
 
 import DocsLayout from '../../layouts/DocsLayout.astro'
 
-const brewInstall = 'brew install santi020k/tap/santi020k-terminal && santi020k-terminal configure'
+const brewInstall = 'brew install santi020k/tap/santi020k-terminal && brew install --cask font-caskaydia-cove-nerd-font && santi020k-terminal configure'
 const scriptInstall = 'curl --proto \'=https\' --tlsv1.2 -fsSL https://theme.santi020k.com/terminal/zsh/install.zsh | zsh'
 
 const installOptions = [
@@ -33,9 +33,10 @@ const headings = [{ id: 'choose-setup', label: 'Choose your setup' }, { id: 'req
   </section>
   <section id="install">
     <h2>Install the complete setup</h2>
-    <p>Choose one installation path. Homebrew installs the formula, then opens the guided configuration. The hosted installer downloads the current configuration and installs the same Homebrew dependencies.</p>
+    <p>Choose one installation path. Homebrew installs the formula, then opens the guided configuration. The hosted installer uses the same versioned formula and CLI for a non-interactive Zsh installation.</p>
     <Callout className="docs-callout"><b>Homebrew is recommended</b><p>It owns the CLI, theme assets, shell completions, and dependencies, making updates and removal predictable.</p></Callout>
     <CodeTabs items={installOptions} ariaLabel="Terminal installation methods" codeLabel="Terminal installation command" copyLabel="Copy selected installation command" theme="santi020k" wrap={false} />
+    <p>After installation, select CaskaydiaCove Nerd Font in your terminal profile. Installing the font does not activate it; see the <Link href="/terminal/docs/starship/#font">font setup and broken-icon guide</Link>.</p>
     <p>The installer backs up files it manages, writes configuration to <code>~/.config/santi020k-terminal</code>, and adds one source line to your existing <code>~/.zshrc</code>. Start a fresh session when it finishes:</p>
     <Code variant="block" code="exec zsh" language="sh" label="Restart your shell" copy copyLabel="Copy Zsh restart command" theme="santi020k" />
   </section>

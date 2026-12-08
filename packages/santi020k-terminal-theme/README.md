@@ -42,7 +42,7 @@ The terminal edition of Santi020k Theme combines matching terminal colors and a 
 - `zsh/install.zsh`: a one-command macOS installer for the curated Zsh setup.
 - `zsh/santi020k.zsh`: completions, history, key bindings, plugin loading, and tool initialization.
 
-Visit [terminal.santi020k.com](https://terminal.santi020k.com/) for previews and installation instructions.
+Visit the [Terminal website](https://theme.santi020k.com/terminal/), [guided setup](https://theme.santi020k.com/terminal/configure/), or [installation guide](https://theme.santi020k.com/terminal/docs/). Product source lives in [santi020k/santi020k-theme](https://github.com/santi020k/santi020k-theme); Homebrew packaging lives in [santi020k/homebrew-tap](https://github.com/santi020k/homebrew-tap).
 
 The default rich presets use Nerd Font icons and relaxed segment padding. Portable presets replace application icons with plain labels, while minimal presets remove runtime modules and use tighter spacing. For matching physical scale in iTerm2, use CaskaydiaCove Nerd Font at 15 pt with approximately 110% vertical spacing.
 
@@ -57,9 +57,12 @@ The default rich presets use Nerd Font icons and relaxed segment padding. Portab
 The recommended installation uses the `santi020k-terminal` formula from the shared `santi020k/tap` Homebrew tap:
 
 ```sh
-brew install santi020k/tap/santi020k-terminal
-santi020k-terminal install
+brew install santi020k/tap/santi020k-terminal &&
+brew install --cask font-caskaydia-cove-nerd-font &&
+santi020k-terminal configure
 ```
+
+Select **CaskaydiaCove Nerd Font** in your terminal profile after installing it; Homebrew cannot select the active font. For a non-interactive shell-only setup, use `santi020k-terminal install`; for reproducible configuration, use `santi020k-terminal configure zsh rich iterm2 dark` (replace the terminal and palette as needed).
 
 The CLI installs managed configuration and also provides preset selection, terminal color helpers, health checks, repair, migrations, and status reporting. Homebrew installs native completions for Zsh, Bash, and Fish.
 
@@ -82,13 +85,32 @@ The prompt shows an `ssh` segment only when `SSH_CONNECTION` is present, making 
 
 Homebrew owns the formula and its dependencies; the explicit `install` command keeps shell configuration changes reviewable.
 
-The hosted install script remains available as an alternative. It uses Homebrew to install Starship, Zsh autosuggestions, syntax highlighting, extra completions, fzf, zoxide, eza, bat, ripgrep, fd, jq, and git-delta. Both paths keep managed configuration in `~/.config/santi020k-terminal`, preserve the rest of `.zshrc`, and are safe to run again.
+The hosted install script remains available as an alternative. It now delegates to the same versioned Homebrew formula and CLI instead of downloading separate configuration files. The formula installs Starship, Zsh autosuggestions, syntax highlighting, extra completions, fzf, zoxide, eza, bat, ripgrep, fd, jq, and git-delta. Both paths keep managed configuration in `~/.config/santi020k-terminal`, preserve the rest of `.zshrc`, and are safe to run again. Extra script arguments are forwarded to the CLI (for example, `zsh -s -- configure zsh rich ghostty dark`).
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSL https://terminal.santi020k.com/zsh/install.zsh | zsh
 ```
 
 Review `zsh/install.zsh` before running it. Homebrew is required and is intentionally not installed automatically.
+
+## Troubleshooting setup
+
+### Insecure Zsh completion directories
+
+Run `autoload -Uz compaudit; compaudit` in the affected terminal. The managed setup excludes insecure completion paths without prompting or trusting their contents. `santi020k-terminal doctor` reports affected paths; `santi020k-terminal doctor --fix` asks before removing group/other write permission from audited Homebrew directories owned by your account. `--fix --yes` opts into those repairs and existing dependency/font installations. Repairs are non-recursive, skip symlinked or foreign-owned paths, and never use `sudo`.
+
+For the common `/opt/homebrew/share` case, inspect `ls -ld /opt/homebrew /opt/homebrew/share`. If the reported directory is owned by you and group/other-writable, `chmod go-w /opt/homebrew/share` is the targeted manual fix. Rerun `compaudit` to confirm. Review ownership problems separately; do not recursively change `/opt/homebrew` or disable Zsh security checks. Other shell frameworks that initialize completions before this setup may still prompt until permissions are repaired.
+
+### Boxes, question marks, or broken prompt separators
+
+Font installation and font selection are separate steps. Run `brew install --cask font-caskaydia-cove-nerd-font`, then select **CaskaydiaCove Nerd Font**:
+
+- **iTerm2:** Settings → Profiles → Text → Font. If a separate non-ASCII font is enabled, select the Nerd Font there too, or disable that override.
+- **Apple Terminal:** Settings → Profiles → Text → Font; edit the profile used by new windows.
+- **VS Code:** set `terminal.integrated.fontFamily` to `CaskaydiaCove Nerd Font`.
+- **Other terminals:** set the active profile's font family to the installed Nerd Font.
+
+Open a new tab after changing the font. `doctor` can detect an installed font, but cannot verify which font your terminal is rendering. `santi020k-terminal preset use portable` removes application icons; portable and minimal presets still require Powerline glyphs and are not ASCII fallbacks.
 
 ## Homebrew releases
 
