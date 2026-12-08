@@ -96,6 +96,7 @@ jobs:
           brew tap santi020k/tap
           tap_formula="$(brew --repository santi020k/tap)/Formula/santi020k-terminal.rb"
           cp "$formula" "$tap_formula"
+          brew trust --formula santi020k/tap/santi020k-terminal
           brew audit --strict --formula santi020k/tap/santi020k-terminal
           brew install --formula santi020k/tap/santi020k-terminal
           brew test santi020k/tap/santi020k-terminal

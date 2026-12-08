@@ -85,6 +85,21 @@ it.each([
   if (shouldTag) expect(readFileSync(target, 'utf8').trim()).toBe(released)
 })
 
+it('trusts only the generated terminal formula before auditing and installing it', () => {
+  const terminalWorkflow = readFileSync(new URL('../../.github/workflows/terminal-release.yml', import.meta.url), 'utf8')
+
+  const steps = [
+    'cp "$formula" "$tap_formula"',
+    'brew trust --formula santi020k/tap/santi020k-terminal',
+    'brew audit --strict --formula santi020k/tap/santi020k-terminal',
+    'brew install --formula santi020k/tap/santi020k-terminal'
+  ].map(command => terminalWorkflow.indexOf(command))
+
+  expect(steps.every((position, index) => position >= 0 && (index === 0 || position > steps[index - 1]))).toBe(true)
+
+  expect(terminalWorkflow).not.toContain('brew trust santi020k/tap')
+})
+
 it.each([true, false])('accepts only a merged Terminal source commit (merged: %s)', merged => {
   const terminalWorkflow = readFileSync(new URL('../../.github/workflows/terminal-release.yml', import.meta.url), 'utf8')
   const sourceStep = terminalWorkflow.split('      - name: Verify release source is merged into main\n')[1].split('\n      - name:')[0]
