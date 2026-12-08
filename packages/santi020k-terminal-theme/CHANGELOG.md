@@ -1,5 +1,13 @@
 # santi020k-terminal-theme
 
+## 1.1.1
+
+### Patch Changes
+
+- [#83](https://github.com/santi020k/santi020k-theme/pull/83) [`748c65a`](https://github.com/santi020k/santi020k-theme/commit/748c65a2266c0e7367b1486b87d622cb328346b0) Thanks [@santi020k](https://github.com/santi020k)! - Make terminal setup safer and easier to troubleshoot: exclude insecure Zsh completion paths, including symlinked entries beneath writable parents, without interactive startup prompts. Bootstrap completion audits only from checked function files and ancestors, report insecure paths in doctor, and offer consent-based, non-recursive repairs for user-owned Homebrew directories. Explain active Nerd Font selection and prompt glyph requirements, validate configuration before writing files, and route the hosted installer through the versioned Homebrew CLI.
+  
+  Scope CI validation and release publishing to changed workspaces and their consumers, and deploy legacy redirects only when their own inputs change. Run terminal type checks and CLI, installer, and completion-security tests before publishing the Homebrew release. Correct dependency-audit counting for advisories affecting multiple installed versions, and update vulnerable cross-spawn, ws, and minimatch dependencies without lowering the security threshold.
+
 ## 1.1.0
 
 ### Minor Changes
