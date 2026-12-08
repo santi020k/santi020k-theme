@@ -9,8 +9,30 @@ if [[ -n ${HOMEBREW_PREFIX:-} ]]; then
   fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath)
 fi
 
-autoload -Uz compinit
-compinit -d "${ZDOTDIR:-$HOME}/.zcompdump"
+autoload -Uz compinit compaudit
+() {
+  local insecure directory entry unsafe
+  local -a secure_fpath
+  if insecure=$(compaudit 2>/dev/null); then
+    compinit -d "${ZDOTDIR:-$HOME}/.zcompdump"
+  else
+    print -u2 'Santi020k Terminal: insecure completion paths excluded. Run santi020k-terminal doctor --fix to review permissions.'
+    # compinit -i alone does not exclude children of an insecure parent directory.
+    for entry in "${fpath[@]}"; do
+      unsafe=0
+      for directory in "${(@f)insecure}"; do
+        if [[ "${entry:A}" == "${directory:A}" || "${entry:A}" == "${directory:A}/"* ]]; then
+          unsafe=1
+          break
+        fi
+      done
+      (( unsafe )) || secure_fpath+=("$entry")
+    done
+    fpath=("${secure_fpath[@]}")
+    # Keep file-level checks and never load a cache from the unfiltered paths.
+    compinit -i -D
+  fi
+}
 
 HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history
 HISTSIZE=50000

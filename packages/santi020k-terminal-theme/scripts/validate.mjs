@@ -104,7 +104,7 @@ for (const [shell, contents, expected] of [['Bash', bashSetup, ['fzf --bash', 'z
 
 const installer = await readFile(resolve(root, 'zsh', 'install.zsh'), 'utf8')
 
-for (const expected of ['set -euo pipefail', 'brew install', 'git-delta', 'santi020k.zsh', 'SOURCE_LINE', 'tlsv1.2']) {
+for (const expected of ['set -euo pipefail', 'brew install santi020k/tap/santi020k-terminal', 'brew --prefix', 'exec "$cli" "$@"', 'exec "$cli" install']) {
   if (!installer.includes(expected)) throw new Error(`Zsh installer missing ${expected}`)
 }
 
