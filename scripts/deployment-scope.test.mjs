@@ -7,7 +7,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { gitEnvironment } from './ci-scope.mjs'
-import { classifyDeployment, lastSuccessfulDeployment, legacyProjects, planDeployment, planWorkflowDeployment } from './deployment-scope.mjs'
+import { classifyDeployment, deploymentHistory, legacyProjects, planDeployment, planWorkflowDeployment } from './deployment-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const historyEnv = { GITHUB_REPOSITORY: 'owner/theme', GITHUB_RUN_ID: '999', GH_TOKEN: 'fixture-only', GITHUB_EVENT_NAME: 'push', DEPLOY_HEAD_SHA: 'c'.repeat(40) }
@@ -95,7 +95,7 @@ test('A success, B canceled redirect move, C website push retains both redirects
 
     const head = git('rev-parse', 'HEAD')
     const env = { ...historyEnv, DEPLOY_HEAD_SHA: head }
-    const runs = [successfulRun({ id: 2, head_sha: canceled, conclusion: 'cancelled' }), successfulRun({ head_sha: base })]
+    const runs = [successfulRun({ id: 2, head_sha: canceled, conclusion: 'cancelled' }), successfulRun({ head_sha: base, updated_at: '2026-12-02T00:00:00Z' })]
 
     // The old event.before comparison loses B; the last-success comparison retains it.
     assert.deepEqual(planDeployment({ cwd, base: canceled, head }), { website: true, legacy: [] })
@@ -118,6 +118,86 @@ test('A success, B canceled redirect move, C website push retains both redirects
   }
 })
 
+test('partial B deployment followed by C reverting website or redirect to successful A requires recovery', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'theme-partial-deploy-'))
+  const git = (...args) => execFileSync('git', ['--no-pager', ...args], { cwd, env: { ...gitEnvironment(), GIT_EDITOR: 'true' }, encoding: 'utf8', stdio: 'pipe' }).trim()
+  const website = 'apps/website/src/page.astro'
+  const redirect = 'cloudflare/legacy-pages/santi020k-chrome-theme/_redirects'
+
+  const write = (path, content) => {
+    mkdirSync(dirname(join(cwd, path)), { recursive: true })
+
+    writeFileSync(join(cwd, path), content)
+  }
+
+  try {
+    git('init', '-q')
+
+    git('config', 'user.name', 'Deploy fixture')
+
+    git('config', 'user.email', 'ci@example.test')
+
+    write(website, 'A website\n')
+
+    write(redirect, 'A redirect\n')
+
+    git('add', '.')
+
+    git('commit', '-qm', 'A successful deployment')
+
+    const base = git('rev-parse', 'HEAD')
+
+    write(website, 'B website\n')
+
+    write(redirect, 'B redirect\n')
+
+    git('commit', '-qam', 'B partially publishes then fails')
+
+    const attempted = git('rev-parse', 'HEAD')
+    const full = { website: true, legacy: legacyProjects }
+
+    for (const reverted of [website, redirect]) {
+      git('checkout', attempted, '--', '.')
+
+      git('checkout', base, '--', reverted)
+
+      write(reverted === website ? redirect : website, 'C fixed target\n')
+
+      git('add', '.')
+
+      git('commit', '-qm', 'C reverts one target and fixes the other')
+
+      const head = git('rev-parse', 'HEAD')
+      const env = { ...historyEnv, DEPLOY_HEAD_SHA: head }
+      const net = planDeployment({ cwd, base, head })
+
+      assert.equal(reverted === website ? net.website : net.legacy.includes('santi020k-chrome-theme'), false, 'Net A..C omits the reverted target already published by B')
+
+      for (const conclusion of ['failure', 'cancelled']) {
+        const runs = [successfulRun({ head_sha: base }), successfulRun({ id: 2, head_sha: attempted, conclusion, updated_at: '2026-12-02T00:00:00Z' })]
+
+        assert.deepEqual(await planWorkflowDeployment({ cwd, env, fetchRuns: historyResponse(runs) }), full)
+      }
+
+      // Full recovery does not depend on being able to resolve a failed head.
+      const missing = successfulRun({ id: 2, head_sha: 'e'.repeat(40), conclusion: 'failure', updated_at: '2026-12-02T00:00:00Z' })
+      const success = successfulRun({ head_sha: base })
+
+      assert.deepEqual(await planWorkflowDeployment({ cwd, env, fetchRuns: historyResponse([success, missing]) }), full)
+
+      await assert.rejects(planWorkflowDeployment({ cwd, env: { ...env, DEPLOY_HEAD_SHA: base }, fetchRuns: historyResponse([successfulRun({ head_sha: head }), missing]) }), /Cannot determine deployment scope/u)
+
+      assert.deepEqual(await planWorkflowDeployment({ cwd, env: { ...env, GITHUB_RUN_ATTEMPT: '2' }, fetchRuns: historyResponse([success]) }), full)
+
+      const normal = await planWorkflowDeployment({ cwd, env, fetchRuns: historyResponse([success]) })
+
+      assert.deepEqual(normal, net, 'No uncertain attempts keeps normal pushes narrow')
+    }
+  } finally {
+    rmSync(cwd, { recursive: true, force: true })
+  }
+})
+
 test('successful dispatches and old reruns count by completion time, not creation order', async () => {
   const runs = [
     successfulRun({ id: 8, head_sha: 'b'.repeat(40), updated_at: '2026-12-02T00:00:00Z' }),
@@ -128,7 +208,30 @@ test('successful dispatches and old reruns count by completion time, not creatio
     successfulRun({ id: 999, updated_at: '2026-12-04T00:00:00Z' }),
   ]
 
-  assert.equal(await lastSuccessfulDeployment({ env: historyEnv, fetchRuns: historyResponse(runs) }), 'a'.repeat(40))
+  assert.deepEqual(await deploymentHistory({ env: historyEnv, fetchRuns: historyResponse(runs) }), { base: 'a'.repeat(40), recovery: true })
+})
+
+test('uncertain attempts use completion ordering, include old reruns, and stop requiring recovery after success', async () => {
+  const success = successfulRun({ id: 10, updated_at: '2026-12-02T00:00:00Z' })
+  const failed = successfulRun({ id: 1, conclusion: 'failure', updated_at: '2026-12-03T00:00:00Z', run_attempt: 2 })
+
+  for (const [attempt, recovery] of [
+    [failed, true],
+    [{ ...failed, conclusion: 'cancelled' }, true],
+    [{ ...failed, event: 'workflow_dispatch' }, true],
+    [{ ...failed, updated_at: success.updated_at }, true],
+    [{ ...failed, updated_at: '2026-12-01T00:00:00Z' }, false],
+    [{ ...failed, head_branch: 'feature' }, false],
+    [{ ...failed, event: 'pull_request' }, false],
+    [{ ...failed, status: 'queued', conclusion: null }, true],
+    [{ ...failed, status: 'queued', conclusion: null, run_attempt: 1 }, false],
+  ]) {
+    assert.deepEqual(await deploymentHistory({ env: historyEnv, fetchRuns: historyResponse([success, attempt]) }), { base: success.head_sha, recovery })
+  }
+
+  assert.deepEqual(await deploymentHistory({ env: historyEnv, fetchRuns: historyResponse([success, failed, successfulRun({ id: 11, updated_at: '2026-12-04T00:00:00Z' })]) }), { base: success.head_sha, recovery: false })
+
+  await assert.rejects(deploymentHistory({ env: historyEnv, fetchRuns: historyResponse([success, { ...failed, updated_at: undefined }]) }), /attempt timestamp/u)
 })
 
 test('history pagination finds old reruns and uses an unfiltered workflow-specific read-only API request', async () => {
@@ -147,7 +250,7 @@ test('history pagination finds old reruns and uses an unfiltered workflow-specif
     return { ok: true, json: async () => ({ total_count: 101, workflow_runs: requests.length === 1 ? runs : [successfulRun({ id: 1, head_sha: 'b'.repeat(40), updated_at: '2026-12-02T00:00:00Z' })] }) }
   }
 
-  assert.equal(await lastSuccessfulDeployment({ env: historyEnv, fetchRuns }), 'b'.repeat(40))
+  assert.deepEqual(await deploymentHistory({ env: historyEnv, fetchRuns }), { base: 'b'.repeat(40), recovery: false })
 
   assert.deepEqual(requests, [1, 2].map(page => `https://api.github.com/repos/owner/theme/actions/workflows/deploy-websites.yml/runs?per_page=100&page=${page}`))
 })
@@ -184,7 +287,7 @@ test('failed, incomplete, malformed, changing and ambiguous API history fails cl
 
   let page = 0
 
-  await assert.rejects(lastSuccessfulDeployment({ env: historyEnv, fetchRuns: async () => ({ ok: true, json: async () => ({ total_count: ++page === 1 ? 2 : 3, workflow_runs: [successfulRun({ id: page })] }) }) }), /changed during lookup/u)
+  await assert.rejects(deploymentHistory({ env: historyEnv, fetchRuns: async () => ({ ok: true, json: async () => ({ total_count: ++page === 1 ? 2 : 3, workflow_runs: [successfulRun({ id: page })] }) }) }), /changed during lookup/u)
 
   await assert.rejects(planWorkflowDeployment({ env: historyEnv, fetchRuns: async () => { throw new Error('Network unavailable') } }), /Network unavailable/u)
 

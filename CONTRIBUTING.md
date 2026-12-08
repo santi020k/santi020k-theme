@@ -130,7 +130,18 @@ compare against the most recently completed successful `main` push or manual
 dispatch (including reruns), not the push event's `before` commit. GitHub can
 replace pending concurrency runs even with `cancel-in-progress: false`; comparing
 from the last success retains redirect edits from those canceled runs. A failed
-or partially completed deployment does not advance that baseline.
+or partially completed deployment does not advance that baseline. If an attempt
+failed or was canceled at or after that success, the next deployment conservatively
+refreshes the site and all redirects: an earlier attempt may have published a
+target that the current commit reverts, leaving no net diff from the last success.
+Completion timestamps, not run IDs or commit order, determine recovery, so failed
+or canceled reruns of older commits are included. Rerunning the current workflow
+also forces full recovery because the runs API replaces previous attempt status.
+Ordinary pushes without uncertain attempts remain scoped to affected targets.
+
+Recovery still checks the successful baseline and current head for available,
+ancestral history. Failed attempt commits need not be available because full
+recovery overwrites every target rather than comparing those historical trees.
 
 A verified empty successful history triggers a full site and redirect deployment.
 Failed, incomplete, or ambiguous history lookups fail closed. Unknown commits or

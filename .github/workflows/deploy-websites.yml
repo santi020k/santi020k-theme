@@ -48,7 +48,7 @@ permissions:
   contents: read
   actions: read
 
-# Pending runs can still be replaced; scope is based on the last success, not event.before.
+# Pending runs can still be replaced; plan from the last success and recover partial attempts.
 concurrency:
   group: deploy-theme-website-${{ github.ref }}
   cancel-in-progress: false

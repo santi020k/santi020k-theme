@@ -351,6 +351,34 @@ describe('completion security', () => {
     expect(() => readFileSync(marker)).toThrow()
   })
 
+  it.each(['compaudit', 'compinit'])('rejects %s symlinks resolving to a differently named function', name => {
+    const fixture = createSandbox()
+    const aliases = resolve(fixture.home, 'renamed implementations')
+    const marker = resolve(fixture.home, 'untrusted-function-ran')
+    const other = name === 'compaudit' ? 'compinit' : 'compaudit'
+
+    mkdirSync(aliases)
+
+    writeFileSync(resolve(fixture.completions, name), 'print -r -- untrusted > "$HOME/untrusted-function-ran"\nreturn 0\n')
+
+    symlinkSync(systemFunction(other), resolve(aliases, name))
+
+    const env = { ...fixture.env, FPATH: `${fixture.completions}:${aliases}:${defaultFpath}` }
+    const result = startup(env)
+
+    expect(result.status, output(result)).toBe(0)
+
+    expect(result.stdout).toContain('startup-finished')
+
+    expect(() => readFileSync(marker)).toThrow()
+
+    const doctor = run(['doctor'], env)
+
+    expect(output(doctor)).toContain('insecure  Zsh completion paths:')
+
+    expect(() => readFileSync(marker)).toThrow()
+  })
+
   it('pins the checked target when an intermediate file symlink changes before autoload', () => {
     const fixture = createSandbox()
     const hop = resolve(fixture.home, 'intermediate link')

@@ -66,7 +66,9 @@ const addHistoryRuns = (runs, ids, page) => {
   }
 }
 
-const isSuccessfulDeployment = (run, currentRun) => String(run.id) !== currentRun && run.head_branch === 'main' && run.status === 'completed' && run.conclusion === 'success' && ['push', 'workflow_dispatch'].includes(run.event)
+const isDeploymentRun = run => run.head_branch === 'main' && ['push', 'workflow_dispatch'].includes(run.event)
+const isSuccessfulDeployment = (run, currentRun) => String(run.id) !== currentRun && run.status === 'completed' && run.conclusion === 'success'
+const isUncertainDeployment = run => run.conclusion !== 'success' && (run.status === 'completed' || run.run_attempt > 1)
 
 const selectSuccessfulDeployment = (runs, currentRun) => {
   const successful = runs.filter(run => isSuccessfulDeployment(run, currentRun))
@@ -82,7 +84,32 @@ const selectSuccessfulDeployment = (runs, currentRun) => {
 
   if (latest && successful.some(run => run.updated_at === latest.updated_at && run.head_sha !== latest.head_sha)) throw new Error('Ambiguous latest successful deployment.')
 
-  return latest?.head_sha ?? null
+  return latest ?? null
+}
+
+const selectDeploymentHistory = (runs, currentRun) => {
+  const deployments = runs.filter(isDeploymentRun)
+
+  for (const run of deployments) {
+    if (!Number.isFinite(Date.parse(run.updated_at))) throw new Error('Invalid deployment attempt timestamp.')
+  }
+
+  const latest = selectSuccessfulDeployment(deployments, currentRun)
+  // A failed/canceled attempt may have published only some targets. A net diff
+  // from the last success misses targets subsequently reverted to that success.
+  const recovery = latest !== null && deployments.some(run => isUncertainDeployment(run) && Date.parse(run.updated_at) >= Date.parse(latest.updated_at))
+
+  return { base: latest?.head_sha ?? null, recovery }
+}
+
+const isRerun = env => {
+  const attempt = Number(env.GITHUB_RUN_ATTEMPT ?? 1)
+
+  if (!Number.isSafeInteger(attempt) || attempt < 1) throw new Error('Invalid deployment run attempt.')
+
+  // The runs API replaces previous attempts' status; this run may already have
+  // partially published even when its own previous attempt is no longer listed.
+  return attempt > 1
 }
 
 const historyContext = env => {
@@ -93,7 +120,7 @@ const historyContext = env => {
   return { repository, currentRun, token, apiUrl: env.GITHUB_API_URL || 'https://api.github.com' }
 }
 
-export const lastSuccessfulDeployment = async ({ env = process.env, fetchRuns = globalThis.fetch } = {}) => {
+export const deploymentHistory = async ({ env = process.env, fetchRuns = globalThis.fetch } = {}) => {
   const { repository, currentRun, token, apiUrl } = historyContext(env)
   const runs = []
   const ids = new Set()
@@ -120,7 +147,7 @@ export const lastSuccessfulDeployment = async ({ env = process.env, fetchRuns = 
     if (!data.workflow_runs.length || runs.length > total) throw new Error('Incomplete deployment history response.')
   }
 
-  return selectSuccessfulDeployment(runs, currentRun)
+  return selectDeploymentHistory(runs, currentRun)
 }
 
 export const planWorkflowDeployment = async ({ cwd = process.cwd(), env = process.env, fetchRuns } = {}) => {
@@ -128,9 +155,13 @@ export const planWorkflowDeployment = async ({ cwd = process.cwd(), env = proces
 
   if (env.GITHUB_EVENT_NAME !== 'push' || !/^[a-f\d]{40}$/u.test(env.DEPLOY_HEAD_SHA ?? '')) throw new Error('Invalid deployment event or head commit.')
 
-  const base = await lastSuccessfulDeployment({ env, fetchRuns })
+  const { base, recovery } = await deploymentHistory({ env, fetchRuns })
+  const rerun = isRerun(env)
+  const plan = planDeployment({ cwd, env, base, head: env.DEPLOY_HEAD_SHA, full: base === null })
 
-  return planDeployment({ cwd, env, base, head: env.DEPLOY_HEAD_SHA, full: base === null })
+  // Validate the baseline/current comparison even when recovering. Historical
+  // failed heads need not be available: the full refresh overwrites all targets.
+  return recovery || rerun ? classifyDeployment([], { full: true }) : plan
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

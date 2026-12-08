@@ -32,6 +32,11 @@ santi020k_load_completion_functions() {
       # file symlink through an intermediate directory that was not checked.
       implementation="$directory/$name"
       implementation=${implementation:A}
+      # Absolute autoload registers the target basename, not the symlink name.
+      if [[ "${implementation:t}" != "$name" ]]; then
+        rejected+=("Resolved function name mismatch: $directory/$name -> $implementation")
+        continue
+      fi
       if reason=$(santi020k_trusted_completion_path "$implementation"); then
         candidate=$implementation
         break
