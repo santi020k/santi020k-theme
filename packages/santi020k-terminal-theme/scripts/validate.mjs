@@ -90,8 +90,11 @@ for (const expected of ['AppleInterfaceStyle', 'STARSHIP_CONFIG', 'preset_file',
 }
 
 const zshSetup = await readFile(resolve(root, 'zsh', 'santi020k.zsh'), 'utf8')
+const completionSecurity = await readFile(resolve(root, 'zsh', 'completion-security.zsh'), 'utf8')
 
-for (const expected of ['compinit', 'zoxide init zsh', 'fzf --zsh', 'zsh-autosuggestions', 'zsh-syntax-highlighting', 'starship init zsh']) {
+if (!completionSecurity.includes('compinit -i -D')) throw new Error('Completion security helper must retain file-level audit checks')
+
+for (const expected of ['completion-security.zsh', 'santi020k_initialize_completions', 'zoxide init zsh', 'fzf --zsh', 'zsh-autosuggestions', 'zsh-syntax-highlighting', 'starship init zsh']) {
   if (!zshSetup.includes(expected)) throw new Error(`Zsh setup missing ${expected}`)
 }
 

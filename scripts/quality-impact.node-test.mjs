@@ -1,3 +1,7 @@
+// These automation contracts run in the existing policy boundary without builds.
+import './deployment-scope.test.mjs'
+import './release-changed.test.mjs'
+
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -84,7 +88,7 @@ if [[ "$project" == "$FAIL_PROJECT" ]]; then exit 7; fi
     chmodSync(binary, 0o755)
 
     for (const fail of ['', '--project-name=santi020k-chrome-theme']) {
-      const result = spawnSync('bash', ['scripts/deploy-legacy-pages.sh'], {
+      const result = spawnSync('bash', ['scripts/deploy-legacy-pages.sh', '--all'], {
         encoding: 'utf8',
         env: { ...process.env, PATH: `${cwd}:${process.env.PATH}`, MOCK_DIRECTORY: cwd, FAIL_PROJECT: fail },
       })
@@ -108,7 +112,7 @@ test('required gate rejects every unsuccessful boundary and unplanned skips', ()
 
   assert.doesNotMatch(workflow, /continue-on-error: true/u)
 
-  const success = { METADATA: 'success', AUDIT: 'success', VALIDATION: 'success', IMPACT: 'success', APPEARANCE: 'success', APPEARANCE_REQUIRED: 'true' }
+  const success = { METADATA: 'success', AUDIT: 'success', AUDIT_REQUIRED: 'true', VALIDATION: 'success', IMPACT: 'success', APPEARANCE: 'success', APPEARANCE_REQUIRED: 'true' }
 
   assert.equal(run(success), 0)
 
@@ -118,24 +122,30 @@ test('required gate rejects every unsuccessful boundary and unplanned skips', ()
     }
   }
 
-  // Only an explicit negative plan may skip the native job; a missing plan keeps it required.
-  for (const required of ['', 'true', 'unknown']) {
-    assert.equal(run({ ...success, APPEARANCE: 'skipped', APPEARANCE_REQUIRED: required }), 1)
+  // Both optional boundaries require an explicit negative plan to allow a skip.
+  for (const name of ['AUDIT', 'APPEARANCE']) {
+    for (const required of ['', 'true', 'unknown']) {
+      assert.equal(run({ ...success, [name]: 'skipped', [`${name}_REQUIRED`]: required }), 1)
+    }
+
+    const planned = { ...success, [`${name}_REQUIRED`]: 'false' }
+
+    assert.equal(run({ ...planned, [name]: 'skipped' }), 0)
+
+    assert.equal(run(planned), 0)
+
+    for (const result of ['failure', 'cancelled', '']) {
+      assert.equal(run({ ...planned, [name]: result }), 1)
+    }
+
+    for (const requiredName of ['METADATA', 'VALIDATION', 'IMPACT']) {
+      assert.equal(run({ ...planned, [name]: 'skipped', [requiredName]: 'skipped' }), 1)
+    }
   }
 
-  const planned = { ...success, APPEARANCE_REQUIRED: 'false' }
-
-  assert.equal(run({ ...planned, APPEARANCE: 'skipped' }), 0)
-
-  assert.equal(run(planned), 0)
-
-  for (const result of ['failure', 'cancelled', '']) {
-    assert.equal(run({ ...planned, APPEARANCE: result }), 1)
-  }
-
-  for (const name of ['METADATA', 'AUDIT', 'VALIDATION', 'IMPACT']) {
-    assert.equal(run({ ...planned, APPEARANCE: 'skipped', [name]: 'skipped' }), 1)
-  }
+  assert.equal(run({ ...success, AUDIT: 'skipped', AUDIT_REQUIRED: 'false', APPEARANCE: 'skipped', APPEARANCE_REQUIRED: 'false' }), 0)
 
   assert.match(workflow, /needs: impact\n {4}# [^\n]+\n {4}if: needs\.impact\.outputs\.appearance != 'false'\n/u)
+
+  assert.match(workflow, /needs: impact\n {4}if: needs\.impact\.outputs\.audit != 'false'\n/u)
 })

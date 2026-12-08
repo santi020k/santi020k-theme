@@ -1,7 +1,7 @@
 // cspell:words compaudit HISTFILE
 
 import { execFileSync, spawnSync } from 'node:child_process'
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -84,8 +84,14 @@ const startup = env => {
 
   if (boundary < 0) throw new Error('Cannot isolate completion setup before HISTFILE')
 
+  const script = resolve(env.HOME, 'startup.zsh')
+
+  copyFileSync(resolve(root, 'zsh/completion-security.zsh'), resolve(env.HOME, 'completion-security.zsh'))
+
+  writeFileSync(script, source.slice(0, boundary))
+
   return spawnSync('zsh', ['-f', '-c', [
-    source.slice(0, boundary),
+    'source "$HOME/startup.zsh"',
     'print -r -- "startup-finished"',
     'print -r -- "fixture-completion=${_comps[fixture]-missing}"',
     'print -r -- "fixture-autoload=${+functions[_fixture]}"'
@@ -284,6 +290,67 @@ describe('completion security', () => {
     expect(result.stdout).toContain('fixture-autoload=0')
 
     expect(permissions(share)).toBe(0o777)
+  })
+
+  it('excludes symlinked completions beneath an insecure lexical parent', () => {
+    const fixture = createSandbox()
+    const target = resolve(fixture.home, 'secure external completions')
+
+    mkdirSync(target)
+
+    chmodSync(target, 0o755)
+
+    writeFileSync(resolve(target, '_fixture'), '#compdef fixture\n', { mode: 0o644 })
+
+    rmSync(fixture.completions, { recursive: true })
+
+    symlinkSync(target, fixture.completions, 'dir')
+
+    expect(output(audit(fixture.env))).toContain(fixture.share)
+
+    const result = startup(fixture.env)
+
+    expect(result.status, output(result)).toBe(0)
+
+    expect(output(result)).toContain('insecure completion paths excluded')
+
+    expect(result.stdout).toContain('fixture-completion=missing')
+
+    expect(result.stdout).toContain('fixture-autoload=0')
+  })
+
+  it.each(['compaudit', 'compinit'])('does not bootstrap %s from writable completion paths', name => {
+    const fixture = createSandbox()
+    const marker = resolve(fixture.home, 'untrusted-function-ran')
+
+    writeFileSync(resolve(fixture.completions, name), 'print -r -- untrusted > "$HOME/untrusted-function-ran"\nreturn 0\n')
+
+    const result = startup(fixture.env)
+
+    expect(result.status, output(result)).toBe(0)
+
+    expect(output(result)).toContain('insecure completion paths excluded')
+
+    expect(() => readFileSync(marker)).toThrow()
+
+    const doctor = run(['doctor'], fixture.env)
+
+    expect(output(doctor)).toContain(fixture.share)
+
+    expect(output(doctor)).not.toContain('ok  Zsh completion permissions')
+
+    expect(() => readFileSync(marker)).toThrow()
+  })
+
+  it('fails closed when no trusted completion implementation is available', () => {
+    const fixture = createSandbox()
+    const result = startup({ ...fixture.env, FPATH: fixture.completions })
+
+    expect(output(result)).toContain('no trusted Zsh compaudit implementation found')
+
+    expect(result.stdout).toContain('startup-finished')
+
+    expect(result.stdout).toContain('fixture-completion=missing')
   })
 
   it('loads secure completions through normal compinit without a warning', () => {

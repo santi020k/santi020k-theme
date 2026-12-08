@@ -33,7 +33,7 @@ backup_file() {
 
 require_assets() {
   local file
-  for file in zsh/santi020k.zsh zsh/santi020k-auto-theme.zsh bash/santi020k.bash fish/santi020k.fish \
+  for file in zsh/santi020k.zsh zsh/santi020k-auto-theme.zsh zsh/completion-security.zsh bash/santi020k.bash fish/santi020k.fish \
     starship/santi020k-dark.toml starship/santi020k-light.toml \
     starship/santi020k-dark-portable.toml starship/santi020k-light-portable.toml \
     starship/santi020k-dark-minimal.toml starship/santi020k-light-minimal.toml; do
@@ -53,6 +53,7 @@ install_config() {
   local timestamp=$(date +%Y%m%d-%H%M%S)
   backup_file "$CONFIG_DIR/santi020k.zsh" "$timestamp"
   backup_file "$CONFIG_DIR/santi020k-auto-theme.zsh" "$timestamp"
+    backup_file "$CONFIG_DIR/completion-security.zsh" "$timestamp"
   local palette preset suffix file
   for palette in $PALETTES; do
     for preset in $PRESETS; do
@@ -64,6 +65,7 @@ install_config() {
 
   install -m 0644 "$ASSET_DIR/zsh/santi020k.zsh" "$CONFIG_DIR/santi020k.zsh"
   install -m 0644 "$ASSET_DIR/zsh/santi020k-auto-theme.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh"
+    install -m 0644 "$ASSET_DIR/zsh/completion-security.zsh" "$CONFIG_DIR/completion-security.zsh"
   install -m 0644 "$ASSET_DIR/bash/santi020k.bash" "$CONFIG_DIR/santi020k.bash"
   install -m 0644 "$ASSET_DIR/fish/santi020k.fish" "$CONFIG_DIR/santi020k.fish"
   for palette in $PALETTES; do
@@ -133,8 +135,9 @@ completion_audit() (
   if [[ -z "$prefix" ]] && command -v brew >/dev/null 2>&1; then
     prefix=$(brew --prefix)
   fi
+  source "$ASSET_DIR/zsh/completion-security.zsh"
+  santi020k_load_completion_functions || return 1
   [[ -z "$prefix" ]] || fpath=("$prefix/share/zsh-completions" $fpath)
-  autoload -Uz compaudit
   compaudit 2>/dev/null
 )
 
@@ -343,7 +346,7 @@ doctor() {
     fi
   done
 
-  for file in "$CONFIG_DIR/santi020k.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh" \
+  for file in "$CONFIG_DIR/santi020k.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh" "$CONFIG_DIR/completion-security.zsh" \
     "$STARSHIP_DIR/santi020k-dark.toml" "$STARSHIP_DIR/santi020k-light.toml" \
     "$STARSHIP_DIR/santi020k-dark-portable.toml" "$STARSHIP_DIR/santi020k-light-portable.toml" \
     "$STARSHIP_DIR/santi020k-dark-minimal.toml" "$STARSHIP_DIR/santi020k-light-minimal.toml"; do
@@ -457,7 +460,7 @@ uninstall_config() {
     rm -f "$temporary"
   done
 
-  rm -f "$CONFIG_DIR/santi020k.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh" \
+  rm -f "$CONFIG_DIR/santi020k.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh" "$CONFIG_DIR/completion-security.zsh" \
     "$CONFIG_DIR/santi020k.bash" "$CONFIG_DIR/santi020k.fish" "$PRESET_FILE" "$SETTINGS_FILE" "$CONFIG_VERSION_FILE" "$INSTALLED_VERSION_FILE"
   rm -f "$STARSHIP_DIR/santi020k-dark.toml" "$STARSHIP_DIR/santi020k-light.toml" \
     "$STARSHIP_DIR/santi020k-dark-portable.toml" "$STARSHIP_DIR/santi020k-light-portable.toml" \

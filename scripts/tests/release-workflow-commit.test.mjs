@@ -15,7 +15,11 @@ afterEach(() => {
   for (const directory of directories.splice(0)) rmSync(directory, { recursive: true, force: true })
 })
 
-it.each([true, false])('tags only the workflow commit after Changesets switches branches (changed: %s)', changed => {
+it.each([
+  { changed: true, pending: false },
+  { changed: false, pending: false },
+  { changed: true, pending: true },
+])('tags only the selected release commit after Changesets switches branches ($changed, pending: $pending)', ({ changed, pending }) => {
   const directory = mkdtempSync(join(tmpdir(), 'release-workflow-'))
   const binary = join(directory, 'bin')
   const packageDirectory = join(directory, 'packages/santi020k-theme')
@@ -42,7 +46,6 @@ it.each([true, false])('tags only the workflow commit after Changesets switches 
 
   git(['commit', '--quiet', '-m', 'test: previous release'])
 
-  const before = git(['rev-parse', 'HEAD'])
 
   writeFileSync(manifest, JSON.stringify({ version: changed ? '3.0.0' : '2.1.4' }))
 
@@ -62,17 +65,24 @@ it.each([true, false])('tags only the workflow commit after Changesets switches 
 
   writeFileSync(join(binary, 'pnpm'), '#!/bin/sh\ngit rev-parse HEAD > "$TAG_TARGET"\n', { mode: 0o755 })
 
-  execFileSync('bash', ['-e', '-c', script], {
-    cwd: directory,
-    env: { ...environment, PATH: `${binary}:${process.env.PATH}`, BEFORE_SHA: before, GITHUB_SHA: released, TAG_TARGET: target },
-    stdio: ['ignore', 'pipe', 'pipe'],
-  })
+  const candidate = git(['rev-parse', 'HEAD'])
+  const shouldTag = changed && !pending
 
-  expect(git(['rev-parse', 'HEAD'])).toBe(released)
+  expect(step).toContain("if: steps.scope.outputs.vscode == 'true' && steps.scope.outputs.pending == 'false'")
 
-  expect(existsSync(target)).toBe(changed)
+  if (shouldTag) {
+    execFileSync('bash', ['-e', '-c', script], {
+      cwd: directory,
+      env: { ...environment, PATH: `${binary}:${process.env.PATH}`, RELEASE_COMMIT: released, TAG_TARGET: target },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+  }
 
-  if (changed) expect(readFileSync(target, 'utf8').trim()).toBe(released)
+  expect(git(['rev-parse', 'HEAD'])).toBe(shouldTag ? released : candidate)
+
+  expect(existsSync(target)).toBe(shouldTag)
+
+  if (shouldTag) expect(readFileSync(target, 'utf8').trim()).toBe(released)
 })
 
 it.each([true, false])('accepts only a merged Terminal source commit (merged: %s)', merged => {

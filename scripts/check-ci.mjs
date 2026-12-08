@@ -1,17 +1,24 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
 
-import { planScope, selectValidationScripts } from './ci-scope.mjs'
+import { planScope, selectValidationTasks } from './ci-scope.mjs'
 
 const plan = planScope({
   base: process.env.CI_BASE_SHA,
   head: process.env.CI_HEAD_SHA || 'HEAD',
+  comparison: process.env.CI_COMPARISON || undefined,
   full: process.argv.includes('--full'),
 })
 
-const { scripts } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-const selected = plan.mode === 'full' ? ['validate'] : selectValidationScripts(scripts.validate)
+const tasks = selectValidationTasks(plan)
 
-console.log(`CI scope: ${plan.mode}; scripts: ${selected.join(', ')}`)
+if (process.argv.includes('--plan')) {
+  process.stdout.write(`${JSON.stringify({ ...plan, tasks })}\n`)
+} else {
+  console.log(`CI scope: ${plan.mode}; workspaces: ${plan.workspaces.join(', ')}; reason: ${plan.reason}`)
 
-for (const script of selected) execFileSync('pnpm', ['run', script], { stdio: 'inherit' })
+  for (const args of tasks) {
+    console.log(`CI task: pnpm ${args.join(' ')}`)
+
+    execFileSync('pnpm', args, { stdio: 'inherit' })
+  }
+}

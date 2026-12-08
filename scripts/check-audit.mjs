@@ -31,8 +31,10 @@ export const classifyAdvisories = report => {
 
   for (const severity of severities) {
     const count = report.metadata.vulnerabilities[severity]
+    // Registry totals count affected-version findings, not unique advisory IDs.
+    const findings = Object.values(report.advisories).filter(advisory => advisory.severity === severity).reduce((total, advisory) => total + advisory.findings.length, 0)
 
-    if (!Number.isInteger(count) || count < 0 || count !== advisories.filter(advisory => advisory.severity === severity).length) throw new Error('Incomplete dependency audit report')
+    if (!Number.isInteger(count) || count < 0 || count !== findings) throw new Error('Incomplete dependency audit report')
   }
 
   return advisories

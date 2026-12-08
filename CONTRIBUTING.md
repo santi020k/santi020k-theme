@@ -89,34 +89,43 @@ Release preparation happens on `release/v<semver>` from current `main`. Preserve
 - Verify tags, registry versions, downloadable artifacts, canonical routes, and sitemap after release; a passing workflow alone does not prove the published result
 - Published version tags and artifacts are immutable. Recover with a new patch release. For a website regression, revert the source change through a reviewed PR and rerun the deployment workflow; preserve the previous Pages deployment until the replacement passes smoke checks
 
-## Affected pull-request validation
+## Affected-project validation and deployment
 
-`pnpm run ci:check` keeps the existing full validation command for release branches,
-pushes, manual dispatches, shared files, unknown paths, and incomplete Git history.
-Only source, public assets, or tests in the existing website workspaces can select
-fewer checks. Git merge-base comparison includes both sides of renames; local
-`HEAD` also includes staged, unstaged, and untracked files.
+`pnpm run ci:check` selects changed workspaces and their transitive consumers for
+pull requests (including release branches) and main pushes. Pull requests use the
+Git merge-base; pushes compare their exact before/after commits. Both sides of
+renames and deletions count. Local `HEAD` comparisons also include staged,
+unstaged, and untracked files. Set `CI_BASE_SHA` and optionally `CI_HEAD_SHA` to
+preview the selected commands with `pnpm run ci:check --plan`.
 
-Website selection still runs every test, all type checks, the complete dependency
-build graph, repository lint/spelling/Knip, brand consistency, marketplace website
-version checks, accessibility reporting, and SEO validation. It skips independent
-theme-port validators and VSIX packaging. The selected list is derived from the
-canonical validation script, so new checks are retained; unrecognized command
-syntax falls back to full validation. Dependency auditing and native macOS wallpaper
-validation keep their existing mandatory CI jobs. `pnpm run ci:check --full`,
-release publishing, and the pre-push hook retain complete validation.
+For example, terminal-only changes validate and test the terminal package, its
+website, and the consuming consolidated hub. They do not validate unrelated theme
+ports, package the VS Code extension, or install native Neovim. Workspace
+lifecycle hooks still generate the assets required by selected builds. Scoped
+ESLint runs after type generation; CI planning tests, dependency-security policy,
+spelling, and ESLint configuration checks remain shared contracts.
 
-A local macOS/Node 22 benchmark at release commit `697b0c1` measured the
-complete `ci:check` lane for a website edit. Two alternating warm-cache pairs
-reduced the median from **78.44s full to 53.07s affected (32.3%)**. The initial
-cold-cache pair was **96.56s full versus 141.12s affected**, so this run demonstrates
-no cold-cache improvement; host contention affected the measurements. Both modes
-used two Vitest workers, retained identical tests and timeouts, and used separate
-Turbo caches with remote caching disabled. Dependency installation, the separate
-audit job, and native macOS wallpaper validation are excluded. The earlier
-unbounded-worker attempt timed out under host contention and is not a passing
-benchmark. These are local lane timings, not a prediction of total GitHub CI time.
+Shared tooling, root configuration, dependency changes, unknown paths, unavailable
+history, manual CI dispatch, or `pnpm run ci:check --full` retain full validation.
+Changeset Markdown and spelling-dictionary edits alone do not expand workspace
+scope. Dependency audits and native wallpaper checks can be skipped only when the
+plan explicitly says they are unnecessary; the stable Required checks job rejects
+failed or unplanned skipped jobs. Scheduled dependency audits remain independent.
+The local pre-push hook still performs the complete audit and validation.
+
+Release publication compares package versions with the merged commit's first
+parent. Only versioned products are validated and published; a terminal-only bump
+does not query npm or the VS Code registries. The dedicated macOS terminal workflow
+runs terminal type checks, validation, security/CLI tests, and packaging before
+updating Homebrew. Pending changesets still go through the generated version PR.
+For recovery, dispatch the release workflow on `main` with the original merged
+`release_commit`; explicit `full` recovery retains the legacy complete release.
+
+There is one consolidated website artifact, so affected product pages rebuild and
+deploy that site as a unit. Legacy redirect projects deploy only when their own
+files change. Changes to shared redirect-deployment tooling or a manual website
+dispatch refresh every legacy redirect. Unknown deployment history fails closed
+rather than silently skipping a change.
 
 If selection regresses, force full validation or revert the focused selection
-change through a reviewed PR. Never weaken release validation or replace a
-published version to recover.
+change through a reviewed PR. Never replace a published version to recover.

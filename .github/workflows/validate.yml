@@ -44,21 +44,25 @@ jobs:
         run: bash scripts/check-pr-metadata.sh
 
   impact:
-    name: Quality v2 shadow plan
+    name: Validation scope and Quality v2 shadow plan
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+      workspaces: ${{ steps.scope.outputs.workspaces }}
       appearance: ${{ steps.scope.outputs.appearance }}
+      neovim: ${{ steps.scope.outputs.neovim }}
+      audit: ${{ steps.scope.outputs.audit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Decide whether native appearance validation is required
+      - name: Plan workspace and native validation
         id: scope
         env:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          CI_HEAD_SHA: ${{ github.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/ci-scope.mjs
       - name: Install pinned Quality
         run: |
@@ -67,20 +71,21 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Test policy and deployment failure handling
         run: node --test scripts/quality-impact.node-test.mjs
-      - name: Record conservative committed-source plan
+      # This legacy policy is shadow-only; the scope step above selects validation.
+      - name: Record independent Quality shadow policy
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          BRANCH: ${{ github.head_ref }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           args=(--full)
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE" && "$BRANCH" != release/* && "$BRANCH" != changeset-release/* ]]; then
-            args=(--base "$BASE" --head HEAD --comparison merge-base)
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            args=(--base "$BASE" --head "$HEAD" --comparison merge-base)
           fi
           quality impact plan "${args[@]}" --format json >> "$GITHUB_STEP_SUMMARY"
 
   validate:
     name: Repository validation
-    needs: metadata
+    needs: [metadata, impact]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -102,6 +107,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install --yes zsh
 
       - name: Install native Neovim test runtime
+        if: needs.impact.outputs.neovim != 'false'
         run: |
           curl --fail --location --retry 3 https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz --output "$RUNNER_TEMP/neovim.tar.gz"
           printf '%s  %s\n' '474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87' "$RUNNER_TEMP/neovim.tar.gz" | sha256sum --check
@@ -110,13 +116,15 @@ jobs:
 
       - name: Validate repository
         env:
-          REQUIRE_NATIVE_NEOVIM: '1'
+          REQUIRE_NATIVE_NEOVIM: ${{ needs.impact.outputs.neovim != 'false' && '1' || '0' }}
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          CI_HEAD_SHA: ${{ github.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: pnpm run ci:check
 
   dependency-audit:
     name: Dependency audit
+    needs: impact
+    if: needs.impact.outputs.audit != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -159,10 +167,16 @@ jobs:
           IMPACT: ${{ needs.impact.result }}
           APPEARANCE: ${{ needs.appearance-wallpapers.result }}
           APPEARANCE_REQUIRED: ${{ needs.impact.outputs.appearance }}
+          AUDIT_REQUIRED: ${{ needs.impact.outputs.audit }}
         run: |
-          for result in "$METADATA" "$AUDIT" "$VALIDATION" "$IMPACT"; do
+          for result in "$METADATA" "$VALIDATION" "$IMPACT"; do
             [[ "$result" == success ]] || exit 1
           done
+          if [[ "$AUDIT_REQUIRED" == false ]]; then
+            [[ "$AUDIT" == success || "$AUDIT" == skipped ]] || exit 1
+          else
+            [[ "$AUDIT" == success ]] || exit 1
+          fi
           if [[ "$APPEARANCE_REQUIRED" == false ]]; then
             [[ "$APPEARANCE" == success || "$APPEARANCE" == skipped ]] || exit 1
           else
