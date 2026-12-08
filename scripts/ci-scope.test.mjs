@@ -428,13 +428,17 @@ test('pull request metadata uses live title and labels before requiring a change
 
   stub('gh', 'echo "gh $*" >> "$MOCK_LOG"\nprintf "%s" "$MOCK_METADATA"')
 
-  stub('git', 'printf \'{"version":"%s"}\\n\' "$MOCK_BASE_VERSION"')
+  stub('git', `case "$*" in
+  *santi020k-terminal-theme/package.json*) printf '{"version":"%s"}\\n' "$MOCK_TERMINAL_BASE_VERSION" ;;
+  *) printf '{"version":"%s"}\\n' "$MOCK_BASE_VERSION" ;;
+esac`)
 
   stub('pnpm', `echo "pnpm $*" >> "$MOCK_LOG"
 if [[ "$1" == exec ]]; then [[ "$(cat)" == 'ci: speed up validation' ]]; exit; fi
 exit "$MOCK_CHANGESET_STATUS"`)
 
   const version = JSON.parse(readFileSync(new URL('../packages/santi020k-theme/package.json', import.meta.url), 'utf8')).version
+  const terminalVersion = JSON.parse(readFileSync(new URL('../packages/santi020k-terminal-theme/package.json', import.meta.url), 'utf8')).version
 
   const run = (metadata, changesetStatus = 0, environment = {}) => {
     const log = join(cwd, 'calls.log')
@@ -443,7 +447,7 @@ exit "$MOCK_CHANGESET_STATUS"`)
 
     const result = spawnSync('bash', ['scripts/check-pr-metadata.sh'], {
       encoding: 'utf8',
-      env: { PATH: `${cwd}:${process.env.PATH}`, PR_NUMBER: '7', GITHUB_REPOSITORY: 'owner/name', MOCK_LOG: log, MOCK_METADATA: JSON.stringify(metadata), MOCK_CHANGESET_STATUS: String(changesetStatus), MOCK_BASE_VERSION: version, ...environment },
+      env: { PATH: `${cwd}:${process.env.PATH}`, PR_NUMBER: '7', GITHUB_REPOSITORY: 'owner/name', MOCK_LOG: log, MOCK_METADATA: JSON.stringify(metadata), MOCK_CHANGESET_STATUS: String(changesetStatus), MOCK_BASE_VERSION: version, MOCK_TERMINAL_BASE_VERSION: terminalVersion, ...environment },
     })
 
     return { status: result.status, calls: readFileSync(log, 'utf8').trim().split('\n') }
@@ -481,7 +485,13 @@ exit "$MOCK_CHANGESET_STATUS"`)
 
     assert.ok(!prepared.calls.includes(changeset))
 
-    for (const headRefName of ['release/v999.0.0', 'release/v1.1.1', `release/v${version}`]) {
+    const preparedTerminal = run({ title, labels: [], headRefName: `release/v${terminalVersion}` }, 1, { MOCK_TERMINAL_BASE_VERSION: '0.0.0' })
+
+    assert.equal(preparedTerminal.status, 0)
+
+    assert.ok(!preparedTerminal.calls.includes(changeset))
+
+    for (const headRefName of ['release/v999.0.0', `release/v${terminalVersion}`, `release/v${version}`]) {
       const pending = run({ title, labels: [], headRefName })
 
       assert.equal(pending.status, 0)
