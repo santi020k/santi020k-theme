@@ -12,6 +12,18 @@ const terminal = 'packages/santi020k-terminal-theme'
 const neovim = 'packages/santi020k-neovim-theme'
 const terminalPaths = [`${terminal}/src/cli.mjs`, `${terminal}/package.json`, `${terminal}/CHANGELOG.md`, '.changeset/terminal-fix.md', 'cspell.config.yaml']
 
+test('Linux validation establishes trusted system Zsh permissions without relaxing the loader', () => {
+  for (const workflow of ['validate', 'release']) {
+    const contents = readFileSync(new URL(`../.github/workflows/${workflow}.yml`, import.meta.url), 'utf8')
+
+    assert.ok(contents.includes('sudo chmod go-w /usr/share'))
+
+    assert.ok(contents.includes('sudo chmod -R go-w /usr/share/zsh'))
+
+    assert.ok(!contents.includes('sudo chmod -R go-w /usr/share\n'))
+  }
+})
+
 test('terminal releases select only terminal and its real website consumers', () => {
   const plan = classifyPaths(terminalPaths)
 

@@ -104,7 +104,12 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install Zsh
-        run: sudo apt-get update && sudo apt-get install --yes zsh
+        run: |
+          sudo apt-get update && sudo apt-get install --yes zsh
+          # Hosted Ubuntu images make /usr/share world-writable. Restore only the
+          # system Zsh tree on this disposable runner; keep the loader fail-closed.
+          sudo chmod go-w /usr/share
+          sudo chmod -R go-w /usr/share/zsh
 
       - name: Install native Neovim test runtime
         if: needs.impact.outputs.neovim != 'false'
