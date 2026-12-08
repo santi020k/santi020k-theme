@@ -124,8 +124,20 @@ For recovery, dispatch the release workflow on `main` with the original merged
 There is one consolidated website artifact, so affected product pages rebuild and
 deploy that site as a unit. Legacy redirect projects deploy only when their own
 files change. Changes to shared redirect-deployment tooling or a manual website
-dispatch refresh every legacy redirect. Unknown deployment history fails closed
-rather than silently skipping a change.
+dispatch refresh every legacy redirect. Once the serialized deployment job starts,
+pushes query the deployment workflow's run history through the GitHub API and
+compare against the most recently completed successful `main` push or manual
+dispatch (including reruns), not the push event's `before` commit. GitHub can
+replace pending concurrency runs even with `cancel-in-progress: false`; comparing
+from the last success retains redirect edits from those canceled runs. A failed
+or partially completed deployment does not advance that baseline.
+
+A verified empty successful history triggers a full site and redirect deployment.
+Failed, incomplete, or ambiguous history lookups fail closed. Unknown commits or
+a baseline that is not an ancestor of the requested head also stop deployment,
+rather than deploying a stale/unrelated comparison. Retry after a lookup failure;
+use a manual website dispatch on current `main` for an explicit full recovery.
+The history query requires only `actions: read` and the job's GitHub token.
 
 If selection regresses, force full validation or revert the focused selection
 change through a reviewed PR. Never replace a published version to recover.

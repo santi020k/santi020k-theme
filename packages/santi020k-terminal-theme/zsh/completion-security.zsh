@@ -22,14 +22,18 @@ santi020k_trusted_completion_path() {
 
 santi020k_load_completion_functions() {
   emulate -L zsh
-  local name directory candidate reason
+  local name directory candidate reason implementation
   local -a rejected
   for name in compaudit compinit; do
     candidate=''
     for directory in "${fpath[@]}"; do
       [[ -f "$directory/$name" ]] || continue
-      if reason=$(santi020k_trusted_completion_path "$directory/$name"); then
-        candidate=${directory:A}/$name
+      # Resolve once, then validate and load that exact target. Never reopen a
+      # file symlink through an intermediate directory that was not checked.
+      implementation="$directory/$name"
+      implementation=${implementation:A}
+      if reason=$(santi020k_trusted_completion_path "$implementation"); then
+        candidate=$implementation
         break
       fi
       rejected+=("$reason")

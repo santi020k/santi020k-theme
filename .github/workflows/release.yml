@@ -107,7 +107,6 @@ jobs:
           push-with-git-cli: true
         env:
           HUSKY: 0
-          GITHUB_TOKEN: ${{ github.token }}
           REQUIRE_NATIVE_NEOVIM: ${{ steps.scope.outputs.neovim == 'true' && '1' || '0' }}
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
           OVSX_PAT: ${{ secrets.OVSX_PAT }}

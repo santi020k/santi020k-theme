@@ -32,6 +32,10 @@ export const planDeployment = ({ cwd = process.cwd(), base, head = 'HEAD', full 
   try {
     const before = git(['rev-parse', '--verify', '--end-of-options', `${base}^{commit}`]).trim()
     const after = git(['rev-parse', '--verify', '--end-of-options', `${head}^{commit}`]).trim()
+
+    // A stale queued run or rewritten main must not deploy an older/unrelated tree.
+    git(['merge-base', '--is-ancestor', before, after])
+
     const paths = git(['diff', '--no-renames', '--name-only', '-z', before, after, '--']).split('\0').filter(Boolean)
 
     return classifyDeployment(paths)
@@ -42,8 +46,95 @@ export const planDeployment = ({ cwd = process.cwd(), base, head = 'HEAD', full 
   }
 }
 
+const readHistoryPage = async response => {
+  if (!response.ok) throw new Error(`Deployment history lookup failed (HTTP ${response.status}).`)
+
+  const data = await response.json()
+
+  if (!Number.isSafeInteger(data.total_count) || data.total_count < 0 || !Array.isArray(data.workflow_runs)) throw new Error('Invalid deployment history response.')
+
+  return data
+}
+
+const addHistoryRuns = (runs, ids, page) => {
+  for (const run of page) {
+    if (!Number.isSafeInteger(run.id) || ids.has(run.id)) throw new Error('Invalid or duplicate deployment run.')
+
+    ids.add(run.id)
+
+    runs.push(run)
+  }
+}
+
+const isSuccessfulDeployment = (run, currentRun) => String(run.id) !== currentRun && run.head_branch === 'main' && run.status === 'completed' && run.conclusion === 'success' && ['push', 'workflow_dispatch'].includes(run.event)
+
+const selectSuccessfulDeployment = (runs, currentRun) => {
+  const successful = runs.filter(run => isSuccessfulDeployment(run, currentRun))
+
+  for (const run of successful) {
+    if (!/^[a-f\d]{40}$/u.test(run.head_sha ?? '') || !Number.isFinite(Date.parse(run.updated_at))) throw new Error('Invalid successful deployment metadata.')
+  }
+
+  // updated_at reflects rerun completion, unlike run ID or creation order.
+  successful.sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))
+
+  const latest = successful[0]
+
+  if (latest && successful.some(run => run.updated_at === latest.updated_at && run.head_sha !== latest.head_sha)) throw new Error('Ambiguous latest successful deployment.')
+
+  return latest?.head_sha ?? null
+}
+
+const historyContext = env => {
+  const { GITHUB_REPOSITORY: repository, GITHUB_RUN_ID: currentRun, GH_TOKEN: token } = env
+
+  if (!/^[\w.-]+\/[\w.-]+$/u.test(repository ?? '') || !/^\d+$/u.test(currentRun ?? '') || !token) throw new Error('Missing deployment history lookup context.')
+
+  return { repository, currentRun, token, apiUrl: env.GITHUB_API_URL || 'https://api.github.com' }
+}
+
+export const lastSuccessfulDeployment = async ({ env = process.env, fetchRuns = globalThis.fetch } = {}) => {
+  const { repository, currentRun, token, apiUrl } = historyContext(env)
+  const runs = []
+  const ids = new Set()
+  let total
+
+  // Do not filter the API request: filtered run searches are capped at 1,000.
+  // Inspect every page because an old run can be rerun after newer deployments.
+  for (let page = 1; ; page++) {
+    const response = await fetchRuns(`${apiUrl}/repos/${repository}/actions/workflows/deploy-websites.yml/runs?per_page=100&page=${page}`, {
+      headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' },
+      signal: AbortSignal.timeout(30_000),
+    })
+
+    const data = await readHistoryPage(response)
+
+    total ??= data.total_count
+
+    if (data.total_count !== total) throw new Error('Deployment history changed during lookup; retry.')
+
+    addHistoryRuns(runs, ids, data.workflow_runs)
+
+    if (runs.length === total) break
+
+    if (!data.workflow_runs.length || runs.length > total) throw new Error('Incomplete deployment history response.')
+  }
+
+  return selectSuccessfulDeployment(runs, currentRun)
+}
+
+export const planWorkflowDeployment = async ({ cwd = process.cwd(), env = process.env, fetchRuns } = {}) => {
+  if (env.GITHUB_EVENT_NAME === 'workflow_dispatch') return planDeployment({ full: true })
+
+  if (env.GITHUB_EVENT_NAME !== 'push' || !/^[a-f\d]{40}$/u.test(env.DEPLOY_HEAD_SHA ?? '')) throw new Error('Invalid deployment event or head commit.')
+
+  const base = await lastSuccessfulDeployment({ env, fetchRuns })
+
+  return planDeployment({ cwd, env, base, head: env.DEPLOY_HEAD_SHA, full: base === null })
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const plan = planDeployment({ base: process.env.DEPLOY_BASE_SHA, head: process.env.DEPLOY_HEAD_SHA || 'HEAD', full: process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' })
+  const plan = await planWorkflowDeployment()
 
   console.log(JSON.stringify(plan))
 

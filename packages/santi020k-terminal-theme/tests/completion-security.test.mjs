@@ -1,7 +1,7 @@
 // cspell:words compaudit HISTFILE
 
 import { execFileSync, spawnSync } from 'node:child_process'
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -11,6 +11,15 @@ const root = resolve(import.meta.dirname, '..')
 const cli = resolve(root, 'bin', 'santi020k-terminal')
 const sandboxes = []
 let defaultFpath
+
+const systemFunction = name => {
+  const directory = defaultFpath.split(':').find(path => existsSync(resolve(path, name)))
+
+  if (!directory) throw new Error(`Cannot locate the system ${name} function`)
+
+  return realpathSync(resolve(directory, name))
+}
+
 const permissions = path => statSync(path).mode & 0o777
 const output = result => `${result.stdout ?? ''}${result.stderr ?? ''}`
 const run = (args, env, input = '') => spawnSync(cli, args, { encoding: 'utf8', env, input, timeout: 5000 })
@@ -338,6 +347,57 @@ describe('completion security', () => {
     expect(output(doctor)).toContain(fixture.share)
 
     expect(output(doctor)).not.toContain('ok  Zsh completion permissions')
+
+    expect(() => readFileSync(marker)).toThrow()
+  })
+
+  it('pins the checked target when an intermediate file symlink changes before autoload', () => {
+    const fixture = createSandbox()
+    const hop = resolve(fixture.home, 'intermediate link')
+    const replacement = resolve(fixture.home, 'replacement function')
+    const marker = resolve(fixture.home, 'untrusted-function-ran')
+    const trustedAudit = systemFunction('compaudit')
+    const trustedInit = systemFunction('compinit')
+
+    writeFileSync(replacement, 'print -r -- untrusted > "$HOME/untrusted-function-ran"\n')
+
+    symlinkSync(trustedAudit, hop)
+
+    symlinkSync(hop, resolve(fixture.completions, 'compaudit'))
+
+    symlinkSync(trustedInit, resolve(fixture.completions, 'compinit'))
+
+    const result = spawnSync('zsh', ['-f', '-c', [
+      'source "$SANTI020K_ASSET_DIR/zsh/completion-security.zsh"',
+      'functions[original_trust]=$functions[santi020k_trusted_completion_path]',
+      'santi020k_trusted_completion_path() {',
+      '  original_trust "$1" || return 1',
+      '  if [[ "$1" == "$TRUSTED_AUDIT" ]]; then',
+      '    ln -sfn "$REPLACEMENT" "$INTERMEDIATE_LINK"',
+      '  fi',
+      '}',
+      'santi020k_load_completion_functions || exit 1',
+      'print -r -- "audit-source=$functions_source[compaudit]"',
+      'compaudit >/dev/null 2>&1',
+      'print -r -- bootstrap-finished'
+    ].join('\n')], {
+      encoding: 'utf8',
+      env: {
+        ...fixture.env,
+        FPATH: fixture.completions,
+        TRUSTED_AUDIT: trustedAudit,
+        REPLACEMENT: replacement,
+        INTERMEDIATE_LINK: hop
+      },
+      input: '',
+      timeout: 5000
+    })
+
+    expect(result.status, output(result)).toBe(0)
+
+    expect(result.stdout).toContain(`audit-source=${trustedAudit}`)
+
+    expect(realpathSync(hop)).toBe(replacement)
 
     expect(() => readFileSync(marker)).toThrow()
   })

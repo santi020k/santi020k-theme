@@ -438,6 +438,12 @@ test('release workflow keeps Changesets, conditional runtimes and exact-commit t
 
   assert.match(workflow, /uses: changesets\/action@/u)
 
+  assert.ok(workflow.includes('github-token: ${{ secrets.CHANGESETS_TOKEN || github.token }}'))
+
+  const changesetsStep = workflow.split('      - name: Create release pull request or publish')[1].split('      - name:')[0]
+
+  assert.doesNotMatch(changesetsStep, /GITHUB_TOKEN:/u)
+
   assert.match(workflow, /publish-script: node scripts\/release-changed\.mjs/u)
 
   assert.match(workflow, /if: steps\.scope\.outputs\.neovim == 'true'/u)

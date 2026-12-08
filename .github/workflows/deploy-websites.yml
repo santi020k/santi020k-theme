@@ -46,7 +46,9 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
+# Pending runs can still be replaced; scope is based on the last success, not event.before.
 concurrency:
   group: deploy-theme-website-${{ github.ref }}
   cancel-in-progress: false
@@ -69,7 +71,7 @@ jobs:
       - name: Plan consolidated site and legacy redirects
         id: scope
         env:
-          DEPLOY_BASE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
           DEPLOY_HEAD_SHA: ${{ github.sha }}
         run: node scripts/deployment-scope.mjs
 

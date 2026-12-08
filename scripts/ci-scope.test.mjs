@@ -148,6 +148,22 @@ test('policy-only scope keeps global contracts without an empty-path ESLint invo
   assert.deepEqual(selectValidationTasks(plan), ['test:ci', 'check:dependency-security', 'lint:spell', 'validate:eslint-config'].map(script => ['run', script]))
 })
 
+test('all selected builds precede tests that consume the hub download archives', () => {
+  const tasks = selectValidationTasks(classifyPaths([`${neovim}/tests/native.test.mjs`]))
+  const commands = tasks.map(args => args.join(' '))
+  const portBuild = commands.indexOf(`--filter ./${neovim} run validate`)
+  const hubBuild = commands.indexOf('--filter ./apps/website run build')
+  const nativeTest = commands.indexOf(`exec vitest run ${neovim}/tests`)
+
+  assert.ok(portBuild >= 0 && hubBuild > portBuild && nativeTest > hubBuild)
+
+  const firstTest = tasks.findIndex(args => args.includes('vitest'))
+
+  for (const [index, args] of tasks.entries()) {
+    if (args.includes('build') || args.includes('validate') || args.includes('astro') || args.includes('tsc')) assert.ok(index < firstTest)
+  }
+})
+
 test('hub contract tests follow its lifecycle build and download prerequisites', () => {
   const tasks = selectValidationTasks(classifyPaths(terminalPaths))
   const hubBuild = tasks.findIndex(args => args.join(' ') === '--filter ./apps/website run build')

@@ -138,7 +138,10 @@ export const selectValidationTasks = plan => {
 
   if (plan.workspaces.includes('apps/website')) ordered.push('apps/website')
 
-  for (const workspace of ordered) tasks.push(...typecheckTasks(workspace), ...buildValidationTasks(workspace), ...workspaceTestTasks(workspace))
+  for (const workspace of ordered) tasks.push(...typecheckTasks(workspace), ...buildValidationTasks(workspace))
+
+  // Native port tests also consume archives produced by the hub's prebuild.
+  for (const workspace of ordered) tasks.push(...workspaceTestTasks(workspace))
 
   // Astro imports need generated types; never reuse earlier unresolved-import
   // diagnostics or pull unrelated apps into an affected workspace lint run.
