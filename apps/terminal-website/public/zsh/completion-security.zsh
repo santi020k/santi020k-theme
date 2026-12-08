@@ -6,8 +6,14 @@ santi020k_trusted_completion_path() {
   local -A metadata
   for ancestor in "${candidate:a}" "${candidate:A}"; do
     while true; do
-      zstat -H metadata -- "$ancestor" 2>/dev/null || return 1
-      (( (metadata[uid] == 0 || metadata[uid] == EUID) && !(metadata[mode] & 8#22) )) || return 1
+      if ! zstat -H metadata -- "$ancestor" 2>/dev/null; then
+        print -r -- "Cannot inspect $ancestor"
+        return 1
+      fi
+      if ! (( (metadata[uid] == 0 || metadata[uid] == EUID) && !(metadata[mode] & 8#22) )); then
+        printf 'Untrusted ancestor: %s (owner=%s, mode=%o)\n' "$ancestor" "$metadata[uid]" "$metadata[mode]"
+        return 1
+      fi
       [[ "$ancestor" == / ]] && break
       ancestor=${ancestor:h}
     done
@@ -16,18 +22,22 @@ santi020k_trusted_completion_path() {
 
 santi020k_load_completion_functions() {
   emulate -L zsh
-  local name directory candidate
+  local name directory candidate reason
+  local -a rejected
   for name in compaudit compinit; do
     candidate=''
     for directory in "${fpath[@]}"; do
       [[ -f "$directory/$name" ]] || continue
-      if santi020k_trusted_completion_path "$directory/$name"; then
+      if reason=$(santi020k_trusted_completion_path "$directory/$name"); then
         candidate=${directory:A}/$name
         break
       fi
+      rejected+=("$reason")
     done
     if [[ -z "$candidate" ]]; then
       print -u2 -- "Santi020k Terminal: no trusted Zsh $name implementation found; completions were not initialized."
+      print -ru2 -- "Searched fpath: ${(j.:.)fpath}"
+      (( ${#rejected} )) && print -rlu2 -- "${rejected[@]}"
       return 1
     fi
     # Pin the checked source file, ignoring any previously registered implementation.
