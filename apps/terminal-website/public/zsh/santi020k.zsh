@@ -9,8 +9,8 @@ if [[ -n ${HOMEBREW_PREFIX:-} ]]; then
   fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath)
 fi
 
-autoload -Uz compinit
-compinit -d "${ZDOTDIR:-$HOME}/.zcompdump"
+source "${${(%):-%x}:A:h}/completion-security.zsh"
+santi020k_initialize_completions || print -u2 'Santi020k Terminal: completion setup skipped; run doctor to review your Zsh installation.'
 
 HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history
 HISTSIZE=50000

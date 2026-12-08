@@ -8,21 +8,24 @@ on:
       - ".github/workflows/release.yml"
       - ".changeset/**"
       - "package.json"
-      - "packages/theme/**"
-      - "packages/theme-core/**"
-      - "packages/santi020k-theme/**"
-      - "packages/santi020k-obsidian-theme/**"
-      - "packages/santi020k-neovim-theme/**"
-      - 'packages/santi020k-terminal-theme/**'
-      - 'packages/santi020k-zed-theme/**'
-      - 'apps/zed-website/**'
-      - 'pnpm-lock.yaml'
+      - "packages/**"
+      - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - "scripts/release-changed*.mjs"
       - "scripts/publish-npm-packages.mjs"
+      - "scripts/report-vscode-release.mjs"
+      - "scripts/changesets-release-output.mjs"
       - "apps/vscode-website/scripts/sync-website-version.mjs"
-      - "packages/santi020k-theme/scripts/ensure-release-tag.mjs"
-      - "packages/santi020k-theme/scripts/publish-registries.mjs"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      release_commit:
+        description: Exact merged main commit to retry; defaults to the dispatch commit.
+        type: string
+        required: false
+      full:
+        description: Use legacy full validation and registry recovery (all projects).
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -42,12 +45,25 @@ jobs:
       contents: write
       id-token: write
       pull-requests: write
+    env:
+      RELEASE_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full && 'true' || 'false' }}
+      RELEASE_COMMIT: ${{ inputs.release_commit || github.sha }}
 
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
         with:
+          ref: ${{ inputs.release_commit || github.sha }}
           fetch-depth: 0
+
+      - name: Verify release source is merged into main
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          git merge-base --is-ancestor "$RELEASE_COMMIT" origin/main
+
+      - name: Plan release from committed package versions
+        id: scope
+        run: node scripts/release-changed.mjs --plan
 
       - name: Set up pnpm workspace
         uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
@@ -56,10 +72,24 @@ jobs:
           node-version: 22
           cache-dependency-path: pnpm-lock.yaml
 
-      - name: Install Zsh
-        run: sudo apt-get update && sudo apt-get install --yes zsh
+      - name: Install Zsh for full validation
+        if: steps.scope.outputs.full == 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install --yes zsh
+          # Match CI's trusted system completion baseline on disposable runners.
+          sudo chmod go-w /usr/share
+          sudo chmod -R go-w /usr/share/zsh
+
+      - name: Install native Neovim test runtime
+        if: steps.scope.outputs.neovim == 'true'
+        run: |
+          curl --fail --location --retry 3 https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz --output "$RUNNER_TEMP/neovim.tar.gz"
+          printf '%s  %s\n' '474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87' "$RUNNER_TEMP/neovim.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/neovim.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/nvim-linux-x86_64/bin" >> "$GITHUB_PATH"
 
       - name: Install npm with Trusted Publishing support
+        if: steps.scope.outputs.npm == 'true'
         run: |
           npm install --global npm@12.1.0
           test "$(npm --version)" = "12.1.0"
@@ -70,40 +100,28 @@ jobs:
         with:
           github-token: ${{ secrets.CHANGESETS_TOKEN || github.token }}
           version-script: pnpm run version-packages
-          publish-script: pnpm run release
+          publish-script: node scripts/release-changed.mjs
           commit-message: "chore(release): version package"
           pr-title: "chore(release): version package"
           create-github-releases: true
           push-with-git-cli: true
         env:
           HUSKY: 0
+          REQUIRE_NATIVE_NEOVIM: ${{ steps.scope.outputs.neovim == 'true' && '1' || '0' }}
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
 
       - name: Ensure GitHub release tag exists
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
+        if: steps.scope.outputs.vscode == 'true' && steps.scope.outputs.pending == 'false'
         run: |
-          git checkout --detach "$GITHUB_SHA"
-          if git diff --quiet "$BEFORE_SHA" "$GITHUB_SHA" -- packages/santi020k-theme/package.json; then
-            echo 'VS Code package version did not change; skipping release tag.'
-            exit 0
-          fi
+          git checkout --detach "$RELEASE_COMMIT"
           pnpm run release:tag
 
-      - name: Ensure Terminal release tag exists
-        if: >-
-          github.ref == 'refs/heads/main' &&
-          github.event_name == 'push'
+      - name: Dispatch Terminal publication
+        if: steps.scope.outputs.terminal == 'true' && steps.scope.outputs.pending == 'false'
         env:
-          BEFORE_SHA: ${{ github.event.before }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git checkout --detach "$GITHUB_SHA"
-          if git diff --quiet "$BEFORE_SHA" "$GITHUB_SHA" -- packages/santi020k-terminal-theme/package.json; then
-            echo 'Terminal package version did not change; skipping terminal tag.'
-            exit 0
-          fi
+          git checkout --detach "$RELEASE_COMMIT"
           pnpm run release:terminal:tag
-          gh workflow run terminal-release.yml --ref main -f release_commit="$GITHUB_SHA"
+          gh workflow run terminal-release.yml --ref main -f release_commit="$RELEASE_COMMIT"

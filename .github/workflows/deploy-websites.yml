@@ -27,6 +27,7 @@ on:
       - "packages/santi020k-theme/scripts/validate-themes.mjs"
       - "scripts/build-theme-downloads.mjs"
       - "scripts/deploy-legacy-pages.sh"
+      - "scripts/deployment-scope.mjs"
       - "scripts/generate-wallpaper-downloads.mjs"
       - "scripts/generate-banner-downloads.mjs"
       - "scripts/lib/port-palette.mjs"
@@ -45,7 +46,9 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
+# Pending runs can still be replaced; plan from the last success and recover partial attempts.
 concurrency:
   group: deploy-theme-website-${{ github.ref }}
   cancel-in-progress: false
@@ -62,37 +65,58 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        with:
+          fetch-depth: 0
+
+      - name: Plan consolidated site and legacy redirects
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_HEAD_SHA: ${{ github.sha }}
+        run: node scripts/deployment-scope.mjs
 
       - name: Set up pnpm workspace
+        if: steps.scope.outputs.website == 'true' || steps.scope.outputs.legacy != '[]'
         uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
         with:
           node-version: 22
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Validate Cloudflare deployment config
+        if: steps.scope.outputs.website == 'true' || steps.scope.outputs.legacy != '[]'
         env:
+          DEPLOY_WEBSITE: ${{ steps.scope.outputs.website }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT_THEME_HUB }}
         run: |
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID secret"; exit 1; }
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN secret"; exit 1; }
-          test -n "$PROJECT_NAME" || { echo "Missing CLOUDFLARE_PAGES_PROJECT_THEME_HUB repository variable"; exit 1; }
+          if [[ "$DEPLOY_WEBSITE" == true ]]; then
+            test -n "$PROJECT_NAME" || { echo "Missing CLOUDFLARE_PAGES_PROJECT_THEME_HUB repository variable"; exit 1; }
+          fi
 
       - name: Build consolidated website
+        if: steps.scope.outputs.website == 'true'
         run: pnpm run site:build
 
       - name: Validate website SEO and links
+        if: steps.scope.outputs.website == 'true'
         run: pnpm run validate:seo && pnpm run validate:links
 
       - name: Deploy consolidated website to Cloudflare Pages
+        if: steps.scope.outputs.website == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: pnpm exec wrangler pages deploy apps/website/dist --project-name="${{ vars.CLOUDFLARE_PAGES_PROJECT_THEME_HUB }}" --branch=main
 
-      - name: Preserve legacy domain redirects
+      - name: Preserve changed legacy domain redirects
+        if: steps.scope.outputs.legacy != '[]'
         env:
+          LEGACY_PROJECTS: ${{ steps.scope.outputs.legacy }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: bash scripts/deploy-legacy-pages.sh
+        run: |
+          mapfile -t projects < <(node -e 'for (const project of JSON.parse(process.env.LEGACY_PROJECTS)) console.log(project)')
+          bash scripts/deploy-legacy-pages.sh "${projects[@]}"

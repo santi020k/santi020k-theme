@@ -92,6 +92,21 @@ describe('terminal CLI', () => {
     expect(result.stderr).toContain(message)
   })
 
+  it.each([
+    ['install', 'powershell'],
+    ['configure', 'zsh', 'rich', 'unknown', 'dark'],
+    ['configure', 'zsh', 'rich', 'skip', 'sepia']
+  ])('rejects invalid setup choices before writing files: %j', (...args) => {
+    const { home, env } = createSandbox()
+    const result = tryRun(args, env)
+
+    expect(result.status).toBe(2)
+
+    expect(() => readFileSync(resolve(home, '.config/santi020k-terminal/version'), 'utf8')).toThrow()
+
+    expect(() => readFileSync(resolve(home, '.zshrc'), 'utf8')).toThrow()
+  })
+
   it('fails without partially installing when packaged assets are missing', () => {
     const { home, env } = createSandbox()
     const result = tryRun(['install'], { ...env, SANTI020K_ASSET_DIR: resolve(home, 'missing assets') })

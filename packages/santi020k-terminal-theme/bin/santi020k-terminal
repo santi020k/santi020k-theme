@@ -33,7 +33,7 @@ backup_file() {
 
 require_assets() {
   local file
-  for file in zsh/santi020k.zsh zsh/santi020k-auto-theme.zsh bash/santi020k.bash fish/santi020k.fish \
+  for file in zsh/santi020k.zsh zsh/santi020k-auto-theme.zsh zsh/completion-security.zsh bash/santi020k.bash fish/santi020k.fish \
     starship/santi020k-dark.toml starship/santi020k-light.toml \
     starship/santi020k-dark-portable.toml starship/santi020k-light-portable.toml \
     starship/santi020k-dark-minimal.toml starship/santi020k-light-minimal.toml; do
@@ -46,12 +46,14 @@ require_assets() {
 
 install_config() {
   local shell_name=${1:-zsh}
+  contains "$shell_name" zsh bash fish all || { print -u2 'Shell must be zsh, bash, fish, or all.'; return 2; }
   require_assets
   mkdir -p "$CONFIG_DIR" "$STARSHIP_DIR"
 
   local timestamp=$(date +%Y%m%d-%H%M%S)
   backup_file "$CONFIG_DIR/santi020k.zsh" "$timestamp"
   backup_file "$CONFIG_DIR/santi020k-auto-theme.zsh" "$timestamp"
+    backup_file "$CONFIG_DIR/completion-security.zsh" "$timestamp"
   local palette preset suffix file
   for palette in $PALETTES; do
     for preset in $PRESETS; do
@@ -63,6 +65,7 @@ install_config() {
 
   install -m 0644 "$ASSET_DIR/zsh/santi020k.zsh" "$CONFIG_DIR/santi020k.zsh"
   install -m 0644 "$ASSET_DIR/zsh/santi020k-auto-theme.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh"
+    install -m 0644 "$ASSET_DIR/zsh/completion-security.zsh" "$CONFIG_DIR/completion-security.zsh"
   install -m 0644 "$ASSET_DIR/bash/santi020k.bash" "$CONFIG_DIR/santi020k.bash"
   install -m 0644 "$ASSET_DIR/fish/santi020k.fish" "$CONFIG_DIR/santi020k.fish"
   for palette in $PALETTES; do
@@ -87,6 +90,15 @@ install_config() {
   esac
 
   print "Santi020k Terminal is ready for $shell_name. Open a new shell session."
+  font_guidance
+  if [[ "$shell_name" == zsh || "$shell_name" == all ]]; then
+    local insecure
+    if ! insecure=$(completion_audit); then
+      print -u2 'Insecure Zsh completion paths (excluded by the managed setup):'
+      print -ru2 -- "$insecure"
+      print -u2 'Run santi020k-terminal doctor --fix to review targeted repairs.'
+    fi
+  fi
 }
 
 add_source_line() {
@@ -106,6 +118,55 @@ contains() {
 has_nerd_font() {
   command -v fc-list >/dev/null 2>&1 && fc-list | grep -Eiq 'CaskaydiaCove Nerd Font|Nerd Font' && return 0
   [[ -d "$HOME/Library/Fonts" ]] && find "$HOME/Library/Fonts" -iname '*NerdFont*' -print -quit 2>/dev/null | grep -q .
+}
+
+font_guidance() {
+  print 'Font setup: select CaskaydiaCove Nerd Font in your terminal profile; installing it does not select it.'
+  print 'iTerm2: Settings > Profiles > Text > Font (also the non-ASCII font, if enabled).'
+  print 'Apple Terminal: Settings > Profiles > Text > Font. VS Code: terminal.integrated.fontFamily.'
+  print 'Boxes or question marks: brew install --cask font-caskaydia-cove-nerd-font, then select the font and open a new tab.'
+  print 'Portable/minimal presets remove app icons but still need a Powerline-capable font.'
+}
+
+completion_audit() (
+  # Match managed completion paths without loading user startup files or plugins.
+  emulate -L zsh
+  local prefix=${HOMEBREW_PREFIX:-}
+  if [[ -z "$prefix" ]] && command -v brew >/dev/null 2>&1; then
+    prefix=$(brew --prefix)
+  fi
+  source "$ASSET_DIR/zsh/completion-security.zsh"
+  santi020k_load_completion_functions || return 1
+  [[ -z "$prefix" ]] || fpath=("$prefix/share/zsh-completions" $fpath)
+  compaudit 2>/dev/null
+)
+
+repair_completions() {
+  local consent=${1:-} insecure directory answer prefix=${HOMEBREW_PREFIX:-}
+  if insecure=$(completion_audit); then
+    return 0
+  fi
+  print 'Insecure Zsh completion paths:'
+  print -r -- "$insecure"
+  if [[ -z "$prefix" ]] && command -v brew >/dev/null 2>&1; then
+    prefix=$(brew --prefix)
+  fi
+  for directory in "${(@f)insecure}"; do
+    # Never change foreign ownership, symlink targets, or unrelated user paths.
+    if [[ -n "$prefix" && ( "$directory" == "$prefix/share" || "$directory" == "$prefix/share/"* ) && -d "$directory" && -O "$directory" && "$directory" == "${directory:A}" ]]; then
+      if [[ "$consent" != --yes ]]; then
+        print -n -- "Remove group/other write permission from ${(q)directory}? [y/N] "
+        if ! read -r answer || [[ "$answer" != [yY] ]]; then
+          print -r -- "Skipped: $directory"
+          continue
+        fi
+      fi
+      chmod go-w "$directory"
+      print -r -- "Repaired: $directory"
+    else
+      print -r -- "Manual review required (not changed): $directory"
+    fi
+  done
 }
 
 current_preset() {
@@ -223,6 +284,8 @@ configure() {
   fi
   contains "$shell_name" zsh bash fish all || { print -u2 "Unknown shell: $shell_name"; return 2; }
   contains "$preset" $PRESETS || { print -u2 "Unknown preset: $preset"; return 2; }
+  [[ -z "$terminal" || "$terminal" == skip ]] || contains "$terminal" $TERMINALS || { print -u2 "Unknown terminal: $terminal"; return 2; }
+  contains "${palette:-dark}" $PALETTES || { print -u2 "Unknown palette: $palette"; return 2; }
   if (( interactive )); then
     has_nerd_font && print 'Font: Nerd Font detected.' || print 'Font: Nerd Font not detected; doctor --fix can install the recommended font.'
     print "Apply shell=$shell_name, prompt=$preset, terminal=${terminal:-skip}, palette=${palette:-dark}? [y/N] " -n
@@ -283,7 +346,7 @@ doctor() {
     fi
   done
 
-  for file in "$CONFIG_DIR/santi020k.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh" \
+  for file in "$CONFIG_DIR/santi020k.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh" "$CONFIG_DIR/completion-security.zsh" \
     "$STARSHIP_DIR/santi020k-dark.toml" "$STARSHIP_DIR/santi020k-light.toml" \
     "$STARSHIP_DIR/santi020k-dark-portable.toml" "$STARSHIP_DIR/santi020k-light-portable.toml" \
     "$STARSHIP_DIR/santi020k-dark-minimal.toml" "$STARSHIP_DIR/santi020k-light-minimal.toml"; do
@@ -301,15 +364,26 @@ doctor() {
     print 'missing  shell integration'; failed=1
   fi
   if has_nerd_font; then
-    print 'ok  Nerd Font'
+    print 'ok  Nerd Font installed (active terminal font cannot be verified)'
   else
     print 'missing  Nerd Font (rich preset icons may not render)'
+    failed=1
+  fi
+  font_guidance
+  local insecure
+  if insecure=$(completion_audit); then
+    print 'ok  Zsh completion permissions'
+  else
+    print 'insecure  Zsh completion paths:'
+    print -r -- "$insecure"
+    print 'Run santi020k-terminal doctor --fix to review targeted repairs (no sudo or recursive chmod).'
     failed=1
   fi
   return $failed
 }
 
 repair() {
+  repair_completions "${3:-}"
   local -a missing_formulae=()
   local pair command formula answer
   for pair in starship:starship fzf:fzf zoxide:zoxide eza:eza bat:bat rg:ripgrep fd:fd jq:jq delta:git-delta; do
@@ -329,8 +403,11 @@ repair() {
   fi
 
   if ! has_nerd_font; then
-    if [[ ${3:-} == --yes ]]; then brew install --cask font-caskaydia-cove-nerd-font
-    else print 'Font repair available: brew install --cask font-caskaydia-cove-nerd-font'; fi
+    if [[ ${3:-} == --yes && "$OSTYPE" == darwin* ]] && command -v brew >/dev/null 2>&1; then
+      brew install --cask font-caskaydia-cove-nerd-font
+    else
+      print 'Font repair available on macOS: brew install --cask font-caskaydia-cove-nerd-font'
+    fi
   fi
   install_config
   doctor
@@ -383,7 +460,7 @@ uninstall_config() {
     rm -f "$temporary"
   done
 
-  rm -f "$CONFIG_DIR/santi020k.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh" \
+  rm -f "$CONFIG_DIR/santi020k.zsh" "$CONFIG_DIR/santi020k-auto-theme.zsh" "$CONFIG_DIR/completion-security.zsh" \
     "$CONFIG_DIR/santi020k.bash" "$CONFIG_DIR/santi020k.fish" "$PRESET_FILE" "$SETTINGS_FILE" "$CONFIG_VERSION_FILE" "$INSTALLED_VERSION_FILE"
   rm -f "$STARSHIP_DIR/santi020k-dark.toml" "$STARSHIP_DIR/santi020k-light.toml" \
     "$STARSHIP_DIR/santi020k-dark-portable.toml" "$STARSHIP_DIR/santi020k-light-portable.toml" \

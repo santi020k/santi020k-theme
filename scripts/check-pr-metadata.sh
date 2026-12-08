@@ -12,13 +12,17 @@ jq --raw-output '.title' <<<"$metadata" | pnpm exec commitprompt validate --inpu
 
 branch="$(jq --raw-output '.headRefName' <<<"$metadata")"
 if [[ "$branch" == release/v* ]]; then
-  version="$(node -p "require('./packages/santi020k-theme/package.json').version")"
-  if [[ "$branch" != "release/v$version" ]]; then
-    echo 'Prepared release branch does not match the extension version.' >&2
-    exit 1
-  fi
-  echo 'Prepared release version matches; Changesets have already been consumed.'
-  exit 0
+  # A product release branch can still contain a normal pending changeset.
+  # A prepared release must match an actual product version change versus main.
+  for product in santi020k-theme santi020k-terminal-theme; do
+    version="$(node -p "require('./packages/$product/package.json').version")"
+    previous_version="$(git show "origin/main:packages/$product/package.json" | node -e 'let input = ""; process.stdin.on("data", chunk => input += chunk); process.stdin.on("end", () => console.log(JSON.parse(input).version))' 2>/dev/null)" || previous_version=''
+    if [[ "$branch" == "release/v$version" && -n "$previous_version" && "$version" != "$previous_version" ]]; then
+      echo "Prepared $product release version matches; Changesets have already been consumed."
+      exit 0
+    fi
+  done
+  echo 'Ordinary release branch; checking pending Changesets.'
 fi
 
 if [[ "$branch" == changeset-release/* ]]; then

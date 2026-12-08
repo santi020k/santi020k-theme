@@ -90,8 +90,11 @@ for (const expected of ['AppleInterfaceStyle', 'STARSHIP_CONFIG', 'preset_file',
 }
 
 const zshSetup = await readFile(resolve(root, 'zsh', 'santi020k.zsh'), 'utf8')
+const completionSecurity = await readFile(resolve(root, 'zsh', 'completion-security.zsh'), 'utf8')
 
-for (const expected of ['compinit', 'zoxide init zsh', 'fzf --zsh', 'zsh-autosuggestions', 'zsh-syntax-highlighting', 'starship init zsh']) {
+if (!completionSecurity.includes('compinit -i -D')) throw new Error('Completion security helper must retain file-level audit checks')
+
+for (const expected of ['completion-security.zsh', 'santi020k_initialize_completions', 'zoxide init zsh', 'fzf --zsh', 'zsh-autosuggestions', 'zsh-syntax-highlighting', 'starship init zsh']) {
   if (!zshSetup.includes(expected)) throw new Error(`Zsh setup missing ${expected}`)
 }
 
@@ -104,7 +107,7 @@ for (const [shell, contents, expected] of [['Bash', bashSetup, ['fzf --bash', 'z
 
 const installer = await readFile(resolve(root, 'zsh', 'install.zsh'), 'utf8')
 
-for (const expected of ['set -euo pipefail', 'brew install', 'git-delta', 'santi020k.zsh', 'SOURCE_LINE', 'tlsv1.2']) {
+for (const expected of ['set -euo pipefail', 'brew install santi020k/tap/santi020k-terminal', 'brew --prefix', 'exec "$cli" "$@"', 'exec "$cli" install']) {
   if (!installer.includes(expected)) throw new Error(`Zsh installer missing ${expected}`)
 }
 
