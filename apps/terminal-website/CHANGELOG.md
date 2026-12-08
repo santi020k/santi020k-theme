@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.4
+
+### Patch Changes
+
+- Updated dependencies [[`748c65a`](https://github.com/santi020k/santi020k-theme/commit/748c65a2266c0e7367b1486b87d622cb328346b0)]:
+  - santi020k-terminal-theme@1.1.1
+
 ## 1.3.3
 
 ### Patch Changes
