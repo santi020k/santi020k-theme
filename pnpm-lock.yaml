@@ -110,6 +110,7 @@ catalogs:
       version: 4.149.0
 
 overrides:
+  '@azure/identity@>=4 <4.14.1': 4.14.1
   glob@>=9 <14.0.2: 14.0.6
   minimatch@>=7 <11.0.10: 11.0.10
   cross-spawn@>=7 <7.1.1: 7.1.1
@@ -153,11 +154,6 @@ overrides:
   vitest@>=2.1.0 <5.0.2: '>=5.0.2'
 
 packageExtensionsChecksum: sha256-31EpAjdX60TJ77A9ANPbSg0f/I85msQuQIXsPOXt2So=
-
-patchedDependencies:
-  '@azure/msal-node@6.0.1':
-    hash: 417808b98613862a26e3a7cb1fd2010b00b10d2165da4bcaf75bcd6a4a455d0a
-    path: patches/@azure__msal-node@6.0.1.patch
 
 importers:
 
@@ -258,33 +254,33 @@ importers:
     dependencies:
       '@santi020k/lumen-astro':
         specifier: 'catalog:'
-        version: 4.0.0(astro@7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
+        version: 4.0.0(astro@7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
       '@santi020k/theme':
         specifier: workspace:^
         version: link:../../packages/theme
     devDependencies:
       astro:
         specifier: 'catalog:'
-        version: 7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   apps/codex-website:
     dependencies:
       '@santi020k/lumen-astro':
         specifier: 'catalog:'
-        version: 4.0.0(astro@7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
+        version: 4.0.0(astro@7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
       '@santi020k/theme':
         specifier: workspace:^
         version: link:../../packages/theme
     devDependencies:
       astro:
         specifier: 'catalog:'
-        version: 7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   apps/terminal-website:
     dependencies:
       '@santi020k/lumen-astro':
         specifier: 'catalog:'
-        version: 4.0.0(astro@7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
+        version: 4.0.0(astro@7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
       '@santi020k/theme':
         specifier: workspace:^
         version: link:../../packages/theme
@@ -294,46 +290,46 @@ importers:
     devDependencies:
       astro:
         specifier: 'catalog:'
-        version: 7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   apps/vscode-website:
     dependencies:
       '@santi020k/lumen-astro':
         specifier: 'catalog:'
-        version: 4.0.0(astro@7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
+        version: 4.0.0(astro@7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
       '@santi020k/theme':
         specifier: workspace:^
         version: link:../../packages/theme
     devDependencies:
       astro:
         specifier: 'catalog:'
-        version: 7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   apps/website:
     dependencies:
       '@santi020k/lumen-astro':
         specifier: 'catalog:'
-        version: 4.0.0(astro@7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
+        version: 4.0.0(astro@7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
       '@santi020k/theme':
         specifier: workspace:^
         version: link:../../packages/theme
     devDependencies:
       astro:
         specifier: 'catalog:'
-        version: 7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   apps/zed-website:
     dependencies:
       '@santi020k/lumen-astro':
         specifier: 'catalog:'
-        version: 4.0.0(astro@7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
+        version: 4.0.0(astro@7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)
       '@santi020k/theme':
         specifier: workspace:^
         version: link:../../packages/theme
     devDependencies:
       astro:
         specifier: 'catalog:'
-        version: 7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   packages/santi020k-chrome-theme:
     dependencies:
@@ -562,8 +558,8 @@ packages:
     resolution: {integrity: sha512-XPArKLzsvl0Hf0CaGyKHUyVgF7oDnhKoP85Xv6M4StF/1AhfORhZudHtOyf2s+FcbuQ9dPRAjB8J2KvRRMUK2A==}
     engines: {node: '>=20.0.0'}
 
-  '@azure/identity@4.13.3':
-    resolution: {integrity: sha512-zGQPtqvXPgSA8yfV2CkIQ1qirqk0p9AIVpC5uEkdXQYcKl07QHvyaGYRnZOk0AsQUmxNb4wfkcwY5di8Z5xa9A==}
+  '@azure/identity@4.14.1':
+    resolution: {integrity: sha512-HHuuFrmN1uuF9D5A6aAo5eHzNFNX4Q+P4SksZqDKse5YaJFFy/zDLG3wXHEV2FVGgetZ3QM8jGURNBtnQYf1NQ==}
     engines: {node: '>=22.0.0'}
 
   '@azure/logger@1.3.0':
@@ -574,16 +570,16 @@ packages:
     resolution: {integrity: sha512-X7IZV77bN56l7sbLjkcbQJX1t3U4tgxqztDr/XFbUcUfKk+z2FavcLgKP+OYUNj0wl/pEEtV9lldW9siY8BuHQ==}
     engines: {node: '>=0.8.0'}
 
-  '@azure/msal-common@16.14.1':
-    resolution: {integrity: sha512-Or6xhPNyi4zHW25158yxBoyxuCqNSPa5YBVqfF1J5Ks4MJWBo/USXdp05DQIPu1Zli00YZu6t0+h6KvHJealxQ==}
+  '@azure/msal-common@16.18.0':
+    resolution: {integrity: sha512-s8KSGftv9kpQDD4RpOPTdsyK3SjSIKdCNDfAjeWOQAKi/EkNZ0Bk9ePZS+rUdYXXSSuQH5n992+zOZFP60W+uw==}
     engines: {node: '>=0.8.0'}
 
   '@azure/msal-common@16.5.1':
     resolution: {integrity: sha512-WS9w9SfI8SEYO7mTnxGeZ3UwQfhAVYCWglYF2/7GNx3ioHiAs2gPkl9eSwVs8cPrmiGh+zi9ai/OOKoq4cyzDw==}
     engines: {node: '>=0.8.0'}
 
-  '@azure/msal-node@6.0.1':
-    resolution: {integrity: sha512-ixSO1Y/kCVRthRs+hSx/5qkwaunX1/RAePhlMN0wIpIQ4WEZ6AREGGnGd1AP0qspHVsAwzWQKGubpjh50JyJIQ==}
+  '@azure/msal-node@7.2.4':
+    resolution: {integrity: sha512-zJxXVdSuWgog5ZVKGfS/OqZqKGkNu/N55xHlyGYvwJzjgWJWqCg0zy9meOCa7CFG1npTGdX4bvtNS/zZ7tQdzg==}
     engines: {node: '>=20'}
 
   '@babel/code-frame@7.29.7':
@@ -4274,8 +4270,8 @@ packages:
     resolution: {integrity: sha512-x1VCxdX4t+8wVfd1so/9w+vQ4vx7lKd2Qp5tDRutErwmR85OgmfX7RlLRMWafRMY7hbEiXIbudNrjOAPa/hL8Q==}
     engines: {node: '>=18'}
 
-  default-browser@5.5.0:
-    resolution: {integrity: sha512-H9LMLr5zwIbSxrmvikGuI/5KGhZ8E2zH3stkMgM5LpOWDutGM2JZaj460Udnf1a+946zc7YBgrqEWwbk7zHvGw==}
+  default-browser@5.5.1:
+    resolution: {integrity: sha512-m1pAzaJgZ/gssEqlOhJkPJp8Xly7QyW6xcrkUa2KKcDeDSEMP7X8xipU3snUcfisTQx0w1AGae+9UtJSfVnXGw==}
     engines: {node: '>=18'}
 
   define-data-property@1.1.4:
@@ -5393,6 +5389,10 @@ packages:
   is-hexadecimal@2.0.1:
     resolution: {integrity: sha512-DgZQp241c8oO6cA1SbTEWiXeoxV42vlcJxgH+B3hi1AiqqKruZR3ZGF8In3fj4+/y/7rHvlOZLZtgJ/4ttYGZg==}
 
+  is-in-ssh@1.0.0:
+    resolution: {integrity: sha512-jYa6Q9rH90kR1vKB6NM7qqd1mge3Fx4Dhw5TVlK1MUBqhEOuCagrEHMevNuCcbECmXZ0ThXkRm+Ymr51HwEPAw==}
+    engines: {node: '>=20'}
+
   is-inside-container@1.0.0:
     resolution: {integrity: sha512-KIYLCCJghfHZxqjYBE7rEy0OBuTd5xCHS7tHVgvCLkx7StIoaxwNW3hCALgEUjFfeRk+MG/Qxmp/vtETEF3tRA==}
     engines: {node: '>=14.16'}
@@ -6137,9 +6137,9 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
-  open@10.2.0:
-    resolution: {integrity: sha512-YgBpdJHPyQ2UE5x+hlSXcnejzAvD0b22U2OuAP+8OnlJT+PjWPxtgmGqKKc+RgTM63U9gN0YzrYc71R2WT/hTA==}
-    engines: {node: '>=18'}
+  open@11.0.4:
+    resolution: {integrity: sha512-++Zlftm0kVLPmzC06t6epuWmcRMDbI4z5P3NNX979WA/k23+NtSOynEGzsVfZwguKw2mi5umVgnBlJQMwRz4Pg==}
+    engines: {node: '>=20'}
 
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
@@ -6300,6 +6300,10 @@ packages:
   postcss@8.5.26:
     resolution: {integrity: sha512-u82N74LFzG8ca+dD8puPnplTXoGH4fTPpVGuIbt36G3qvNlkvfD0lEAZSxaly3KX8TS/L1A1gsCEmvKmBcVbkQ==}
     engines: {node: ^10 || ^12 || >=14}
+
+  powershell-utils@0.2.1:
+    resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
+    engines: {node: '>=20'}
 
   prelude-ls@1.2.1:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
@@ -7084,7 +7088,7 @@ packages:
       '@azure/app-configuration': ^1.8.0
       '@azure/cosmos': ^4.2.0
       '@azure/data-tables': ^13.3.0
-      '@azure/identity': ^4.6.0
+      '@azure/identity': 4.14.1
       '@azure/keyvault-secrets': ^4.9.0
       '@azure/storage-blob': ^12.26.0
       '@capacitor/preferences': ^6 || ^7 || ^8
@@ -7508,9 +7512,9 @@ packages:
       utf-8-validate:
         optional: true
 
-  wsl-utils@0.1.0:
-    resolution: {integrity: sha512-h3Fbisa2nKGPxCpm89Hk33lBLsnaGBvctQopaBSOW/uIs6FTe1ATyAnKFJrzVs9vpGdsTe73WF3V4lIsk4Gacw==}
-    engines: {node: '>=18'}
+  wsl-utils@1.0.1:
+    resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
+    engines: {node: '>=20'}
 
   xdg-basedir@5.1.0:
     resolution: {integrity: sha512-GCPAHLvrIH13+c0SuacwvRYj2SxJXQ4kaVTT5xgL3kPrz56XxkF21IGhjSE1+W0aw7gpBWRGXLCPnPby6lSpmQ==}
@@ -7837,7 +7841,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/identity@4.13.3':
+  '@azure/identity@4.14.1':
     dependencies:
       '@azure/abort-controller': 2.1.2
       '@azure/core-auth': 1.10.1
@@ -7848,8 +7852,8 @@ snapshots:
       '@azure/core-util': 1.13.1
       '@azure/logger': 1.3.0
       '@azure/msal-browser': 5.8.0
-      '@azure/msal-node': 6.0.1(patch_hash=417808b98613862a26e3a7cb1fd2010b00b10d2165da4bcaf75bcd6a4a455d0a)
-      open: 10.2.0
+      '@azure/msal-node': 7.2.4
+      open: 11.0.4
       tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
@@ -7865,13 +7869,13 @@ snapshots:
     dependencies:
       '@azure/msal-common': 16.5.1
 
-  '@azure/msal-common@16.14.1': {}
+  '@azure/msal-common@16.18.0': {}
 
   '@azure/msal-common@16.5.1': {}
 
-  '@azure/msal-node@6.0.1(patch_hash=417808b98613862a26e3a7cb1fd2010b00b10d2165da4bcaf75bcd6a4a455d0a)':
+  '@azure/msal-node@7.2.4':
     dependencies:
-      '@azure/msal-common': 16.14.1
+      '@azure/msal-common': 16.18.0
       jsonwebtoken: 9.0.3
 
   '@babel/code-frame@7.29.7':
@@ -9874,11 +9878,11 @@ snapshots:
       - supports-color
       - ts-declaration-location
 
-  '@santi020k/lumen-astro@4.0.0(astro@7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)':
+  '@santi020k/lumen-astro@4.0.0(astro@7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.2.8)':
     dependencies:
       '@santi020k/lumen': 4.0.0(react@19.2.8)
       '@santi020k/lumen-core': 4.0.0
-      astro: 7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      astro: 7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       uqr: 0.1.3
     transitivePeerDependencies:
       - '@rive-app/canvas'
@@ -10479,7 +10483,7 @@ snapshots:
 
   '@vscode/vsce@4.0.0':
     dependencies:
-      '@azure/identity': 4.13.3
+      '@azure/identity': 4.14.1
       '@napi-rs/keyring': 1.3.0
       '@secretlint/core': 10.2.2
       '@secretlint/secretlint-rule-no-dotenv': 10.2.2
@@ -10656,7 +10660,7 @@ snapshots:
 
   ast-types-flow@0.0.8: {}
 
-  astro@7.4.13(@azure/identity@4.13.3)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
+  astro@7.4.13(@azure/identity@4.14.1)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
       '@astrojs/internal-helpers': 0.13.2
@@ -10704,7 +10708,7 @@ snapshots:
       tinyps: 0.5.2
       ultrahtml: 1.7.0
       unifont: 1.0.3
-      unstorage: 1.17.6(@azure/identity@4.13.3)
+      unstorage: 1.17.6(@azure/identity@4.14.1)
       verkit: 0.5.0
       vite: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       vitefu: 1.1.3(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -11257,7 +11261,7 @@ snapshots:
 
   default-browser-id@5.0.1: {}
 
-  default-browser@5.5.0:
+  default-browser@5.5.1:
     dependencies:
       bundle-name: 4.1.0
       default-browser-id: 5.0.1
@@ -12528,6 +12532,8 @@ snapshots:
 
   is-hexadecimal@2.0.1: {}
 
+  is-in-ssh@1.0.0: {}
+
   is-inside-container@1.0.0:
     dependencies:
       is-docker: 3.0.0
@@ -13555,12 +13561,14 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  open@10.2.0:
+  open@11.0.4:
     dependencies:
-      default-browser: 5.5.0
+      default-browser: 5.5.1
       define-lazy-prop: 3.0.0
+      is-in-ssh: 1.0.0
       is-inside-container: 1.0.0
-      wsl-utils: 0.1.0
+      powershell-utils: 0.2.1
+      wsl-utils: 1.0.1
 
   optionator@0.9.4:
     dependencies:
@@ -13781,6 +13789,8 @@ snapshots:
       nanoid: 3.3.18
       picocolors: 1.1.1
       source-map-js: 1.2.2
+
+  powershell-utils@0.2.1: {}
 
   prelude-ls@1.2.1: {}
 
@@ -14787,7 +14797,7 @@ snapshots:
       '@unrs/resolver-binding-win32-ia32-msvc': 1.11.1
       '@unrs/resolver-binding-win32-x64-msvc': 1.11.1
 
-  unstorage@1.17.6(@azure/identity@4.13.3):
+  unstorage@1.17.6(@azure/identity@4.14.1):
     dependencies:
       anymatch: 3.1.3
       chokidar: 5.0.0
@@ -14798,7 +14808,7 @@ snapshots:
       ofetch: 1.5.1
       ufo: 1.6.4
     optionalDependencies:
-      '@azure/identity': 4.13.3
+      '@azure/identity': 4.14.1
 
   update-browserslist-db@1.3.3(browserslist@4.29.1):
     dependencies:
@@ -15139,9 +15149,10 @@ snapshots:
 
   ws@8.23.0: {}
 
-  wsl-utils@0.1.0:
+  wsl-utils@1.0.1:
     dependencies:
       is-wsl: 3.1.1
+      powershell-utils: 0.2.1
 
   xdg-basedir@5.1.0: {}
 

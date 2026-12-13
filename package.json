@@ -76,7 +76,7 @@
     "audit:dependencies": "node scripts/check-audit.mjs",
     "test:ci": "node --test scripts/check-theme-versions.test.mjs scripts/ci-scope.test.mjs scripts/release-changed.test.mjs scripts/deployment-scope.test.mjs",
     "ci:check": "node scripts/check-ci.mjs",
-    "check:dependency-security": "node --test scripts/check-msal-backport.mjs scripts/check-audit.test.mjs"
+    "check:dependency-security": "node --test scripts/check-msal.mjs scripts/check-audit.test.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "catalog:",

@@ -37,7 +37,7 @@ Run the full validation before opening a PR or publishing:
 pnpm run validate
 ```
 
-This checks types, theme output, accessibility, SEO, spelling, tests, lint, and package readiness; builds the consolidated website; and packages the VS Code extension locally. Run `pnpm run audit:dependencies` for the complete dependency gate. It retains the low-severity threshold and verifies the documented [MSAL security backport](docs/security-msal-backport.md) before classifying that exact upstream advisory; the raw audit still reports it.
+This checks types, theme output, accessibility, SEO, spelling, tests, lint, and package readiness; builds the consolidated website; and packages the VS Code extension locally. Run `pnpm run audit:dependencies` for the complete dependency gate. It blocks every advisory at low severity or above. The [MSAL regression tests](scripts/check-msal.mjs) exercise the publishing tools' installed dependency in both CommonJS and ES modules.
 
 For a faster package metadata check, run:
 

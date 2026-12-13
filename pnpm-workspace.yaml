@@ -62,6 +62,7 @@ minimumReleaseAgeExclude:
   - svgo@4.1.0
 
 overrides:
+  '@azure/identity@>=4 <4.14.1': 4.14.1
   'glob@>=9 <14.0.2': 14.0.6
   'minimatch@>=7 <11.0.10': 11.0.10
   'cross-spawn@>=7 <7.1.1': 7.1.1
@@ -105,9 +106,6 @@ overrides:
   valibot: ^1.4.2
   vite: ^8.3.4
   vitest@>=2.1.0 <5.0.2: '>=5.0.2'
-
-patchedDependencies:
-  '@azure/msal-node@6.0.1': patches/@azure__msal-node@6.0.1.patch
 
 peerDependencyRules:
   allowedVersions:
