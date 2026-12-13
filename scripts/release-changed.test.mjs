@@ -289,7 +289,7 @@ test('VSIX access checks exchange GitHub OIDC only for missing Marketplace versi
     const script = join(root, vscode, 'scripts/publish-registries.mjs')
     const calls = join(repo.cwd, 'calls')
 
-    // Exercise VSCE's real exchange with local responses and no network or credentials.
+    // Check the Marketplace token exchange with local responses and no network or credentials.
     repo.write('fetch.mjs', `import assert from 'node:assert/strict'
 import { appendFileSync } from 'node:fs'
 
@@ -305,6 +305,8 @@ globalThis.fetch = async (url, options) => {
     assert.equal(request.method, 'GET')
     assert.equal(request.headers.get('authorization'), 'Bearer fixture-request')
     appendFileSync(process.env.CALLS, 'github\\n')
+    if (process.env.DENIED === 'github') return Response.json({ value: 'fixture-identity' }, { status: 403 })
+    if (process.env.DENIED === 'empty-identity') return Response.json({ value: '' })
     return Response.json({ value: 'fixture-identity' })
   }
 
@@ -314,6 +316,7 @@ globalThis.fetch = async (url, options) => {
   assert.deepEqual(await request.json(), { publisherName: 'santi020k' })
   appendFileSync(process.env.CALLS, 'exchange\\n')
   if (process.env.DENIED === 'marketplace') return Response.json({ message: 'Denied fixture-identity' }, { status: 403 })
+  if (process.env.DENIED === 'empty-credential') return Response.json({ credential: '' })
   return Response.json({ credential: 'fixture-credential' })
 }
 `)
@@ -378,11 +381,13 @@ esac
 
     assert.match(check(current, old, {}).stderr, /OVSX_PAT is required/u)
 
-    const denied = check(old, old, { ...credentials, DENIED: 'marketplace', VSCE_PAT: 'fixture-legacy' })
+    for (const failure of ['github', 'empty-identity', 'marketplace', 'empty-credential']) {
+      const denied = check(old, old, { ...credentials, DENIED: failure, VSCE_PAT: 'fixture-legacy' })
 
-    assert.notEqual(denied.status, 0)
+      assert.notEqual(denied.status, 0)
 
-    assert.deepEqual(denied.checks, ['github', 'exchange'])
+      assert.deepEqual(denied.checks, ['github', 'empty-identity'].includes(failure) ? ['github'] : ['github', 'exchange'])
+    }
 
     assert.notEqual(check(old, old, { ...credentials, DENIED: 'ovsx' }).status, 0)
 

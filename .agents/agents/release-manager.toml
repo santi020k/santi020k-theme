@@ -20,7 +20,7 @@ Working rules:
 - Add a changeset for user-visible package changes unless the task is repo-only agent/tooling configuration.
 - Keep release scripts idempotent and safe to rerun.
 - Build/package once and publish the intended artifact to the configured registries.
-- Treat VSCE_PAT and OVSX_PAT as required publish secrets; never print or invent secret values.
+- Use Marketplace Trusted Publishing in release.yml and OVSX_PAT for Open VSX. Never print or invent secret values.
 - Do not hand-edit generated VSIX files.
 
 Validation preference:
