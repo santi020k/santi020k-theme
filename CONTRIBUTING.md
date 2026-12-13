@@ -78,7 +78,7 @@ stays at 5.2.0. The six sites in `apps/` keep their own versions.
 
 - `.infisical.json` identifies the project and the `dev` environment for local work. Use the authenticated Infisical CLI to inject needed values at runtime, for example `infisical run --env=dev -- pnpm run site:dev`.
 - `.env.example` documents variable names and safe placeholders. Never copy secret values into tracked files or command output. Existing ignored local files must remain private.
-- The VS Code extension release uses `VSCE_PAT` and `OVSX_PAT`.
+- Visual Studio Marketplace uses GitHub Actions OIDC. Only Open VSX needs a registry secret (`OVSX_PAT`).
 - The Chrome Web Store release uses the `CHROME_WEBSTORE_*` variables.
 - The only production website deployment is `apps/website/dist/` on `theme.santi020k.com`. Former product subdomains redirect to their corresponding routes. See [the website guide](apps/website/WEBSITE.md).
 
@@ -97,7 +97,8 @@ Release preparation happens on `release/v<semver>` from current `main`. Preserve
 - Wait for current required checks and resolve review findings before merging
 - Changesets creates the version pull request; `pnpm run version-packages` generates version and changelog changes, never hand-edit them
 - Merge the version pull request after validation
-- The release workflow publishes the new version to the VS Code Marketplace with `VSCE_PAT`
+- Verify the [Marketplace Trusted Publishing policy](https://marketplace.visualstudio.com/manage/publishers/santi020k/trustedpublishing) matches `santi020k/santi020k-theme`, workflow `release.yml`, and environment `release`. Keep this environment restricted to `main`.
+- The release job needs `id-token: write`. It checks Marketplace access before npm uploads and requests a fresh credential for `vsce publish --oidc`.
 - The release workflow publishes the same VSIX to Open VSX with `OVSX_PAT`
 - The consolidated website deploys to Cloudflare Pages with `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_PAGES_PROJECT_THEME_HUB`
 - Publishing and production website dispatches accept only `main`; release-branch pushes run CI without publishing

@@ -14,7 +14,7 @@
 ## Marketplace Or Open VSX
 
 - Duplicate version: make publish idempotent or bump version.
-- Authentication error: verify `VSCE_PAT` or `OVSX_PAT`.
+- For Marketplace authentication errors, verify the Trusted Publishing policy, the `release` environment and `id-token: write`. For Open VSX, verify `OVSX_PAT`.
 - Namespace error on Open VSX: ensure namespace exists and token can publish to it.
 
 ## Website

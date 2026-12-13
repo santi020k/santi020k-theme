@@ -221,6 +221,13 @@ Recommended workflow split:
 - `release.yml`: Changesets and marketplace publishing for package/release changes only.
 - `deploy-websites.yml`: one Cloudflare Pages direct-upload deployment for `theme.santi020k.com` containing every product route.
 
+The VS Code extension uses [Marketplace Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
+from `santi020k/santi020k-theme`, workflow `release.yml`, and environment `release`. The policy applies to the whole publisher.
+Keep the `release` environment restricted to `main`. If the Marketplace version is missing,
+the release script checks the OIDC exchange before uploading any npm packages. It discards
+that credential and lets `vsce publish --oidc` obtain a new one for the packaged VSIX.
+Open VSX uses `OVSX_PAT` independently. Retries skip destinations that already have the version.
+
 The public npm packages publish exclusively through npm Trusted Publishing from the GitHub-hosted
 `release.yml` workflow. The npm publisher records must match the `santi020k/santi020k-theme`
 repository, `release.yml` workflow filename, and `release` GitHub environment. The workflow grants

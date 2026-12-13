@@ -41,4 +41,4 @@ pnpm run release
 - Preserve theme identity: neutral monochrome surfaces with violet as the single accent, calm contrast (v4 Monochrome).
 - Add changesets for user-visible changes.
 - Validate before release.
-- Publishing requires `VSCE_PAT` for Visual Studio Marketplace and `OVSX_PAT` for Open VSX.
+- Visual Studio Marketplace uses GitHub Actions Trusted Publishing (OIDC). Open VSX uses `OVSX_PAT`.

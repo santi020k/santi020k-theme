@@ -68,7 +68,7 @@ Prefer `pnpm run validate` before finishing any user-visible change. It parses t
 - Use `patch` for fixes/docs/release automation, `minor` for new theme coverage or significant capability additions, and `major` only for breaking compatibility changes.
 - Do not manually bump `packages/santi020k-theme/package.json` or `packages/santi020k-theme/CHANGELOG.md` for normal feature PRs; Changesets handles that in the release PR.
 - The release script is expected to be idempotent and skip already-published versions.
-- Required publish secrets are `VSCE_PAT` and `OVSX_PAT`.
+- Visual Studio Marketplace uses GitHub Actions Trusted Publishing (OIDC). Open VSX uses `OVSX_PAT`.
 
 ## Website Rules
 

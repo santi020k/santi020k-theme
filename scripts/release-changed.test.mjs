@@ -281,52 +281,124 @@ test('unavailable history, new package layouts and explicit full recovery use th
   }
 })
 
-test('VSIX access checks require credentials only for the registries missing this version', () => {
+test('VSIX access checks exchange GitHub OIDC only for missing Marketplace versions and never upload', () => {
   const repo = fixture()
 
   try {
     const cwd = join(repo.cwd, vscode)
     const script = join(root, vscode, 'scripts/publish-registries.mjs')
+    const calls = join(repo.cwd, 'calls')
 
-    repo.write('fetch.mjs', 'globalThis.fetch = async () => Response.json({ allVersions: { [process.env.OPEN_VERSION]: {} } })')
+    // Exercise VSCE's real exchange with local responses and no network or credentials.
+    repo.write('fetch.mjs', `import assert from 'node:assert/strict'
+import { appendFileSync } from 'node:fs'
+
+globalThis.fetch = async (url, options) => {
+  const request = new Request(url, options)
+
+  if (request.url === 'https://open-vsx.org/api/santi020k/santi020k-theme') {
+    assert.equal(request.method, 'GET')
+    return Response.json({ allVersions: { [process.env.OPEN_VERSION]: {} } })
+  }
+
+  if (request.url === process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '?audience=marketplace.visualstudio.com') {
+    assert.equal(request.method, 'GET')
+    assert.equal(request.headers.get('authorization'), 'Bearer fixture-request')
+    appendFileSync(process.env.CALLS, 'github\\n')
+    return Response.json({ value: 'fixture-identity' })
+  }
+
+  assert.equal(request.url, 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1')
+  assert.equal(request.method, 'POST')
+  assert.equal(request.headers.get('authorization'), 'FederatedToken fixture-identity')
+  assert.deepEqual(await request.json(), { publisherName: 'santi020k' })
+  appendFileSync(process.env.CALLS, 'exchange\\n')
+  if (process.env.DENIED === 'marketplace') return Response.json({ message: 'Denied fixture-identity' }, { status: 403 })
+  return Response.json({ credential: 'fixture-credential' })
+}
+`)
 
     repo.write('pnpm', `#!/bin/sh
 case "$*" in
   "exec vsce show santi020k.santi020k-theme --json") echo "$MARKETPLACE" ;;
-  "exec vsce verify-pat santi020k"|"exec ovsx verify-pat santi020k") echo "$2"; test "$2" != "$DENIED" ;;
-  *) exit 2 ;;
+  "exec ovsx verify-pat santi020k") echo ovsx >> "$CALLS"; test "$DENIED" != ovsx ;;
+  *) echo unexpected >> "$CALLS"; exit 2 ;;
 esac
 `)
 
     chmodSync(join(repo.cwd, 'pnpm'), 0o755)
 
-    const check = (marketplace, open, credentials) => spawnSync(process.execPath, ['--import', join(repo.cwd, 'fetch.mjs'), script, '--check-access'], {
-      cwd, encoding: 'utf8',
-      env: { PATH: repo.cwd, MARKETPLACE: JSON.stringify({ versions: [{ version: marketplace }] }), OPEN_VERSION: open, ...credentials },
-    })
+    const check = (marketplace, open, credentials) => {
+      writeFileSync(calls, '')
 
-    const credentials = { VSCE_PAT: 'fixture', OVSX_PAT: 'fixture' }
+      const result = spawnSync(process.execPath, ['--import', join(repo.cwd, 'fetch.mjs'), script, '--check-access'], {
+        cwd, encoding: 'utf8',
+        env: { PATH: repo.cwd, CALLS: calls, MARKETPLACE: JSON.stringify({ versions: [{ version: marketplace }] }), OPEN_VERSION: open, ...credentials },
+      })
+
+      assert.doesNotMatch(result.stdout + result.stderr, /fixture-(?:credential|identity|request|legacy)/u)
+
+      const checks = readFileSync(calls, 'utf8').split('\n').filter(Boolean)
+
+      assert.ok(!checks.includes('unexpected'), 'preflight cannot publish or fall back to a Marketplace PAT')
+
+      return { ...result, checks }
+    }
+
+    const actions = {
+      GITHUB_ACTIONS: 'true',
+      ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.actions.githubusercontent.com/token',
+      ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'fixture-request',
+    }
+
+    const credentials = { ...actions, OVSX_PAT: 'fixture' }
     const current = '1.0.0'
     const old = '0.9.0'
 
     for (const [marketplace, open, env, expected] of [
-      [old, old, credentials, 'vsce\novsx'],
-      [old, current, { VSCE_PAT: 'fixture' }, 'vsce'],
-      [current, old, { OVSX_PAT: 'fixture' }, 'ovsx'],
-      [current, current, {}, 'santi020k.santi020k-theme@1.0.0 is already published to both registries.'],
+      [old, old, credentials, ['github', 'exchange', 'ovsx']],
+      [old, current, { ...actions, VSCE_PAT: 'fixture-legacy' }, ['github', 'exchange']],
+      [current, old, { OVSX_PAT: 'fixture' }, ['ovsx']],
+      [current, current, {}, []],
     ]) {
       const result = check(marketplace, open, env)
 
       assert.equal(result.status, 0, result.stderr)
 
-      assert.equal(result.stdout.trim(), expected)
+      assert.deepEqual(result.checks, expected)
     }
 
-    assert.match(check(old, current, {}).stderr, /VSCE_PAT is required/u)
+    for (const key of Object.keys(actions)) {
+      const missing = check(old, current, { ...actions, [key]: '', VSCE_PAT: 'fixture-legacy' })
+
+      assert.notEqual(missing.status, 0)
+
+      assert.match(missing.stderr, /OIDC/u)
+    }
 
     assert.match(check(current, old, {}).stderr, /OVSX_PAT is required/u)
 
-    for (const cli of ['vsce', 'ovsx']) assert.notEqual(check(old, old, { ...credentials, DENIED: cli }).status, 0)
+    const denied = check(old, old, { ...credentials, DENIED: 'marketplace', VSCE_PAT: 'fixture-legacy' })
+
+    assert.notEqual(denied.status, 0)
+
+    assert.deepEqual(denied.checks, ['github', 'exchange'])
+
+    assert.notEqual(check(old, old, { ...credentials, DENIED: 'ovsx' }).status, 0)
+
+    const redirected = check(old, current, { ...actions, VSCE_MARKETPLACE_URL: 'https://example.com' })
+
+    assert.notEqual(redirected.status, 0)
+
+    assert.deepEqual(redirected.checks, [])
+
+    repo.write(`${vscode}/package.json`, JSON.stringify({ name: 'another-extension', publisher: 'santi020k', version: current }))
+
+    const wrongExtension = check(old, current, actions)
+
+    assert.match(wrongExtension.stderr, /Unexpected VS Code extension identity/u)
+
+    assert.deepEqual(wrongExtension.checks, [])
   } finally {
     repo.close()
   }
@@ -505,6 +577,12 @@ if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSO
 
 test('release workflow keeps Changesets, conditional runtimes and exact-commit terminal recovery', () => {
   const workflow = readFileSync(join(root, '.github/workflows/release.yml'), 'utf8')
+
+  assert.match(workflow, /environment:\s+name: release\s/u)
+
+  assert.match(workflow, /id-token: write/u)
+
+  assert.doesNotMatch(workflow, /VSCE_PAT/u)
 
   assert.match(workflow, /uses: changesets\/action@/u)
 

@@ -5,7 +5,6 @@
     "CI",
     "OVSX_PAT",
     "STARSHIP_BIN",
-    "VSCE_PAT",
     "VITEST",
     "REQUIRE_NATIVE_NEOVIM"
   ],
