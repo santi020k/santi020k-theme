@@ -23,6 +23,10 @@ for _, appearance in ipairs({ "dark", "light", "dark", "light" }) do
   assert(color("DiagnosticUnderlineError").undercurl)
   assert(color("@lsp.mod.deprecated").strikethrough)
   assert(color("Visual").bg ~= normal.bg)
+  assert(color("Visual").bg ~= color("CursorLine").bg)
+  assert(color("Visual").bg ~= color("Search").bg)
+  assert(color("Visual").bg ~= color("LspReferenceRead").bg)
+  assert(color("Search").bg ~= color("CurSearch").bg)
   assert(color("NormalFloat").bg ~= normal.bg)
   assert(color("PmenuSel").fg ~= color("PmenuSel").bg)
   for i = 0, 15 do

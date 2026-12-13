@@ -1,4 +1,5 @@
 ---
+import '../base.css'
 import '../styles.css'
 import '../styles/ports.css'
 
@@ -65,21 +66,17 @@ const options = [
   <body>
     <SharedHeader />
     <main class="support-page documentation-page">
-      <MonoStage label="Build the theme family together" title="Feedback & support." headingId="support-title" size="display">
-        <p>Help make your next session calmer. Show us what needs fixing, or bring an idea for your favorite tool.</p>
-        <p>Browse existing reports first. GitHub keeps questions, reproductions, and follow-up in one place; sign in to post or subscribe.</p>
+      <MonoStage label="Issues & requests" title="Support." headingId="support-title">
+        <p>Report a bug, request a theme, or suggest a change.</p>
+        <p>Search for an existing report before opening a new one. Sign in to GitHub to post or subscribe.</p>
         <Fragment slot="actions">
           <ProductAction href={`${repository}/issues`} newTab>Search existing issues</ProductAction>
         </Fragment>
-        <ul slot="meta" aria-label="Ways to help">
-          {options.map(option => <li>{option.title}</li>)}
-          <li>Private security reports</li>
-        </ul>
       </MonoStage>
 
       <div class="mono-sheet port-sheet">
         <section class="mono-shell port-section" aria-labelledby="options-title">
-          <MonoHeading label="Open an issue" title="Start with a template." count={options.length} headingId="options-title">Each template asks for the details that make a report easy to reproduce and follow.</MonoHeading>
+          <MonoHeading label="Open an issue" title="Issue templates." count={options.length} headingId="options-title">Each template asks for the details that make a report easy to reproduce and follow.</MonoHeading>
           <ul class="port-rows support-options" data-mono-reveal="stagger">
             {options.map((option, position) => (
               <li>
@@ -95,11 +92,11 @@ const options = [
         </section>
 
         <section class="mono-shell port-section" aria-labelledby="follow-title">
-          <MonoHeading label="After you post" title="Follow it through." headingId="follow-title" />
+          <MonoHeading label="After you post" title="Releases and security." headingId="follow-title" />
           <div class="support-details" data-mono-reveal="stagger">
             <section class="port-note" aria-labelledby="progress-title">
               <h3 id="progress-title">Follow a change to release</h3>
-              <p>Subscribe to an issue for updates and linked pull requests. A closed issue or merged pull request can still be waiting for publication; check the release notes for the version that includes it.</p>
+              <p>Subscribe to an issue for updates and linked pull requests. A closed issue or merged pull request can still be waiting for publication. Check the release notes for the version that includes it.</p>
               <div class="port-resources"><Link class="mono-text-link" variant="inherit" href={`${repository}/releases`} newTab>Read published releases <Icon name="arrow-up-right" /></Link></div>
             </section>
             <section class="port-note" aria-labelledby="security-title">

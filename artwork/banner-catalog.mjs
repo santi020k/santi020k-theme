@@ -4,6 +4,18 @@ import { appearances, exportProfiles } from './wallpaper-catalog.mjs'
 // /downloads/banners-v1/<slug>/ for every design so existing URLs never move.
 export const bannerDesigns = /** @type {const} */ ([
   {
+    slug: 'echo', name: 'Echo', directory: 'monochrome-v2', medium: 'procedural', tagline: 'The lake mirrors the sky.',
+    description: 'A violet sun reflected on a mountain lake. Download Echo as a wide profile banner or a square cover in light and dark.',
+    story: 'The wide banner sets the sun to the right and stretches the mountain ridges across the frame. The square brings the sun and its reflection onto the center line.',
+    alt: 'Layers of mountain silhouettes around a violet sun and its reflection'
+  },
+  {
+    slug: 'pleat', name: 'Pleat', directory: 'monochrome-v2', medium: 'procedural', tagline: 'A fan of paper, edge to edge.',
+    description: 'A curved fan of paper with a single violet fold. Download Pleat as a wide banner or square cover for light and dark profiles.',
+    story: 'The folds sweep toward the right of the banner, leaving the left side open for a profile picture. The square brings the fan closer and carries the violet seam across the frame.',
+    alt: 'A curling fan of paper sheets illuminated along one violet fold'
+  },
+  {
     slug: 'crest', name: 'Crest', directory: 'monochrome-v1', medium: 'vector', tagline: 'Light, just over the horizon.',
     description: 'A monochrome arc with a soft violet glow and the terminal prompt on its crest. Download Crest as a wide banner or square cover in light and dark.',
     story: 'Crest is the Arc wallpaper reshaped for the spaces you share. The wide banner keeps the curve long and low; the square cover lifts it toward the center. Both are drawn as vector artwork and exported at their exact sizes.',
@@ -22,6 +34,8 @@ export const bannerDesigns = /** @type {const} */ ([
     alt: 'A floating violet glass sphere encircled by two thin intersecting metal rings'
   }
 ])
+
+export const bannerPackHref = '/downloads/santi020k-banners-and-covers-v1.zip'
 
 export const bannerLayouts = [
   { id: 'wide', name: 'Wide banner', width: 2160, height: 720, label: 'Wide banner · 2160 × 720' },

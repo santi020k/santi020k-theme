@@ -27,7 +27,7 @@
 
 **What to capture (recommended sequence):**
 
-1. **Toolbar + tabs** — several open tabs showing active vs inactive distinction and the purple `tab_line` accent. Include the omnibox with text typed.
+1. **Toolbar + tabs** — show the active tab’s violet title beside several inactive tabs. Include text in the omnibox.
 2. **New Tab page** — NTP showing the near-black `#070707` background with links and section headers.
 3. **Incognito window** — slightly darker frame variant.
 4. **Side-by-side with VS Code** — optional, shows palette alignment.
@@ -45,11 +45,11 @@
 |------|-------|
 | Size | **440×280 px** |
 | Format | PNG or JPEG |
-| Content | Theme name + palette swatches on a `#0b0712` background |
+| Content | Theme name and palette swatches on the theme canvas |
 
 Design guide:
-- Background: `#0b0712` (frame color)
-- Wordmark: "Santi020k" in `#dfdde3`, small "Theme" subtitle in `#b6b2bd`
+- Use `#070707` for the dark canvas and `#ffffff` for light.
+- Set the wordmark in `#dadada` on dark or `#161616` on light.
 - Accent bar or dot row in `#752df0` / `#945df4` / `#b48df7`
 - No white borders — Chrome adds padding in the listing card
 

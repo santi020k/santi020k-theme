@@ -59,6 +59,21 @@ pnpm run changeset
 
 Use `patch` for fixes, `minor` for new theme coverage or project capabilities, and `major` only for breaking marketplace or compatibility changes.
 
+### Theme family versions
+
+The 11 themes and both shared libraries in `packages/` share one major version.
+The first coordinated release is 5.0.0. Each product can then ship its own fixes
+and features. For example, Terminal can move from 5.0.0 to 5.0.1 while VS Code
+stays at 5.2.0. The six sites in `apps/` keep their own versions.
+
+- Add patch or minor changesets only for the workspaces you changed. Changesets
+  handles updates required by workspace dependencies.
+- For a new family major, include every theme and both libraries in a major changeset.
+- Preview the plan with `pnpm exec changeset status --verbose`. The PR check and
+  version task reject a split major. The temporary Changesets link brings the
+  original versions to 5.0.0 and is removed by the generated version PR. Keeping
+  that link would make a patch inherit the highest minor in the family.
+
 ## Environment Files
 
 - `.infisical.json` identifies the project and the `dev` environment for local work. Use the authenticated Infisical CLI to inject needed values at runtime, for example `infisical run --env=dev -- pnpm run site:dev`.

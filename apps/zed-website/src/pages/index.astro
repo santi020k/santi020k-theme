@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets'
 
+import '../../../website/src/base.css'
 import '../styles.css'
 
-import { ButtonLink, Icon, Link } from '@santi020k/lumen-astro'
+import { ButtonLink, Icon } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
-import { getSiteUrls } from '@santi020k/theme/site'
 
+import themeFile from '../../../../packages/santi020k-zed-theme/themes/santi020k.json?url'
 import MonoHeading from '../../../website/src/components/MonoHeading.astro'
 import MonoStage from '../../../website/src/components/MonoStage.astro'
 import PageTransitions from '../../../website/src/components/PageTransitions.astro'
@@ -16,7 +17,6 @@ import SharedFooter from '../../../website/src/components/SharedFooter.astro'
 import SharedHeader from '../../../website/src/components/SharedHeader.astro'
 import { zedPalettes } from '../../../website/src/product-palettes'
 
-const siteUrls = getSiteUrls(import.meta.env.DEV)
 const packageUrl = 'https://github.com/santi020k/santi020k-theme/tree/main/packages/santi020k-zed-theme'
 const installCommand = 'cp packages/santi020k-zed-theme/themes/santi020k.json ~/.config/zed/themes/santi020k.json'
 
@@ -42,20 +42,20 @@ const structuredData = {
 const canvasOf = (appearance: string) => zedPalettes.find(palette => palette.appearance === appearance)?.colors.find(color => color.name === 'Canvas')?.value
 
 const previews = [
-  { name: 'Santi020k Dark', mode: 'Dark', image: '/preview-dark.png', alt: 'Santi020k Dark variant preview', canvas: canvasOf('dark'), description: 'Near-black neutral editor surfaces with light ink, and violet kept for focus, selection, and links during long sessions.' },
-  { name: 'Santi020k Light', mode: 'Light', image: '/preview-light.png', alt: 'Santi020k Light variant preview', canvas: canvasOf('light'), description: 'White paper surfaces with richer violet accents where light-mode contrast needs more structure.' }
+  { name: 'Santi020k Dark', mode: 'Dark', image: '/preview-dark.png', alt: 'VS Code showing the dark source palette for Zed', canvas: canvasOf('dark'), description: 'Light text on a near-black background with violet selections and links.' },
+  { name: 'Santi020k Light', mode: 'Light', image: '/preview-light.png', alt: 'VS Code showing the light source palette for Zed', canvas: canvasOf('light'), description: 'Dark text on white with deeper violet accents.' }
 ]
 
 const installSteps = [
-  { before: 'Build ', code: 'packages/santi020k-zed-theme', after: '.' },
+  { before: 'Download ', code: 'santi020k.json', after: ' or build it from source.' },
   { before: 'Create ', code: '~/.config/zed/themes', after: ' if it does not exist.' },
   { before: 'Copy ', code: 'santi020k.json', after: ' into that directory and select the theme in Zed.' }
 ]
 
 const reasons = [
-  { title: 'Palette sync', description: 'Zed dark and light variants inherit the same canvas, surface, accent, and semantic color intent as the VS Code release.' },
-  { title: 'Minimal install', description: 'No extension packaging step is required. Zed reads the generated theme JSON directly from your local themes directory.' },
-  { title: 'Low-noise contrast', description: 'Neutral surfaces with a single violet accent. Focus states stay visible while long reading sessions remain calm.' }
+  { title: 'Shared colors', description: 'The build script reads the VS Code theme files to generate colors for Zed’s interface and syntax.' },
+  { title: 'Local installation', description: 'Zed reads the JSON file from your themes folder. No extension is required.' },
+  { title: 'Focus indicators', description: 'Violet selections and focus borders stand out against neutral panels.' }
 ]
 
 const index = (value: number) => `(${String(value + 1).padStart(2, '0')})`
@@ -108,37 +108,22 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader currentProduct="zed" productLinks={[{ href: '/zed/', label: 'Overview' }, { href: '/zed/#preview', label: 'Preview' }, { href: '/zed/#variants', label: 'Variants' }, { href: '/zed/#install', label: 'Install' }, { href: '/zed/#why', label: 'Why Zed' }]} />
 
     <main id="top" class="zed-page">
-      <MonoStage label="Zed theme" title="Fast editor. Quiet violet palette." headingId="zed-title">
-        <p>Dark and light Zed variants generated from the same Santi020k color system used across VS Code, Chrome, and Terminal.</p>
-        <p>Calm contrast, minimal noise, direct install.</p>
+      <MonoStage label="Editor theme" title="Zed." headingId="zed-title">
+        <p>Get both dark and light themes in one JSON file for Zed on macOS and Linux.</p>
         <Fragment slot="actions">
-          <ButtonLink class="mono-pill" variant="unstyled" href="#install"><RollText>Install for Zed</RollText><Icon name="arrow-down" /></ButtonLink>
-          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href={packageUrl} newTab><RollText>View package</RollText><Icon name="arrow-up-right" /></ButtonLink>
-          <Link class="mono-text-link" variant="inherit" href={siteUrls.hub}>Open theme hub</Link>
+          <ButtonLink class="mono-pill" variant="unstyled" href={themeFile} download="santi020k.json"><RollText>Download theme</RollText><Icon name="download" /></ButtonLink>
+          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="#install"><RollText>Installation guide</RollText><Icon name="arrow-down" /></ButtonLink>
         </Fragment>
-        <ul slot="meta" aria-label="Zed theme at a glance">
-          <li>Dark &amp; light</li>
-          <li>macOS &amp; Linux</li>
-          <li>Generated from the VS Code palette</li>
-          <li>Free &amp; open source</li>
-        </ul>
       </MonoStage>
 
       <div class="mono-sheet zed-sheet">
-        <figure class="mono-shell zed-hero">
-          <div class="mono-frame zed-hero-frame" data-mono-curtain-frame>
-            <Image src="/preview-dark.png" width="1280" height="720" alt="Santi020k dark preview shown as the Zed theme hero image" fetchpriority="high" inferSize />
-            <figcaption class="mono-chip"><span>Zed</span><span>Dark · Light</span></figcaption>
-          </div>
-        </figure>
-
         <section id="preview" class="mono-shell zed-section" aria-labelledby="preview-title">
-          <MonoHeading label="Preview" title="Two variants, one calm rhythm." count={previews.length} headingId="preview-title" />
+          <MonoHeading label="Palette reference" title="Dark and light." count={previews.length} headingId="preview-title">These screenshots show the source colors in VS Code. Zed uses its own layout and syntax rules.</MonoHeading>
           <ul class="zed-preview-grid" data-mono-reveal="stagger">
             {previews.map((preview, position) => (
               <li class="zed-preview">
                 <div class="mono-frame zed-preview-frame" data-mono-curtain-frame>
-                  <Image src={preview.image} width="1280" height="720" alt={preview.alt} loading="lazy" decoding="async" inferSize />
+                  <Image src={preview.image} width="1280" height="720" alt={preview.alt} loading="eager" decoding="async" inferSize />
                   <span class="mono-chip" aria-hidden="true">{preview.mode}</span>
                 </div>
                 <p class="zed-row-meta"><span class="mono-index">{index(position)}</span><span>{preview.mode}</span>{preview.canvas && <code>{preview.canvas}</code>}</p>
@@ -150,7 +135,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="variants" class="mono-shell zed-section" aria-labelledby="variants-title">
-          <MonoHeading label="Variants" title="Pick the mode that matches your day." count={zedPalettes.length} headingId="variants-title" />
+          <MonoHeading label="Variants" title="Zed colors." count={zedPalettes.length} headingId="variants-title" />
           <div class="zed-palettes">
             {zedPalettes.map((palette, position) => (
               <section class="zed-palette" aria-label={palette.name} data-mono-reveal>
@@ -162,14 +147,14 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="install" class="mono-shell zed-section" aria-labelledby="install-title">
-          <MonoHeading label="Install" title="Get it into Zed in three steps." count={installSteps.length} headingId="install-title">Build the package, place the generated JSON in your local Zed themes directory, then switch to <code>Santi020k Dark</code> or <code>Santi020k Light</code> inside the editor.</MonoHeading>
+          <MonoHeading label="Installation" title="Add the theme file." count={installSteps.length} headingId="install-title">Once the file is in place, choose <code>Santi020k Dark</code> or <code>Santi020k Light</code> in Zed.</MonoHeading>
           <div class="zed-install">
             <div class="zed-install-copy">
-              <h3>Use the generated theme file</h3>
+              <h3>Local installation</h3>
               <ol class="zed-rows" data-mono-reveal="stagger">
                 {installSteps.map((step, position) => <li><span class="mono-index">{index(position)}</span><span>{step.before}<code>{step.code}</code>{step.after}</span></li>)}
               </ol>
-              <p class="zed-note">The theme is generated from the same palette source as the VS Code release, so future updates stay aligned across editor surfaces.</p>
+              <p class="zed-note">To build from source, run the commands from the repository root.</p>
               <ButtonLink class="mono-pill" variant="unstyled" href={packageUrl} newTab><RollText>Open package source</RollText><Icon name="arrow-up-right" /></ButtonLink>
             </div>
             <ol class="zed-code" aria-label="Zed install commands" data-mono-reveal="stagger">
@@ -181,7 +166,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="why" class="mono-shell zed-section" aria-labelledby="why-title">
-          <MonoHeading label="Why Zed" title="Generated from the source palette, not approximated later." count={reasons.length} headingId="why-title">The Zed theme comes from the same core color system as the rest of the Santi020k family, so updates stay consistent instead of drifting between products.</MonoHeading>
+          <MonoHeading label="Design" title="How the theme works." count={reasons.length} headingId="why-title" />
           <ul class="zed-reasons" data-mono-reveal="stagger">
             {reasons.map((reason, position) => (
               <li>

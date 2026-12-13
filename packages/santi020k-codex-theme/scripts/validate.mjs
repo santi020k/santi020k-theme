@@ -1,16 +1,18 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
+import { contrastRatio } from '../../../scripts/lib/color-contrast.mjs'
+
 const presets = [
   {
     file: 'santi020k-light.codex-theme.json',
     variant: 'light',
-    colors: { accent: '#6319be', ink: '#161616', surface: '#ffffff', diffAdded: '#28a745', diffRemoved: '#c0392b', skill: '#6319be' }
+    colors: { accent: '#6319be', ink: '#161616', surface: '#ffffff', diffAdded: '#1a732e', diffRemoved: '#c0392b', skill: '#6319be' }
   },
   {
     file: 'santi020k-dark.codex-theme.json',
     variant: 'dark',
-    colors: { accent: '#752df0', ink: '#dadada', surface: '#070707', diffAdded: '#7daea3', diffRemoved: '#ea6962', skill: '#9b69f6' }
+    colors: { accent: '#945df4', ink: '#dadada', surface: '#070707', diffAdded: '#7daea3', diffRemoved: '#ea6962', skill: '#9b69f6' }
   }
 ]
 
@@ -34,6 +36,10 @@ for (const presetDefinition of presets) {
     const actual = theme.semanticColors?.[color] ?? theme[color]
 
     if (actual !== expected) throw new Error(`Expected ${presetDefinition.file} ${color} to be ${expected}.`)
+
+    if (color !== 'surface' && contrastRatio(actual, theme.surface) < 4.5) {
+      throw new Error(`${presetDefinition.file} ${color} must meet 4.5:1 contrast against the surface.`)
+    }
   }
 }
 

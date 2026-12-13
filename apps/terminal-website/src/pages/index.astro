@@ -18,18 +18,12 @@ const layers = [
 ]
 ---
 <SiteLayout title="Santi020k Terminal Theme — iTerm2 and Starship" {description} {canonical} {schema}>
-  <MonoStage label="Terminal theme" title="Color and prompt, finally in sync." headingId="terminal-title">
-    <p>Install the complete Homebrew-managed Zsh setup, or choose only the Santi020k colors and Starship prompt you need.</p>
+  <MonoStage label="Shell and prompt" title="Terminal." headingId="terminal-title">
+    <p>Install Zsh and the Starship prompt with Homebrew on macOS, or add the prompt and terminal colors separately.</p>
     <Fragment slot="actions">
-      <ButtonLink class="mono-pill" variant="unstyled" href="/terminal/docs/#install"><RollText>Install complete setup</RollText><Icon name="arrow-right" /></ButtonLink>
-      <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/terminal/docs/"><RollText>Read the documentation</RollText></ButtonLink>
+      <ButtonLink class="mono-pill" variant="unstyled" href="/terminal/docs/#install"><RollText>Install the Zsh setup</RollText><Icon name="arrow-right" /></ButtonLink>
+      <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/terminal/docs/"><RollText>Read the docs</RollText></ButtonLink>
     </Fragment>
-    <ul slot="meta" aria-label="Terminal theme at a glance">
-      <li>macOS</li>
-      <li>Zsh</li>
-      <li>Homebrew</li>
-      <li>Free &amp; open source</li>
-    </ul>
   </MonoStage>
 
   <div class="mono-sheet terminal-sheet">
@@ -40,7 +34,7 @@ const layers = [
     </figure>
 
     <section class="mono-shell terminal-section" id="components" aria-labelledby="components-title">
-      <MonoHeading label="Three coordinated layers" title="Choose what your terminal needs." count={layers.length} headingId="components-title">The Homebrew setup combines the Zsh layer and Starship prompt. The color presets remain separate so you can apply them to the terminal application you use.</MonoHeading>
+      <MonoHeading label="Installation" title="Setup guides." count={layers.length} headingId="components-title">Homebrew sets up Zsh and Starship together. Apply the color preset separately in your terminal app.</MonoHeading>
       <ul class="terminal-index" data-mono-reveal="stagger">
         {layers.map((layer, position) => (
           <li>
@@ -56,7 +50,7 @@ const layers = [
     </section>
 
     <section class="mono-shell terminal-section terminal-closing" aria-labelledby="configure-title">
-      <MonoHeading label="Configuration" title="Choose your setup before installing." headingId="configure-title">Pick a shell, terminal, palette, prompt density, and runtime modules with a live preview.</MonoHeading>
+      <MonoHeading label="Configuration" title="Preview your setup." headingId="configure-title">Pick a shell, terminal, palette, prompt density, and runtime modules with a live preview.</MonoHeading>
       <div class="terminal-actions" data-mono-reveal>
         <ButtonLink class="mono-pill" variant="unstyled" href="/terminal/configure/"><RollText>Open the configurator</RollText><Icon name="arrow-right" /></ButtonLink>
         <Link class="mono-text-link" variant="inherit" href="/terminal/docs/">Read the documentation</Link>

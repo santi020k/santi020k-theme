@@ -18,17 +18,9 @@ Character count: 119 ✓
 ## Long description (paste into "Detailed description" field)
 
 ```text
-Santi020k Theme brings the exact color palette from the popular Santi020k VS Code extension to your browser chrome.
+Santi020k Theme brings the neutral surfaces and violet accents of the Santi020k VS Code theme to Chrome.
 
-Every surface maps directly to a VS Code token — no guesswork, no approximations:
-
-• Toolbar and tab strip: #0f0f0f (sideBar.background)
-• Inactive tabs: #070707 (tab.inactiveBackground) — blend into the frame
-• Active tab accent line: #752df0 (tab.activeBorder)
-• New Tab page background: #070707 (editor.background)
-• Omnibox / address bar: #070707 with #dadada text
-• Links and accents: #945df4 / #b48df7 (textLink.foreground)
-• Incognito: a slightly deeper frame variant of the same palette
+The active tab has a violet title and shares the toolbar background. Other tabs use quieter labels that stay readable when the window loses focus. The address bar sits on its own neutral surface. New Tab pages use the same canvas as the editor.
 
 Works with all Chrome builds that support Manifest V3 themes. Load it as an unpacked extension in Developer Mode for instant preview, or install from the Chrome Web Store.
 
@@ -39,7 +31,7 @@ VS Code extension: https://marketplace.visualstudio.com/items?itemName=santi020k
 ## Homepage URL (optional field)
 
 ```text
-https://chrome.santi020k.com
+https://theme.santi020k.com/chrome/
 ```
 
 ## Language

@@ -1,9 +1,12 @@
-import { stat } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { readFile, stat } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
+import { bannerDesigns, bannerDownloadHref, bannerLayouts, bannerPackHref } from '../../artwork/banner-catalog.mjs'
+import { appearances, devices, wallpaperDesigns } from '../../artwork/wallpaper-catalog.mjs'
 import { getAssets } from '../../packages/theme/index.js'
 
 const packageRoot = new URL('../../packages/theme/', import.meta.url)
@@ -14,7 +17,8 @@ describe('Branded wallpaper downloads', () => {
     { directory: 'signature-v2', families: ['satin', 'ceramic'], archive: 'santi020k-signature-wallpapers-v2.zip' },
     { directory: 'minimal-v1', families: ['contour'], archive: 'santi020k-minimal-wallpapers-v1.zip' },
     { directory: 'minimal-v2', families: ['halo'], archive: 'santi020k-minimal-wallpapers-v2.zip' },
-    { directory: 'monochrome-v1', families: ['arc', 'crosshair'], archive: 'santi020k-monochrome-wallpapers-v1.zip' }
+    { directory: 'monochrome-v1', families: ['arc', 'crosshair'], archive: 'santi020k-monochrome-wallpapers-v1.zip' },
+    { directory: 'monochrome-v2', families: ['echo', 'pleat'], archive: 'santi020k-monochrome-wallpapers-v2.zip' }
   ])('exposes complete dark/light desktop/phone downloads for $directory', async ({ directory, families, archive }) => {
     const assets = getAssets('wallpaper').filter(asset => asset.path.includes(`/${directory}/`))
 
@@ -91,5 +95,39 @@ describe('Sculpted wallpaper downloads', () => {
 
       expect(size).toBeLessThan(25 * 1024 * 1024)
     }
+  })
+})
+
+describe('Gallery packs', () => {
+  const publicRoot = new URL('../../apps/website/public/', import.meta.url)
+
+  const checkPack = async (href, entries) => {
+    const archive = fileURLToPath(new URL(`.${href}`, publicRoot))
+    const names = execFileSync('unzip', ['-Z1', archive], { encoding: 'utf8' }).trim().split('\n')
+
+    expect(names.sort()).toEqual(entries.map(entry => entry.name).sort())
+
+    for (const { name, source } of entries) {
+      const packed = execFileSync('unzip', ['-p', archive, name])
+
+      expect(packed.equals(await readFile(source)), name).toBe(true)
+    }
+  }
+
+  it('includes both generations of Monochrome desktop and phone wallpapers', async () => {
+    const designs = wallpaperDesigns.filter(design => design.collection === 'monochrome')
+
+    await checkPack('/downloads/santi020k-monochrome-wallpapers-v2.zip', designs.flatMap(design => appearances.flatMap(mode => devices.map(device => {
+      const name = `${design.family}-${mode}-${device}.webp`
+
+      return { name, source: new URL(`assets/wallpapers/${design.directory}/${name}`, packageRoot) }
+    }))))
+  })
+
+  it('matches each banner and square cover to its high-quality WEBP download', async () => {
+    await checkPack(bannerPackHref, bannerDesigns.flatMap(({ slug }) => appearances.flatMap(mode => bannerLayouts.map(({ id }) => ({
+      name: `${slug}-${mode}-${id}.webp`,
+      source: new URL(`.${bannerDownloadHref(slug, mode, id, 'webp-high')}`, publicRoot)
+    })))))
   })
 })

@@ -38,12 +38,12 @@ const headings = [{ id: 'choose-setup', label: 'Choose your setup' }, { id: 'req
     <CodeTabs items={installOptions} ariaLabel="Terminal installation methods" codeLabel="Terminal installation command" copyLabel="Copy selected installation command" theme="santi020k" wrap={false} />
     <p>After installation, select CaskaydiaCove Nerd Font in your terminal profile. Installing the font does not activate it; see the <Link href="/terminal/docs/starship/#font">font setup and broken-icon guide</Link>.</p>
     <p>The installer backs up files it manages, writes configuration to <code>~/.config/santi020k-terminal</code>, and adds one source line to your existing <code>~/.zshrc</code>. Start a fresh session when it finishes:</p>
-    <Code variant="block" code="exec zsh" language="sh" label="Restart your shell" copy copyLabel="Copy Zsh restart command" theme="santi020k" />
+    <Code variant="block" code="exec zsh" language="sh" label="Restart your shell" codeLabel="Restart your shell" copy copyLabel="Copy Zsh restart command" theme="santi020k" />
   </section>
   <section id="verify">
     <h2>Check your setup</h2>
     <p>After restarting your shell, inspect the managed state and check dependencies, configuration, shell integration, and Nerd Font availability.</p>
-    <Code variant="block" code={'santi020k-terminal status\nsanti020k-terminal doctor'} language="sh" label="Verify terminal setup" copy copyLabel="Copy setup verification commands" theme="santi020k" />
+    <Code variant="block" code={'santi020k-terminal status\nsanti020k-terminal doctor'} language="sh" label="Verify terminal setup" codeLabel="Verify terminal setup" copy copyLabel="Copy setup verification commands" theme="santi020k" />
     <p>If a check reports a problem, follow the <Link href="/terminal/docs/cli/#maintenance">health and recovery reference</Link> before reinstalling.</p>
   </section>
   <section id="script">

@@ -1,1 +1,1 @@
-raycast://theme?author=Santiago+Molina&authorUsername=santi020k&version=1&name=Santi020k+Light&appearance=light&colors=%23FFFFFF%2C%23EDEDED%2C%23161616%2C%236319BE%2C%236319BE%2C%23C0392B%2C%23A84F18%2C%23A06000%2C%2320823A%2C%232060C8%2C%236319BE%2C%237730B8
+raycast://theme?author=Santiago+Molina&authorUsername=santi020k&version=1&name=Santi020k+Light&appearance=light&colors=%23FFFFFF%2C%23EDEDED%2C%23161616%2C%239B67EF%2C%236319BE%2C%23C0392B%2C%23A84F18%2C%23905600%2C%231A732E%2C%232060C8%2C%236319BE%2C%237730B8

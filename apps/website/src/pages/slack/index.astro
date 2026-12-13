@@ -1,12 +1,24 @@
 ---
+import { CodeTabs } from '@santi020k/lumen-astro'
+
+import darkPreset from '../../../../../packages/santi020k-slack-theme/themes/santi020k-dark.legacy.txt?raw'
+import lightPreset from '../../../../../packages/santi020k-slack-theme/themes/santi020k-light.legacy.txt?raw'
 import SimpleProductPage from '../../components/SimpleProductPage.astro'
+
+const presets = [
+  { value: 'dark', label: 'Dark', code: darkPreset.trim() },
+  { value: 'light', label: 'Light', code: lightPreset.trim() }
+]
 
 const steps = [
   { title: 'Open Appearance', detail: 'In Slack, open your profile menu and choose Preferences → Appearance → Custom theme.' },
-  { title: 'Import the colors', detail: 'Paste the dark or light legacy import string included in the package.' },
-  { title: 'Apply and share', detail: 'Apply the imported palette to your account and use Slack’s Share action when teammates want it.' }
+  { title: 'Import the colors', detail: 'Choose Import theme and paste the complete dark or light color string.' },
+  { title: 'Apply and share', detail: 'Apply the colors to your account. Use Share to send the theme to a teammate.' }
 ]
 
-const features = ['Supported eight-color import strings', 'Richer semantic role maps', 'Dark and light mode parity', 'Validated text and interaction contrast']
+const features = ['Eight-color legacy import strings', 'JSON color maps for individual controls', 'Matching dark and light presets', 'Contrast checks for text and controls']
 ---
-<SimpleProductPage name="Slack" slug="slack" eyebrow="Slack custom theme" title="Keep team conversations in the family." description="Dark and light Slack color presets that carry the same calm violet language into your workspace." availability="Available now" packagePath="santi020k-slack-theme" {steps} {features} />
+<SimpleProductPage name="Slack" slug="slack" eyebrow="Workspace colors" description="Paste a dark or light preset into Slack to change the sidebar, selected channel, and notification colors for your account." packagePath="santi020k-slack-theme" {steps} {features}>
+  <h3>Copy a preset</h3>
+  <CodeTabs items={presets} ariaLabel="Slack appearance" copyLabel="Copy Slack colors" theme="santi020k" />
+</SimpleProductPage>

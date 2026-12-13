@@ -3,7 +3,7 @@
 add_newline = true
 palette = "santi020k"
 format = """
-[](os)$os$username[](fg:os bg:directory)$directory[](fg:directory bg:git)$git_branch$git_status[](fg:git bg:runtime)$c\
+[](os)$os$username$env_var[](fg:os bg:directory)$directory[](fg:directory bg:git)$git_branch$git_status[](fg:git bg:runtime)$c\
 $cpp\
 $deno\
 $golang\
@@ -23,6 +23,7 @@ runtime = "#89b8c8"
 time = "#212121"
 light_text = "#ffffff"
 dark_text = "#0a0a0a"
+success = "#945df4"
 error = "#ea6962"
 
 [os]
@@ -69,8 +70,8 @@ style = "bg:git fg:dark_text"
 format = "[$all_status$ahead_behind  ]($style)"
 
 [character]
-success_symbol = "[❯](bold directory)"
-error_symbol = "[❯](bold error)"
+success_symbol = "[❯](bold success)"
+error_symbol = "[✗](bold error)"
 
 [cmd_duration]
 disabled = false

@@ -7,17 +7,28 @@ const outputDirectory = resolve(import.meta.dirname, '..', 'themes')
 
 mkdirSync(outputDirectory, { recursive: true })
 
-for (const theme of slackThemes) {
-  const slug = `santi020k-${theme.appearance}`
+for (const { appearance, name, roles } of slackThemes) {
+  const slug = `santi020k-${appearance}`
+
+  const legacy = [
+    roles.canvas,
+    roles.sidebar,
+    roles.activeItem,
+    roles.activeItemText,
+    roles.sidebarHover,
+    roles.primaryText,
+    roles.online,
+    roles.mention
+  ]
 
   writeFileSync(
     resolve(outputDirectory, `${slug}.json`),
-    `${JSON.stringify(theme, null, 2)}\n`
+    `${JSON.stringify({ appearance, name, legacy, roles }, null, 2)}\n`
   )
 
   writeFileSync(
     resolve(outputDirectory, `${slug}.legacy.txt`),
-    `${theme.legacy.join(',')}\n`
+    `${legacy.join(',')}\n`
   )
 }
 

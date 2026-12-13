@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 
+import '../base.css'
 import '../styles.css'
 import '../styles/wallpapers.css'
 import '../styles/banners.css'
@@ -8,8 +9,8 @@ import '../styles/banners.css'
 import { BackToTop, Button, ButtonLink, Card, Dialog, Icon, Link } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 
-import { bannerDesigns, bannerHref, bannerPreviewHref } from '../../../../artwork/banner-catalog.mjs'
-import { previewHref, wallpaperHref } from '../../../../artwork/wallpaper-catalog.mjs'
+import { bannerDesigns, bannerHref, bannerPackHref, bannerPreviewHref } from '../../../../artwork/banner-catalog.mjs'
+import { thumbnailHref, wallpaperHref } from '../../../../artwork/wallpaper-catalog.mjs'
 import { getGalleryAssets } from '../data/gallery-assets.js'
 
 import BannerWorkspace from './BannerWorkspace.astro'
@@ -26,18 +27,38 @@ interface Props { archive?: boolean }
 const { archive = false } = Astro.props
 const canonical = `https://theme.santi020k.com/gallery/${archive ? 'archive/' : ''}`
 const title = archive ? 'Classic Archive — Santi020k Theme' : 'Wallpaper, Banner & Cover Gallery — Santi020k Theme'
-const description = archive ? 'Browse earlier Santi020k wallpapers, banners, and logos. Previous artwork and download links remain available in the Classic archive.' : 'Explore violet wallpapers, wide banners, and square covers. Choose light or dark artwork and download PNG, JPG, or WEBP files for your screen or profile.'
+const description = archive ? 'Browse earlier Santi020k wallpapers, banners, and logos. Previous artwork and download links remain available in the Classic archive.' : 'Explore Santi020k wallpapers, wide banners and square covers. Choose light or dark artwork and download PNG, JPG, or WEBP files for your screen or profile.'
 const assets = getGalleryAssets(archive)
 const designs = assets.flatMap(asset => asset.design ? [asset.design] : [])
 const socialImage = `https://theme.santi020k.com/og-${archive ? 'archive' : 'gallery'}.png`
-const imageAlt = 'Santi020k Theme wallpaper gallery and Classic archive'
+const imageAlt = archive ? 'Santi020k Classic archive' : 'Santi020k wallpapers, banners and square covers'
 const banners = archive ? [] : bannerDesigns
 const assetCount = assets.length + banners.length
 const categories = archive ? ['wallpapers', 'banners', 'logos'] : ['wallpapers', 'banners', 'covers']
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
-const filterLabel = (filter: string) => filter === 'all' ? 'All assets' : filter.charAt(0).toUpperCase() + filter.slice(1)
 const filterCount = (filter: string) => filter === 'all' ? assetCount : assets.filter(asset => asset.category === filter).length + (['banners', 'covers'].includes(filter) ? banners.length : 0)
+
+const packs = archive ?
+[
+  { name: 'Classic wallpapers', detail: 'Desktop and phone', href: '/downloads/santi020k-wallpapers.zip' },
+  { name: 'Classic banners', detail: 'Five wide banners', href: '/downloads/santi020k-banners.zip' }
+] :
+[
+  { name: 'Monochrome', href: '/downloads/santi020k-monochrome-wallpapers-v2.zip' },
+  { name: 'Minimal', href: '/downloads/santi020k-minimal-wallpapers-v2.zip' },
+  { name: 'Signature', href: '/downloads/santi020k-signature-wallpapers-v2.zip' },
+  { name: 'Sculpted', href: '/downloads/santi020k-sculpted-wallpapers-v2.zip' }
+].map(pack => ({
+  ...pack,
+  detail: designs.filter(design => design.collection === pack.name.toLowerCase()).map(design => design.name).join(' · ')
+}))
+
+if (!archive) packs.push({
+  name: 'Banners & covers',
+  detail: banners.map(design => design.name).join(' · '),
+  href: bannerPackHref
+})
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -97,54 +118,37 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader />
 
     <main id="top" class="gallery-page">
-      <MonoStage label={archive ? 'The earlier collection' : 'Gallery & downloads'} title={archive ? 'The Classic archive.' : 'A quieter kind of screen.'} count={assetCount} headingId="gallery-hero-title">
-        <p>{archive ? 'Earlier wallpapers, banners, and logos, kept here for anyone who still enjoys them. Previous downloads remain available.' : 'Wallpapers for your screens. Banners and covers for the spaces you share. Thirteen considered designs, each in light and dark.'}</p>
+      <MonoStage label={archive ? 'Gallery' : 'Artwork & downloads'} title={archive ? 'Classic archive.' : 'Gallery.'} count={assetCount} headingId="gallery-hero-title">
+        <p>{archive ? 'Download the original Santi020k wallpapers, banners, and logos in their published formats.' : 'Explore wallpapers, banners and square covers in light and dark. Pick a size or download a whole collection.'}</p>
         <Fragment slot="actions">
-          <ButtonLink class="mono-pill" variant="unstyled" href={archive ? '/gallery/' : '#asset-library'}><RollText>{archive ? 'Explore current designs' : 'Explore the artwork'}</RollText><Icon name={archive ? 'arrow-right' : 'arrow-down'} /></ButtonLink>
-          <ul class="collection-downloads" aria-label="Collection downloads">
-            {!archive && (
-              <>
-                <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-monochrome-wallpapers-v1.zip" download><RollText>Monochrome WEBP pack</RollText><Icon name="download" /></ButtonLink></li>
-                <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-minimal-wallpapers-v2.zip" download><RollText>Minimal WEBP pack</RollText><Icon name="download" /></ButtonLink></li>
-                <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-signature-wallpapers-v2.zip" download><RollText>Signature WEBP pack</RollText><Icon name="download" /></ButtonLink></li>
-                <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-sculpted-wallpapers-v2.zip" download><RollText>Sculpted WEBP pack</RollText><Icon name="download" /></ButtonLink></li>
-              </>
-            )}
-            {archive && <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-banners.zip" download><RollText>Banners ZIP</RollText><Icon name="download" /></ButtonLink></li>}
-            {archive && <li><ButtonLink class="mono-pill" data-tone="outline" data-size="small" variant="unstyled" href="/downloads/santi020k-wallpapers.zip" download><RollText>Classic wallpapers ZIP</RollText><Icon name="download" /></ButtonLink></li>}
-          </ul>
+          <ButtonLink class="mono-pill" variant="unstyled" href="#packs"><RollText>{archive ? 'Classic packs' : 'Download packs'}</RollText><Icon name="arrow-down" /></ButtonLink>
+          <Link class="mono-text-link" variant="inherit" href={archive ? '/gallery/' : '/gallery/appearance/'}>{archive ? 'Current designs' : 'Mac & iPhone guide'} <Icon name="arrow-right" /></Link>
         </Fragment>
-        <ul slot="meta" aria-label="Gallery summary">
-          <li>{assetCount} {archive ? 'archived assets' : 'current designs'}</li>
-          {!archive && <li>{(designs.length + banners.length) * 4} artwork versions</li>}
-          <li>{archive ? '4 file formats' : '3 ways to make it yours'}</li>
-          <li>{archive ? 'PNG · WEBP · SVG · HEIC' : 'PNG · WEBP · JPG'}</li>
-        </ul>
       </MonoStage>
 
       <div class="mono-sheet gallery-sheet">
-        <section id="asset-library" class="mono-shell gallery-section" aria-labelledby="gallery-heading">
-          <MonoHeading label={archive ? 'Archive' : 'The collection'} title={archive ? 'Where it started.' : 'Find your quiet.'} count={assetCount} headingId="gallery-heading">{archive ? 'Original files and formats, preserved at their existing URLs.' : 'Choose a design to preview it here. Find your favorite appearance, composition, and file format. Every design comes in light and dark.'}</MonoHeading>
+        <section id="asset-library" class="mono-shell" aria-labelledby="gallery-heading">
+          <h2 id="gallery-heading" class="sr-only">{archive ? 'Archived artwork' : 'Current designs'}</h2>
           <div class="gallery-controls">
             <div class="filter-group" role="group" aria-label="Filter assets">
-              {['all', ...categories].map((filter, position) => <Button class="filter-button" variant="ghost" type="button" data-filter={filter} aria-pressed={position === 0 ? 'true' : 'false'}><span>{filterLabel(filter)}</span><sup class="filter-count" aria-hidden="true">({filterCount(filter)})</sup></Button>)}
+              {['all', ...categories].map((filter, position) => <Button class="filter-button" variant="ghost" type="button" data-filter={filter} aria-pressed={position === 0 ? 'true' : 'false'}><span>{capitalize(filter)}</span><sup class="filter-count" aria-hidden="true">({filterCount(filter)})</sup></Button>)}
             </div>
-            <p class="gallery-count" aria-live="polite"><strong data-gallery-count>{assetCount}</strong> <span data-gallery-count-label>assets shown</span></p>
+            <p class="sr-only" aria-live="polite" aria-atomic="true"><strong data-gallery-count>{assetCount}</strong> <span data-gallery-count-label>assets shown</span></p>
+            {!archive && <Link class="mono-text-link" variant="inherit" href="/gallery/archive/">Classic archive <Icon name="arrow-right" /></Link>}
           </div>
-          <div class="asset-grid">
+          <div class:list={['asset-grid', { 'asset-grid-archive': archive }]}>
             {banners.map((design, position) => (
-              <Card as="article" variant="unstyled" class="asset-card" data-category="banners" data-formats="covers">
-                <a class="wallpaper-card-link" href={bannerHref(design.slug)} data-banner-dialog={`banner-dialog-${design.slug}`} data-banner-slug={design.slug} aria-label={`Explore ${design.name} banners and covers`}>
-                  <div class="mono-frame banner-card-art" data-mono-curtain-frame>
-                    <img class="banner-card-wide" src={bannerPreviewHref(design.slug)} alt={`${design.alt}, dark wide banner`} width="1080" height="360" loading="lazy" />
-                    <img class="banner-card-wide" src={bannerPreviewHref(design.slug, 'light')} alt="Light wide banner companion" width="1080" height="360" loading="lazy" />
-                    <img class="banner-card-square" src={bannerPreviewHref(design.slug, 'light', 'square')} alt={`${design.alt}, light square cover`} width="600" height="600" loading="lazy" />
-                    <span class="mono-chip wallpaper-card-editions">Dark + light</span>
+              <Card as="article" variant="unstyled" class="asset-card" data-category="banners" data-formats="covers" data-featured={position < 2 || undefined}>
+                <a class="wallpaper-card-link" href={bannerHref(design.slug)} data-banner-dialog={`banner-dialog-${design.slug}`} data-banner-slug={design.slug} aria-label={`Preview and download ${design.name} banners and covers`}>
+                  <div class="mono-frame banner-card-art">
+                    <img class="banner-card-wide" src={bannerPreviewHref(design.slug)} alt={`${design.alt}, dark wide banner`} width="1080" height="360" loading={position < 2 ? 'eager' : 'lazy'} />
+                    <img class="banner-card-wide" src={bannerPreviewHref(design.slug, 'light')} alt="" width="1080" height="360" loading={position < 2 ? 'eager' : 'lazy'} />
+                    <img class="banner-card-square" src={bannerPreviewHref(design.slug, 'dark', 'square')} alt={`${design.alt}, dark square cover`} width="600" height="600" loading="lazy" />
+                    <img class="banner-card-square banner-card-light" src={bannerPreviewHref(design.slug, 'light', 'square')} alt="" width="600" height="600" loading="lazy" />
                   </div>
                   <div class="wallpaper-card-copy">
-                    <p class="wallpaper-card-collection"><span class="mono-index">{index(position)}</span><span>New artwork</span><span>Wide &amp; square</span></p>
                     <div class="wallpaper-card-heading"><h3>{design.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div>
-                    <p>{design.tagline}</p><span class="wallpaper-card-action">Preview &amp; download <span>4 versions</span></span>
+                    <p>Wide banner · Square cover</p>
                   </div>
                 </a>
               </Card>
@@ -153,17 +157,14 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
               <Card as="article" variant="unstyled" class:list={['asset-card', { 'asset-card-portrait': 'portrait' in asset && asset.portrait }]} data-category={asset.category} data-collection={'collection' in asset ? asset.collection : undefined}>
                 {asset.design ?
 (
-                  <a class="wallpaper-card-link" href={wallpaperHref(asset.design.slug)} data-wallpaper-dialog={`wallpaper-dialog-${asset.design.slug}`} data-wallpaper-slug={asset.design.slug} aria-label={`Explore ${asset.design.name} wallpaper`}>
-                    <div class="mono-frame wallpaper-card-art" data-mono-curtain-frame>
-                      <img class="wallpaper-card-desktop" src={previewHref(asset.design.slug)} alt={asset.design.alt} width="1920" height="1080" loading="lazy" />
-                      <img class="wallpaper-card-phone" src={previewHref(asset.design.slug, 'light', 'mobile')} alt="" width="1080" height="2340" loading="lazy" />
-                      <span class="mono-chip wallpaper-card-editions">Dark + light</span>
+                  <a class="wallpaper-card-link" href={wallpaperHref(asset.design.slug)} data-wallpaper-dialog={`wallpaper-dialog-${asset.design.slug}`} data-wallpaper-slug={asset.design.slug} aria-label={`Preview and download ${asset.design.name} wallpaper`}>
+                    <div class="mono-frame wallpaper-card-art" data-mono-reveal>
+                      <img src={thumbnailHref(asset.design.slug)} alt={asset.design.alt} width="960" height="540" loading="lazy" />
+                      <img src={thumbnailHref(asset.design.slug, 'light', 'mobile')} alt="" width="300" height="650" loading="lazy" />
                     </div>
                     <div class="wallpaper-card-copy">
-                      <p class="wallpaper-card-collection"><span class="mono-index">{index(banners.length + position)}</span><span>{capitalize(asset.design.collection)} collection</span><span>Desktop &amp; phone</span></p>
                       <div class="wallpaper-card-heading"><h3>{asset.design.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div>
-                      <p>{asset.design.tagline}</p>
-                      <span class="wallpaper-card-action">Preview &amp; download <span>4 versions</span></span>
+                      <p>{capitalize(asset.design.collection)} collection · Desktop &amp; phone</p>
                     </div>
                   </a>
                 ) :
@@ -185,7 +186,23 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
             ))}
           </div>
           <p class="gallery-empty" hidden>No assets match this filter.</p>
-          {!archive && <div class="gallery-archive-link"><p>Looking for earlier artwork or brand assets?</p><Link class="mono-text-link" variant="inherit" href="/gallery/archive/">Browse the Classic archive <Icon name="arrow-right" /></Link></div>}
+        </section>
+
+        <section id="packs" class="mono-shell gallery-packs" aria-labelledby="packs-heading">
+          <MonoHeading label="ZIP downloads" title={archive ? 'Classic packs.' : 'Artwork packs.'} count={packs.length} headingId="packs-heading">
+            {archive ? 'Each archive includes the original PNG and WEBP files.' : 'Each wallpaper ZIP includes desktop and phone sizes in light and dark. The banners and covers pack includes both wide and square versions.'}
+          </MonoHeading>
+          <ul class="collection-downloads">
+            {packs.map(pack => (
+              <li>
+                <ButtonLink class="collection-download" variant="unstyled" href={pack.href} download>
+                  <strong>{pack.name}</strong>
+                  <span>{pack.detail}</span>
+                  <span class="collection-action"><span class="sr-only">Download </span>ZIP <Icon name="download" /></span>
+                </ButtonLink>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </main>
@@ -196,7 +213,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
           <div><p class="mono-kicker"><span class="mono-label">Banners &amp; covers</span></p><h2 id={`banner-title-${design.slug}`}>{design.name}<span data-mono-stop>.</span></h2></div>
           <Button class="wallpaper-dialog-close" variant="ghost" size="icon" type="button" aria-label={`Close ${design.name} preview`} data-ui-dialog-close autofocus><Icon name="x" /></Button>
         </header>
-        <div class="wallpaper-dialog-content"><p class="wallpaper-dialog-description">{design.tagline}</p><BannerWorkspace {design} modal /></div>
+        <div class="wallpaper-dialog-content"><BannerWorkspace {design} modal /></div>
       </Dialog>
     ))}
 
@@ -206,7 +223,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
           <div><p class="mono-kicker"><span class="mono-label">{capitalize(design.collection)} collection</span></p><h2 id={`wallpaper-title-${design.slug}`}>{design.name}<span data-mono-stop>.</span></h2></div>
           <Button class="wallpaper-dialog-close" variant="ghost" size="icon" type="button" aria-label={`Close ${design.name} preview`} data-ui-dialog-close autofocus><Icon name="x" /></Button>
         </header>
-        <div class="wallpaper-dialog-content"><p class="wallpaper-dialog-description">{design.tagline}</p><WallpaperWorkspace {design} modal /></div>
+        <div class="wallpaper-dialog-content"><WallpaperWorkspace {design} modal /></div>
       </Dialog>
     ))}
 

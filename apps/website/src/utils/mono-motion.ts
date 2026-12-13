@@ -7,9 +7,8 @@
  * - `[data-mono-rise]` stage parts fade up in turn after the title.
  * - `[data-mono-reveal]` blocks rise as they enter; `data-mono-reveal="stagger"` staggers children.
  * - `[data-mono-curtain-frame]` frames lift a curtain in the surrounding color while the image
- *   settles from 1.15x.
+ *   settles from 1.08x.
  * - `.mono-sheet` arcs and the footer's `--footer-rise` flatten as they climb the viewport.
- * - `[data-mono-expand]` frames widen from an inset card to the full measure as they climb.
  * - The header's bar turns solid after scrolling.
  *
  * Everything is progressive: content is fully visible without JavaScript, with reduced motion,
@@ -146,17 +145,13 @@ const liftCurtain = (frame: HTMLElement, delay = 0): void => {
 
   const lift = track(curtain.animate(
     [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }],
-    { duration: 1000, delay, easing: EASE_IN_OUT, fill: 'both' }
+    { duration: 650, delay, easing: EASE_IN_OUT, fill: 'both' }
   ))
 
-  // The image sharpens from a soft blur while it settles, after santi020k.com's work frames.
-  // Frames that scrub their own scale on scroll only sharpen, so the settle never snaps.
-  const settle = frame.hasAttribute('data-mono-expand') ?
-    [{ filter: 'blur(12px)' }, { filter: 'blur(0)' }] :
-    [{ scale: '1.15', filter: 'blur(12px)' }, { scale: '1', filter: 'blur(0)' }]
+  const settle = [{ scale: '1.08', filter: 'blur(6px)' }, { scale: '1', filter: 'blur(0)' }]
 
   for (const media of frame.querySelectorAll(':scope img, :scope picture, :scope [data-mono-curtain-media]')) {
-    track(media.animate(settle, { duration: 1400, delay: delay + 100, easing: EASE, fill: 'backwards' }))
+    track(media.animate(settle, { duration: 850, delay: delay + 100, easing: EASE, fill: 'backwards' }))
   }
 
   const remove = () => {
@@ -222,7 +217,6 @@ const observeReveals = (signal: AbortSignal): void => {
     if (isBelowFold(frame)) arm(frame, target => {
       liftCurtain(target)
     })
-    else liftCurtain(frame, 320)
   }
 
   // Printing or a closed observer never leaves a block hidden.
@@ -264,7 +258,6 @@ const bindScroll = (signal: AbortSignal, scrub: boolean): void => {
   const header = document.querySelector<HTMLElement>('.family-header-stack')
   const sheets = scrub ? Array.from(document.querySelectorAll<HTMLElement>('.mono-sheet')) : []
   const footer = scrub ? document.querySelector<HTMLElement>('[data-site-footer]') : null
-  const expanders = scrub ? Array.from(document.querySelectorAll<HTMLElement>('[data-mono-expand]')) : []
   let frame = 0
 
   const progressFor = (element: HTMLElement, settleAt: number): number => {
@@ -282,8 +275,6 @@ const bindScroll = (signal: AbortSignal, scrub: boolean): void => {
     if (header) header.dataset.scrolled = String(window.scrollY > 8)
 
     for (const sheet of sheets) sheet.style.setProperty('--mono-arc-progress', progressFor(sheet, 0.15).toFixed(3))
-
-    for (const frame of expanders) frame.style.setProperty('--mono-expand', (1 - progressFor(frame, 0.2)).toFixed(3))
 
     if (footer) {
       const viewport = window.innerHeight
@@ -319,8 +310,6 @@ const bindScroll = (signal: AbortSignal, scrub: boolean): void => {
     resize.disconnect()
 
     for (const sheet of sheets) sheet.style.removeProperty('--mono-arc-progress')
-
-    for (const frame of expanders) frame.style.removeProperty('--mono-expand')
 
     footer?.style.removeProperty('--footer-rise')
   })

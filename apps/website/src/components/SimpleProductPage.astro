@@ -17,44 +17,27 @@ interface Step {
 }
 
 interface Props {
-  availability: string
   description: string
   eyebrow: string
   features: string[]
   name: string
   packagePath: string
-  primaryAction?: { href: string, label: string }
   slug: string
   steps: Step[]
-  title: string
 }
 
-const {
-  availability, description, eyebrow, features, name, packagePath,
-  primaryAction, slug, steps, title
-} = Astro.props
-
+const { description, eyebrow, features, name, packagePath, slug, steps } = Astro.props
 const sourceUrl = `https://github.com/santi020k/santi020k-theme/tree/main/packages/${packagePath}`
-const mainAction = primaryAction ?? { href: '#install', label: `Install for ${name}` }
-// A two-sentence title sets its second sentence as the soft line.
-const sentenceBreak = title.indexOf('. ')
-const stageTitle = sentenceBreak === -1 ? title : title.slice(0, sentenceBreak + 1)
-const stageSubtitle = sentenceBreak === -1 ? undefined : title.slice(sentenceBreak + 2)
 const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 ---
 
 <ProductLayout {name} {slug} title={`Santi020k Theme — ${name}`} {description}>
-  <MonoStage label={eyebrow} title={stageTitle} subtitle={stageSubtitle} size="display" headingId="product-title">
+  <MonoStage label={eyebrow} title={`${name}.`} headingId="product-title">
     <p>{description}</p>
     <Fragment slot="actions">
-      <ProductAction href={mainAction.href}>{mainAction.label}</ProductAction>
-      <ProductAction href={sourceUrl} newTab variant="secondary">View package source</ProductAction>
+      <ProductAction href="#install">Set up {name}</ProductAction>
+      <ProductAction href={sourceUrl} newTab variant="secondary">View source</ProductAction>
     </Fragment>
-    <ul slot="meta" aria-label="Theme status">
-      <li>{availability}</li>
-      <li>Dark &amp; light</li>
-      <li>Open source</li>
-    </ul>
     <figure slot="media" class="port-capture" aria-label={`${name} illustrative preview`}>
       <div class="mono-frame port-preview" data-mono-curtain-frame>
         <ThemeCardPreview {slug} {name} hero />
@@ -64,14 +47,17 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label="Install" title={`Bring the palette into ${name}.`} count={steps.length} headingId="install-title" />
-      <ol class="port-rows" data-mono-reveal="stagger">
-        {steps.map((step, position) => <li><span class="mono-index" aria-hidden="true">{index(position)}</span><h3>{step.title}</h3><p>{step.detail}</p></li>)}
-      </ol>
+      <MonoHeading label={name} title="Installation." count={steps.length} headingId="install-title" />
+      <div class="port-columns">
+        <ol class="port-rows" data-mono-reveal="stagger">
+          {steps.map((step, position) => <li><span class="mono-index" aria-hidden="true">{index(position)}</span><h3>{step.title}</h3><p>{step.detail}</p></li>)}
+        </ol>
+        <div class="port-code port-note"><slot /></div>
+      </div>
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Coverage" title="Familiar colors. In every detail." count={features.length} headingId="coverage-title">The same violet accents and considered contrast, adapted to the parts of {name} you use every day.</MonoHeading>
+      <MonoHeading label="Coverage" title="What’s included." count={features.length} headingId="coverage-title" />
       <ul class="port-rows" data-mono-reveal="stagger">
         {features.map((feature, position) => <li><span class="mono-index" aria-hidden="true">{index(position)}</span><span>{feature}</span></li>)}
       </ul>

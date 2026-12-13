@@ -161,7 +161,7 @@
 
 .port-code-frame {
   max-width: 48rem;
-  margin: 0 0 0 auto;
+  margin: 0 auto;
 }
 
 .port-code-frame > .mono-frame {
@@ -191,7 +191,7 @@
   align-items: start;
   gap: var(--mono-gutter);
   max-width: 34rem;
-  margin: 0 0 0 auto;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -251,11 +251,6 @@
   .port-rows > li > :is(p, div),
   .port-rows > li > span:not(.mono-index) {
     grid-column: 2;
-  }
-
-  .port-phones,
-  .port-code-frame {
-    margin-inline: 0;
   }
 }
 

@@ -13,9 +13,8 @@ import ProductLayout from '../../layouts/ProductLayout.astro'
 const description = 'A calm violet Obsidian theme for desktop, iPhone, and iPad, with dark and light notes, readable code, and coordinated navigation.'
 ---
 <ProductLayout name="Obsidian" applicationCategory="ProductivityApplication" slug="obsidian" title="Santi020k Theme for Obsidian — A calmer place for your notes" {description}>
-  <MonoStage label="Your thoughts, in good company" title="Space to think." subtitle="Room to connect." headingId="product-title">
-    <p>Bring the same violet palette to your notes, links, and daily discoveries.</p>
-    <p>Read comfortably in light or dark, at your desk or on your phone.</p>
+  <MonoStage label="Vault theme" title="Obsidian." headingId="product-title">
+    <p>Use the same dark and light colors for links, code blocks, and navigation on desktop, iPhone, and iPad.</p>
     <Fragment slot="actions">
       <ProductAction href="/downloads/ports/santi020k-obsidian.zip" download>Download Obsidian theme</ProductAction>
       <ProductAction href="#install" variant="secondary">Installation guide</ProductAction>
@@ -23,8 +22,6 @@ const description = 'A calm violet Obsidian theme for desktop, iPhone, and iPad,
     <ul slot="meta" aria-label="Theme status">
       <li>Manual download</li>
       <li>Obsidian 1.10.6+</li>
-      <li>Dark &amp; light</li>
-      <li>Desktop, iPhone &amp; iPad</li>
     </ul>
     <figure slot="media" class="port-capture">
       <div class="mono-frame" data-mono-curtain-frame>
@@ -37,7 +34,7 @@ const description = 'A calm violet Obsidian theme for desktop, iPhone, and iPad,
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label="Start with your vault" title="Your notes stay exactly where they are." count={3} headingId="install-title" />
+      <MonoHeading label="Installation" title="Add the theme to a vault." count={3} headingId="install-title" />
       <div class="port-columns">
         <ol class="port-rows" data-mono-reveal="stagger">
           <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Extract the theme</h3><p>Download the ZIP and copy its <code>Santi020k</code> folder into <code>&lt;vault&gt;/.obsidian/themes/</code>. Use your custom configuration folder if you have changed it.</p></li>
@@ -55,7 +52,7 @@ const description = 'A calm violet Obsidian theme for desktop, iPhone, and iPad,
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Considered in both appearances" title="From the first sentence to the next connection." headingId="coverage-title" />
+      <MonoHeading label="Coverage" title="Notes and navigation." headingId="coverage-title" />
       <div class="port-columns">
         <ul class="port-rows" data-mono-reveal="stagger">
           <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Reading and writing</h3><p>Coordinated headings, links, selections, code blocks, tables, and quotations. Syntax stays readable on the canvas and selected text.</p></li>

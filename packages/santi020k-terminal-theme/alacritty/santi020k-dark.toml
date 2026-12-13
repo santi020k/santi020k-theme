@@ -4,11 +4,15 @@ foreground = '#dadada'
 
 [colors.cursor]
 cursor = '#945df4'
-text = '#070707'
+text = '#0a0a0a'
 
 [colors.selection]
-background = '#232323'
+background = '#8c53ed'
 text = '#ffffff'
+
+[colors.search]
+matches = { foreground = '#dadada', background = '#614c22' }
+focused_match = { foreground = '#070707', background = '#f0c870' }
 
 [colors.normal]
 black = '#7e7e7e'
@@ -16,12 +20,12 @@ red = '#ea6962'
 green = '#7daea3'
 yellow = '#e8b44a'
 blue = '#6b82c8'
-magenta = '#945df4'
+magenta = '#a475f5'
 cyan = '#89b8c8'
 white = '#acacac'
 
 [colors.bright]
-black = '#727272'
+black = '#8b8b8b'
 red = '#f28080'
 green = '#a0c8a0'
 yellow = '#f0c870'

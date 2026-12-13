@@ -6,22 +6,22 @@
     "#F5F5F5",
     "#6319BE",
     "#FFFFFF",
-    "#F2F2F2",
+    "#E3E3E3",
     "#161616",
-    "#20823A",
+    "#1A732E",
     "#C0392B"
   ],
   "roles": {
     "canvas": "#FFFFFF",
     "sidebar": "#F5F5F5",
-    "sidebarHover": "#F2F2F2",
+    "sidebarHover": "#E3E3E3",
     "activeItem": "#6319BE",
     "activeItemText": "#FFFFFF",
     "primaryText": "#161616",
     "secondaryText": "#484848",
     "link": "#6319BE",
     "focus": "#6319BE",
-    "online": "#20823A",
+    "online": "#1A732E",
     "mention": "#C0392B"
   }
 }

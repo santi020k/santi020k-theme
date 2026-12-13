@@ -1,7 +1,3 @@
-@import '@santi020k/lumen-astro/styles.css';
-@import '@santi020k/theme/site.css';
-@import '../../website/src/styles/mono.css';
-
 /* Terminal follows the v4 Monochrome studio voice (website/src/styles/mono.css): a whitesmoke
    stage, then one white sheet. The overview and configurator open with MonoStage; the docs pages
    use a quieter shape with a display heading, ruled rows, and a sticky side index. The terminal
@@ -213,6 +209,8 @@ p {
   --term-bg: var(--term-dark-bg);
   --term-fg: var(--term-dark-fg);
   --term-cursor: var(--term-dark-cursor);
+  --term-selection: var(--term-dark-selection);
+  --term-selected-text: var(--term-dark-selected-text);
   --term-red: var(--term-dark-red);
   --term-green: var(--term-dark-green);
   --term-yellow: var(--term-dark-yellow);
@@ -230,7 +228,6 @@ p {
   --term-chrome: color-mix(in srgb, var(--term-fg) 6%, var(--term-bg));
   --term-line: color-mix(in srgb, var(--term-fg) 14%, var(--term-bg));
   --term-muted: color-mix(in srgb, var(--term-fg) 64%, var(--term-bg));
-  --term-active: color-mix(in srgb, var(--term-fg) 14%, var(--term-bg));
   position: relative;
   width: 100%;
   min-width: 0;
@@ -250,6 +247,8 @@ p {
   --term-bg: var(--term-light-bg);
   --term-fg: var(--term-light-fg);
   --term-cursor: var(--term-light-cursor);
+  --term-selection: var(--term-light-selection);
+  --term-selected-text: var(--term-light-selected-text);
   --term-red: var(--term-light-red);
   --term-green: var(--term-light-green);
   --term-yellow: var(--term-light-yellow);
@@ -317,6 +316,25 @@ p {
   margin: 0;
 }
 
+@media (forced-colors: none) {
+  .terminal-body::selection,
+  .terminal-body *::selection {
+    background: var(--term-selection);
+    color: var(--term-selected-text);
+  }
+
+  /* The prompt already uses violet fills. Invert its ink to mark selected text. */
+  .powerline :is(.os, .dir)::selection {
+    background: var(--term-light-text);
+    color: var(--term-dark-text);
+  }
+
+  .powerline :is(.git, .runtime)::selection {
+    background: var(--term-dark-text);
+    color: var(--term-light-text);
+  }
+}
+
 .terminal .green { color: var(--term-green); }
 .terminal .cyan { color: var(--term-cyan); }
 .terminal .purple { color: var(--term-purple); }
@@ -324,16 +342,16 @@ p {
 .terminal .yellow { color: var(--term-yellow); }
 .terminal .muted { color: var(--term-muted); }
 
-/* Starship draws the prompt character in the directory color. */
+/* Starship uses the terminal cursor color for a successful prompt. */
 .terminal .prompt-symbol {
-  color: var(--term-dir);
+  color: var(--term-cursor);
 }
 
 .cursor {
   display: inline-block;
   width: 0.5625rem;
   background: var(--term-cursor);
-  animation: terminal-blink 1.1s steps(1) infinite;
+  animation: terminal-blink 1.1s steps(1) 4;
 }
 
 @keyframes terminal-blink {
@@ -344,6 +362,7 @@ p {
 
 .terminal-switch {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.3125rem;
   padding: 0.625rem;
   border-top: 1px solid var(--term-line);
@@ -361,69 +380,59 @@ p {
   cursor: pointer;
 }
 
-.terminal-switch button:hover {
+.terminal-switch button:not(.is-active):hover {
   color: var(--term-fg);
 }
 
-.terminal-switch .is-active {
-  background: var(--term-active);
-  color: var(--term-fg);
+.terminal-switch button.is-active {
+  background: var(--term-selection);
+  color: var(--term-selected-text);
 }
 
 .terminal-switch button:focus-visible {
   outline: 2px solid var(--term-cursor);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-/* Powerline prompt: segments in the Starship palette, joined by drawn arrows. */
+/* Each segment owns its arrow so the prompt can break between segments in a
+   narrow terminal, including the configurator beside the form. */
 .powerline-preview {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  overflow-x: auto;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
 }
 
 .powerline {
+  --arrow: clamp(0.4rem, 2cqi, 0.75rem);
   display: flex;
-  align-items: stretch;
-  height: 2.125rem;
-  line-height: 2.125rem;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+  padding-right: var(--arrow);
 }
 
 .powerline .segment {
-  padding-inline: 0.5625rem;
+  --tip: calc(100% - var(--arrow));
+  --notch: var(--arrow);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 2.125rem;
+  margin-right: calc(-1 * var(--arrow));
+  padding-inline: calc(var(--arrow) + clamp(0.25rem, 1.5cqi, 0.5625rem));
+  line-height: 1.4;
+  clip-path: polygon(0 0, var(--tip) 0, 100% 50%, var(--tip) 100%, 0 100%, var(--notch) 50%);
 }
 
-.powerline .cap {
-  width: 0.625rem;
-  flex: 0 0 0.625rem;
-}
-
-.powerline .cap.start {
+.powerline .segment:first-child {
+  --notch: 0%;
   border-radius: 999px 0 0 999px;
-  background: var(--term-os);
 }
 
-.powerline .cap.end {
+.powerline .segment:last-child {
+  --tip: 100%;
   border-radius: 0 999px 999px 0;
-  background: var(--term-time);
-}
-
-.powerline .join {
-  position: relative;
-  width: 0.75rem;
-  flex: 0 0 0.75rem;
-  background: var(--next);
-}
-
-.powerline .join::before {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-top: 1.0625rem solid transparent;
-  border-bottom: 1.0625rem solid transparent;
-  border-left: 0.75rem solid var(--previous);
-  content: "";
 }
 
 .powerline .os { background: var(--term-os); color: var(--term-light-text); }
@@ -432,21 +441,16 @@ p {
 .powerline .runtime { background: var(--term-runtime); color: var(--term-dark-text); }
 .powerline .time { background: var(--term-time); color: var(--term-time-text); }
 
-.powerline .os-dir { --previous: var(--term-os); --next: var(--term-dir); }
-.powerline .dir-git { --previous: var(--term-dir); --next: var(--term-git); }
-.powerline .git-runtime { --previous: var(--term-git); --next: var(--term-runtime); }
-.powerline .runtime-time { --previous: var(--term-runtime); --next: var(--term-time); }
-
 .powerline .os svg {
   display: block;
   width: 1em;
   height: 1em;
-  margin-block: 0.5625rem;
 }
 
 /* Prompt variants driven by the configurator. */
-.terminal[data-prompt-variant="minimal"] :is(.runtime, .git-runtime, .runtime-time),
-.terminal[data-has-runtime="false"] :is(.runtime, .git-runtime, .runtime-time) {
+.terminal[data-prompt-variant="minimal"] .runtime,
+.terminal[data-prompt-variant="minimal"] .os svg,
+.terminal[data-has-runtime="false"] .runtime {
   display: none;
 }
 
@@ -488,8 +492,21 @@ p {
 
 .configurator-controls fieldset {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: 0.25rem 1rem;
+}
+
+.configurator-controls fieldset:disabled label,
+.configurator-controls fieldset:enabled .module-hint {
+  display: none;
+}
+
+.module-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--site-ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 /* A floated legend leaves the border slot and becomes a full-width grid row. */
@@ -518,6 +535,10 @@ p {
   width: 1.125rem;
   height: 1.125rem;
   accent-color: var(--site-brand-solid);
+}
+
+.configurator-controls input[type="checkbox"]:not(:checked) {
+  border-color: var(--site-ink-muted);
 }
 
 .configurator-row {
@@ -554,9 +575,20 @@ p {
   letter-spacing: -0.02em;
 }
 
-.configurator-result > p {
+.configurator-result > p,
+.configurator-result [data-custom-command] p {
   color: var(--site-ink-soft);
   line-height: 1.6;
+}
+
+.configurator-result p a {
+  color: var(--site-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.configurator-result p a:is(:hover, :focus-visible) {
+  color: var(--site-accent);
 }
 
 .configurator-result [hidden] {
@@ -590,11 +622,11 @@ p {
   flex: 1;
   min-width: 0;
   padding: 0.875rem 1rem;
-  overflow-x: auto;
+  overflow-wrap: anywhere;
   color: var(--site-ink);
   font-size: 0.8125rem;
   line-height: 1.5;
-  white-space: nowrap;
+  white-space: pre-wrap;
 }
 
 .command button {
@@ -734,11 +766,14 @@ p {
 }
 
 .docs-article {
+  container: terminal-docs / inline-size;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .docs-heading {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   padding-bottom: clamp(2rem, 4vw, 3rem);
   border-bottom: 1px solid var(--site-line);
@@ -748,11 +783,10 @@ p {
   max-width: 14ch;
   margin: 0;
   color: var(--site-ink);
-  font-size: clamp(2.75rem, 6vw, 5rem);
+  font-size: min(18cqi, clamp(2.75rem, 6vw, 5rem));
   font-weight: 600;
   line-height: 0.94;
   letter-spacing: -0.05em;
-  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
@@ -820,7 +854,8 @@ p {
   text-underline-offset: 0.25em;
 }
 
-:root[data-theme="dark"] .docs-content a:not(.ui-button) {
+:root[data-theme="dark"] .docs-content a:not(.ui-button),
+:root[data-theme="dark"] .docs-content [data-slot="code-tabs"] [role="tab"][aria-selected="true"] {
   color: var(--site-accent);
 }
 
@@ -1187,14 +1222,13 @@ p {
   .terminal-body {
     min-height: 20.625rem;
     padding: 1.25rem 1rem;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 
   .powerline-preview {
     padding-inline: 0.75rem;
   }
 
-  .configurator-controls fieldset,
   .configurator-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1216,6 +1250,41 @@ p {
     width: 100%;
     border-top: 1px solid var(--site-line);
     border-left: 0;
+  }
+}
+
+/* With enlarged text, reserve a full row for the app name and room for Copy. */
+@container terminal-docs (width < 16rem) {
+  .docs-download-table > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .docs-download-table b {
+    grid-column: 1 / -1;
+  }
+
+  .docs-content .docs-callout {
+    padding: 0.75rem;
+  }
+
+  .docs-content .ui-code__dots {
+    display: none;
+  }
+
+  .docs-content .ui-code__header:has(.ui-code__label) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.375rem;
+    padding-inline: 0.5rem;
+  }
+
+  .docs-content .ui-code__meta {
+    flex-wrap: wrap;
+    justify-self: start;
+  }
+
+  .docs-content .ui-code__label {
+    white-space: normal;
   }
 }
 
@@ -1243,6 +1312,10 @@ p {
 }
 
 @media (forced-colors: active) {
+  .terminal-switch button.is-active {
+    text-decoration: underline;
+  }
+
   .terminal,
   .terminal-bar,
   .terminal-switch,

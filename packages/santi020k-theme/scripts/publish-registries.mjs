@@ -7,6 +7,7 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const extensionId = `${pkg.publisher}.${pkg.name}`
 const vsixPath = `${pkg.name}-${pkg.version}.vsix`
 const isCI = process.env.CI === 'true'
+const checkAccess = process.argv.includes('--check-access')
 // The root release script validates the workspace immediately before this step.
 const validated = process.argv.includes('--validated')
 
@@ -41,7 +42,9 @@ const getMarketplaceVersions = () => {
     const extension = JSON.parse(output)
 
     return new Set(extension.versions?.map(version => version.version) ?? [])
-  } catch {
+  } catch (error) {
+    if (checkAccess) throw error
+
     return new Set()
   }
 }
@@ -52,6 +55,8 @@ const getOpenVsxVersions = async () => {
 
     return new Set(extension?.allVersions ? Object.keys(extension.allVersions) : [])
   } catch (error) {
+    if (checkAccess) throw error
+
     console.warn(`Unable to check Open VSX versions: ${error.message}`)
 
     return new Set()
@@ -87,7 +92,14 @@ const publishOpenVsx = () => {
     return
   }
 
-  run('pnpm', ['exec', 'ovsx', 'publish', vsixPath, '--skip-duplicate', '-p', process.env.OVSX_PAT])
+  run('pnpm', ['exec', 'ovsx', 'publish', vsixPath, '--skip-duplicate'])
+}
+
+const verifyAccess = (cli, variable) => {
+  if (!process.env[variable]) throw new Error(`${variable} is required to publish ${extensionId}@${pkg.version}.`)
+
+  // Both clients read their PAT from the environment. Keep it out of error messages.
+  run('pnpm', ['exec', cli, 'verify-pat', pkg.publisher])
 }
 
 const marketplaceVersions = getMarketplaceVersions()
@@ -97,6 +109,10 @@ const shouldPublishOpenVsx = !openVsxVersions.has(pkg.version)
 
 if (!shouldPublishMarketplace && !shouldPublishOpenVsx) {
   console.log(`${extensionId}@${pkg.version} is already published to both registries.`)
+} else if (checkAccess) {
+  if (shouldPublishMarketplace) verifyAccess('vsce', 'VSCE_PAT')
+
+  if (shouldPublishOpenVsx) verifyAccess('ovsx', 'OVSX_PAT')
 } else {
   if (validated) {
     console.log('Workspace validation already ran in this release; publishing its packaged VSIX.')

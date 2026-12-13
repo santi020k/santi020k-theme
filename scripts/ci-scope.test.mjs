@@ -433,19 +433,36 @@ test('pull request metadata uses live title and labels before requiring a change
   *) printf '{"version":"%s"}\\n' "$MOCK_BASE_VERSION" ;;
 esac`)
 
-  stub('pnpm', `echo "pnpm $*" >> "$MOCK_LOG"
-if [[ "$1" == exec ]]; then [[ "$(cat)" == 'ci: speed up validation' ]]; exit; fi
+  stub('pnpm', `if [[ "$1" == exec ]]; then
+  echo "pnpm $*" >> "$MOCK_LOG"
+  [[ "$(cat)" == 'ci: speed up validation' ]]
+  exit
+fi
+[[ "$4" == --output ]]
+echo "pnpm $1 $2 $3" >> "$MOCK_LOG"
+printf '{"releases":[]}' > "$5"
 exit "$MOCK_CHANGESET_STATUS"`)
 
-  const version = JSON.parse(readFileSync(new URL('../packages/santi020k-theme/package.json', import.meta.url), 'utf8')).version
-  const terminalVersion = JSON.parse(readFileSync(new URL('../packages/santi020k-terminal-theme/package.json', import.meta.url), 'utf8')).version
+  const version = '5.2.0'
+  const terminalVersion = '5.0.1'
+
+  for (const directory of ['scripts', '.changeset', 'packages/santi020k-theme', terminal]) mkdirSync(join(cwd, directory), { recursive: true })
+
+  writeFileSync(join(cwd, 'scripts/check-theme-versions.mjs'), readFileSync(new URL('./check-theme-versions.mjs', import.meta.url)))
+
+  writeFileSync(join(cwd, '.changeset/config.json'), JSON.stringify({ linked: [] }))
+
+  writeFileSync(join(cwd, 'packages/santi020k-theme/package.json'), JSON.stringify({ name: 'santi020k-theme', version }))
+
+  writeFileSync(join(cwd, terminal, 'package.json'), JSON.stringify({ name: 'santi020k-terminal-theme', version: terminalVersion }))
 
   const run = (metadata, changesetStatus = 0, environment = {}) => {
     const log = join(cwd, 'calls.log')
 
     writeFileSync(log, '')
 
-    const result = spawnSync('bash', ['scripts/check-pr-metadata.sh'], {
+    const result = spawnSync('bash', [fileURLToPath(new URL('./check-pr-metadata.sh', import.meta.url))], {
+      cwd,
       encoding: 'utf8',
       env: { PATH: `${cwd}:${process.env.PATH}`, PR_NUMBER: '7', GITHUB_REPOSITORY: 'owner/name', MOCK_LOG: log, MOCK_METADATA: JSON.stringify(metadata), MOCK_CHANGESET_STATUS: String(changesetStatus), MOCK_BASE_VERSION: version, MOCK_TERMINAL_BASE_VERSION: terminalVersion, ...environment },
     })

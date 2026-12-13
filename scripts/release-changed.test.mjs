@@ -206,6 +206,7 @@ test('VS Code scoped release validates and packages before publishing and preser
     await executeRelease(planRelease({ cwd: repo.cwd }), { cwd: repo.cwd, run: (command, args) => calls.push([command, ...args]), publish: () => assert.fail('npm must not be queried') })
 
     assert.deepEqual(calls, [
+      [process.execPath, 'scripts/publish-registries.mjs', '--check-access'],
       ...['validate:themes', 'validate:marketplace', 'package', 'release:validated'].map(script => ['pnpm', '--filter', script === 'release:validated' ? 'santi020k-theme' : `./${vscode}`, 'run', script]),
       [process.execPath, 'scripts/report-vscode-release.mjs'],
     ])
@@ -241,6 +242,8 @@ test('npm and other product validators are selected only by version changes', as
     assert.equal(tasks.some(args => args.includes('./packages/theme')), false)
 
     assert.equal(tasks.some(args => args.includes('release:validated')), false)
+
+    assert.equal(tasks.some(args => args.includes('--check-access')), false)
   } finally {
     repo.close()
   }
@@ -272,13 +275,64 @@ test('unavailable history, new package layouts and explicit full recovery use th
 
     await executeRelease(planRelease({ full: true }), { run: (command, args) => calls.push([command, ...args]), publish: () => assert.fail('full runner already owns npm publication') })
 
-    assert.deepEqual(calls, [['pnpm', 'run', 'release']])
+    assert.deepEqual(calls, [[process.execPath, 'scripts/publish-registries.mjs', '--check-access'], ['pnpm', 'run', 'release']])
   } finally {
     repo.close()
   }
 })
 
-test('validation failure prevents all publication', async () => {
+test('VSIX access checks require credentials only for the registries missing this version', () => {
+  const repo = fixture()
+
+  try {
+    const cwd = join(repo.cwd, vscode)
+    const script = join(root, vscode, 'scripts/publish-registries.mjs')
+
+    repo.write('fetch.mjs', 'globalThis.fetch = async () => Response.json({ allVersions: { [process.env.OPEN_VERSION]: {} } })')
+
+    repo.write('pnpm', `#!/bin/sh
+case "$*" in
+  "exec vsce show santi020k.santi020k-theme --json") echo "$MARKETPLACE" ;;
+  "exec vsce verify-pat santi020k"|"exec ovsx verify-pat santi020k") echo "$2"; test "$2" != "$DENIED" ;;
+  *) exit 2 ;;
+esac
+`)
+
+    chmodSync(join(repo.cwd, 'pnpm'), 0o755)
+
+    const check = (marketplace, open, credentials) => spawnSync(process.execPath, ['--import', join(repo.cwd, 'fetch.mjs'), script, '--check-access'], {
+      cwd, encoding: 'utf8',
+      env: { PATH: repo.cwd, MARKETPLACE: JSON.stringify({ versions: [{ version: marketplace }] }), OPEN_VERSION: open, ...credentials },
+    })
+
+    const credentials = { VSCE_PAT: 'fixture', OVSX_PAT: 'fixture' }
+    const current = '1.0.0'
+    const old = '0.9.0'
+
+    for (const [marketplace, open, env, expected] of [
+      [old, old, credentials, 'vsce\novsx'],
+      [old, current, { VSCE_PAT: 'fixture' }, 'vsce'],
+      [current, old, { OVSX_PAT: 'fixture' }, 'ovsx'],
+      [current, current, {}, 'santi020k.santi020k-theme@1.0.0 is already published to both registries.'],
+    ]) {
+      const result = check(marketplace, open, env)
+
+      assert.equal(result.status, 0, result.stderr)
+
+      assert.equal(result.stdout.trim(), expected)
+    }
+
+    assert.match(check(old, current, {}).stderr, /VSCE_PAT is required/u)
+
+    assert.match(check(current, old, {}).stderr, /OVSX_PAT is required/u)
+
+    for (const cli of ['vsce', 'ovsx']) assert.notEqual(check(old, old, { ...credentials, DENIED: cli }).status, 0)
+  } finally {
+    repo.close()
+  }
+})
+
+test('registry access or validation failure prevents all publication', async () => {
   const repo = fixture()
 
   try {
@@ -288,11 +342,19 @@ test('validation failure prevents all publication', async () => {
 
     repo.commit()
 
-    await assert.rejects(executeRelease(planRelease({ cwd: repo.cwd }), {
-      cwd: repo.cwd,
-      run: () => { throw new Error('validator failed') },
-      publish: () => assert.fail('must not publish'),
-    }), /validator failed/u)
+    const plan = planRelease({ cwd: repo.cwd })
+
+    for (const failAt of ['--check-access', 'validate']) {
+      await assert.rejects(executeRelease(plan, {
+        cwd: repo.cwd,
+        run: (command, args, { cwd }) => {
+          if (args.includes('--check-access')) assert.equal(cwd, join(repo.cwd, vscode))
+
+          if (args.includes(failAt)) throw new Error('preflight failed')
+        },
+        publish: () => assert.fail('must not publish'),
+      }), /preflight failed/u)
+    }
   } finally {
     repo.close()
   }
@@ -395,7 +457,15 @@ test('metadata checks ordinary pending-changeset branches and exempts genuine pr
 
     writeFileSync(join(bin, 'gh'), `#!${process.execPath}\nconsole.log(JSON.stringify({title:'fix(terminal): release',labels:[],headRefName:process.env.TEST_BRANCH}))\n`)
 
-    writeFileSync(join(bin, 'pnpm'), `#!${process.execPath}\nrequire('node:fs').appendFileSync(process.env.TEST_CALLS, process.argv.slice(2).join(' ')+'\\n')\n`)
+    writeFileSync(join(bin, 'pnpm'), `#!${process.execPath}
+const fs = require('node:fs')
+fs.appendFileSync(process.env.TEST_CALLS, process.argv.slice(2).join(' ')+'\\n')
+if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSON.stringify({releases: []}))
+`)
+
+    repo.write('scripts/check-theme-versions.mjs', readFileSync(join(root, 'scripts/check-theme-versions.mjs')))
+
+    repo.write('.changeset/config.json', JSON.stringify({ linked: [] }))
 
     chmodSync(join(bin, 'gh'), 0o755)
 

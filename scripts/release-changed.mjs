@@ -143,6 +143,9 @@ export const publishNpmPackage = async ({ directory, cwd, run = runCommand, requ
 }
 
 export const executeRelease = async (plan, { cwd = process.cwd(), run = runCommand, publish = publishNpmPackage } = {}) => {
+  // Check both VSIX destinations before any npm uploads, including full recovery.
+  if (plan.vscode) run(process.execPath, ['scripts/publish-registries.mjs', '--check-access'], { cwd: resolve(cwd, vscodeDirectory) })
+
   for (const task of releaseTasks(plan)) run('pnpm', task, { cwd })
 
   if (plan.mode === 'full') return // The legacy path already publishes and reports everything.

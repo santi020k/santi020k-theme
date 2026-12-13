@@ -1,4 +1,5 @@
 ---
+import '../../../website/src/base.css'
 import '../styles.css'
 
 import { Badge, ButtonLink, CodeTabs, Icon, Link } from '@santi020k/lumen-astro'
@@ -30,7 +31,7 @@ const darkStyle = `--preview-surface:${darkPreset.theme.surface};--preview-ink:$
 const lightStyle = `--preview-surface:${lightPreset.theme.surface};--preview-ink:${lightPreset.theme.ink};--preview-accent:${lightPreset.theme.accent};--preview-added:${lightPreset.theme.semanticColors.diffAdded};--preview-removed:${lightPreset.theme.semanticColors.diffRemoved}`
 
 const importSteps = [
-  { title: 'Choose dark or light', body: 'Each preset is tuned independently.' },
+  { title: 'Choose dark or light', body: 'Select a tab below.' },
   { title: 'Copy the preset', body: 'Use the copy control in the code panel.' },
   { title: 'Import in Codex', body: 'Open Settings → Appearance → Import.' }
 ]
@@ -89,18 +90,12 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader currentProduct="codex" productLinks={[{ href: '/codex/', label: 'Overview' }, { href: '/codex/#presets', label: 'Presets' }, { href: '/codex/#details', label: 'Details' }]} />
 
     <main id="top" class="codex-page">
-      <MonoStage label="Codex custom themes" title="More room for your next idea." headingId="codex-title">
-        <p>Two native, import-ready presets shaped by the same quiet violet system as the rest of the Santi020k theme family.</p>
+      <MonoStage label="Appearance presets" title="Codex." headingId="codex-title">
+        <p>Import a dark or light preset for Codex. Compare the colors for prompts, selections, and code changes before you copy.</p>
         <Fragment slot="actions">
           <ButtonLink class="mono-pill" variant="unstyled" href="#presets"><RollText>Copy a preset</RollText><Icon name="arrow-down" /></ButtonLink>
           <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme/tree/main/packages/santi020k-codex-theme" newTab>View source <Icon name="arrow-up-right" /></Link>
         </Fragment>
-        <ul slot="meta" aria-label="Theme availability">
-          <li class="codex-available"><span class="status-dot" aria-hidden="true"></span>Available now</li>
-          <li>Dark + light</li>
-          <li>No extension required</li>
-          <li>Appearance only</li>
-        </ul>
       </MonoStage>
 
       <div class="mono-sheet codex-sheet">
@@ -110,19 +105,19 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
               <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Codex</b><Badge variant="secondary">Dark</Badge></div>
               <div class="window-body">
                 <div class="window-heading"><span>New task</span><small>Local</small></div>
-                <div class="conversation-row"><span class="conversation-mark" aria-hidden="true"></span><p>Polish the launch experience.</p></div>
+                <div class="conversation-row"><span class="conversation-mark" aria-hidden="true"></span><p>Add a keyboard shortcut for search.</p></div>
                 <div class="prompt"><span>Ask Codex to work</span><span class="prompt-send" aria-hidden="true"><Icon name="arrow-up" /></span></div>
-                <div class="window-status"><span><i class="status-added"></i> Calm contrast</span><span>45% contrast</span></div>
+                <div class="window-status"><span><i class="status-added"></i> Ready</span><span>Contrast 45</span></div>
               </div>
             </article>
 
             <article class="theme-window theme-window-light" style={lightStyle}>
               <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Codex</b><Badge variant="secondary">Light</Badge></div>
               <div class="window-body">
-                <div class="window-heading"><span>Review changes</span><small>2 files</small></div>
-                <div class="diff-row diff-added"><span>+</span><code>durableFocus: true</code></div>
-                <div class="diff-row diff-removed"><span>−</span><code>visualNoise: true</code></div>
-                <div class="window-status"><span><i class="status-added"></i> Ready to import</span><span>System fonts</span></div>
+                <div class="window-heading"><span>Review changes</span><small>1 file</small></div>
+                <div class="diff-row diff-added"><span>+</span><code>shortcut: "⌘ K"</code></div>
+                <div class="diff-row diff-removed"><span>−</span><code>shortcut: null</code></div>
+                <div class="window-status"><span><i class="status-added"></i> 1 addition, 1 deletion</span><span>System fonts</span></div>
               </div>
             </article>
             <figcaption class="mono-chip"><span>Illustrative preview</span><span>Dark and light presets</span></figcaption>
@@ -130,7 +125,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </figure>
 
         <section id="presets" class="mono-shell codex-section" aria-labelledby="presets-title">
-          <MonoHeading label="Copy and import" title="Pick a mode. Copy one line." count={themeTabs.length} headingId="presets-title">Choose your preset below, copy its complete value, then import it from Codex Settings → Appearance. Your existing settings stay untouched.</MonoHeading>
+          <MonoHeading label="Setup" title="Import a preset." count={themeTabs.length} headingId="presets-title">Paste the full line, including the <code>codex-theme-v1:</code> prefix. No extension is required.</MonoHeading>
 
           <ol class="codex-steps" aria-label="Installation steps" data-mono-reveal="stagger">
             {importSteps.map((step, index) => (
@@ -144,11 +139,11 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
           <div data-mono-reveal>
             <CodeTabs class="theme-tabs" ariaLabel="Codex theme preset" items={themeTabs} initialValue="dark" storageKey="santi020k-codex-mode" theme="santi020k" wrap={false} />
           </div>
-          <p class="preset-note"><Icon name="shield-check" /> These presets change appearance only. They contain colors, contrast, and font preferences—no account or project data.</p>
+          <p class="preset-note"><Icon name="shield-check" /> Presets contain only colors, contrast, and font preferences. They include no account or project data.</p>
         </section>
 
         <section id="details" class="mono-shell codex-section" aria-labelledby="details-title">
-          <MonoHeading label="One visual language" title="Designed as a pair." count={codexPalettes.length} headingId="details-title">Both modes keep hierarchy quiet and focus obvious, while added and removed states remain easy to distinguish during review.</MonoHeading>
+          <MonoHeading label="Palette" title="Compare colors." count={codexPalettes.length} headingId="details-title">Compare the accent and diff colors in both presets. Open a swatch for its color codes.</MonoHeading>
 
           <div class="palette-variants" data-mono-reveal="stagger">
             {codexPalettes.map((palette, index) => (
@@ -165,7 +160,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section class="mono-shell codex-section codex-closing" aria-labelledby="closing-title">
-          <MonoHeading label="Ready when you are" title="Make Codex feel like part of the family." headingId="closing-title" />
+          <MonoHeading label="Next steps" title="Set up Codex." headingId="closing-title" />
           <div class="codex-closing-actions">
             <ButtonLink class="mono-pill" variant="unstyled" href="#presets"><RollText>Copy a preset</RollText><Icon name="arrow-up" /></ButtonLink>
             <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href={siteUrls.hub}><RollText>Explore every theme</RollText><Icon name="arrow-right" /></ButtonLink>

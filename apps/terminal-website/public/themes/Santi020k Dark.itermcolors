@@ -49,22 +49,22 @@
 	<key>Cursor Text Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.027451</real>
+		<real>0.039216</real>
 		<key>Green Component</key>
-		<real>0.027451</real>
+		<real>0.039216</real>
 		<key>Blue Component</key>
-		<real>0.027451</real>
+		<real>0.039216</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 	</dict>
 	<key>Selection Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.137255</real>
+		<real>0.549020</real>
 		<key>Green Component</key>
-		<real>0.137255</real>
+		<real>0.325490</real>
 		<key>Blue Component</key>
-		<real>0.137255</real>
+		<real>0.929412</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 	</dict>
@@ -159,11 +159,11 @@
 	<key>Ansi 5 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.580392</real>
+		<real>0.643137</real>
 		<key>Green Component</key>
-		<real>0.364706</real>
+		<real>0.458824</real>
 		<key>Blue Component</key>
-		<real>0.956863</real>
+		<real>0.960784</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 	</dict>
@@ -192,11 +192,11 @@
 	<key>Ansi 8 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.447059</real>
+		<real>0.545098</real>
 		<key>Green Component</key>
-		<real>0.447059</real>
+		<real>0.545098</real>
 		<key>Blue Component</key>
-		<real>0.447059</real>
+		<real>0.545098</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 	</dict>

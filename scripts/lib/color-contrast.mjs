@@ -1,5 +1,4 @@
-// Shared contrast math for build and validation tooling. Alpha backgrounds
-// composite over white; foregrounds composite over the resolved background.
+// Resolve layers from the canvas up before measuring luminance.
 const parseHex = hex => {
   if (typeof hex !== 'string' || !/^#(?:[\da-f]{6}|[\da-f]{8})$/i.test(hex)) {
     throw new Error('Expected a six- or eight-digit hex color')
@@ -46,14 +45,21 @@ const luminance = rgb => {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 }
 
-export const contrastRatio = (foreground, background) => {
-  const backgroundColor = parseHex(background)
+const opaque = (color, canvas) => ({
+  alpha: 1,
+  rgb: resolveRgb(parseHex(color), canvas)
+})
 
-  const resolvedBackground = {
-    alpha: 1,
-    rgb: resolveRgb(backgroundColor, { alpha: 1, rgb: [255, 255, 255] })
-  }
+const white = { alpha: 1, rgb: [255, 255, 255] }
 
+export const compositeHex = (foreground, background) => {
+  const { rgb } = opaque(foreground, opaque(background, white))
+
+  return '#' + rgb.map(channel => channel.toString(16).padStart(2, '0')).join('')
+}
+
+export const contrastRatio = (foreground, background, canvas = '#ffffff') => {
+  const resolvedBackground = opaque(background, opaque(canvas, white))
   const resolvedForeground = resolveRgb(parseHex(foreground), resolvedBackground)
   const lighter = Math.max(luminance(resolvedForeground), luminance(resolvedBackground.rgb))
   const darker = Math.min(luminance(resolvedForeground), luminance(resolvedBackground.rgb))

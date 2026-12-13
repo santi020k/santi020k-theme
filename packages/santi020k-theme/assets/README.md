@@ -19,12 +19,9 @@ Assets in this package are organized by how the VS Code Marketplace consumes the
 | `../icon.svg` | Icon source | Source-only. Excluded from the packaged VSIX. |
 
 The canonical captures are `source/previews/preview-{dark,light,hc-dark,hc-light}.png`.
-They were captured on macOS in Visual Studio Code 1.148.0 with the v4 release
-candidate VSIX installed in an isolated profile, showing the sample in
-`source/previews/README.md`. The v4 palette is not on the Marketplace yet, so these
-previews show the release candidate.
-The same window size, file, scroll position, and layout are used for all four modes.
-The user's font and Explorer placement are retained; no editor UI is fabricated.
+The four captures use the same TypeScript sample, font, window size, scroll position
+and Explorer layout in a dedicated VS Code profile on macOS. See the
+[capture guide](source/previews/README.md) for the sample and settings.
 
 To refresh, capture the actual editor in each named base variant and replace the
 matching PNG. Keep private files, credentials, notifications, and unrelated tabs

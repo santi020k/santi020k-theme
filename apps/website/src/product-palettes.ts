@@ -13,10 +13,10 @@ const chromeRoles = [
   ['Frame', 'frame', 'The outer window and inactive tab area.'],
   ['Toolbar', 'toolbar', 'The active tab and browser controls.'],
   ['New Tab', 'ntp_background', 'A quiet canvas behind your shortcuts.'],
-  ['Tab accent', 'tab_line', 'The violet line that marks your active tab.'],
+  ['Tab accent', 'tab_text', 'Violet text marks the active tab.'],
   ['Links', 'ntp_link', 'Interactive text on the New Tab page.'],
-  ['Section links', 'ntp_section_link', 'Supporting links within page sections.'],
-  ['Primary text', 'tab_text', 'Readable labels on the active tab.'],
+  ['Address bar', 'omnibox_background', 'The field behind searches and URLs.'],
+  ['Primary text', 'toolbar_text', 'Readable labels on the toolbar.'],
   ['Muted text', 'tab_background_text', 'Quieter labels on background tabs.']
 ] as const
 
@@ -35,6 +35,7 @@ const vscodeRoles = [
   ['Sidebar', 'sideBar.background', 'A separate surface for files and navigation.'],
   ['Control', 'button.background', 'Primary actions with a neutral contrast.'],
   ['Focus', 'focusBorder', 'A visible outline for keyboard focus.'],
+  ['Selection', 'editor.selectionBackground', 'A violet background that keeps syntax readable.'],
   ['Text', 'editor.foreground', 'The main reading color in the editor.'],
   ['Links', 'textLink.foreground', 'Violet for useful destinations.'],
   ['Line', 'panel.border', 'Fine separation between editor panels.']

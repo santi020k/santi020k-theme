@@ -81,6 +81,11 @@ drawn as vector artwork in the santi020k.com v6 style. Masters are exported at n
 display sizes are downscaled, never upscaled. See
 [Monochrome sources](../../artwork/monochrome-v1/README.md).
 
+**Echo** and **Pleat** extend Monochrome under `assets/wallpapers/monochrome-v2/`.
+Their [procedural renderer](../../artwork/monochrome-v2/README.md) also produces matching
+wide banners and square covers for the gallery. The second wallpaper ZIP includes both
+editions in light and dark.
+
 **Halo** adds four circular compositions under `assets/wallpapers/minimal-v2/`. The second
 Minimal pack includes Halo and Contour. See [Halo sources and prompts](../../artwork/minimal-v2/README.md).
 The website gives each current design a page with PNG/JPG/WEBP format and quality choices,

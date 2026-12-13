@@ -1,7 +1,3 @@
-@import '@santi020k/lumen-astro/styles.css';
-@import '@santi020k/theme/site.css';
-@import '../../website/src/styles/mono.css';
-
 /* Chrome follows the v4 Monochrome studio voice (website/src/styles/mono.css): a whitesmoke
    stage, then one white sheet with the screenshot frame, the browser preview, the principles,
    the palette, and the store listings. The preview keeps the theme's real manifest colors. */
@@ -113,20 +109,21 @@ button:focus-visible {
 
 /* Colors come from packages/santi020k-chrome-theme/manifest*.json. */
 .browser-mockup {
-  --chrome-frame: #070707;
-  --chrome-tab-bg: #070707;
-  --chrome-tab-active: #0f0f0f;
-  --chrome-toolbar: #0f0f0f;
-  --chrome-omnibox: #070707;
-  --chrome-page: #070707;
-  --chrome-panel: #0f0f0f;
-  --chrome-control: #191919;
-  --chrome-text: #dadada;
-  --chrome-soft: #acacac;
-  --chrome-muted: #949494;
-  --chrome-faint: #7e7e7e;
-  --chrome-link: #945df4;
-  --chrome-accent: #752df0;
+  container: chrome-window / inline-size;
+  --chrome-frame: var(--chrome-dark-frame);
+  --chrome-tab-bg: var(--chrome-dark-tab);
+  --chrome-title: var(--chrome-dark-title);
+  --chrome-toolbar: var(--chrome-dark-toolbar);
+  --chrome-omnibox: var(--chrome-dark-omnibox);
+  --chrome-url: var(--chrome-dark-url);
+  --chrome-page: var(--chrome-dark-page);
+  --chrome-panel: var(--chrome-dark-panel);
+  --chrome-control: var(--chrome-dark-control);
+  --chrome-text: var(--chrome-dark-text);
+  --chrome-soft: var(--chrome-dark-soft);
+  --chrome-muted: var(--chrome-dark-muted);
+  --chrome-faint: var(--chrome-dark-faint);
+  --chrome-link: var(--chrome-dark-link);
   width: 100%;
   max-width: 54rem;
   overflow: hidden;
@@ -137,27 +134,26 @@ button:focus-visible {
 }
 
 .browser-mockup[data-preview-variant="light"] {
-  --chrome-frame: #ededed;
-  --chrome-tab-bg: #ededed;
-  --chrome-tab-active: #f5f5f5;
-  --chrome-toolbar: #f5f5f5;
-  --chrome-omnibox: #fff;
-  --chrome-page: #fff;
-  --chrome-panel: #f5f5f5;
-  --chrome-control: #e3e3e3;
-  --chrome-text: #161616;
-  --chrome-soft: #484848;
-  --chrome-muted: #494949;
-  --chrome-faint: #666;
-  --chrome-link: #6319be;
-  --chrome-accent: #6319be;
+  --chrome-frame: var(--chrome-light-frame);
+  --chrome-tab-bg: var(--chrome-light-tab);
+  --chrome-title: var(--chrome-light-title);
+  --chrome-toolbar: var(--chrome-light-toolbar);
+  --chrome-omnibox: var(--chrome-light-omnibox);
+  --chrome-url: var(--chrome-light-url);
+  --chrome-page: var(--chrome-light-page);
+  --chrome-panel: var(--chrome-light-panel);
+  --chrome-control: var(--chrome-light-control);
+  --chrome-text: var(--chrome-light-text);
+  --chrome-soft: var(--chrome-light-soft);
+  --chrome-muted: var(--chrome-light-muted);
+  --chrome-faint: var(--chrome-light-faint);
+  --chrome-link: var(--chrome-light-link);
 }
 
 .browser-mockup[data-preview-variant="incognito"] {
-  --chrome-frame: #050505;
-  --chrome-tab-bg: #050505;
-  --chrome-muted: #7e7e7e;
-  --chrome-link: #b48df7;
+  --chrome-frame: var(--chrome-dark-incognito-frame);
+  --chrome-tab-bg: var(--chrome-dark-incognito-tab);
+  --chrome-muted: var(--chrome-dark-incognito-muted);
 }
 
 .bm-frame {
@@ -193,19 +189,9 @@ button:focus-visible {
 
 .bm-tab--active {
   overflow: visible;
-  background: var(--chrome-tab-active);
-  color: var(--chrome-text);
+  background: var(--chrome-toolbar);
+  color: var(--chrome-title);
   transition: background-color 0.3s, color 0.3s;
-}
-
-.bm-tab-line {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--chrome-accent);
 }
 
 .bm-tab--inactive {
@@ -218,12 +204,6 @@ button:focus-visible {
 
 .bm-tab-favicon {
   flex-shrink: 0;
-  opacity: 0.7;
-}
-
-.bm-tab--active .bm-tab-favicon {
-  color: var(--chrome-link);
-  opacity: 1;
 }
 
 .bm-tab-label {
@@ -238,11 +218,7 @@ button:focus-visible {
   padding-left: 6px;
   font-size: 0.9rem;
   line-height: 1;
-  opacity: 0.4;
-}
-
-.bm-tab--active .bm-tab-close {
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 .bm-tab-new {
@@ -300,15 +276,11 @@ button:focus-visible {
 
 .bm-omnibox-url {
   overflow: hidden;
-  color: var(--chrome-text);
+  color: var(--chrome-url);
   font-family: var(--santi020k-font-mono);
   font-size: 0.8rem;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.bm-url-scheme {
-  color: var(--chrome-link);
 }
 
 .bm-toolbar-actions {
@@ -378,6 +350,9 @@ button:focus-visible {
 
 .bm-ntp-shortcuts {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
   gap: 20px;
 }
 
@@ -550,7 +525,11 @@ button:focus-visible {
   }
 
   .bm-ntp-shortcuts {
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .bm-ntp {
+    padding-inline: 12px;
   }
 }
 
@@ -568,6 +547,16 @@ button:focus-visible {
   }
 }
 
+@container chrome-window (width < 15rem) {
+  .bm-tab-close {
+    display: none;
+  }
+
+  .bm-ntp {
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -580,9 +569,10 @@ button:focus-visible {
 }
 
 @media (forced-colors: active) {
-  .chrome-preview-control.is-active {
-    background: Highlight;
-    color: HighlightText;
+  /* A highlighted pill can leave the nested label on a canvas-colored backplate. */
+  .chrome-preview-control[aria-pressed="true"] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
   }
 }
 

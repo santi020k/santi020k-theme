@@ -6,61 +6,62 @@
   --background-secondary: #0f0f0f;
   --background-secondary-alt: #070707;
   --background-modifier-border: #333333;
-  --background-modifier-border-hover: #acacac;
-  --background-modifier-border-focus: #b48df7;
+  --background-modifier-border-hover: #afafaf;
+  --background-modifier-border-focus: #bea1ef;
   --background-modifier-hover: #232323;
-  --background-modifier-active-hover: #232323;
+  --background-modifier-active-hover: #4d299b;
   --background-modifier-form-field: #070707;
-  --background-modifier-error: color-mix(in srgb, #ea6962 15%, #070707);
-  --background-modifier-success: color-mix(in srgb, #7daea3 15%, #070707);
+  --background-modifier-error: color-mix(in srgb, #e79b97 15%, #070707);
+  --background-modifier-success: color-mix(in srgb, #90b7ae 15%, #070707);
   --interactive-normal: #0f0f0f;
   --interactive-hover: #232323;
   --interactive-accent: #dadada;
-  --interactive-accent-hover: #dadada;
+  --interactive-accent-hover: #b48df7;
   --text-on-accent: #0a0a0a;
   --text-normal: #dadada;
-  --text-muted: #acacac;
-  --text-faint: #acacac;
-  --text-accent: #b48df7;
-  --text-accent-hover: #b48df7;
-  --text-error: #ea6962;
+  --text-muted: #afafaf;
+  --text-faint: #afafaf;
+  --text-accent: #bea1ef;
+  --text-accent-hover: #bea1ef;
+  --text-error: #e79b97;
   --text-warning: #e8b44a;
-  --text-success: #7daea3;
-  --text-selection: #232323;
-  --text-highlight-bg: #232323;
-  --caret-color: #b48df7;
-  --color-accent: #b48df7;
-  --color-accent-1: #b48df7;
-  --color-accent-2: #b48df7;
-  --color-red: #ea6962;
+  --text-success: #90b7ae;
+  --text-selection: #4d299b;
+  --text-highlight-bg: #47381a;
+  --text-selection-inactive: #3a265d;
+  --caret-color: #bea1ef;
+  --color-accent: #bea1ef;
+  --color-accent-1: #bea1ef;
+  --color-accent-2: #bea1ef;
+  --color-red: #e79b97;
   --color-orange: #e8b44a;
   --color-yellow: #f0c870;
-  --color-green: #7daea3;
+  --color-green: #90b7ae;
   --color-cyan: #89b8c8;
   --color-blue: #89b8c8;
-  --color-purple: #b48df7;
-  --color-pink: #a475f5;
+  --color-purple: #bea1ef;
+  --color-pink: #d09cff;
   --code-background: #0f0f0f;
   --code-normal: #dadada;
-  --code-comment: #9d80d0;
+  --code-comment: #b0b0b0;
   --code-function: #89b8c8;
-  --code-keyword: #9e6ff5;
-  --code-important: #9e6ff5;
-  --code-operator: #957bd2;
-  --code-property: #a475f5;
-  --code-punctuation: #acacac;
+  --code-keyword: #caadff;
+  --code-important: #caadff;
+  --code-operator: #bca0ff;
+  --code-property: #d09cff;
+  --code-punctuation: #afafaf;
   --code-string: #f0c870;
-  --code-tag: #a475f5;
+  --code-tag: #d09cff;
   --code-value: #a8d0e0;
-  --link-color: #b48df7;
-  --link-color-hover: #b48df7;
-  --link-external-color: #b48df7;
-  --link-external-color-hover: #b48df7;
-  --tag-color: #b48df7;
+  --link-color: #bea1ef;
+  --link-color-hover: #bea1ef;
+  --link-external-color: #bea1ef;
+  --link-external-color-hover: #bea1ef;
+  --tag-color: #bea1ef;
   --tag-background: #232323;
-  --nav-item-color: #acacac;
+  --nav-item-color: #afafaf;
   --nav-item-color-active: #dadada;
-  --nav-item-background-active: #232323;
+  --nav-item-background-active: #4d299b;
   --tab-text-color-active: #dadada;
   --tab-background-active: #070707;
   --titlebar-background: #0f0f0f;
@@ -68,12 +69,12 @@
   --ribbon-background: #0f0f0f;
   --status-bar-background: #0f0f0f;
   --graph-text: #dadada;
-  --graph-line: #acacac;
-  --graph-node: #b48df7;
+  --graph-line: #afafaf;
+  --graph-node: #bea1ef;
   --table-border-color: #333333;
-  --blockquote-border-color: #b48df7;
+  --blockquote-border-color: #bea1ef;
   --checkbox-color: #dadada;
-  --checkbox-color-hover: #dadada;
+  --checkbox-color-hover: #b48df7;
   --checkbox-marker-color: #0a0a0a;
 }
 
@@ -84,60 +85,61 @@
   --background-secondary-alt: #ffffff;
   --background-modifier-border: #e3e3e3;
   --background-modifier-border-hover: #484848;
-  --background-modifier-border-focus: #7730b8;
+  --background-modifier-border-focus: #622a94;
   --background-modifier-hover: #ededed;
-  --background-modifier-active-hover: #ededed;
+  --background-modifier-active-hover: #c6a8f8;
   --background-modifier-form-field: #ffffff;
-  --background-modifier-error: color-mix(in srgb, #c0392b 15%, #ffffff);
-  --background-modifier-success: color-mix(in srgb, #1f7a37 15%, #ffffff);
+  --background-modifier-error: color-mix(in srgb, #882219 15%, #ffffff);
+  --background-modifier-success: color-mix(in srgb, #195226 15%, #ffffff);
   --interactive-normal: #f5f5f5;
   --interactive-hover: #ededed;
   --interactive-accent: #161616;
-  --interactive-accent-hover: #161616;
+  --interactive-accent-hover: #6319be;
   --text-on-accent: #ffffff;
   --text-normal: #161616;
   --text-muted: #484848;
   --text-faint: #484848;
-  --text-accent: #7730b8;
-  --text-accent-hover: #7730b8;
-  --text-error: #c0392b;
-  --text-warning: #946012;
-  --text-success: #1f7a37;
-  --text-selection: #ededed;
-  --text-highlight-bg: #ededed;
-  --caret-color: #7730b8;
-  --color-accent: #7730b8;
-  --color-accent-1: #7730b8;
-  --color-accent-2: #7730b8;
-  --color-red: #c0392b;
-  --color-orange: #946012;
-  --color-yellow: #9a5d01;
-  --color-green: #1f7a37;
-  --color-cyan: #117592;
-  --color-blue: #006080;
-  --color-purple: #7730b8;
-  --color-pink: #6020b8;
+  --text-accent: #622a94;
+  --text-accent-hover: #622a94;
+  --text-error: #882219;
+  --text-warning: #644107;
+  --text-success: #195226;
+  --text-selection: #c6a8f8;
+  --text-highlight-bg: #e9d1ad;
+  --text-selection-inactive: #d8c5ef;
+  --caret-color: #622a94;
+  --color-accent: #622a94;
+  --color-accent-1: #622a94;
+  --color-accent-2: #622a94;
+  --color-red: #882219;
+  --color-orange: #644107;
+  --color-yellow: #693800;
+  --color-green: #195226;
+  --color-cyan: #054e67;
+  --color-blue: #004c58;
+  --color-purple: #622a94;
+  --color-pink: #64169e;
   --code-background: #f5f5f5;
   --code-normal: #161616;
-  --code-comment: #6b6b6b;
-  --code-function: #006080;
+  --code-comment: #474747;
+  --code-function: #004c58;
   --code-keyword: #5a1ab0;
   --code-important: #5a1ab0;
-  --code-operator: #844eca;
-  --code-property: #6020b8;
+  --code-operator: #5f3085;
+  --code-property: #64169e;
   --code-punctuation: #484848;
-  --code-string: #9a5d01;
-  --code-tag: #6020b8;
-  --code-value: #006090;
-  --link-color: #7730b8;
-  --link-color-hover: #7730b8;
-  --link-external-color: #7730b8;
-  --link-external-color-hover: #7730b8;
-  --tag-color: #7730b8;
+  --code-string: #693800;
+  --code-tag: #64169e;
+  --code-value: #004777;
+  --link-color: #622a94;
+  --link-color-hover: #622a94;
+  --link-external-color: #622a94;
+  --link-external-color-hover: #622a94;
+  --tag-color: #622a94;
   --tag-background: #ededed;
   --nav-item-color: #484848;
   --nav-item-color-active: #161616;
-  --nav-item-background-active: #ededed;
+  --nav-item-background-active: #c6a8f8;
   --tab-text-color-active: #161616;
   --tab-background-active: #ffffff;
   --titlebar-background: #f5f5f5;
@@ -146,11 +148,11 @@
   --status-bar-background: #f5f5f5;
   --graph-text: #161616;
   --graph-line: #484848;
-  --graph-node: #7730b8;
+  --graph-node: #622a94;
   --table-border-color: #e3e3e3;
-  --blockquote-border-color: #7730b8;
+  --blockquote-border-color: #622a94;
   --checkbox-color: #161616;
-  --checkbox-color-hover: #161616;
+  --checkbox-color-hover: #6319be;
   --checkbox-marker-color: #ffffff;
 }
 
@@ -170,4 +172,26 @@ body {
 
 body.is-mobile {
   --file-margins: var(--size-4-4);
+}
+
+/* CodeMirror paints its selection behind the text. A filled search decoration
+   on top of it can hide the selected range or wash out the text. */
+@media (forced-colors: none) {
+  .markdown-source-view.mod-cm6 .cm-editor .cm-selectionLayer .cm-selectionBackground {
+    background-color: var(--text-selection-inactive);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-editor.cm-focused .cm-selectionLayer .cm-selectionBackground {
+    background-color: var(--text-selection);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-editor .cm-searchMatch {
+    background-color: transparent;
+    box-shadow: inset 0 -2px var(--text-warning);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-editor .cm-searchMatch.cm-searchMatch-selected {
+    outline: 1px solid var(--text-warning);
+    outline-offset: -1px;
+  }
 }

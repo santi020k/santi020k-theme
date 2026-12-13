@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 
 import { createTerminalPaletteFromVSCodeColors } from '@santi020k/theme'
 
+import { compositeHex } from '../../scripts/lib/color-contrast.mjs'
+
 const root = resolve(import.meta.dirname, '..')
 
 const parseVSCodeColors = raw => {
@@ -19,27 +21,38 @@ const [darkRaw, lightRaw] = await Promise.all([
 const dark = parseVSCodeColors(darkRaw)
 const light = parseVSCodeColors(lightRaw)
 
+const terminalColors = colors => {
+  const base = createTerminalPaletteFromVSCodeColors(colors)
+
+  // Search replaces both cell colors. Keep other hits quieter than the active
+  // hit and reserve violet for selections, even on colored command output.
+  return {
+    ...base,
+    cursorText: colors['terminalCursor.background'],
+    selection: colors['terminal.selectionBackground'],
+    selectedText: colors['terminal.selectionForeground'],
+    search: compositeHex(`${colors['terminal.ansiYellow']}66`, base.background),
+    searchText: base.foreground,
+    activeSearch: colors['terminal.ansiBrightYellow'],
+    activeSearchText: base.background
+  }
+}
+
 export const palettes = {
   dark: {
     name: 'Santi020k Dark',
     slug: 'dark',
     bold: '#ffffff',
-    cursorText: '#070707',
-    selection: '#232323',
-    selectedText: '#ffffff',
     link: '#b48df7',
     badge: '#5a0fdb',
-    ...createTerminalPaletteFromVSCodeColors(dark)
+    ...terminalColors(dark)
   },
   light: {
     name: 'Santi020k Light',
     slug: 'light',
     bold: '#070707',
-    cursorText: '#ffffff',
-    selection: '#e9e9e9',
-    selectedText: '#070707',
     link: '#6319be',
     badge: '#6319be',
-    ...createTerminalPaletteFromVSCodeColors(light)
+    ...terminalColors(light)
   }
 }

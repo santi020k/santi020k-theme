@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { contrastRatio } from '../lib/color-contrast.mjs'
+import { compositeHex, contrastRatio } from '../lib/color-contrast.mjs'
 
 describe('shared color contrast', () => {
   it('measures identical colors and the black/white extremes', () => {
@@ -39,6 +39,12 @@ describe('shared color contrast', () => {
     expect(contrastRatio('#000000', '#00000000')).toBe(21)
 
     expect(contrastRatio('#00000080', '#00000080')).toBe(contrastRatio('#3f3f3f', '#7f7f7f'))
+  })
+
+  it('composites translucent highlights over the supplied editor canvas', () => {
+    expect(compositeHex('#945df45c', '#070707')).toBe('#3a265d')
+
+    expect(contrastRatio('#ffffff80', '#945df45c', '#070707')).toBe(contrastRatio('#ffffff80', '#3a265d'))
   })
 
   it.each(['', '#fff', '#1234567', '#123456789', '#gggggg', '123456', '#123456junk', null, undefined, 123456])(

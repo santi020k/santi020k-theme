@@ -8,7 +8,13 @@ const fixture = `
     <option value="dark">Dark</option><option value="light">Light</option>
     <option value="hc">HC Dark</option><option value="hclight">HC Light</option>
   </select></div>
-  <div class="editor-preview"><span class="preview-filename"></span><pre class="preview-code"></pre></div>
+  <div class="preview-lang-select"><select>
+    <option value="json">JSON</option><option value="react">React</option>
+  </select></div>
+  <div class="editor-preview">
+    <span class="preview-filename"></span>
+    <div class="preview-body"><aside></aside><pre class="preview-code"></pre></div>
+  </div>
 `
 
 const element = selector => {
@@ -55,6 +61,25 @@ afterEach(() => {
 })
 
 describe('VS Code preview appearance', () => {
+  it('numbers every line when the sample changes, including blank lines', () => {
+    const select = element('.preview-lang-select select')
+
+    if (!(select instanceof HTMLSelectElement)) throw new Error('Expected a native Select fallback')
+
+    for (const language of ['json', 'react', 'json']) {
+      select.value = language
+
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+
+      const lines = (element('.preview-code').textContent ?? '').split('\n')
+      const numbers = (element('.preview-body aside').textContent ?? '').split('\n')
+
+      expect(lines.length).toBe(language === 'react' ? 15 : 6)
+
+      expect(numbers).toEqual(lines.map((_, index) => String(index + 1).padStart(2, '0')))
+    }
+  })
+
   it.each(['desktop', 'mobile'])('follows the %s appearance control until a preview is selected', control => {
     changeAppearance(control, 'light')
 

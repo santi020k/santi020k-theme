@@ -51,18 +51,26 @@ const verifyBackport = () => {
 
 }
 
+export const runAudit = (pnpm, run = spawnSync) => {
+  // The package manager path can point to a JavaScript file or a standalone executable.
+  const [command, ...args] = /\.[cm]?js$/iu.test(pnpm) ? [process.execPath, pnpm] : [pnpm]
+  const audit = run(command, [...args, 'audit', '--json'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 })
+
+  if (audit.error || ![0, 1].includes(audit.status) || !audit.stdout?.trim()) throw new Error('Dependency audit did not complete successfully', { cause: audit.error })
+
+  const advisories = classifyAdvisories(JSON.parse(audit.stdout))
+
+  if (audit.status !== Number(advisories.length > 0)) throw new Error('Dependency audit exit status does not match its report')
+
+  return advisories
+}
+
 const check = () => {
   if (!process.env.npm_execpath) throw new Error('Run the audit through pnpm')
 
   verifyBackport()
 
-  const audit = spawnSync(process.execPath, [process.env.npm_execpath, 'audit', '--json'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 })
-
-  if (audit.error || ![0, 1].includes(audit.status)) throw new Error('Dependency audit did not complete successfully')
-
-  const advisories = classifyAdvisories(JSON.parse(audit.stdout))
-
-  if (audit.status !== Number(advisories.length > 0)) throw new Error('Dependency audit exit status does not match its report')
+  const advisories = runAudit(process.env.npm_execpath)
 
   for (const advisory of advisories) {
     process.stdout.write(`${advisory.module}: ${advisory.severity} ${advisory.url}${advisory.patched ? ' (upstream fix backported and verified locally)' : ''}\n`)
