@@ -15,6 +15,14 @@ describe('Header current entry', () => {
     expect(currentCount(current)).toBe(1)
   })
 
+  it.each(['/gallery/echo/', '/gallery/banners/pleat/', '/gallery/appearance/', '/gallery/archive/'])('keeps Gallery current on %s', pathname => {
+    const current = getHeaderCurrent(pathname, false)
+
+    expect(current.links.find(link => link.current)?.label).toBe('Gallery')
+
+    expect(currentCount(current)).toBe(1)
+  })
+
   it('marks the theme menu on product pages and Home on the home page', () => {
     expect(getHeaderCurrent('/chrome/', true)).toMatchObject({ home: false, product: true })
 

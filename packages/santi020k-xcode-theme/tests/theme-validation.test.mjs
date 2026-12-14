@@ -26,16 +26,35 @@ describe('native Xcode artifact contrast', () => {
   })
 
   test('rejects syntax that passes on the canvas but becomes unreadable on selection', () => {
-    // Original dark violet keyword color was readable on the canvas, but 3.69:1 on selection.
+    // Original dark violet keyword color was readable only on the canvas and current line.
     const theme = replaceColor(readTheme('Dark'), 'xcode.syntax.keyword', '0.607843 0.411765 0.964706 1')
 
     expect(() => validateXcodeTheme(theme)).toThrow(/DVTSourceTextSelectionColor contrast/)
+  })
+
+  test.each(['DVTSourceTextSelectionColor', 'DVTConsoleTextSelectionColor'])('rejects an indistinct %s even when ink is readable', key => {
+    const theme = replaceColor(readTheme('Light'), key, '0.93 0.93 0.93 1')
+
+    expect(() => validateXcodeTheme(theme)).toThrow(`${key} on`)
   })
 
   test('rejects invalid native RGB channels', () => {
     const theme = replaceColor(readTheme('Light'), 'xcode.syntax.keyword', '2 0 0 1')
 
     expect(() => validateXcodeTheme(theme)).toThrow(/opaque RGB color/)
+  })
+
+  test.each(['Breakpoint', 'DiffConflict', 'Analyzer'])('rejects a %s marker that disappears on the editor surface', role => {
+    const key = `DVTScrollbarMarker${role}Color`
+    const theme = replaceColor(readTheme('Light'), key, '1 1 1 1')
+
+    expect(() => validateXcodeTheme(theme)).toThrow(`${key} on DVTSourceTextBackground`)
+  })
+
+  test('rejects a heading that fades into an active selection', () => {
+    const theme = replaceColor(readTheme('Dark'), 'DVTMarkupTextOtherHeadingColor', '0.55 0.55 0.55 1')
+
+    expect(() => validateXcodeTheme(theme)).toThrow('DVTMarkupTextOtherHeadingColor on DVTSourceTextSelectionColor')
   })
 
   test('rejects missing debug-console text roles', () => {

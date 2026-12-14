@@ -1,12 +1,22 @@
 ---
+import darkTheme from '../../../../../packages/santi020k-xcode-theme/themes/Santi020k Dark.xccolortheme?url'
+import lightTheme from '../../../../../packages/santi020k-xcode-theme/themes/Santi020k Light.xccolortheme?url'
+import ProductAction from '../../components/ProductAction.astro'
 import SimpleProductPage from '../../components/SimpleProductPage.astro'
 
 const steps = [
-  { title: 'Download both theme files', detail: 'Use the dark and light .xccolortheme files from the package.' },
-  { title: 'Copy them into Xcode', detail: 'Place the files in Library/Developer/Xcode/UserData/FontAndColorThemes inside your home folder.' },
-  { title: 'Select the mode', detail: 'Restart Xcode, then choose Santi020k Dark or Light under Settings → Themes.' }
+  { title: 'Download the theme files', detail: 'Save the dark and light .xccolortheme files on your Mac.' },
+  { title: 'Copy them into Xcode', detail: 'Place the files in ~/Library/Developer/Xcode/UserData/FontAndColorThemes. Create the folder if needed.' },
+  { title: 'Choose a theme', detail: 'Restart Xcode, then choose Santi020k Dark or Santi020k Light under Settings → Themes.' }
 ]
 
-const features = ['Native Xcode color-theme files', 'Source syntax and debug-console coverage', 'Selections, caret, links, warnings, and errors', 'Property-list and contrast validation']
+const features = ['Native Xcode color theme files', 'Source syntax and debug console colors', 'Selections, caret, links, warnings, and errors', 'Property list and contrast checks']
 ---
-<SimpleProductPage name="Xcode" slug="xcode" eyebrow="Native Xcode editor themes" title="Calm syntax for Apple platform work." description="Dark and light Xcode editor themes covering source code, the debug console, selections, diagnostics, and links." availability="Available now" packagePath="santi020k-xcode-theme" {steps} {features} />
+<SimpleProductPage name="Xcode" slug="xcode" eyebrow="Editor theme" description="Apply dark and light colors to the Xcode source editor and debug console. The rest of the interface follows macOS." packagePath="santi020k-xcode-theme" {steps} {features}>
+  <h3>Native Xcode themes</h3>
+  <p>Each file contains one appearance.</p>
+  <div class="port-downloads">
+    <ProductAction href={darkTheme} download="Santi020k Dark.xccolortheme">Download dark</ProductAction>
+    <ProductAction href={lightTheme} download="Santi020k Light.xccolortheme" variant="secondary">Download light</ProductAction>
+  </div>
+</SimpleProductPage>

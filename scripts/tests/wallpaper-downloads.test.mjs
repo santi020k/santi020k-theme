@@ -5,7 +5,7 @@ import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
 import { createSitemap } from '../../apps/website/src/utils/sitemap.mjs'
-import { appearances, downloadHref, exportProfiles, previewHref, resolutions, wallpaperDesigns, wallpaperHref } from '../../artwork/wallpaper-catalog.mjs'
+import { appearances, downloadHref, exportProfiles, previewHref, resolutions, thumbnailHref, wallpaperDesigns, wallpaperHref } from '../../artwork/wallpaper-catalog.mjs'
 
 const publicRoot = new URL('../../apps/website/public/', import.meta.url)
 
@@ -58,6 +58,20 @@ describe('Wallpaper detail and download contracts', () => {
     }
 
     expect(unique.size).toBe(40)
+  })
+
+  it.each(wallpaperDesigns)('uses lightweight gallery images for $name', async design => {
+    for (const appearance of appearances) {
+      for (const device of ['desktop', 'mobile']) {
+        const card = await readFile(new URL(`.${thumbnailHref(design.slug, appearance, device)}`, publicRoot))
+        const preview = await readFile(new URL(`.${previewHref(design.slug, appearance, device)}`, publicRoot))
+        const [width, height] = device === 'desktop' ? [960, 540] : [300, 650]
+
+        expect(card.length).toBeLessThan(preview.length)
+
+        expect(await sharp(card).metadata()).toMatchObject({ width, height, format: 'webp' })
+      }
+    }
   })
 
   it('offers a genuinely smaller WEBP option for the same artwork and size', async () => {

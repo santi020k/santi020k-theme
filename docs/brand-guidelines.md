@@ -96,6 +96,9 @@ rounded square. Its canonical sources are:
 - `packages/theme/assets/logos/logo-square.png`
 - `packages/theme/assets/logos/logo-square.webp`
 
+Both versions of the downloadable wordmark keep the white prompt and cursor on violet. Only the lettering
+changes for dark surfaces. The website uses system colors when forced colors are active.
+
 Use this same mark for the theme-family favicon, app icon, VS Code Marketplace icon, shared brand
 surfaces, and portfolio project identity. Product-specific artwork may appear in screenshots, Open
 Graph images, and promotional compositions, but it must not replace the canonical mark as the
@@ -200,6 +203,13 @@ Rules:
   the full validation gate) rejects violet-tinted neutrals in palette sources; the migration
   documents how v3 colors map onto the v4 scale.
 - Validate contrast for any new foreground/background pair.
+- In editors that retain syntax on selection, use violet `#4d299b` on dark and `#c6a8f8`
+  on light. Keep syntax readable at 4.5:1 on both the canvas and the selected range.
+  Aim for at least 2:1 between that range and the canvas to preserve distinct syntax hues.
+- Where a dedicated selected foreground is available, use a stronger violet fill with
+  at least 3:1 contrast against the canvas and 4.5:1 for the text. Check unfocused
+  selections over the actual surface. Keep hover, repeated occurrences and search
+  matches distinguishable from the selected range.
 
 ## Product Surfaces
 
@@ -239,6 +249,12 @@ Maintain:
 ### Websites
 
 The websites are product pages for the theme family, not generic personal portfolio pages.
+
+Lead with the theme itself. Pair the homepage title and install path with an interactive
+syntax sample on existing wallpaper artwork. Render the sample from the shared Shiki themes.
+The preview has its own dark and light control so visitors can compare both in either site
+appearance. Keep the full catalog close to the opening and offer a compact list alongside
+visual previews. Product pages name the tool first and place setup actions alongside it.
 
 Maintain:
 
@@ -330,8 +346,8 @@ Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in
   Workspace groups (`productGroups` in `data/products.js`, also used by the footer). Rows take the
   pill's violet fill rising from below; the current product keeps a violet dot. Escape, an outside
   click, or focus leaving the menu closes it.
-- **Column marks**: a row of `_` marks types in from the left and the last, violet one blinks as a
-  caret no more than four times, then holds still.
+- **Product details**: keep setup requirements together on a ruled line. Use actual syntax
+  and palette samples for visual detail. Keep decorative marks out of the reading order.
 - **Footer**: the night sheet with the wordmark, tagline, dot-led link columns, and the visible
   link to [santi020k.com](https://santi020k.com).
 
@@ -349,8 +365,8 @@ add GSAP, Lenis, or other motion dependencies to the theme sites.
   step back replays the original move in reverse. The header stays still and the current-page
   dot glides to the new link. Rebind page controls on `astro:page-load` and dispose
   document/media listeners before swaps.
-- The home still life opens as an inset card and widens to the full measure as it scrolls
-  (`data-mono-expand`); without the engine it stays at full width.
+- Show first-viewport previews immediately. Reserve animated curtains for artwork farther
+  down the page and keep controls available throughout.
 - Lumen components read `--ui-font`; `mono.css` maps it to the site's Inter so dialogs, selects,
   and tabs never fall back to Lumen's Montserrat default.
 - Everything is fully visible without JavaScript. Reduced motion shows every element at rest and
@@ -454,8 +470,7 @@ compression option as a separate page. Use meaningful image descriptions, artwor
 social previews, canonical URLs, and truthful ImageObject metadata. Download options include
 PNG, JPG, and WEBP at practical desktop and phone sizes; distinguish lossless PNG from smaller
 and higher-quality WEBP compression. Explain that display exports resize generated raster
-masters, so a 3840 × 2160 file does not imply native 4K detail. The Monochrome collection is the
-exception: its vector masters are exported at native size.
+masters, so a 3840 × 2160 file does not imply native 4K detail. The Monochrome collection uses native-size vector exports and procedural renders.
 
 The **Monochrome collection** carries the santi020k.com v6 visual line into artwork. **Arc** raises
 one sheet on a shallow curve, with violet light behind the crest and the prompt tile resting on
@@ -471,13 +486,21 @@ phone masters 1179 × 2556, so these display exports are not upscaled.
 Studio uses ceramic arches, violet glass, and a small terminal tile; Orbit uses a glass
 sphere and thin rings. Keep one card per design and compose each square separately from
 its wide banner. Pair light and dark appearances without changing the arrangement. The
-gallery filters are Wallpapers, Banners, and Covers; all ten current wallpapers remain.
+gallery filters are Wallpapers, Banners, and Covers. Keep earlier downloads available.
 Masters and exact prompts live in `artwork/banners-v1/`. Export 2160 × 720 banners and
 1200 × 1200 covers within the masters' native resolution. Preserve older banners and the
 earlier Sculpted Orbit wallpaper in the Classic archive at their existing URLs.
 **Crest** reshapes Arc as a Monochrome banner and cover, with masters at their exact
 2160 × 720 and 1200 × 1200 sizes in `artwork/monochrome-v1/`. Each banner design names its
 master directory in `artwork/banner-catalog.mjs`.
+
+**Pleat** and **Echo** extend Monochrome with procedural artwork. Pleat folds a fan of paper
+around one violet seam. Echo sets a violet sun above a lake between layers of mist. Keep the
+land and paper neutral and reserve violet for the light and its reflections. Each design has
+its own desktop, phone, wide banner and square cover compositions. Keep the phone clock area
+open and align the light and dark compositions. The renderer and native masters live in
+`artwork/monochrome-v2/`. Include the first edition in the second wallpaper pack and preserve
+the original pack at its published URL.
 
 ## Voice And Copy
 
@@ -564,7 +587,7 @@ Agent rules:
 
 ### Appearance-aware wallpaper downloads
 
-`artwork/appearance/` contains generated two-frame macOS HEIC files for the eight paired designs.
+`artwork/appearance/` contains generated two-frame macOS HEIC files for every current wallpaper design.
 Light is frame 0 and dark is frame 1, identified by the Apple desktop appearance metadata. These
 are paired still images, not solar sequences or video screen savers. Preserve the original raster
 compositions and dimensions; do not paint or bake system UI into them.

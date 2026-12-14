@@ -9,6 +9,8 @@ import {
 
 import { bindPageLifecycle } from '../../website/src/utils/page-lifecycle'
 
+import { jsonPreview, lineNumbers, settingsRecipe } from './preview'
+
 bindPageLifecycle('vscode', signal => {
   const PREVIEW_DATA = {
     dark: {
@@ -34,33 +36,12 @@ bindPageLifecycle('vscode', signal => {
   }
 
   const buildSettingsRecipe = () => {
-    const style = document.querySelector('.settings-style select')?.value ?? 'base'
-    const suffix = style === 'base' ? '' : ` ${style}`
-    const settings = { 'workbench.colorTheme': `santi020k dark${suffix}` }
+    const output = settingsRecipe({
+      style: document.querySelector('.settings-style select')?.value,
+      auto: document.querySelector('.settings-auto')?.checked,
+      font: document.querySelector('.settings-font')?.checked
+    })
 
-    if (document.querySelector('.settings-auto')?.checked) {
-      settings['window.autoDetectColorScheme'] = true
-
-      settings['window.autoDetectHighContrast'] = true
-
-      settings['workbench.preferredDarkColorTheme'] = `santi020k dark${suffix}`
-
-      settings['workbench.preferredLightColorTheme'] = `santi020k light${suffix}`
-
-      settings['workbench.preferredHighContrastColorTheme'] = `santi020k hc dark${suffix}`
-
-      settings['workbench.preferredHighContrastLightColorTheme'] = `santi020k hc light${suffix}`
-    }
-
-    if (document.querySelector('.settings-font')?.checked) {
-      settings['editor.fontFamily'] = '\'Fira Code\', monospace'
-
-      settings['editor.fontLigatures'] = true
-
-      settings['editor.lineHeight'] = 1.55
-    }
-
-    const output = `${JSON.stringify(settings, null, 2)}\n`
     const code = document.querySelector('.settings-code')
 
     if (code) code.textContent = output
@@ -94,12 +75,7 @@ bindPageLifecycle('vscode', signal => {
   buildSettingsRecipe()
 
   const SNIPPETS = {
-    json: (data, themeType) => `<span class="muted">// focused without glare</span>
-{
-  <span class="property">"name"</span>: <span class="string">"${data.themeName}"</span>,
-  <span class="property">"type"</span>: <span class="string">"${themeType}"</span>,
-  <span class="property">"semanticHighlighting"</span>: <span class="keyword">true</span>
-}`,
+    json: jsonPreview,
     ts: () => `<span class="muted">// Type-safe logic</span>
 <span class="keyword">interface</span> <span class="function">Config</span> {
   <span class="property">id</span>: <span class="keyword">string</span>;
@@ -197,6 +173,15 @@ bindPageLifecycle('vscode', signal => {
     select.dispatchEvent(new Event('change'))
   }
 
+  const updateSample = snippet => {
+    const code = document.querySelector('.preview-code')
+    const gutter = document.querySelector('.preview-body aside')
+
+    if (gutter) gutter.textContent = lineNumbers(snippet)
+
+    if (code) code.innerHTML = snippet
+  }
+
   const updatePreview = (lang = currentPreviewLang, theme = currentPreviewTheme, variant = currentPreviewVariant) => {
     currentPreviewLang = lang
 
@@ -210,7 +195,6 @@ bindPageLifecycle('vscode', signal => {
     if (!data || !renderSnippet) throw new Error('Unknown preview selection')
 
     const container = document.querySelector('.editor-preview')
-    const codeEl = document.querySelector('.preview-code')
     const filenameEl = document.querySelector('.preview-filename')
 
     if (container) {
@@ -221,7 +205,7 @@ bindPageLifecycle('vscode', signal => {
 
     if (filenameEl) filenameEl.textContent = data.filename
 
-    if (codeEl) codeEl.innerHTML = renderSnippet(data, previewThemeTypes.get(theme))
+    updateSample(renderSnippet(data, previewThemeTypes.get(theme)))
 
     syncPreviewSelect('.preview-lang-select', lang)
 

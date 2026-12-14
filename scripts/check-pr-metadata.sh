@@ -26,6 +26,7 @@ if [[ "$branch" == release/v* ]]; then
 fi
 
 if [[ "$branch" == changeset-release/* ]]; then
+  node scripts/check-theme-versions.mjs
   echo 'Changesets release pull request; a changeset is not required.'
   exit 0
 fi
@@ -35,4 +36,7 @@ if jq --exit-status 'any(.labels[]; .name == "skip-changelog")' <<<"$metadata" >
   exit 0
 fi
 
-pnpm changeset status --since=origin/main
+plan="$(mktemp)"
+trap 'rm -f "$plan"' EXIT
+pnpm changeset status --since=origin/main --output "$plan"
+node scripts/check-theme-versions.mjs "$plan"

@@ -1,36 +1,35 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 import { describe, expect, test } from 'vitest'
 
 import { extensionPackageDir, fromExtensionPackage } from '../scripts/paths.mjs'
+import { sourceThemeVariants } from '../scripts/variants.mjs'
 
-const baseThemeFiles = [
-  'themes/santi020k-dark-color-theme.json',
-  'themes/santi020k-light-color-theme.json',
-  'themes/santi020k-hc-dark-color-theme.json'
-]
-
-const readBaseThemes = () => new Map(
-  baseThemeFiles.map(file => [file, readFileSync(fromExtensionPackage(file), 'utf8')])
+const readBaseThemes = root => new Map(
+  sourceThemeVariants.map(({ path }) => [path, readFileSync(join(root, path), 'utf8')])
 )
 
 describe('generated base themes', () => {
   test('checked-in base themes match the token source output', () => {
-    const before = readBaseThemes()
+    const fixture = mkdtempSync(join(tmpdir(), 'santi-base-themes-'))
 
-    execFileSync(process.execPath, ['scripts/generate-base-themes.mjs'], {
-      cwd: extensionPackageDir,
-      stdio: 'pipe'
-    })
+    try {
+      cpSync(fromExtensionPackage('scripts'), join(fixture, 'scripts'), { recursive: true })
 
-    execFileSync(process.execPath, ['scripts/format-themes.mjs'], {
-      cwd: extensionPackageDir,
-      stdio: 'pipe'
-    })
+      cpSync(fromExtensionPackage('src/tokens'), join(fixture, 'src/tokens'), { recursive: true })
 
-    const after = readBaseThemes()
+      mkdirSync(join(fixture, 'themes'))
 
-    expect(after).toEqual(before)
+      for (const script of ['generate-base-themes', 'format-themes']) {
+        execFileSync(process.execPath, [`scripts/${script}.mjs`], { cwd: fixture, stdio: 'pipe' })
+      }
+
+      expect(readBaseThemes(fixture)).toEqual(readBaseThemes(extensionPackageDir))
+    } finally {
+      rmSync(fixture, { force: true, recursive: true })
+    }
   })
 })

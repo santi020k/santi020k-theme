@@ -20,9 +20,9 @@
         22
       ],
       "button_background": [
-        233,
-        233,
-        233
+        245,
+        245,
+        245
       ],
       "control_background": [
         227,
@@ -30,14 +30,14 @@
         227
       ],
       "frame": [
+        227,
+        227,
+        227
+      ],
+      "frame_inactive": [
         237,
         237,
         237
-      ],
-      "frame_inactive": [
-        201,
-        201,
-        201
       ],
       "frame_incognito": [
         25,
@@ -50,9 +50,24 @@
         20
       ],
       "background_tab": [
+        227,
+        227,
+        227
+      ],
+      "background_tab_inactive": [
         237,
         237,
         237
+      ],
+      "background_tab_incognito": [
+        25,
+        25,
+        25
+      ],
+      "background_tab_incognito_inactive": [
+        20,
+        20,
+        20
       ],
       "ntp_background": [
         255,
@@ -95,9 +110,9 @@
         22
       ],
       "omnibox_background": [
-        255,
-        255,
-        255
+        237,
+        237,
+        237
       ],
       "omnibox_text": [
         22,
@@ -110,14 +125,14 @@
         227
       ],
       "tab_background_text": [
-        73,
-        73,
-        73
+        86,
+        86,
+        86
       ],
       "tab_background_text_inactive": [
-        102,
-        102,
-        102
+        98,
+        98,
+        98
       ],
       "tab_background_text_incognito": [
         172,
@@ -125,9 +140,9 @@
         172
       ],
       "tab_background_text_incognito_inactive": [
-        126,
-        126,
-        126
+        136,
+        136,
+        136
       ],
       "tab_line": [
         99,
@@ -135,14 +150,14 @@
         190
       ],
       "tab_text": [
-        22,
-        22,
-        22
+        99,
+        25,
+        190
       ],
       "toolbar": [
-        245,
-        245,
-        245
+        255,
+        255,
+        255
       ],
       "toolbar_button_icon": [
         72,

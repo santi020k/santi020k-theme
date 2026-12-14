@@ -1,9 +1,12 @@
 ---
+import '../../../website/src/base.css'
 import '../styles.css'
 
 import { Button, ButtonLink, Icon, Link } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 
+import chromeDark from '../../../../packages/santi020k-chrome-theme/manifest.json'
+import chromeLight from '../../../../packages/santi020k-chrome-theme/manifest-light.json'
 import chromePackage from '../../../../packages/santi020k-chrome-theme/package.json'
 import MonoHeading from '../../../website/src/components/MonoHeading.astro'
 import MonoStage from '../../../website/src/components/MonoStage.astro'
@@ -15,21 +18,50 @@ import SharedHeader from '../../../website/src/components/SharedHeader.astro'
 import ThemeCardPreview from '../../../website/src/components/ThemeCardPreview.astro'
 import { chromePalette } from '../../../website/src/product-palettes'
 
+const previewVariables = (mode: 'dark' | 'light', colors: typeof chromeDark.theme.colors) => {
+  const roles = {
+    frame: colors.frame,
+    tab: colors.background_tab,
+    title: colors.tab_text,
+    toolbar: colors.toolbar,
+    omnibox: colors.omnibox_background,
+    url: colors.omnibox_text,
+    page: colors.ntp_background,
+    panel: colors.ntp_section,
+    control: colors.tab_background_separator,
+    text: colors.bookmark_text,
+    soft: colors.toolbar_button_icon,
+    muted: colors.tab_background_text,
+    faint: colors.tab_background_text_inactive,
+    link: colors.ntp_link,
+    'incognito-frame': colors.frame_incognito,
+    'incognito-tab': colors.background_tab_incognito,
+    'incognito-muted': colors.tab_background_text_incognito
+  }
+
+  return Object.entries(roles).map(([name, rgb]) => `--chrome-${mode}-${name}:rgb(${rgb.join(' ')})`).join(';')
+}
+
+const previewStyle = [
+  previewVariables('dark', chromeDark.theme.colors),
+  previewVariables('light', chromeLight.theme.colors)
+].join(';')
+
 const storeLinks = {
   dark: 'https://chromewebstore.google.com/detail/cljcifjjgolaplmemjcnjhkjfoneadgj',
   light: 'https://chromewebstore.google.com/detail/ekehaoadgcihpkajlnbpkankaginojci'
 }
 
 const principles = [
-  { title: 'Token-mapped', body: 'Every Chrome color key traces back to a named VS Code token. No hand-tuned guesses — if the VS Code theme changes, the sync script updates the manifest.' },
-  { title: 'No permissions', body: 'Themes ship as declarative JSON — no content scripts, no background workers, no host permissions. Zero attack surface. The extension can be audited in under a minute.' },
-  { title: 'Privacy first', body: 'Incognito windows get a dedicated, slightly deeper frame variant rather than the same color as normal mode. This dark privacy signature is maintained even when using the light theme for visual consistency.' },
-  { title: 'Open source', body: 'Every color decision is documented in manifest.json. Fork it, adjust a token, reload unpacked — no build step needed.' }
+  { title: 'Shared colors', body: 'The sync script maps VS Code color tokens to Chrome’s theme manifest.' },
+  { title: 'No permissions', body: 'Chrome reads the theme from a JSON manifest. It contains no content scripts, background workers, or host permissions.' },
+  { title: 'Incognito windows', body: 'A darker window frame sets Incognito windows apart in both themes.' },
+  { title: 'Open source', body: 'Edit manifest.json and reload the unpacked theme to try your own colors.' }
 ]
 
 const installOptions = [
-  { edition: 'Dark', title: 'Near-black, quiet contrast.', body: 'Near-black neutral surfaces and soft ink text across your tabs, toolbar, and New Tab page, with violet accents.', href: storeLinks.dark, action: 'Install dark theme' },
-  { edition: 'Light', title: 'White and whitesmoke, clear focus.', body: 'White and whitesmoke surfaces and deep violet accents with the same coordinated palette.', href: storeLinks.light, action: 'Install light theme' }
+  { edition: 'Dark', title: 'Near-black canvas', body: 'Light text and violet accents on near-black tabs and toolbars.', href: storeLinks.dark, action: 'Install dark theme' },
+  { edition: 'Light', title: 'White canvas', body: 'Dark text and deep violet accents on white and light gray surfaces.', href: storeLinks.light, action: 'Install light theme' }
 ]
 
 const structuredData = {
@@ -100,17 +132,13 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader currentProduct="chrome" productLinks={[{ href: '/chrome/', label: 'Overview' }, { href: '/chrome/#preview', label: 'Preview' }, { href: '/chrome/#palette', label: 'Palette' }, { href: '/chrome/#why', label: 'Why Chrome' }, { href: '/chrome/#install', label: 'Install' }]} />
 
     <main id="top" class="chrome-page">
-      <MonoStage label="Chrome browser theme" title="A calmer view of the web." headingId="chrome-title">
-        <p>Familiar violet from the first tab to the next idea.</p>
-        <p>Light and dark themes bring the same quiet palette to your toolbar, tabs, and New Tab page. Available on the Chrome Web Store for desktop Chrome.</p>
+      <MonoStage label="Desktop browser theme" title="Chrome." headingId="chrome-title">
+        <p>Match your tabs, toolbar, and New Tab page to the VS Code palette. Dark and light are separate themes in the Chrome Web Store.</p>
         <Fragment slot="actions">
           <ButtonLink class="mono-pill" variant="unstyled" href={storeLinks.dark} newTab><RollText>Install dark theme</RollText><Icon name="arrow-up-right" /></ButtonLink>
           <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href={storeLinks.light} newTab><RollText>Install light theme</RollText><Icon name="arrow-up-right" /></ButtonLink>
-          <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme" newTab>GitHub <Icon name="arrow-up-right" /></Link>
         </Fragment>
         <ul slot="meta" aria-label="Chrome theme at a glance">
-          <li>Dark &amp; light</li>
-          <li>Chrome Web Store</li>
           <li>No permissions</li>
           <li>Version {chromePackage.version}</li>
         </ul>
@@ -125,7 +153,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
 
         <!-- Browser preview -->
         <section id="preview" class="mono-shell chrome-section" aria-labelledby="preview-title">
-          <MonoHeading label="Preview" title="Every surface, matched." count={3} headingId="preview-title">The same token-level precision as the VS Code theme — no approximations, no guesswork.</MonoHeading>
+          <MonoHeading label="Preview" title="Browser windows." count={3} headingId="preview-title">Compare the toolbar and tab strip in dark, light, and Incognito windows.</MonoHeading>
           <div class="chrome-preview-controls" role="group" aria-label="Browser preview mode">
             <Button class="mono-pill chrome-preview-control is-active" data-size="small" data-tone="outline" type="button" data-preview-theme="dark" aria-pressed="true">Dark</Button>
             <Button class="mono-pill chrome-preview-control" data-size="small" data-tone="outline" type="button" data-preview-theme="light" aria-pressed="false">Light</Button>
@@ -133,11 +161,10 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
           </div>
 
           <div class="mono-frame chrome-preview-frame" data-mono-curtain-frame>
-            <div class="browser-mockup" data-preview-variant="dark" role="img" aria-label="Chrome browser mockup with the Santi020k theme">
+            <div class="browser-mockup" data-preview-variant="dark" role="img" aria-label="Chrome browser mockup with the Santi020k theme" style={previewStyle}>
               <div class="bm-frame">
                 <div class="bm-tabstrip">
                   <div class="bm-tab bm-tab--active">
-                    <span class="bm-tab-line"></span>
                     <svg class="bm-tab-favicon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                     <span class="bm-tab-label">New Tab</span>
                     <span class="bm-tab-close" aria-hidden="true">×</span>
@@ -160,7 +187,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
                   </div>
                   <div class="bm-omnibox">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                    <span class="bm-omnibox-url"><span class="bm-url-scheme">chrome.santi020k.com</span>/</span>
+                    <span class="bm-omnibox-url">theme.santi020k.com/chrome/</span>
                   </div>
                   <div class="bm-toolbar-actions" aria-hidden="true">
                     <span class="bm-icon-btn">⋮</span>
@@ -200,7 +227,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
 
         <!-- Why -->
         <section id="why" class="mono-shell chrome-section" aria-labelledby="why-title">
-          <MonoHeading label="Philosophy" title="One palette. Every surface." count={principles.length} headingId="why-title">The Chrome theme is not a port — it is the same palette, mapped with the same token discipline as the VS Code extension.</MonoHeading>
+          <MonoHeading label="Design" title="How the theme works." count={principles.length} headingId="why-title" />
           <ol class="chrome-rows" data-mono-reveal="stagger">
             {principles.map((principle, index) => (
               <li class="chrome-row">
@@ -214,7 +241,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
 
         <!-- Palette -->
         <section id="palette" class="mono-shell chrome-section" aria-labelledby="palette-title">
-          <MonoHeading label="Palette" title="Neutral surfaces. One violet accent." headingId="palette-title">Colors from the Chrome theme. Switch the page appearance to explore light and dark, and open any swatch for its color codes.</MonoHeading>
+          <MonoHeading label="Palette" title="Browser colors." headingId="palette-title">Switch the page appearance to compare dark and light. Open a swatch for its color codes.</MonoHeading>
           <div data-mono-reveal>
             <PaletteGrid colors={chromePalette} label="Chrome theme palette" />
           </div>
@@ -222,7 +249,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
 
         <!-- Install -->
         <section id="install" class="mono-shell chrome-section" aria-labelledby="install-title">
-          <MonoHeading label="Install" title="Choose your Chrome theme." count={installOptions.length} headingId="install-title">Two published themes. Install your preferred appearance from the Chrome Web Store.</MonoHeading>
+          <MonoHeading label="Chrome Web Store" title="Choose a theme." count={installOptions.length} headingId="install-title" />
           <ul class="chrome-install-grid" data-mono-reveal="stagger">
             {installOptions.map((option, index) => (
               <li class="chrome-install-option">

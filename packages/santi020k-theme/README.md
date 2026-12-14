@@ -135,7 +135,7 @@ Releases are managed by Changesets and published to both the Visual Studio Marke
 
 - Add a patch changeset for fixes and docs.
 - Add a minor changeset for new theme coverage or significant capability additions.
-- Required publish secrets are `VSCE_PAT` and `OVSX_PAT`.
+- Visual Studio Marketplace uses GitHub Actions Trusted Publishing (OIDC). Open VSX uses `OVSX_PAT`.
 - The release script is expected to skip versions that are already published.
 
 ## Related Packages

@@ -35,13 +35,16 @@ export const chromeThemeImageRequirements = {
 
 export const chromeThemeSourceTokenRoles = [
   { chrome: 'bookmark_text', source: 'editor.foreground' },
-  { chrome: 'button_background', source: 'sideBar.background', transform: 'buttonSurface' },
+  { chrome: 'button_background', source: 'sideBar.background' },
   { chrome: 'control_background', source: 'tab.border' },
-  { chrome: 'frame', source: 'titleBar.activeBackground' },
-  { chrome: 'frame_inactive', source: 'titleBar.activeBackground', transform: 'inactiveFrame' },
+  { chrome: 'frame', source: 'chrome.variant.frame' },
+  { chrome: 'frame_inactive', source: 'tab.unfocusedInactiveBackground' },
   { chrome: 'frame_incognito', source: 'titleBar.activeBackground', transform: 'incognitoFrame' },
   { chrome: 'frame_incognito_inactive', source: 'titleBar.activeBackground', transform: 'inactiveIncognitoFrame' },
-  { chrome: 'background_tab', source: 'tab.inactiveBackground' },
+  { chrome: 'background_tab', source: 'chrome.variant.frame' },
+  { chrome: 'background_tab_inactive', source: 'tab.unfocusedInactiveBackground' },
+  { chrome: 'background_tab_incognito', source: 'titleBar.activeBackground', transform: 'incognitoFrame' },
+  { chrome: 'background_tab_incognito_inactive', source: 'titleBar.activeBackground', transform: 'inactiveIncognitoFrame' },
   { chrome: 'ntp_background', source: 'editor.background' },
   { chrome: 'ntp_header', source: 'sideBar.background' },
   { chrome: 'ntp_link', source: 'textLink.foreground' },
@@ -50,27 +53,26 @@ export const chromeThemeSourceTokenRoles = [
   { chrome: 'ntp_section_link', source: 'textLink.activeForeground' },
   { chrome: 'ntp_section_text', source: 'icon.foreground' },
   { chrome: 'ntp_text', source: 'editor.foreground' },
-  { chrome: 'omnibox_background', source: 'editor.background' },
+  { chrome: 'omnibox_background', source: 'tab.inactiveBackground' },
   { chrome: 'omnibox_text', source: 'editor.foreground' },
   { chrome: 'tab_background_separator', source: 'tab.border' },
-  { chrome: 'tab_background_text', source: 'chrome.variant.inactiveTabText' },
-  { chrome: 'tab_background_text_inactive', source: 'tab.inactiveForeground' },
+  { chrome: 'tab_background_text', source: 'tab.inactiveForeground' },
+  { chrome: 'tab_background_text_inactive', source: 'tab.unfocusedInactiveForeground' },
   { chrome: 'tab_background_text_incognito', source: 'tab.inactiveForeground' },
   { chrome: 'tab_background_text_incognito_inactive', source: 'tab.unfocusedInactiveForeground' },
   { chrome: 'tab_line', source: 'tab.activeBorder' },
-  { chrome: 'tab_text', source: 'tab.activeForeground' },
-  { chrome: 'toolbar', source: 'sideBar.background' },
+  { chrome: 'tab_text', source: 'chrome.variant.activeTabText' },
+  { chrome: 'toolbar', source: 'chrome.variant.toolbar' },
   { chrome: 'toolbar_button_icon', source: 'icon.foreground' },
   { chrome: 'toolbar_text', source: 'editor.foreground' }
 ]
 
 export const chromeThemeContrastPairs = [
-  { fg: 'tab_text', bg: 'frame', label: 'Active Tab Text' },
+  { fg: 'tab_text', bg: 'toolbar', label: 'Active Tab Text' },
   { fg: 'tab_background_text', bg: 'background_tab', label: 'Inactive Tab Text' },
-  { fg: 'tab_background_text_inactive', bg: 'background_tab', label: 'Unfocused Tab Text', minRatio: 3 },
-  { fg: 'tab_background_text_incognito', bg: 'frame_incognito', label: 'Incognito Tab Text', minRatio: 3 },
-  { fg: 'tab_background_text_incognito_inactive', bg: 'frame_incognito_inactive', label: 'Incognito Inactive Tab Text', minRatio: 3 },
-  { fg: 'tab_line', bg: 'frame', label: 'Active Tab Accent', minRatio: 3 },
+  { fg: 'tab_background_text_inactive', bg: 'background_tab_inactive', label: 'Unfocused Tab Text' },
+  { fg: 'tab_background_text_incognito', bg: 'background_tab_incognito', label: 'Incognito Tab Text' },
+  { fg: 'tab_background_text_incognito_inactive', bg: 'background_tab_incognito_inactive', label: 'Incognito Inactive Tab Text' },
   { fg: 'bookmark_text', bg: 'toolbar', label: 'Bookmark Text' },
   { fg: 'ntp_text', bg: 'ntp_background', label: 'NTP Text' },
   { fg: 'ntp_link', bg: 'ntp_background', label: 'NTP Link' },
@@ -134,53 +136,62 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
     return value.slice(0, 7)
   }
 
-  const frame = hex('titleBar.activeBackground')
-  const toolbar = hex('sideBar.background')
+  const dark = variant === 'dark'
+  const sidebar = hex('sideBar.background')
+  const titleBar = hex('titleBar.activeBackground')
+  const frame = dark ? titleBar : hex('tab.border')
+  const tabInactiveBg = hex('tab.inactiveBackground')
+  const inactiveFrame = hex('tab.unfocusedInactiveBackground', tabInactiveBg)
+  const incognitoFrame = dark ? darkenHex(titleBar, 0.72) : [25, 25, 25]
+  const inactiveIncognitoFrame = dark ? darkenHex(titleBar, 0.2) : [20, 20, 20]
+  // Chrome paints the active tab with the toolbar surface. Its supported
+  // tab_text color carries the accent even when the legacy tab_line is ignored.
+  const toolbar = dark ? hex('button.secondaryHoverBackground', sidebar) : hex('tab.activeBackground', sidebar)
   const editorBg = hex('editor.background')
   const editorFg = hex('editor.foreground')
   const iconFg = hex('icon.foreground')
   const link = hex('textLink.foreground')
   const linkActive = hex('textLink.activeForeground')
   const tabBorder = hex('tab.border')
-  const tabInactiveBg = hex('tab.inactiveBackground')
-  const tabActiveFg = hex('tab.activeForeground')
   const tabInactiveFg = hex('tab.inactiveForeground')
   const tabAccent = hex('tab.activeBorder')
   const unfocusedFg = hex('tab.unfocusedInactiveForeground')
-  const tabBackgroundText = variant === 'light' ? '#494949' : '#949494'
 
   const colors = {
     bookmark_text: hexToRgb(editorFg),
-    button_background: darkenHex(toolbar, variant === 'dark' ? 1.25 : 0.95),
+    button_background: hexToRgb(sidebar),
     control_background: hexToRgb(tabBorder),
 
     frame: hexToRgb(frame),
-    frame_inactive: darkenHex(frame, 0.85),
-    frame_incognito: variant === 'dark' ? darkenHex(frame, 0.72) : [25, 25, 25],
-    frame_incognito_inactive: variant === 'dark' ? darkenHex(frame, 0.2) : [20, 20, 20],
+    frame_inactive: hexToRgb(inactiveFrame),
+    frame_incognito: incognitoFrame,
+    frame_incognito_inactive: inactiveIncognitoFrame,
 
-    background_tab: hexToRgb(tabInactiveBg),
+    background_tab: hexToRgb(frame),
+    background_tab_inactive: hexToRgb(inactiveFrame),
+    background_tab_incognito: incognitoFrame,
+    background_tab_incognito_inactive: inactiveIncognitoFrame,
 
     ntp_background: hexToRgb(editorBg),
-    ntp_header: hexToRgb(toolbar),
+    ntp_header: hexToRgb(sidebar),
     ntp_link: hexToRgb(link),
     ntp_link_underline: hexToRgb(link),
-    ntp_section: hexToRgb(toolbar),
+    ntp_section: hexToRgb(sidebar),
     ntp_section_link: hexToRgb(linkActive),
     ntp_section_text: hexToRgb(iconFg),
     ntp_text: hexToRgb(editorFg),
 
-    omnibox_background: hexToRgb(editorBg),
+    omnibox_background: hexToRgb(tabInactiveBg),
     omnibox_text: hexToRgb(editorFg),
 
     tab_background_separator: hexToRgb(tabBorder),
-    tab_background_text: hexToRgb(tabBackgroundText),
-    tab_background_text_inactive: hexToRgb(tabInactiveFg),
+    tab_background_text: hexToRgb(tabInactiveFg),
+    tab_background_text_inactive: hexToRgb(unfocusedFg),
     // Light incognito keeps a night frame, so its tab text uses the night ink scale.
-    tab_background_text_incognito: variant === 'dark' ? hexToRgb(tabInactiveFg) : [172, 172, 172],
-    tab_background_text_incognito_inactive: variant === 'dark' ? hexToRgb(unfocusedFg) : [126, 126, 126],
+    tab_background_text_incognito: dark ? hexToRgb(tabInactiveFg) : [172, 172, 172],
+    tab_background_text_incognito_inactive: dark ? hexToRgb(unfocusedFg) : [136, 136, 136],
     tab_line: hexToRgb(tabAccent),
-    tab_text: hexToRgb(tabActiveFg),
+    tab_text: hexToRgb(dark ? linkActive : link),
 
     toolbar: hexToRgb(toolbar),
     toolbar_button_icon: hexToRgb(iconFg),
@@ -188,7 +199,7 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
   }
 
   const properties = {
-    ntp_logo_alternate: variant === 'dark' ? 1 : 0
+    ntp_logo_alternate: Number(dark)
   }
 
   return {
@@ -232,7 +243,7 @@ export const createTerminalPaletteFromVSCodeColors = vscodeColors => {
   return {
     background: hex('terminal.background'),
     foreground: hex('terminal.foreground'),
-    cursor: hex('editorCursor.foreground'),
+    cursor: hex(vscodeColorMap.has('terminalCursor.foreground') ? 'terminalCursor.foreground' : 'editorCursor.foreground'),
     ansi: terminalAnsiTokenOrder.map(hex)
   }
 }
@@ -355,145 +366,7 @@ const assetPaths = [
   'assets/vscode/previews/preview-dark.png',
   'assets/vscode/previews/preview-hc-dark.png',
   'assets/vscode/previews/preview-hc-light.png',
-  'assets/vscode/previews/preview-light.png',
-  'assets/wallpapers/monochrome-v1/arc-dark-desktop.png',
-  'assets/wallpapers/monochrome-v1/arc-dark-desktop.webp',
-  'assets/wallpapers/monochrome-v1/arc-dark-mobile.png',
-  'assets/wallpapers/monochrome-v1/arc-dark-mobile.webp',
-  'assets/wallpapers/monochrome-v1/arc-light-desktop.png',
-  'assets/wallpapers/monochrome-v1/arc-light-desktop.webp',
-  'assets/wallpapers/monochrome-v1/arc-light-mobile.png',
-  'assets/wallpapers/monochrome-v1/arc-light-mobile.webp',
-  'assets/wallpapers/monochrome-v1/crosshair-dark-desktop.png',
-  'assets/wallpapers/monochrome-v1/crosshair-dark-desktop.webp',
-  'assets/wallpapers/monochrome-v1/crosshair-dark-mobile.png',
-  'assets/wallpapers/monochrome-v1/crosshair-dark-mobile.webp',
-  'assets/wallpapers/monochrome-v1/crosshair-light-desktop.png',
-  'assets/wallpapers/monochrome-v1/crosshair-light-desktop.webp',
-  'assets/wallpapers/monochrome-v1/crosshair-light-mobile.png',
-  'assets/wallpapers/monochrome-v1/crosshair-light-mobile.webp',
-  'assets/wallpapers/minimal-v2/halo-dark-desktop.png',
-  'assets/wallpapers/minimal-v2/halo-dark-desktop.webp',
-  'assets/wallpapers/minimal-v2/halo-dark-mobile.png',
-  'assets/wallpapers/minimal-v2/halo-dark-mobile.webp',
-  'assets/wallpapers/minimal-v2/halo-light-desktop.png',
-  'assets/wallpapers/minimal-v2/halo-light-desktop.webp',
-  'assets/wallpapers/minimal-v2/halo-light-mobile.png',
-  'assets/wallpapers/minimal-v2/halo-light-mobile.webp',
-  'assets/wallpapers/minimal-v1/contour-dark-desktop.png',
-  'assets/wallpapers/minimal-v1/contour-dark-desktop.webp',
-  'assets/wallpapers/minimal-v1/contour-dark-mobile.png',
-  'assets/wallpapers/minimal-v1/contour-dark-mobile.webp',
-  'assets/wallpapers/minimal-v1/contour-light-desktop.png',
-  'assets/wallpapers/minimal-v1/contour-light-desktop.webp',
-  'assets/wallpapers/minimal-v1/contour-light-mobile.png',
-  'assets/wallpapers/minimal-v1/contour-light-mobile.webp',
-  'assets/wallpapers/signature-v1/signature-dark-desktop.png',
-  'assets/wallpapers/signature-v1/signature-dark-desktop.webp',
-  'assets/wallpapers/signature-v1/signature-dark-mobile.png',
-  'assets/wallpapers/signature-v1/signature-dark-mobile.webp',
-  'assets/wallpapers/signature-v1/signature-light-desktop.png',
-  'assets/wallpapers/signature-v1/signature-light-desktop.webp',
-  'assets/wallpapers/signature-v1/signature-light-mobile.png',
-  'assets/wallpapers/signature-v1/signature-light-mobile.webp',
-  'assets/wallpapers/signature-v2/satin-dark-desktop.png',
-  'assets/wallpapers/signature-v2/satin-dark-desktop.webp',
-  'assets/wallpapers/signature-v2/satin-dark-mobile.png',
-  'assets/wallpapers/signature-v2/satin-dark-mobile.webp',
-  'assets/wallpapers/signature-v2/satin-light-desktop.png',
-  'assets/wallpapers/signature-v2/satin-light-desktop.webp',
-  'assets/wallpapers/signature-v2/satin-light-mobile.png',
-  'assets/wallpapers/signature-v2/satin-light-mobile.webp',
-  'assets/wallpapers/signature-v2/ceramic-dark-desktop.png',
-  'assets/wallpapers/signature-v2/ceramic-dark-desktop.webp',
-  'assets/wallpapers/signature-v2/ceramic-dark-mobile.png',
-  'assets/wallpapers/signature-v2/ceramic-dark-mobile.webp',
-  'assets/wallpapers/signature-v2/ceramic-light-desktop.png',
-  'assets/wallpapers/signature-v2/ceramic-light-desktop.webp',
-  'assets/wallpapers/signature-v2/ceramic-light-mobile.png',
-  'assets/wallpapers/signature-v2/ceramic-light-mobile.webp',
-  'assets/wallpapers/sculpted-v2/tide-dark-desktop.png',
-  'assets/wallpapers/sculpted-v2/tide-dark-desktop.webp',
-  'assets/wallpapers/sculpted-v2/tide-dark-mobile.png',
-  'assets/wallpapers/sculpted-v2/tide-dark-mobile.webp',
-  'assets/wallpapers/sculpted-v2/tide-light-desktop.png',
-  'assets/wallpapers/sculpted-v2/tide-light-desktop.webp',
-  'assets/wallpapers/sculpted-v2/tide-light-mobile.png',
-  'assets/wallpapers/sculpted-v2/tide-light-mobile.webp',
-  'assets/wallpapers/sculpted-v2/dune-dark-desktop.png',
-  'assets/wallpapers/sculpted-v2/dune-dark-desktop.webp',
-  'assets/wallpapers/sculpted-v2/dune-dark-mobile.png',
-  'assets/wallpapers/sculpted-v2/dune-dark-mobile.webp',
-  'assets/wallpapers/sculpted-v2/dune-light-desktop.png',
-  'assets/wallpapers/sculpted-v2/dune-light-desktop.webp',
-  'assets/wallpapers/sculpted-v2/dune-light-mobile.png',
-  'assets/wallpapers/sculpted-v2/dune-light-mobile.webp',
-  'assets/wallpapers/sculpted-v2/veil-dark-desktop.png',
-  'assets/wallpapers/sculpted-v2/veil-dark-desktop.webp',
-  'assets/wallpapers/sculpted-v2/veil-dark-mobile.png',
-  'assets/wallpapers/sculpted-v2/veil-dark-mobile.webp',
-  'assets/wallpapers/sculpted-v2/veil-light-desktop.png',
-  'assets/wallpapers/sculpted-v2/veil-light-desktop.webp',
-  'assets/wallpapers/sculpted-v2/veil-light-mobile.png',
-  'assets/wallpapers/sculpted-v2/veil-light-mobile.webp',
-  'assets/wallpapers/sculpted/fold-light-desktop.png',
-  'assets/wallpapers/sculpted/fold-light-desktop.svg',
-  'assets/wallpapers/sculpted/fold-light-desktop.webp',
-  'assets/wallpapers/sculpted/fold-light-mobile.png',
-  'assets/wallpapers/sculpted/fold-light-mobile.svg',
-  'assets/wallpapers/sculpted/fold-light-mobile.webp',
-  'assets/wallpapers/sculpted/fold-dark-desktop.png',
-  'assets/wallpapers/sculpted/fold-dark-desktop.svg',
-  'assets/wallpapers/sculpted/fold-dark-desktop.webp',
-  'assets/wallpapers/sculpted/fold-dark-mobile.png',
-  'assets/wallpapers/sculpted/fold-dark-mobile.svg',
-  'assets/wallpapers/sculpted/fold-dark-mobile.webp',
-  'assets/wallpapers/sculpted/orbit-light-desktop.png',
-  'assets/wallpapers/sculpted/orbit-light-desktop.svg',
-  'assets/wallpapers/sculpted/orbit-light-desktop.webp',
-  'assets/wallpapers/sculpted/orbit-light-mobile.png',
-  'assets/wallpapers/sculpted/orbit-light-mobile.svg',
-  'assets/wallpapers/sculpted/orbit-light-mobile.webp',
-  'assets/wallpapers/sculpted/orbit-dark-desktop.png',
-  'assets/wallpapers/sculpted/orbit-dark-desktop.svg',
-  'assets/wallpapers/sculpted/orbit-dark-desktop.webp',
-  'assets/wallpapers/sculpted/orbit-dark-mobile.png',
-  'assets/wallpapers/sculpted/orbit-dark-mobile.svg',
-  'assets/wallpapers/sculpted/orbit-dark-mobile.webp',
-  'assets/wallpapers/sculpted/monolith-light-desktop.png',
-  'assets/wallpapers/sculpted/monolith-light-desktop.svg',
-  'assets/wallpapers/sculpted/monolith-light-desktop.webp',
-  'assets/wallpapers/sculpted/monolith-light-mobile.png',
-  'assets/wallpapers/sculpted/monolith-light-mobile.svg',
-  'assets/wallpapers/sculpted/monolith-light-mobile.webp',
-  'assets/wallpapers/sculpted/monolith-dark-desktop.png',
-  'assets/wallpapers/sculpted/monolith-dark-desktop.svg',
-  'assets/wallpapers/sculpted/monolith-dark-desktop.webp',
-  'assets/wallpapers/sculpted/monolith-dark-mobile.png',
-  'assets/wallpapers/sculpted/monolith-dark-mobile.svg',
-  'assets/wallpapers/sculpted/monolith-dark-mobile.webp',
-  'assets/wallpapers/wallpaper-1-desktop.png',
-  'assets/wallpapers/wallpaper-1-desktop.webp',
-  'assets/wallpapers/wallpaper-1-mobile.png',
-  'assets/wallpapers/wallpaper-1-mobile.webp',
-  'assets/wallpapers/wallpaper-2-desktop.png',
-  'assets/wallpapers/wallpaper-2-desktop.webp',
-  'assets/wallpapers/wallpaper-2-mobile.png',
-  'assets/wallpapers/wallpaper-2-mobile.webp',
-  'assets/wallpapers/wallpaper-3-desktop.png',
-  'assets/wallpapers/wallpaper-3-desktop.webp',
-  'assets/wallpapers/wallpaper-3-mobile.png',
-  'assets/wallpapers/wallpaper-3-mobile.webp',
-  'assets/wallpapers/wallpaper-4-desktop.png',
-  'assets/wallpapers/wallpaper-4-desktop.webp',
-  'assets/wallpapers/wallpaper-4-mobile.png',
-  'assets/wallpapers/wallpaper-4-mobile.webp',
-  'assets/wallpapers/wallpaper-5-desktop.png',
-  'assets/wallpapers/wallpaper-5-desktop.webp',
-  'assets/wallpapers/wallpaper-5-mobile.png',
-  'assets/wallpapers/wallpaper-5-mobile.webp',
-  'assets/wallpapers/wallpaper.png',
-  'assets/wallpapers/wallpaper.webp'
+  'assets/vscode/previews/preview-light.png'
 ]
 
 const formatFromPath = path => path.slice(path.lastIndexOf('.') + 1)
@@ -518,10 +391,6 @@ const categoryFromPath = path => {
 
   if (path.includes('/banners/')) {
     return 'banner'
-  }
-
-  if (path.includes('/wallpapers/')) {
-    return 'wallpaper'
   }
 
   if (path.includes('/previews/')) {
@@ -674,7 +543,7 @@ export const voice = {
 export const config = {
   name: 'Santi020k',
   packageName,
-  description: 'Design tokens, logos, icons, wallpapers, and theme-family assets for Santi020k projects.',
+  description: 'Design tokens, logos, icons, and theme-family assets for Santi020k projects.',
   colors,
   typography,
   assets: manifest,

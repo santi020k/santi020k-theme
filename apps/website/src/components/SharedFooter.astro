@@ -1,7 +1,7 @@
 ---
 import { Icon, Link } from '@santi020k/lumen-astro'
 
-import { productGroups } from '../data/products.js'
+import { footerDirectoryId, productGroups } from '../data/products.js'
 
 const [editorGroup, workspaceGroup] = productGroups
 const editorThemes = editorGroup?.products ?? []
@@ -18,13 +18,12 @@ const exploreLinks = [
 ]
 ---
 
-<footer class="family-footer" data-site-footer>
+<footer id={footerDirectoryId} class="family-footer" data-site-footer>
   <div class="family-footer-shell site-shell">
     <div class="family-footer-directory">
       <div class="family-footer-identity">
         <Link class="family-footer-wordmark" variant="inherit" href="/" aria-label="Santi020k Themes home">santi<span data-footer-suffix>020k</span>&nbsp;themes<span data-footer-stop>.</span></Link>
-        <p>Calm contrast for the tools you use every day.</p>
-        <p>Find a wallpaper to pair with your theme, for your desktop, your phone, and the spaces in between.</p>
+        <p>Open-source themes for editors, terminals, and the rest of your workspace.</p>
         <Link class="family-footer-author" variant="inherit" href="https://santi020k.com" newTab>Made by Santiago Molina <Icon name="arrow-up-right" /></Link>
       </div>
 
@@ -50,7 +49,7 @@ const exploreLinks = [
 
     <div class="family-footer-meta">
       <span>© {new Date().getFullYear()} Santiago Molina · Free &amp; open source</span>
-      <span>Designed as one family · Built with <Link variant="inherit" href="https://lumen.santi020k.com" newTab>Lumen</Link></span>
+      <span>Built with <Link variant="inherit" href="https://lumen.santi020k.com" newTab>Lumen</Link></span>
     </div>
   </div>
 </footer>
@@ -272,6 +271,12 @@ const exploreLinks = [
     .family-footer-directory nav:last-child {
       grid-column: 1 / -1;
     }
+  }
+
+  @container footer (width < 17rem) {
+    .family-footer-directory { grid-template-columns: minmax(0, 1fr); }
+    .family-footer-wordmark { font-size: 10cqi; }
+    .family-footer-shell > * { overflow-wrap: anywhere; }
   }
 
   @media print {

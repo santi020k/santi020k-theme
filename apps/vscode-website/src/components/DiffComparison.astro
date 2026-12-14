@@ -1,0 +1,222 @@
+---
+import { CopyButton, RadioGroup } from '@santi020k/lumen-astro'
+
+import MonoHeading from '../../../website/src/components/MonoHeading.astro'
+import palettes from '../data/diff-release-palettes.json'
+import { diffSample, diffSelections } from '../diff-comparison'
+
+const modes = [
+  { value: 'dark', label: 'Dark' },
+  { value: 'light', label: 'Light' },
+  { value: 'hc-dark', label: 'HC Dark' },
+  { value: 'hc-light', label: 'HC Light' }
+] as const
+
+// The snapshots keep this comparison tied to its release colors as the live themes evolve.
+const versions = [palettes.previous, palettes.current]
+const comparison = versions.map(({ version }) => version).join(' vs ')
+---
+
+<div class="diff-comparison">
+  <MonoHeading label={comparison} title="Selections in diffs." headingId="compare-title">Compare the selected text on removed and added lines. Inactive selection is how the highlight looks when focus moves away from the editor.</MonoHeading>
+
+  <form class="diff-controls" aria-label="Diff comparison settings">
+    <RadioGroup class="diff-options">
+      <legend>Color mode</legend>
+      {modes.map(({ value, label }) => (
+        <label><input type="radio" name="compare-mode" {value} checked={value === 'light'} /> {label}</label>
+      ))}
+    </RadioGroup>
+    <RadioGroup class="diff-options">
+      <legend>Selection</legend>
+      {diffSelections.map(({ value, label }) => (
+        <label><input type="radio" name="compare-selection" {value} checked={value === 'active'} /> {label}</label>
+      ))}
+    </RadioGroup>
+    <CopyButton data-diff-share hidden label="Copy comparison link" copiedLabel="Link copied" errorLabel="Could not copy. Copy the page address.">Copy comparison link</CopyButton>
+  </form>
+
+  <p class="diff-example">The sample changes the string <code>"muted"</code> to <code>"neutral"</code>.</p>
+  {modes.flatMap(({ value }) => diffSelections.map(selection => (
+      <div class="diff-panel" data-mode={value} data-selection={selection.value}>
+        {versions.map(({ version, themes }) => {
+          const { colors, string } = themes[value]
+          const sample = diffSample(colors, string, value.startsWith('hc-'), selection)
+
+          return (
+            <figure class="diff-version">
+              <figcaption>Version {version}</figcaption>
+              <div class="diff-sample" aria-hidden="true" style={{ background: colors['editor.background'], color: colors['editor.foreground'] }}>
+                {sample.map(line => (
+                  <div class="diff-line" style={{ background: line.bg }}>
+                    <code>{line.marker} const mode = <mark style={{ background: line.fill, color: line.ink }}>{line.text}</mark></code>
+                  </div>
+                ))}
+              </div>
+              <dl class="diff-ratios">
+                {sample.map(line => <div><dt>{line.label} text contrast</dt><dd>{line.ratio}:1</dd></div>)}
+              </dl>
+            </figure>
+          )
+        })}
+      </div>
+    )))}
+</div>
+
+<script>
+  import { bindPageLifecycle } from '../../../website/src/utils/page-lifecycle'
+
+  bindPageLifecycle('vscode', signal => {
+    const controls = document.querySelector<HTMLFormElement>('#compare form')
+    const share = controls?.querySelector<HTMLButtonElement>('[data-diff-share]')
+
+    if (!controls || !share) return undefined
+
+    const keys = ['compare-mode', 'compare-selection']
+
+    const updateShare = () => {
+      const url = new URL(window.location.href)
+
+      url.hash = 'compare'
+
+      for (const key of keys) {
+        const selection = controls.querySelector<HTMLInputElement>(`input[name="${key}"]:checked`)
+
+        if (selection) url.searchParams.set(key, selection.value)
+      }
+
+      share.dataset.copyValue = url.href
+
+      return url
+    }
+
+    const restoreSelection = () => {
+      const params = new URL(window.location.href).searchParams
+
+      for (const key of keys) {
+        const options = [...controls.querySelectorAll<HTMLInputElement>(`input[name="${key}"]`)]
+
+        const selected = options.find(option => option.value === params.get(key)) ??
+          options.find(option => option.defaultChecked)
+
+        if (selected) selected.checked = true
+      }
+
+      updateShare()
+    }
+
+    controls.addEventListener('change', () => {
+      const url = updateShare()
+
+      if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+    }, { signal })
+
+    window.addEventListener('popstate', restoreSelection, { signal })
+
+    restoreSelection()
+
+    share.hidden = false
+
+    return undefined
+  })
+</script>
+
+<style>
+  .diff-controls,
+  .diff-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem 1rem;
+  }
+
+  .diff-controls { margin-block: 1.5rem; }
+
+  .diff-example { margin-block: 0 0.75rem; }
+
+  .diff-options {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .diff-options legend {
+    margin-bottom: 0.375rem;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .diff-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+  }
+
+  .diff-options input { margin: 0; }
+
+  .diff-panel {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
+  }
+
+  .diff-comparison:has(input[value="dark"]:checked) [data-mode="dark"],
+  .diff-comparison:has(input[value="light"]:checked) [data-mode="light"],
+  .diff-comparison:has(input[value="hc-dark"]:checked) [data-mode="hc-dark"],
+  .diff-comparison:has(input[value="hc-light"]:checked) [data-mode="hc-light"] { display: grid; }
+
+  .diff-comparison:has(input[value="active"]:checked) [data-selection="inactive"],
+  .diff-comparison:has(input[value="inactive"]:checked) [data-selection="active"] { display: none; }
+
+  .diff-version {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-card-radius);
+  }
+
+  .diff-version figcaption {
+    margin-bottom: 0.75rem;
+    font-weight: 650;
+  }
+
+  .diff-sample {
+    padding-block: 0.75rem;
+    border: 1px solid var(--site-line);
+    border-radius: 0.5rem;
+  }
+
+  .diff-line {
+    padding: 0.375rem 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .diff-line code {
+    font-family: "Fira Code", var(--santi020k-font-mono);
+    font-size: 0.9rem;
+  }
+
+  .diff-ratios {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+  }
+
+  .diff-ratios div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .diff-ratios dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    .diff-line mark { outline: 1px solid currentColor; }
+  }
+</style>

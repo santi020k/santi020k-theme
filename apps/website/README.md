@@ -66,7 +66,7 @@ Run commands from the repository root.
 
 ## Maintenance Notes
 
-- `/gallery/` features ten current wallpaper designs: Arc, Crosshair, Halo, Contour, Glass, Satin, Ceramic, Tide, Dune, and Veil. Paired desktop/phone
+- `/gallery/` features Echo, Pleat, Arc, Crosshair, Halo, Contour, Glass, Satin, Ceramic, Tide, Dune and Veil. Paired desktop/phone
   cards open a Lumen modal with appearance, device, resolution, and format controls. Each modal
   offers an explicit new-tab link; modified clicks and JavaScript-free links retain native page
   navigation. The modal and permanent page share `WallpaperWorkspace.astro`. Each design has
@@ -74,6 +74,9 @@ Run commands from the repository root.
   joins banners and logos at `/gallery/archive/`. VS Code screenshot cards are
   excluded from both galleries; product previews remain on the VS Code page. Existing file and
   ZIP URLs are unchanged.
+- Echo, Pleat, Crest, Studio and Orbit have dedicated banner pages, with separate wide and
+  square compositions. The banner generator builds a ZIP with the high-quality WEBP files
+  for both layouts in light and dark. Echo and Pleat link to their matching wallpaper pages.
 - Wallpaper descriptions, paths, resolutions, and encoding profiles come from
   `../../artwork/wallpaper-catalog.mjs`. The generated sitemap includes every current design
   with its four desktop/phone and light/dark preview images.
@@ -85,6 +88,8 @@ Run commands from the repository root.
   directly. Generated files under `public/downloads/wallpapers-v1/` are ignored by Git, cached by
   source/configuration fingerprint, and included in the deployed build. The primary download
   chooser enhances a complete server-rendered list of native links, which also works without JS.
+- Use `thumbnailHref` for gallery cards, related work and the Mac guide. Reserve `previewHref`
+  for larger previews, structured data and sitemap images.
 - Desktop exports are 1920 × 1080, 2560 × 1440, and 3840 × 2160. Phone exports are 1080 × 2340
   and 1170 × 2532. WEBP has quality 80 and 94 profiles; JPG uses 92; PNG is lossless. Resizing
   generated masters does not create native 4K detail. No SVG export is offered for raster artwork.
@@ -103,10 +108,8 @@ Run commands from the repository root.
   screen type. Verify both enhanced lists and download URLs after changes.
 - The `/design/` palette reveals HEX, RGB, and HSL values through each swatch's keyboard-accessible Color codes disclosure. Values read active shared CSS tokens and stay synchronized with appearance changes and page navigation instead of maintaining a second palette.
 - Keep preview assets in `public/` aligned with current package screenshots.
-- The home hero uses paired light/dark violet glass and ceramic artwork from `artwork/hub-hero-v3/`,
-  with optimized responsive WEBP output following site appearance. Header, mobile menu, and footer share `Brand.astro` and the
-  canonical favicon mark.
-- The v4 Monochrome home page follows the santi020k.com v6 era: Inter Variable type, parenthetical labels, ink pills with a violet fill, and motion from `src/utils/mono-motion.ts` with `src/styles/mono.css`. Every reveal has a no-JS and reduced-motion fallback. Home styles stay scoped to `.home-page`; shared navigation and product pages keep their own composition.
+- The homepage uses `HomeEditor.astro` to render a TypeScript sample with the published dark and light Shiki themes. The sample uses the Satin wallpaper as its backdrop. The preview and catalog layout use independent radio groups so both work without JavaScript. The site appearance still controls the catalog previews.
+- The shared opening pairs the product name with its setup actions. Keep previews visible on first paint. Below the fold, motion in `src/utils/mono-motion.ts` and `src/styles/mono.css` has reduced-motion and no-JS fallbacks. The navigation and footer share the same product directory.
 - The home theme cards use `src/components/ThemeCardPreview.astro`: canonical VS Code screenshots, generated Chrome store artwork, and labeled illustrative previews for other tools. Preview colors derive from the paired VS Code theme sources and follow site appearance. Keep illustrative scenes free of private data and do not present them as native captures.
 - Read [`../../docs/brand-guidelines.md`](../../docs/brand-guidelines.md) before changing copy, color, imagery, or product naming.
 

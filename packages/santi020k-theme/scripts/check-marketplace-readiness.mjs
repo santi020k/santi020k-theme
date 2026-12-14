@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { checkThemeContributions } from './check-theme-contributions.mjs'
 import { extensionPackageDir, repoRoot, vscodeWebsiteDir } from './paths.mjs'
 
 const requiredFiles = [
@@ -16,10 +17,7 @@ const requiredFiles = [
   'assets/previews/preview-hc-dark.png',
   'assets/previews/preview-hc-light.png',
   'assets/previews/preview-light.png',
-  '.vscodeignore',
-  'themes/santi020k-dark-color-theme.json',
-  'themes/santi020k-hc-dark-color-theme.json',
-  'themes/santi020k-light-color-theme.json'
+  '.vscodeignore'
 ]
 
 const requiredPackageFields = [
@@ -42,12 +40,6 @@ const requiredPackageFields = [
   'galleryBanner',
   'sponsor',
   'contributes'
-]
-
-const requiredThemeContributions = [
-  './themes/santi020k-dark-color-theme.json',
-  './themes/santi020k-hc-dark-color-theme.json',
-  './themes/santi020k-light-color-theme.json'
 ]
 
 export const requiredIgnorePatterns = [
@@ -178,38 +170,11 @@ export const checkMarketplaceReadiness = (packageDir = extensionPackageDir, {
     throw new Error('website JSON-LD softwareVersion must match package.json version')
   }
 
-  if (!Array.isArray(pkg.contributes?.themes) || pkg.contributes.themes.length < 2) {
-    throw new Error('package.json must contribute at least the dark and light themes')
-  }
-
-  const themePaths = new Set(pkg.contributes.themes.map(theme => theme.path))
-
   const packagedThemePaths = readdirSync(resolvePath('themes'))
     .filter(file => file.endsWith('.json'))
     .map(file => `./themes/${file}`)
-    .sort()
 
-  for (const themePath of requiredThemeContributions) {
-    if (!themePaths.has(themePath)) {
-      throw new Error(`package.json must contribute ${themePath}`)
-    }
-  }
-
-  for (const themePath of packagedThemePaths) {
-    if (!themePaths.has(themePath)) {
-      throw new Error(`package.json must contribute packaged theme ${themePath}`)
-    }
-  }
-
-  for (const theme of pkg.contributes.themes) {
-    if (!theme.label || !theme.uiTheme || !theme.path) {
-      throw new Error('Each contributed theme must declare label, uiTheme, and path')
-    }
-
-    if (!existsSync(resolvePath(theme.path))) {
-      throw new Error(`Contributed theme file does not exist: ${theme.path}`)
-    }
-  }
+  checkThemeContributions(pkg.contributes.themes, packagedThemePaths)
 
   const vscodeIgnore = readFileSync(resolvePath('.vscodeignore'), 'utf8')
 

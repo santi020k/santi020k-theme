@@ -135,15 +135,22 @@
       }
     ]
   },
+  "devDependencies": {
+    "playwright-core": "catalog:",
+    "sharp": "catalog:"
+  },
   "scripts": {
     "build": "pnpm run build:themes",
     "build:themes": "node scripts/generate-base-themes.mjs && pnpm run format:themes && node scripts/generate-hc-light.mjs && node scripts/generate-variants.mjs && node scripts/generate-package-shiki-themes.mjs",
     "format:themes": "node scripts/format-themes.mjs",
     "validate:themes": "pnpm run build:themes && node scripts/validate-themes.mjs",
+    "test:visual": "pnpm run build:themes && node scripts/check-vscode-rendering.mjs",
+    "test:upgrade": "node scripts/check-vsix-upgrade.mjs",
     "validate:marketplace": "pnpm run build:themes && node scripts/check-marketplace-readiness.mjs",
+    "check:vsix": "node scripts/check-vsix.mjs",
     "package": "pnpm run build && vsce package --no-dependencies",
     "publish": "node scripts/publish-registries.mjs",
-    "publish:pre": "pnpm --workspace-root run validate && vsce publish --pre-release",
+    "publish:pre": "pnpm --workspace-root run validate && vsce publish --oidc --pre-release",
     "release:tag": "node scripts/ensure-release-tag.mjs",
     "release": "node scripts/publish-registries.mjs",
     "release:validated": "node scripts/publish-registries.mjs --validated"

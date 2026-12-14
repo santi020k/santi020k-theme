@@ -99,7 +99,7 @@ This is the public design-system package. It owns:
 - `@santi020k/theme/site.css` for website-ready CSS color variables such as `--theme-bg`, `--surface`, `--ink`, `--brand`, `--accent`, and shared typography variables.
 - `@santi020k/theme/site` for shared website behavior helpers such as theme toggling and navigation state.
 - `@santi020k/theme/typography.css` for shared Inter Variable font-family variables and the self-hosted font import.
-- `@santi020k/theme/assets/*` for reusable logos, favicons, wallpapers, previews, and package assets.
+- `@santi020k/theme/assets/*` for reusable logos, favicons, banners, previews, and Chrome assets.
 
 Use `site.css` in the product websites because those apps use `var(--ink)` and `var(--surface)` as CSS-ready colors. Use `tokens.css` when a consumer wants raw HSL channels and Tailwind mappings.
 
@@ -187,7 +187,7 @@ The VS Code extension package is the lead product surface. Its themes live in `p
 Contrast math used by generators and validators lives in `scripts/lib/color-contrast.mjs`.
 It is internal build tooling, shared by native ports and VS Code without importing a
 product validator. Six- and eight-digit hex colors are validated before calculation;
-translucent backgrounds resolve over white and foregrounds resolve over that background.
+translucent backgrounds resolve over the supplied canvas (white by default) before the foreground is applied.
 Native artifact parsing, token requirements, and minimum contrast thresholds stay package-owned.
 
 Keep these behaviors package-owned:
@@ -210,9 +210,8 @@ Application ports for Raycast, Slack, JetBrains IDEs, Android Studio, and Xcode 
 
 ## Versioning
 
-- `packages/santi020k-theme` uses Changesets. A v2 launch is represented by a major changeset, then the release PR updates the package version, changelog, and VS Code website `softwareVersion`.
-- `packages/theme` and `packages/theme-core` use Changesets for public package changes such as new exports, token changes, or asset manifest changes.
-- `packages/santi020k-chrome-theme` is private but its Chrome Web Store manifests are release artifacts. Keep `package.json`, `manifest.json`, and `manifest-light.json` on the same version before packaging.
+- The eleven themes and both shared libraries use Changesets and share a major version starting with v5. Each workspace can ship its own minor and patch releases. The version PR updates package versions and changelogs, syncs affected product manifests, and updates the VS Code website's `softwareVersion`. See [theme family versions](../CONTRIBUTING.md#theme-family-versions).
+- `packages/santi020k-chrome-theme` is private but its Chrome Web Store manifests are release artifacts. The store workflow validates that `package.json`, `manifest.json`, and `manifest-light.json` agree before packaging. Automatic publication starts from a committed Chrome version change.
 - `apps/website` is a private deployable website. Its package version is workspace metadata, not a public theme version.
 
 Recommended workflow split:
@@ -221,12 +220,26 @@ Recommended workflow split:
 - `release.yml`: Changesets and marketplace publishing for package/release changes only.
 - `deploy-websites.yml`: one Cloudflare Pages direct-upload deployment for `theme.santi020k.com` containing every product route.
 
+The VS Code extension uses [Marketplace Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
+from `santi020k/santi020k-theme`, workflow `release.yml`, and environment `release`. The policy applies to the whole publisher.
+Keep the `release` environment restricted to `main`. If the Marketplace version is missing,
+the release script checks the OIDC exchange before uploading any npm packages. It discards
+that credential and lets `vsce publish --oidc` obtain a new one for the packaged VSIX.
+Open VSX uses `OVSX_PAT` independently. Retries skip destinations that already have the version.
+
 The public npm packages publish exclusively through npm Trusted Publishing from the GitHub-hosted
 `release.yml` workflow. The npm publisher records must match the `santi020k/santi020k-theme`
 repository, `release.yml` workflow filename, and `release` GitHub environment. The workflow grants
 `id-token: write` and installs a compatible npm CLI before publishing. The release script packs each
 workspace package with pnpm so internal `workspace:` dependencies become registry versions, then
 publishes the resulting tarball with npm through OIDC; no long-lived `NPM_TOKEN` is used.
+
+Version 5 ships CSS, Shiki, shared brand assets, and Chrome runtime and store assets in
+`@santi020k/theme`. The npm tarball and its public asset manifest exclude `assets/wallpapers/**`.
+Keep the wallpaper sources in `artwork/` and the repository exports in
+`packages/theme/assets/wallpapers/` for the website build. The gallery serves individual files and
+collection ZIPs at their existing URLs. `pnpm run check:package-size` enforces a 6 MiB compressed
+archive budget. See the [v5 upgrade guide](upgrade-v5.md) for replacement wallpaper paths.
 
 Cloudflare deployment uses repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, plus the repository variable `CLOUDFLARE_PAGES_PROJECT_THEME_HUB`. Former product subdomains stay proxied and use the Bulk Redirect list in `cloudflare/legacy-website-redirects.csv`.
 
@@ -265,6 +278,18 @@ Run the narrowest useful check first, then broaden when the change crosses works
 | Raycast, Slack, JetBrains, or Xcode theme changes | The matching `pnpm run validate:<surface>` command |
 | Website-only changes | `pnpm run site:build` |
 | Cross-surface or release-ready changes | `pnpm run validate` |
+
+### Checking selections in VS Code
+
+Run `pnpm run test:visual` on a desktop with VS Code installed. Set `VSCODE_EXECUTABLE`
+to the application executable. On macOS this is usually
+`/Applications/Visual Studio Code.app/Contents/MacOS/Code`.
+
+The test launches a separate VS Code profile, opens a TypeScript diff and selects
+both panes. It compares the rendered backgrounds of an inserted and a removed word
+with the expected colors, then checks comment contrast against each sampled fill.
+The four screenshots are in `packages/santi020k-theme/dist/visual/`. A rerun replaces
+these local review images. The VSIX excludes them.
 
 If pnpm policy checks block local script execution, document the exact policy failure and run direct equivalent checks where practical, such as package entrypoint syntax checks and direct Astro builds from the affected apps.
 

@@ -2,89 +2,58 @@ import { readFileSync } from 'node:fs'
 
 import { writeFileAtomicSync } from './atomic-write.mjs'
 import { fromExtensionPackage } from './paths.mjs'
+import { baseThemeVariants } from './variants.mjs'
 
-const darkenColor = function (hex) {
-  if (!hex || !hex.startsWith('#')) return hex
-
-  let r = Number.parseInt(hex.slice(1, 3), 16)
-  let g = Number.parseInt(hex.slice(3, 5), 16)
-  let b = Number.parseInt(hex.slice(5, 7), 16)
-  let a = hex.length === 9 ? hex.slice(7, 9) : ''
-
-  // Make colors darker for high contrast light
-  r = Math.max(0, Math.floor(r * 0.7))
-
-  g = Math.max(0, Math.floor(g * 0.7))
-
-  b = Math.max(0, Math.floor(b * 0.7))
-
-  return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}${a}`
-}
-
-const themePath = fromExtensionPackage('themes/santi020k-light-color-theme.json')
-const outputPath = fromExtensionPackage('themes/santi020k-hc-light-color-theme.json')
+const source = baseThemeVariants.find(({ mode }) => mode === 'light')
+const variant = baseThemeVariants.find(({ mode }) => mode === 'hc-light')
+const themePath = fromExtensionPackage(source.path)
+const outputPath = fromExtensionPackage(variant.path)
 const raw = readFileSync(themePath, 'utf8')
 const theme = JSON.parse(raw.replaceAll(/\/\*[\s\S]*?\*\//g, '').replaceAll(/^\s*\/\/.*$/gm, ''))
 
-theme.name = 'santi020k hc light'
+theme.name = variant.label
 
-theme.type = 'hc-light'
+theme.type = variant.mode
 
-// We'll just leave the colors as they are for now, but apply hc-light type
-// VS Code will automatically enforce high contrast borders.
-// For now, let's just darken some of the foregrounds for extra contrast if needed,
-// but the regular light theme is already accessible. We will darken token colors.
-if (theme.tokenColors) {
-  for (const token of theme.tokenColors) {
-    if (token.settings && token.settings.foreground) {
-      token.settings.foreground = darkenColor(token.settings.foreground)
-    }
-  }
-}
-
-if (theme.semanticTokenColors) {
-  theme.semanticTokenColors = Object.fromEntries(Object.entries(theme.semanticTokenColors).map(([key, val]) => {
-    if (typeof val === 'string') {
-      return [key, darkenColor(val)]
-    }
-
-    if (val?.foreground) {
-      return [key, { ...val, foreground: darkenColor(val.foreground) }]
-    }
-
-    return [key, val]
-  }))
-}
-
-// HC-Light specific overrides: stronger focus affordances and accessibility corrections
-const hcOverrides = {
-  // Stronger focus borders — HC variants need more visible focus rings
-  focusBorder: '#6319bec0',
-  'list.focusOutline': '#6319bec0',
-  'statusBarItem.focusBorder': '#6319bec0',
-  'menu.selectionBorder': '#6319bec0',
-  'menubar.selectionBorder': '#6319bec0',
-  // Stronger peekView border for HC
+// Light syntax already clears 4.5:1 on violet and 9:1 on white.
+// High contrast editors replace syntax ink on both active and inactive selections.
+theme.colors = {
+  ...theme.colors,
+  'editor.selectionBackground': '#4a148f',
+  'editor.selectionForeground': '#ffffff',
+  'editor.inactiveSelectionBackground': '#511db4',
+  'editor.inlineValuesBackground': '#48484814',
+  'editorInlayHint.background': '#48484814',
+  'editorInlayHint.parameterBackground': '#48484814',
+  'editorInlayHint.typeBackground': '#48484814',
+  'editorError.foreground': '#f56350',
+  'editorWarning.foreground': '#cc8500',
+  'editorInfo.foreground': '#a777ff',
+  'editorHint.foreground': '#939393',
+  'terminal.selectionBackground': '#4a148f',
+  'terminal.inactiveSelectionBackground': '#6319be',
+  'editor.selectionHighlightBorder': '#6319be',
+  'editor.wordHighlightStrongBorder': '#6319be',
+  'editor.findMatchHighlightBorder': '#905600',
+  'editorLineNumber.foreground': '#484848',
+  'editorLineNumber.activeForeground': '#4a148f',
+  'editorWhitespace.foreground': '#939393',
+  'editorIndentGuide.activeBackground1': '#484848',
+  'list.focusOutline': '#161616',
+  'list.focusAndSelectionOutline': '#161616',
+  'list.inactiveFocusOutline': '#484848',
+  'menu.selectionBorder': '#161616',
+  'menubar.selectionBorder': '#161616',
   'peekView.border': '#6319be',
   'peekViewTitle.background': '#e6e6e6',
-  // Breadcrumb inactive foreground — should NOT be accent in HC either
   'breadcrumb.foreground': '#161616',
-  // Explicit HC border token
-  'widget.border': '#6319be60'
-}
-
-theme.colors = { ...theme.colors, ...hcOverrides }
-
-// In HC-light, punctuation should be visually distinct from comments.
-// The generator darkens all token colors uniformly, so we nudge punctuation
-// to a warmer, slightly less purple tone to separate it from italic comments.
-if (theme.tokenColors) {
-  for (const token of theme.tokenColors) {
-    if (token.name === 'Punctuation' && token.settings?.foreground) {
-      // Shift punctuation toward a warmer grey-purple rather than the comment's cool purple
-      token.settings.foreground = '#434343'
-    }
-  }
+  'widget.border': '#484848',
+  'editorWidget.border': '#484848',
+  'editorHoverWidget.border': '#484848',
+  'editorSuggestWidget.border': '#484848',
+  'input.border': '#484848',
+  'dropdown.border': '#484848',
+  'checkbox.border': '#484848'
 }
 
 writeFileAtomicSync(outputPath, JSON.stringify(theme, null, 2))

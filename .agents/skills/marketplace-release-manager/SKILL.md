@@ -1,6 +1,6 @@
 ---
 name: marketplace-release-manager
-description: Manage releases for VS Code extensions published to the Visual Studio Marketplace and Open VSX. Use when setting up or debugging Changesets, version bumps, changelogs, VSIX packaging, VSCE_PAT, OVSX_PAT, GitHub release PRs, or registry publish automation.
+description: Manage releases for VS Code extensions published to the Visual Studio Marketplace and Open VSX. Use when setting up or debugging Changesets, version bumps, changelogs, VSIX packaging, Trusted Publishing, OVSX_PAT, GitHub release PRs, or registry publish automation.
 ---
 
 # Marketplace Release Manager
@@ -13,8 +13,8 @@ description: Manage releases for VS Code extensions published to the Visual Stud
 4. Ensure user-visible changes include a changeset; use `skip-changelog` only when the repo supports that convention.
 5. Validate locally before publishing or changing release automation.
 6. Publish the same VSIX to both registries when configured:
-   - Visual Studio Marketplace: `VSCE_PAT`
-   - Open VSX: `OVSX_PAT`
+   - Visual Studio Marketplace uses `vsce publish --oidc` in the `release` environment.
+   - Open VSX uses `OVSX_PAT`.
 
 ## Safe Automation Pattern
 

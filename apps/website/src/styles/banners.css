@@ -1,10 +1,9 @@
-/* Banner cards and stages. The wide card stacks the dark and light banners on the stage tone;
-   the covers filter swaps in the square cover. Select styles live in wallpapers.css. */
+/* Two stacked 3:1 banners have the same height as a square in a 3:2 grid. */
 .banner-card-art {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   gap: 1px;
-  aspect-ratio: 16 / 10;
 }
 
 .banner-card-art .banner-card-wide {
@@ -17,8 +16,21 @@
   object-fit: contain;
 }
 
+body:is(:not([data-gallery-filter]), [data-gallery-filter="all"]) [data-featured] .banner-card-art {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+body:is(:not([data-gallery-filter]), [data-gallery-filter="all"]) [data-featured] .banner-card-square:not(.banner-card-light) {
+  display: block;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  height: auto;
+  align-self: center;
+}
+
 [data-gallery-filter="covers"] .banner-card-art {
-  aspect-ratio: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  aspect-ratio: 2;
 }
 
 [data-gallery-filter="covers"] .banner-card-art .banner-card-wide {
@@ -27,6 +39,11 @@
 
 [data-gallery-filter="covers"] .banner-card-art .banner-card-square {
   display: block;
+  height: auto;
+}
+
+.banner-stage {
+  aspect-ratio: 3 / 1;
 }
 
 .banner-stage:has(img[data-layout="square"]:not([hidden])) {

@@ -32,6 +32,7 @@ favicon.svg
 icon.svg
 assets/**/*.svg
 assets/source/**
+dist/visual/**
 *.vsix
 .gitignore
 scratch/**

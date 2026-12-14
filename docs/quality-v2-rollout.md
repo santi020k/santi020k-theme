@@ -54,8 +54,8 @@ The Chrome release workflow now triggers only on the paths its publish detection
 
 Workspace tooling requires Node.js 22.23.4 for Astro 7.4.13. Scoped overrides update
 vulnerable qs to 6.17.1, glob 9–13 to 14.0.6 and minimatch 7–10 to 11.0.9; import-x
-4.18.1 retains the matcher integration. The existing MSAL backport and its audit guard
-remain in force. No published package exports or runtime engines change.
+4.18.1 retains the matcher integration. Version 5 replaces the MSAL backport with the upstream fix
+and retains the regression tests. No published package exports or runtime engines change.
 
 A narrow astro2tsx 0.1.2 package extension supplies @emnapi/runtime 1.11.3 beside its
 fixed core 1.11.3, avoiding an incompatible optional v2 beta peer. Remove this extension

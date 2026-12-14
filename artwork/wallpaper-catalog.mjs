@@ -1,6 +1,22 @@
 /** Current designs. Historical downloads remain in the gallery asset registry. */
 export const wallpaperDesigns = /** @type {const} */ ([
   {
+    slug: 'echo', name: 'Echo', collection: 'monochrome', directory: 'monochrome-v2', family: 'echo', medium: 'procedural',
+    tagline: 'A violet sun reflected in still water.',
+    description: 'A violet sun sets between six mountain ridges. Download Echo for desktop and phone in light and dark, or get the paired Mac wallpaper.',
+    story: 'Six ridges overlap at the water’s edge. Their silhouettes repeat below the horizon, where a few small ripples break the reflection of the sun.',
+    detail: 'The sun sits to the right on desktop, leaving more room for icons on the left. On a phone it sits lower and in the center so the clock stays clear of the mountains.',
+    alt: 'A violet sun between layers of gray mountains, reflected in ripples on a lake'
+  },
+  {
+    slug: 'pleat', name: 'Pleat', collection: 'monochrome', directory: 'monochrome-v2', family: 'pleat', medium: 'procedural',
+    tagline: 'One violet fold in a fan of paper.',
+    description: 'A fan of curved paper folds catches a stripe of violet light. Get Pleat in light and dark for desktop, phone or automatic switching on Mac.',
+    story: 'A single violet fold lights the edges of its neighbors. Follow the curve down and the broad outer sheets taper to fine lines at the foot of the screen.',
+    detail: 'The desktop fan opens from the lower right. On a phone it reaches across the base of the screen and leaves the top half clear. The folds line up when the appearance changes.',
+    alt: 'Curved paper folds fanning up from the lower right, with one violet seam'
+  },
+  {
     slug: 'arc', name: 'Arc', collection: 'monochrome', directory: 'monochrome-v1', family: 'arc', medium: 'vector',
     tagline: 'One curve. A little light behind it.',
     description: 'A monochrome wallpaper with a single rising arc, a soft violet glow, and the small terminal prompt on its crest. Light and dark, for desktop and phone.',
@@ -82,12 +98,14 @@ export const wallpaperDesigns = /** @type {const} */ ([
   }
 ])
 
-/** @typedef {'imagegen' | 'vector'} ArtworkMedium */
+/** @typedef {'imagegen' | 'vector' | 'procedural'} ArtworkMedium */
 
 /** @param {ArtworkMedium} medium */
-export const artworkCredit = medium => medium === 'vector'
-  ? 'Santi020k · Vector artwork drawn in Figma, directed by Santiago Molina'
-  : 'Santi020k · AI-generated artwork directed by Santiago Molina'
+export const artworkCredit = medium => ({
+  vector: 'Santi020k · Vector artwork drawn in Figma, directed by Santiago Molina',
+  procedural: 'Santi020k · Procedural artwork rendered at native resolution',
+  imagegen: 'Santi020k · AI-generated artwork directed by Santiago Molina'
+})[medium]
 
 export const appearances = ['dark', 'light']
 export const devices = ['desktop', 'mobile']
@@ -107,6 +125,10 @@ export const resolutions = [
 
 /** @param {string} slug */
 export const wallpaperHref = slug => `/gallery/${slug}/`
+
+/** @param {string} slug @param {string} appearance @param {string} device */
+export const thumbnailHref = (slug, appearance = 'dark', device = 'desktop') =>
+  `/downloads/wallpapers-v1/${slug}/${slug}-${appearance}-${device}-card.webp`
 
 /** @param {string} slug */
 export const socialPreviewHref = slug => `/downloads/wallpapers-v1/${slug}/social.webp`

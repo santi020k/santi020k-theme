@@ -37,7 +37,7 @@ Run the full validation before opening a PR or publishing:
 pnpm run validate
 ```
 
-This checks types, theme output, accessibility, SEO, spelling, tests, lint, and package readiness; builds the consolidated website; and packages the VS Code extension locally. Run `pnpm run audit:dependencies` for the complete dependency gate. It retains the low-severity threshold and verifies the documented [MSAL security backport](docs/security-msal-backport.md) before classifying that exact upstream advisory; the raw audit still reports it.
+This checks types, theme output, accessibility, SEO, spelling, tests, lint, and package readiness; builds the consolidated website; and packages the VS Code extension locally. Run `pnpm run audit:dependencies` for the complete dependency gate. It blocks every advisory at low severity or above. The [MSAL regression tests](scripts/check-msal.mjs) exercise the publishing tools' installed dependency in both CommonJS and ES modules.
 
 For a faster package metadata check, run:
 
@@ -59,11 +59,26 @@ pnpm run changeset
 
 Use `patch` for fixes, `minor` for new theme coverage or project capabilities, and `major` only for breaking marketplace or compatibility changes.
 
+### Theme family versions
+
+The 11 themes and both shared libraries in `packages/` share one major version.
+The first coordinated release is 5.0.0. Each product can then ship its own fixes
+and features. For example, Terminal can move from 5.0.0 to 5.0.1 while VS Code
+stays at 5.2.0. The six sites in `apps/` keep their own versions.
+
+- Add patch or minor changesets only for the workspaces you changed. Changesets
+  handles updates required by workspace dependencies.
+- For a new family major, include every theme and both libraries in a major changeset.
+- Preview the plan with `pnpm exec changeset status --verbose`. The PR check and
+  version task reject a split major. The temporary Changesets link brings the
+  original versions to 5.0.0 and is removed by the generated version PR. Keeping
+  that link would make a patch inherit the highest minor in the family.
+
 ## Environment Files
 
 - `.infisical.json` identifies the project and the `dev` environment for local work. Use the authenticated Infisical CLI to inject needed values at runtime, for example `infisical run --env=dev -- pnpm run site:dev`.
 - `.env.example` documents variable names and safe placeholders. Never copy secret values into tracked files or command output. Existing ignored local files must remain private.
-- The VS Code extension release uses `VSCE_PAT` and `OVSX_PAT`.
+- Visual Studio Marketplace uses GitHub Actions OIDC. Only Open VSX needs a registry secret (`OVSX_PAT`).
 - The Chrome Web Store release uses the `CHROME_WEBSTORE_*` variables.
 - The only production website deployment is `apps/website/dist/` on `theme.santi020k.com`. Former product subdomains redirect to their corresponding routes. See [the website guide](apps/website/WEBSITE.md).
 
@@ -72,6 +87,16 @@ Use `patch` for fixes, `minor` for new theme coverage or project capabilities, a
 Open this repository in VS Code and press `F5` to launch an Extension Development Host. After editing a theme file, reload the development host window to see the latest colors.
 
 The VS Code extension package lives in `packages/santi020k-theme`, the Chrome theme package lives in `packages/santi020k-chrome-theme`, the hub website lives in `apps/website`, the VS Code website lives in `apps/vscode-website`, and the Chrome website lives in `apps/chrome-website`.
+
+Rehearse an in-place update with the previous and candidate VSIX files. Use the desktop
+executable and its matching CLI. The smoke test installs both archives in a temporary
+profile and verifies the active theme and preferred themes after the upgrade.
+
+```bash
+VSCODE_EXECUTABLE=/path/to/editor-desktop \
+  pnpm --filter santi020k-theme run test:upgrade \
+  /path/to/editor-cli /path/to/previous.vsix /path/to/candidate.vsix
+```
 
 ## Release Checklist
 
@@ -82,7 +107,8 @@ Release preparation happens on `release/v<semver>` from current `main`. Preserve
 - Wait for current required checks and resolve review findings before merging
 - Changesets creates the version pull request; `pnpm run version-packages` generates version and changelog changes, never hand-edit them
 - Merge the version pull request after validation
-- The release workflow publishes the new version to the VS Code Marketplace with `VSCE_PAT`
+- Verify the [Marketplace Trusted Publishing policy](https://marketplace.visualstudio.com/manage/publishers/santi020k/trustedpublishing) matches `santi020k/santi020k-theme`, workflow `release.yml`, and environment `release`. Keep this environment restricted to `main`.
+- The release job needs `id-token: write`. It checks Marketplace access before npm uploads and requests a fresh credential for `vsce publish --oidc`.
 - The release workflow publishes the same VSIX to Open VSX with `OVSX_PAT`
 - The consolidated website deploys to Cloudflare Pages with `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_PAGES_PROJECT_THEME_HUB`
 - Publishing and production website dispatches accept only `main`; release-branch pushes run CI without publishing

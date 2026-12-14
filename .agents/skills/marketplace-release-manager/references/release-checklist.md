@@ -8,9 +8,9 @@
 - Theme JSON files parse successfully
 - `npm run validate` passes
 
-## Secrets
+## Publishing access
 
-- `VSCE_PAT`: Azure DevOps token with Marketplace Manage scope
+- The Marketplace policy must match `santi020k/santi020k-theme`, workflow `release.yml`, and environment `release`. Verify `id-token: write` on the release job.
 - `OVSX_PAT`: Open VSX token for the namespace
 - `GITHUB_TOKEN`: provided by GitHub Actions
 

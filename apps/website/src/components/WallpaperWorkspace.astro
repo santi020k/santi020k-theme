@@ -11,6 +11,13 @@ interface Props {
 }
 
 const { design, modal = false } = Astro.props
+
+const exportNote = {
+  procedural: 'Rendered at 3840 × 2160 for desktop, with a separate portrait composition for phones.',
+  vector: 'Vector artwork exported at the original size or smaller.',
+  imagegen: 'These sizes come from AI-generated raster artwork. A 4K export fits a 4K screen but retains the detail of the original.'
+}[design.medium]
+
 const prefix = `wallpaper-${design.slug}`
 const variants = appearances.flatMap(appearance => devices.map(device => ({ appearance, device, src: previewHref(design.slug, appearance, device), alt: `${design.alt}, ${appearance} ${device === 'mobile' ? 'phone' : 'desktop'} composition` })))
 ---
@@ -28,7 +35,7 @@ const variants = appearances.flatMap(appearance => devices.map(device => ({ appe
         </div>
       </div>
       <aside class="wallpaper-download-panel" aria-labelledby={`${prefix}-download-heading`}>
-        <p class="mono-kicker"><span class="mono-label">Make it yours</span></p><h2 id={`${prefix}-download-heading`}>Choose your version.</h2>
+        <h2 class:list={{ 'sr-only': modal }} id={`${prefix}-download-heading`}>Download options</h2>
         <form data-wallpaper-form>
           <div class="wallpaper-control-pair">
             <Field><Label for={`${prefix}-appearance`}>Appearance</Label><Select id={`${prefix}-appearance`} name="appearance" value="dark" options={[{ label: 'Dark', value: 'dark' }, { label: 'Light', value: 'light' }]} /></Field>
@@ -39,8 +46,8 @@ const variants = appearances.flatMap(appearance => devices.map(device => ({ appe
           <ButtonLink class="mono-pill wallpaper-download" variant="unstyled" href={downloadHref(design.slug, 'dark', '2560x1440', 'webp-high') ?? ''} download data-wallpaper-download><RollText>Download wallpaper</RollText><Icon name="download" /></ButtonLink>
           <p class="wallpaper-selection" data-wallpaper-selection aria-live="polite">Dark · Desktop · 2560 × 1440 · WEBP · High quality</p>
         </form>
-        <p class="wallpaper-export-note">{design.medium === 'vector' ? 'Drawn as vector artwork and exported from native-size masters. Every size here is downscaled, never upscaled.' : 'All sizes are resized from AI-generated raster artwork. A 4K-size export fits a 4K screen; it does not add native detail.'}</p>
-        <div class="wallpaper-appearance-links"><h3>Light to dark, automatically.</h3><p>On Mac, get both appearances in one paired file.</p><Link class="mono-text-link" variant="inherit" href={`/downloads/appearance/${design.slug}.heic`} download>Mac light + dark HEIC <Icon name="download" /></Link><Link class="mono-text-link" variant="inherit" href="/gallery/appearance/">Automatic switching guide <Icon name="arrow-right" /></Link></div>
+        <p class="wallpaper-export-note">{exportNote}</p>
+        <div class="wallpaper-appearance-links"><h3>Automatic switching on Mac</h3><p>Get both appearances in one paired file.</p><Link class="mono-text-link" variant="inherit" href={`/downloads/appearance/${design.slug}.heic`} download>Mac light + dark HEIC <Icon name="download" /></Link><Link class="mono-text-link" variant="inherit" href="/gallery/appearance/">Automatic switching guide <Icon name="arrow-right" /></Link></div>
         {!modal && <noscript><p>Use the complete download list below to choose another version without JavaScript.</p></noscript>}
       </aside>
         {!modal && <section class="wallpaper-artwork-story" aria-labelledby={`${prefix}-story-heading`}><p class="mono-kicker"><span class="mono-label">Behind the artwork</span></p><h2 id={`${prefix}-story-heading`}>{design.tagline}</h2><p>{design.story}</p><p>{design.detail}</p></section>}

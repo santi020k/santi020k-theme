@@ -1,10 +1,11 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 
 import { afterEach, describe, expect, test } from 'vitest'
 
 import { checkMarketplaceReadiness, requiredIgnorePatterns } from '../scripts/check-marketplace-readiness.mjs'
+import { themeVariants } from '../scripts/variants.mjs'
 
 const tempDirs = []
 
@@ -56,23 +57,7 @@ const packageJson = {
     theme: 'dark'
   },
   contributes: {
-    themes: [
-      {
-        label: 'santi020k dark',
-        uiTheme: 'vs-dark',
-        path: './themes/santi020k-dark-color-theme.json'
-      },
-      {
-        label: 'santi020k light',
-        uiTheme: 'vs',
-        path: './themes/santi020k-light-color-theme.json'
-      },
-      {
-        label: 'santi020k hc dark',
-        uiTheme: 'hc-black',
-        path: './themes/santi020k-hc-dark-color-theme.json'
-      }
-    ]
+    themes: themeVariants.map(({ label, uiTheme, path }) => ({ label, uiTheme, path }))
   }
 }
 
@@ -115,9 +100,7 @@ const createFixturePackage = ({
     'assets/previews/preview-hc-dark.png',
     'assets/previews/preview-hc-light.png',
     'assets/previews/preview-light.png',
-    'themes/santi020k-dark-color-theme.json',
-    'themes/santi020k-hc-dark-color-theme.json',
-    'themes/santi020k-light-color-theme.json',
+    ...themeVariants.map(theme => theme.path),
     '.agents/skills/vscode-theme-maintainer/SKILL.md',
     '.agents/skills/marketplace-release-manager/SKILL.md',
     '.agents/skills/theme-accessibility-auditor/SKILL.md',
@@ -182,17 +165,49 @@ describe('marketplace readiness', () => {
     }
 
     expect(() => checkMarketplaceReadiness(createFixturePackage({ pkg }))).toThrow(
-      /package\.json must contribute \.\/themes\/santi020k-hc-dark-color-theme\.json/
+      /package\.json is missing theme labels: santi020k hc dark/
+    )
+  })
+
+  test.each([
+    ['label', 'renamed dark', /unknown or duplicate theme label: renamed dark/],
+    ['uiTheme', 'vs', /santi020k dark must use uiTheme "vs-dark"/],
+    ['path', './themes/santi020k-light-color-theme.json', /santi020k dark must contribute .*santi020k-dark-color-theme\.json/]
+  ])('rejects a changed theme %s (%s)', (field, value, message) => {
+    const pkg = structuredClone(packageJson)
+
+    pkg.contributes.themes[0][field] = value
+
+    expect(() => checkMarketplaceReadiness(createFixturePackage({ pkg }))).toThrow(message)
+  })
+
+  test('rejects a repeated theme label', () => {
+    const pkg = structuredClone(packageJson)
+
+    pkg.contributes.themes.push(pkg.contributes.themes[0])
+
+    expect(() => checkMarketplaceReadiness(createFixturePackage({ pkg }))).toThrow(
+      /duplicate theme label: santi020k dark/
+    )
+  })
+
+  test('rejects a missing contributed theme file', () => {
+    const root = createFixturePackage()
+
+    unlinkSync(join(root, 'themes/santi020k-dark-bold-color-theme.json'))
+
+    expect(() => checkMarketplaceReadiness(root)).toThrow(
+      /Missing contributed theme files: .*santi020k-dark-bold-color-theme\.json/
     )
   })
 
   test('rejects packaged theme files that are not contributed', () => {
     const root = createFixturePackage()
 
-    writeFile(root, 'themes/santi020k-dark-bold-color-theme.json')
+    writeFile(root, 'themes/extra-theme.json')
 
     expect(() => checkMarketplaceReadiness(root)).toThrow(
-      /package\.json must contribute packaged theme \.\/themes\/santi020k-dark-bold-color-theme\.json/
+      /package\.json must contribute packaged theme \.\/themes\/extra-theme\.json/
     )
   })
 

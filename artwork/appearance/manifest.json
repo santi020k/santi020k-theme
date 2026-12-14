@@ -2,6 +2,24 @@
   "generator": "e78ce3447d75513e19ccd0b10e5ea5490da8a77890bbba6b0a04663fec084994",
   "entries": [
     {
+      "slug": "echo",
+      "file": "echo.heic",
+      "sourceHashes": [
+        "649bdf52842eeac78fb18c9754e55764ce399b82ae00e7730d93c92c3d645623",
+        "7305d87e58d414b94e7f5486a55a947ddec52543adf22a18d1be0004b5c6a8e2"
+      ],
+      "sha256": "9b29d6ec77a2f7af96b1eb53eeecfd9dc228b1d7cef4327d3f5d5283ddab42ba"
+    },
+    {
+      "slug": "pleat",
+      "file": "pleat.heic",
+      "sourceHashes": [
+        "2ce89be86b51e726535df8b0759a1c2df75fbe310d1b2d7bea522bc171c15d8c",
+        "cf2124f88faa9a118aac8db71687206d7ad9a7d9f361e6f370d25f7279119d69"
+      ],
+      "sha256": "a62f97ae051bc508536ebb2d621fdc51602fdf6ddea3883b4fbb85c1470b3684"
+    },
+    {
       "slug": "arc",
       "file": "arc.heic",
       "sourceHashes": [

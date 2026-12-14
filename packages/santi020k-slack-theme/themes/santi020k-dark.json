@@ -4,24 +4,24 @@
   "legacy": [
     "#070707",
     "#0f0f0f",
-    "#752DF0",
+    "#8348ED",
     "#FFFFFF",
-    "#191919",
+    "#232323",
     "#DADADA",
     "#7DAEA3",
-    "#EA6962"
+    "#C83B3B"
   ],
   "roles": {
     "canvas": "#070707",
     "sidebar": "#0f0f0f",
-    "sidebarHover": "#191919",
-    "activeItem": "#752DF0",
+    "sidebarHover": "#232323",
+    "activeItem": "#8348ED",
     "activeItemText": "#FFFFFF",
     "primaryText": "#DADADA",
     "secondaryText": "#ACACAC",
     "link": "#B48DF7",
     "focus": "#945DF4",
     "online": "#7DAEA3",
-    "mention": "#EA6962"
+    "mention": "#C83B3B"
   }
 }

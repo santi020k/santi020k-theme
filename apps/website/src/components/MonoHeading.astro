@@ -19,10 +19,12 @@ const { class: className, count, headingId, label, level = 2, title } = Astro.pr
 const Heading = level === 2 ? 'h2' : 'h3'
 const { head, last, stop } = titleParts(title)
 const hasAside = Astro.slots.has('default')
+// Reserve room for the period and count on the last word, even at large text settings.
+const wordLength = Math.max(4, ...head.split(/\s+/u).map(word => word.length), last.length + (count === undefined ? 1 : 3))
 ---
 
 <div class:list={['mono-section-head', className]}>
-  <div>
+  <div style={`--heading-word: ${wordLength}`}>
     <p class="mono-kicker"><span class="mono-label">{label}</span></p>
     <Heading id={headingId} class="mono-heading" data-mono-split>{head}<span class="mono-keep">{last}{stop && <span data-mono-stop>.</span>}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}</span></Heading>
   </div>

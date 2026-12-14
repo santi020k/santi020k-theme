@@ -1,10 +1,15 @@
 ---
 import { Image } from 'astro:assets'
 
+import '../../../website/src/base.css'
 import '../styles.css'
 
 import { Button, ButtonLink, Checkbox, Icon, Link, Select, Tabs, TabsList, TabsPanel, TabsTrigger } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
+import dark from '@santi020k/theme/shiki/santi020k-dark.json'
+import hcDark from '@santi020k/theme/shiki/santi020k-hc-dark.json'
+import hcLight from '@santi020k/theme/shiki/santi020k-hc-light.json'
+import light from '@santi020k/theme/shiki/santi020k-light.json'
 
 import previewDark from '../../../../packages/theme/assets/vscode/previews/preview-dark.png'
 import previewHcDark from '../../../../packages/theme/assets/vscode/previews/preview-hc-dark.png'
@@ -18,27 +23,52 @@ import RollText from '../../../website/src/components/RollText.astro'
 import SharedFooter from '../../../website/src/components/SharedFooter.astro'
 import SharedHeader from '../../../website/src/components/SharedHeader.astro'
 import { vscodePalette } from '../../../website/src/product-palettes'
+import DiffComparison from '../components/DiffComparison.astro'
+import { jsonPreview, lineNumbers, settingsRecipe } from '../preview'
+
+const initialPreview = jsonPreview({ themeName: dark.name }, dark.type)
 
 const screenshots = [
-  { image: previewDark, mode: 'dark', name: 'Dark', detail: 'Near-black neutral chrome. Violet focus.', alt: 'santi020k dark theme in VS Code with the Explorer, editor tabs, and minimap' },
+  { image: previewDark, mode: 'dark', name: 'Dark', detail: 'Near-black neutral chrome. Violet focus.', alt: 'santi020k dark theme in VS Code with the Explorer and a TypeScript file' },
   { image: previewLight, mode: 'light', name: 'Light', detail: 'White paper with a rich violet accent.', alt: 'santi020k light theme in VS Code with purple syntax on a light canvas' },
   { image: previewHcDark, mode: 'hc', name: 'High contrast dark', detail: 'Near-black surfaces. Clearly defined edges.', alt: 'santi020k high contrast dark theme in VS Code with strong borders and vivid syntax accents' },
   { image: previewHcLight, mode: 'hclight', name: 'High contrast light', detail: 'A white canvas. Strong, readable structure.', alt: 'santi020k high contrast light theme in VS Code with clear syntax and dark borders' }
 ]
 
-// Editor backgrounds and focus accents from packages/santi020k-theme/themes.
 const variants = [
-  { mode: 'dark', name: 'Dark', title: 'Quiet depth.', background: '#070707', accent: '#b48df7' },
-  { mode: 'light', name: 'Light', title: 'Room to breathe.', background: '#ffffff', accent: '#6319be' },
-  { mode: 'hc', name: 'HC Dark', title: 'Defined in the dark.', background: '#070707', accent: '#a570ff' },
-  { mode: 'hclight', name: 'HC Light', title: 'Clarity in the light.', background: '#ffffff', accent: '#3e127b' }
+  { mode: 'dark', name: 'Dark', title: 'Near-black canvas', theme: dark },
+  { mode: 'light', name: 'Light', title: 'White canvas', theme: light },
+  { mode: 'hc', name: 'HC Dark', title: 'Brighter accents', theme: hcDark },
+  { mode: 'hclight', name: 'HC Light', title: 'Darker outlines', theme: hcLight }
 ]
 
+// Use the shipped palette for both the initial render and changes to the preview mode.
+const previewStyles = variants.map(({ mode, theme }) => {
+  const { colors, semanticTokenColors: syntax } = theme
+
+  return `.editor-preview[data-preview-theme="${mode}"] {
+    --preview-bg: ${colors['editor.background']};
+    --preview-border: ${colors['editorWidget.border']};
+    --preview-gutter-color: ${colors['editorLineNumber.foreground']};
+    --preview-gutter-active: ${colors['editorLineNumber.activeForeground']};
+    --preview-accent: ${colors.focusBorder};
+    --preview-pre-color: ${colors['editor.foreground']};
+    --preview-selection: ${colors['editor.selectionBackground']};
+    --preview-selection-ink: ${theme.type.startsWith('hc-') ? colors['editor.selectionForeground'] : 'currentColor'};
+    --preview-muted: ${syntax.comment.foreground};
+    --preview-keyword: ${syntax.keyword.foreground};
+    --preview-string: ${syntax.string};
+    --preview-function: ${syntax.function};
+    --preview-property: ${syntax.property};
+    --preview-number: ${syntax.number};
+  }`
+}).join('\n')
+
 const principles = [
-  { title: 'No neon', body: 'Muted violets keep the canvas quiet, with distinct accents for the parts of your code that need attention.' },
-  { title: 'Keywords recede', body: 'Control-flow keywords are muted italic — present but quiet. Your identifiers and values carry the visual weight because they carry the logic.' },
-  { title: 'Semantic-aware', body: 'Semantic highlighting is on by default. Class names, type parameters, and mutable variables get distinct shades — no extra config needed.' },
-  { title: 'Terminal included', body: 'The 16 ANSI colors are calibrated to the same violet palette. Shell output reads like part of the editor, not an afterthought.' }
+  { title: 'Violet accents', body: 'The cursor, selection, and links use violet against a neutral editor background.' },
+  { title: 'Control flow', body: 'Muted italic keywords help distinguish branches and loops from identifiers and values.' },
+  { title: 'Semantic highlighting', body: 'Classes, type parameters, and mutable variables get distinct colors when your language server supplies semantic tokens.' },
+  { title: 'Integrated terminal', body: 'All 16 ANSI colors use the same palette as the editor.' }
 ]
 
 const languages = ['TypeScript', 'JavaScript', 'React / Next.js', 'Tailwind CSS', 'Prisma', 'Elixir', 'Node.js / Vite', 'Python', 'Rust', 'Go', 'SQL / PostgreSQL', 'HTML / CSS', 'Svelte / Vue', 'Shell / Docker']
@@ -74,6 +104,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <PageTransitions page="vscode" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style is:inline set:html={previewStyles}></style>
     <title>Santi020k Theme — VS Code Color Theme</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,13 +150,12 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader currentProduct="vscode" productLinks={[{ href: '/vscode/', label: 'Overview' }, { href: '/vscode/#variants', label: 'Variants' }, { href: '/vscode/#screenshots', label: 'Preview' }, { href: '/vscode/#editors', label: 'Editors' }, { href: '/vscode/#settings', label: 'Settings' }, { href: '/vscode/#palette', label: 'Palette' }]} />
 
     <main id="top" class="documentation-page vscode-page">
-      <MonoStage label="VS Code theme" title="Calm editor surfaces." subtitle="Clear purple focus." size="display" headingId="vscode-title">
-        <p>Four color modes. Three syntax styles. A considered violet palette for your editor, terminal, and the work between them.</p>
+      <MonoStage label="Color theme extension" title="VS Code." headingId="vscode-title">
+        <p>Choose dark or light, with optional high contrast. Each of the four modes comes with regular, bold, and italic syntax.</p>
         <Fragment slot="actions">
-          <ButtonLink class="mono-pill" variant="unstyled" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" newTab><RollText>VS Marketplace</RollText><Icon name="arrow-up-right" /></ButtonLink>
+          <ButtonLink class="mono-pill" variant="unstyled" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" newTab><RollText>Install from Marketplace</RollText><Icon name="arrow-up-right" /></ButtonLink>
           <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="https://open-vsx.org/extension/santi020k/santi020k-theme" newTab><RollText>Open VSX</RollText></ButtonLink>
-          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="https://vscode.dev/editor/theme/santi020k.santi020k-theme" newTab><RollText>Try in vscode.dev</RollText></ButtonLink>
-          <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme" newTab>GitHub <Icon name="arrow-up-right" /></Link>
+          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="https://vscode.dev/editor/theme/santi020k.santi020k-theme" newTab><RollText>Try in browser</RollText></ButtonLink>
         </Fragment>
         <div slot="aside" class="install-action">
           <Button class="button-copy-install" variant="ghost" type="button" aria-label="Copy installation command">
@@ -133,14 +163,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
             <span class="copy-icon"><Icon name="copy" size="sm" decorative /></span>
           </Button>
         </div>
-        <ul slot="meta" aria-label="VS Code theme at a glance">
-          <li>Four color modes</li>
-          <li>Three syntax styles</li>
-          <li>Every VS Code-based editor</li>
-          <li>Free on the Marketplace &amp; Open VSX</li>
-        </ul>
         <div slot="media" class="vscode-preview-stage">
-          <div class="editor-preview" aria-label="Preview of the Santi020k Theme">
+          <div class="editor-preview" data-preview-theme="dark" aria-label="Preview of the Santi020k Theme">
             <div class="preview-topbar">
               <div class="preview-dots" aria-hidden="true">
                 <span></span>
@@ -211,16 +235,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
               </div>
             </div>
             <div class="preview-body">
-              <aside aria-hidden="true">
-                <span class="active">01</span>
-                <span>02</span>
-                <span>03</span>
-                <span>04</span>
-                <span>05</span>
-                <span>06</span>
-                <span>07</span>
-              </aside>
-              <pre><code class="preview-code"></code></pre>
+              <aside aria-hidden="true">{lineNumbers(initialPreview)}</aside>
+              <pre tabindex="0" role="region" aria-label="Editor code sample"><code class="preview-code" set:html={initialPreview} /></pre>
             </div>
           </div>
         </div>
@@ -228,21 +244,21 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
 
       <div class="mono-sheet vscode-sheet">
         <section id="variants" class="mono-shell vscode-section" aria-labelledby="variants-title">
-          <MonoHeading label="Variants" title="Four modes. One visual rhythm." count={variants.length} headingId="variants-title" />
+          <MonoHeading label="Variants" title="Color modes." count={variants.length} headingId="variants-title" />
           <ol class="vscode-variant-list" data-mono-reveal="stagger">
             {variants.map((variant, index) => (
               <li class="vscode-variant" data-variant={variant.mode}>
                 <span class="mono-index">({String(index + 1).padStart(2, '0')})</span>
                 <p class="vscode-variant-name">{variant.name}</p>
                 <h3>{variant.title}</h3>
-                <span class="vscode-variant-swatch"><span class="vscode-variant-chip" style={`--variant-bg:${variant.background};--variant-accent:${variant.accent}`} aria-hidden="true"></span><code>{variant.background}</code></span>
+                <span class="vscode-variant-swatch"><span class="vscode-variant-chip" style={`--variant-bg:${variant.theme.colors['editor.background']};--variant-accent:${variant.theme.colors.focusBorder}`} aria-hidden="true"></span><code>{variant.theme.colors['editor.background']}</code></span>
               </li>
             ))}
           </ol>
         </section>
 
         <section id="screenshots" class="mono-shell vscode-section screenshots-section" aria-labelledby="screenshots-title">
-          <MonoHeading label="Preview" title="The theme, in your editor." count={screenshots.length} headingId="screenshots-title">Explore real VS Code captures in each color mode. Open any image to inspect the complete window at full resolution.</MonoHeading>
+          <MonoHeading label="Preview" title="VS Code screenshots." count={screenshots.length} headingId="screenshots-title">Switch modes to compare the same file. Open a screenshot to see it at full resolution.</MonoHeading>
           <Tabs class="screenshot-showcase" initialValue="dark">
             <TabsList class="screenshot-modes" aria-label="Screenshot color mode">
               {screenshots.map(screenshot => (
@@ -265,10 +281,15 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
               </TabsPanel>
             ))}
           </Tabs>
+          <p class="evidence-links"><Link class="mono-text-link" variant="inherit" href="#compare">Compare diff selections in 4.1 and 5.0</Link></p>
+        </section>
+
+        <section id="compare" class="mono-shell vscode-section" aria-labelledby="compare-title">
+          <DiffComparison />
         </section>
 
         <section id="why" class="mono-shell vscode-section" aria-labelledby="why-title">
-          <MonoHeading label="Philosophy" title="Designed for hours, not screenshots." count={principles.length} headingId="why-title">Every decision in the palette came from a question: does this help you read code faster?</MonoHeading>
+          <MonoHeading label="Design" title="Syntax and focus." count={principles.length} headingId="why-title" />
           <ol class="vscode-rows" data-mono-reveal="stagger">
             {principles.map((principle, index) => (
               <li class="vscode-row">
@@ -281,7 +302,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="editors" class="mono-shell vscode-section" aria-labelledby="editors-title">
-          <MonoHeading label="Works with" title="Every VS Code-based editor." count={7} headingId="editors-title">Install once from the Marketplace or Open VSX — the theme loads in all editors built on VS Code's extension API.</MonoHeading>
+          <MonoHeading label="Install" title="Compatible editors." count={7} headingId="editors-title">Choose an editor to open the theme on the Visual Studio Marketplace or Open VSX.</MonoHeading>
           <ul class="editor-chips" data-mono-reveal="stagger">
             <li><Link class="editor-chip" variant="inherit" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" aria-label="Install in Visual Studio Code" newTab>
               <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>
@@ -315,7 +336,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="languages" class="mono-shell vscode-section" aria-labelledby="languages-title">
-          <MonoHeading label="Language coverage" title="Deep coverage for your stack." count={languages.length} headingId="languages-title">TextMate and semantic colors for the languages, frameworks, and tools across your stack.</MonoHeading>
+          <MonoHeading label="Syntax" title="Languages and frameworks." count={languages.length} headingId="languages-title">The theme pairs TextMate scopes with semantic highlighting where available.</MonoHeading>
           <ul class="language-grid" data-mono-reveal="stagger">
             {languages.map((language, index) => (
               <li class="lang-tag"><span class="mono-index">({String(index + 1).padStart(2, '0')})</span><span>{language}</span></li>
@@ -324,7 +345,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="compatibility" class="mono-shell vscode-section compatibility-section" aria-labelledby="compatibility-title">
-          <MonoHeading label="Compatibility" title="Important editor surfaces are covered." count={surfaces.length} headingId="compatibility-title">The palette includes dedicated colors for modern VS Code workflows and popular extensions. The matrix is maintained with the theme validation fixtures.</MonoHeading>
+          <MonoHeading label="Compatibility" title="Tools and extensions." count={surfaces.length} headingId="compatibility-title">The theme includes dedicated colors for these VS Code features and extensions.</MonoHeading>
           <ul class="compatibility-grid" data-mono-reveal="stagger">
             {surfaces.map(name => <li><Icon class="compatibility-check" name="check" size="sm" decorative /><span>{name}</span></li>)}
           </ul>
@@ -332,22 +353,22 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="settings" class="mono-shell vscode-section settings-section" aria-labelledby="settings-title">
-          <MonoHeading label="Settings recipe" title="Copy a complete theme setup." headingId="settings-title">Choose a syntax style and optional OS switching. The recipe uses standard VS Code settings and keeps the extension itself lightweight.</MonoHeading>
+          <MonoHeading label="Configuration" title="Build your settings." headingId="settings-title">Choose a syntax style and copy the resulting entries into your VS Code <code>settings.json</code> file.</MonoHeading>
           <div class="settings-builder" data-mono-reveal>
             <div class="settings-controls">
               <div class="settings-style-field"><label for="settings-style">Syntax style</label><Select id="settings-style" class="settings-style" aria-label="Settings syntax style" value="base" options={[{ value: 'base', label: 'Base' }, { value: 'bold', label: 'Bold' }, { value: 'italic', label: 'Italic' }]} /></div>
-              <label><Checkbox class="settings-auto" checked /> Follow the operating system light and dark mode</label>
-              <label><Checkbox class="settings-font" checked /> Include calm editor typography</label>
+              <label><Checkbox class="settings-auto" checked /> Follow system appearance and contrast</label>
+              <label><Checkbox class="settings-font" checked /> Include Fira Code, ligatures, and line height</label>
             </div>
             <div class="settings-output">
-              <pre><code class="settings-code"></code></pre>
+              <pre tabindex="0" role="region" aria-label="Generated VS Code settings"><code class="settings-code">{settingsRecipe()}</code></pre>
               <Button class="mono-pill settings-copy" variant="ghost" type="button"><RollText><span class="settings-copy-label" aria-live="polite">Copy settings</span></RollText><Icon name="copy" decorative /></Button>
             </div>
           </div>
         </section>
 
         <section id="palette" class="mono-shell vscode-section palette-section" aria-labelledby="palette-title">
-          <MonoHeading label="Palette" title="Violets for focus, soft contrast for long sessions." count={vscodePalette.length} headingId="palette-title">Colors from the editor theme. Switch the page appearance to explore light and dark, and open any swatch for its color codes.</MonoHeading>
+          <MonoHeading label="Palette" title="Editor colors." count={vscodePalette.length} headingId="palette-title">Switch the page appearance to compare dark and light. Open a swatch for its color codes.</MonoHeading>
           <div data-mono-reveal>
             <PaletteGrid colors={vscodePalette} label="VS Code theme palette" />
           </div>

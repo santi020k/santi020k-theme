@@ -1,7 +1,7 @@
 ---
 import { Button, ButtonLink, Dialog, Icon, Link, ThemeToggle } from '@santi020k/lumen-astro'
 
-import { productGroups, products } from '../data/products.js'
+import { footerDirectoryId, productGroups, products } from '../data/products.js'
 import { getHeaderCurrent } from '../utils/header-current'
 
 import Brand from './Brand.astro'
@@ -26,10 +26,14 @@ if (contextualLinks.length === 0 && product) {
   contextualLinks = [{ href: `/${product.slug}/`, label: 'Overview' }]
 }
 
-const countWords = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen']
-const surfaceCount = countWords[products.length] ?? String(products.length)
 // Exactly one dot carries the view-transition name; a site link wins over the product menu.
 const { home: homeCurrent, links: siteLinks, product: productDotCurrent } = getHeaderCurrent(pathname, Boolean(product))
+
+const currentLocation = (link: (typeof siteLinks)[number]) => {
+  if (!link.current) return undefined
+
+  return pathname === link.href ? 'page' : 'location'
+}
 
 const isActive = (href: string) => {
   if (href.includes('#')) return false
@@ -38,8 +42,8 @@ const isActive = (href: string) => {
 }
 ---
 
-<div class="family-header-stack" data-scrolled="false">
-  <header class="family-header site-shell" aria-label="Site header">
+<header class="family-header-stack" data-scrolled="false" aria-label="Site header">
+  <div class="family-header site-shell">
     <Brand variant="header" />
 
     <nav id="family-primary-navigation" class="family-primary-navigation" aria-label="Primary navigation">
@@ -53,9 +57,9 @@ const isActive = (href: string) => {
         </summary>
         <div class="family-theme-panel">
           <div class="family-theme-panel-intro">
-            <p class="mono-kicker"><span class="mono-label">Theme family</span></p>
-            <p class="family-theme-panel-title">{surfaceCount} surfaces. <span>One violet<span data-mono-stop>.</span></span></p>
-            <p class="family-theme-panel-copy">Carry the same calm palette into your next tool, in dark and light.</p>
+            <p class="mono-kicker"><span class="mono-label">Theme directory</span></p>
+            <p class="family-theme-panel-title">Choose your tool<span data-mono-stop>.</span></p>
+            <p class="family-theme-panel-copy">Preview each theme and find its installation guide.</p>
             <ul class="family-theme-panel-links">
               <li><Link variant="inherit" href="/#themes"><span>Compare every theme</span><Icon name="arrow-right" /></Link></li>
               <li><Link variant="inherit" href="/gallery/"><span>Wallpapers &amp; banners</span><Icon name="arrow-right" /></Link></li>
@@ -85,16 +89,17 @@ const isActive = (href: string) => {
         </div>
       </details>
       {siteLinks.map(link => (
-        <Link class="family-nav-link" variant="inherit" href={link.href} aria-current={link.current ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true" data-current-dot={link.current ? '' : undefined}></span><RollText>{link.label}</RollText></Link>
+        <Link class="family-nav-link" variant="inherit" href={link.href} aria-current={currentLocation(link)}><span class="family-nav-dot" aria-hidden="true" data-current-dot={link.current ? '' : undefined}></span><RollText>{link.label}</RollText></Link>
       ))}
     </nav>
 
     <div class="family-header-actions">
       <ThemeToggle class="family-theme-toggle theme-toggle" aria-label="Toggle color theme" storageKey="theme" />
-      <ButtonLink class="family-header-cta mono-pill" data-size="small" variant="unstyled" href="/#themes"><RollText>Browse themes</RollText></ButtonLink>
+      <ButtonLink class="family-header-cta mono-pill" data-size="small" variant="unstyled" href="https://github.com/santi020k/santi020k-theme" newTab><RollText>GitHub</RollText><Icon name="arrow-up-right" /></ButtonLink>
+      <noscript><Link class="family-nav-fallback mono-text-link" variant="inherit" href={`#${footerDirectoryId}`}>Menu <Icon name="arrow-down" size="sm" /></Link></noscript>
       <Button class="family-nav-toggle" variant="ghost" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="family-mobile-navigation" aria-haspopup="dialog"><span class="family-nav-label">Menu</span><span class="family-nav-rules" aria-hidden="true"><i></i><i></i></span></Button>
     </div>
-  </header>
+  </div>
 
   {product && (
     <div class="family-context-navigation-wrap">
@@ -109,7 +114,7 @@ const isActive = (href: string) => {
       </div>
     </div>
   )}
-</div>
+</header>
 
 <Dialog id="family-mobile-navigation" class="family-mobile-navigation" layout="fullscreen" aria-labelledby="family-mobile-title">
   <div class="family-mobile-topbar">
@@ -123,15 +128,15 @@ const isActive = (href: string) => {
   </div>
   <div class="family-mobile-body">
     <div class="family-mobile-intro">
-      <p class="mono-kicker"><span class="mono-label">One violet. Every surface.</span></p>
-      <h2 id="family-mobile-title" class="mono-heading">Your workspace. <span class="mono-soft">In one palette<span data-mono-stop>.</span></span></h2>
+      <p class="mono-kicker"><span class="mono-label">Themes</span></p>
+      <h2 id="family-mobile-title" class="mono-heading">Choose your tool<span data-mono-stop>.</span></h2>
     </div>
     <nav class="family-mobile-products" aria-label="Theme products">
-      <div class="family-mobile-section-heading"><h3 class="mono-kicker"><span class="mono-label">Choose your surface</span></h3><span>{products.length} themes</span></div>
+      <div class="family-mobile-section-heading"><h3 class="mono-kicker"><span class="mono-label">Installation guides</span></h3><span>{products.length} themes</span></div>
       <div class="family-mobile-product-grid">
         {products.map((item, index) => (
           <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined} style={`--row-index: ${index}`}>
-            <span class="family-mobile-product-number" aria-hidden="true">{String(products.indexOf(item) + 1).padStart(2, '0')}</span>
+            <span class="family-mobile-product-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <span class="family-mobile-product-title">{item.name}</span>
             <span class="family-mobile-product-category">{item.slug === currentProduct ? 'You’re here' : item.category}</span>
           </Link>
@@ -142,14 +147,11 @@ const isActive = (href: string) => {
       <h3 class="mono-kicker"><span class="mono-label">More to explore</span></h3>
       <div>
         <Link variant="inherit" href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</Link>
-        <Link variant="inherit" href="/gallery/" aria-current={pathname === '/gallery/' ? 'page' : undefined}>Gallery</Link>
-        <Link variant="inherit" href="/design/" aria-current={pathname === '/design/' ? 'page' : undefined}>Design</Link>
-        <Link variant="inherit" href="/terminal/docs/" aria-current={pathname.startsWith('/terminal/docs/') ? 'page' : undefined}>Terminal docs</Link>
-        <Link variant="inherit" href="/support/" aria-current={pathname === '/support/' ? 'page' : undefined}>Support</Link>
+        {siteLinks.map(link => <Link variant="inherit" href={link.href} aria-current={currentLocation(link)}>{link.label}</Link>)}
       </div>
     </nav>
     <div class="family-mobile-footer">
-      <span>Make yourself at home.</span>
+      <span>By Santiago Molina</span>
       <Link class="mono-text-link" variant="inherit" href="https://santi020k.com" newTab>santi020k.com <Icon name="arrow-up-right" /></Link>
     </div>
   </div>
@@ -385,7 +387,7 @@ bindPageLifecycle('*', signal => {
     position: sticky;
     top: 0;
     z-index: 50;
-    padding-block: 0.75rem 0;
+    padding-block: min(0.75rem, 12px) 0;
   }
 
   /* The bar (and its theme panel) stays above the product row that follows it. */
@@ -487,13 +489,13 @@ bindPageLifecycle('*', signal => {
 
   :is(.family-nav-link, .family-context-navigation nav a)[aria-current] .family-nav-dot,
   .family-theme-menu.has-current-product > summary .family-nav-dot {
-    background: var(--site-brand);
+    background: var(--mono-stop);
   }
 
   /* The count reads "(12)" beside the label, lifted without growing the line, as on santi020k.com. */
   .family-nav-count {
     margin-left: -0.25rem;
-    color: var(--site-brand);
+    color: var(--mono-stop);
     font-size: 0.6875em;
     font-variant-numeric: tabular-nums;
     font-weight: 500;
@@ -642,7 +644,7 @@ bindPageLifecycle('*', signal => {
   }
 
   .family-theme-panel-links :global(a:is(:hover, :focus-visible) svg) {
-    color: var(--site-brand);
+    color: var(--mono-stop);
     translate: 0.25rem 0;
   }
 
@@ -786,14 +788,14 @@ bindPageLifecycle('*', signal => {
 
   .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-index,
   .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-heading i {
-    color: var(--site-brand);
+    color: var(--mono-stop);
   }
 
   .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-arrow {
     width: 0.4375rem;
     height: 0.4375rem;
     margin-right: 0.625rem;
-    background: var(--site-brand);
+    background: var(--mono-stop);
     opacity: 1;
     scale: 1;
   }
@@ -1160,7 +1162,7 @@ bindPageLifecycle('*', signal => {
   }
 
   .family-mobile-product-grid a[aria-current='page'] :is(.family-mobile-product-number, .family-mobile-product-category) {
-    color: var(--site-brand);
+    color: var(--mono-stop);
   }
 
   .family-mobile-explore {
@@ -1184,7 +1186,7 @@ bindPageLifecycle('*', signal => {
     text-decoration: none;
   }
 
-  .family-mobile-explore a:is(:hover, [aria-current='page']) {
+  .family-mobile-explore a:is(:hover, [aria-current]) {
     text-decoration: underline;
     text-underline-offset: 0.35em;
   }
@@ -1219,13 +1221,16 @@ bindPageLifecycle('*', signal => {
     }
   }
 
-  @media (max-width: 1260px) {
+  @media (max-width: 71rem) {
     .family-header-cta {
       display: none;
     }
   }
 
   @media (max-width: 1100px) {
+    .family-header-stack,
+    .family-mobile-navigation { container-type: inline-size; }
+
     .family-header {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.75rem;
@@ -1244,41 +1249,55 @@ bindPageLifecycle('*', signal => {
     }
   }
 
+  @media (scripting: none) {
+    .family-theme-toggle,
+    .family-nav-toggle {
+      display: none;
+    }
+  }
+
+  @media (width > 1100px) {
+    .family-nav-fallback { display: none; }
+  }
+
   @media (max-width: 600px) {
     :global(html) {
       scroll-padding-top: var(--family-header-height, 150px);
     }
 
-    .family-theme-toggle {
+    .family-context-navigation .family-product-name {
       display: none;
     }
 
-    .family-product-name span {
-      display: none;
-    }
-
-    .family-context-navigation {
+    .family-context-navigation nav {
       gap: 0.75rem;
     }
   }
 
-  @media (max-width: 380px) {
-    .family-nav-label {
-      display: none;
-    }
+  @container (width < 24rem) {
+    .family-header,
+    .family-mobile-topbar { gap: 0.5rem; }
 
-    .family-nav-toggle {
-      padding-inline: 0.875rem;
-    }
+    .family-nav-toggle,
+    .family-mobile-close { width: 44px; padding: 0; }
 
-    .family-mobile-close-label {
-      display: none;
-    }
+    .family-nav-label,
+    .family-mobile-close-label { display: none; }
+  }
 
-    .family-mobile-close {
-      width: 44px;
-      padding: 0;
-    }
+  @container (width < 19rem) {
+    .family-header :global(.family-brand-name),
+    .family-mobile-topbar :global(.family-brand-name),
+    .family-mobile-product-number { display: none; }
+
+    .family-header { min-height: 68px; }
+    .family-mobile-intro h2 { font-size: 1.5rem; }
+    .family-mobile-product-grid a,
+    .family-mobile-explore > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    .family-mobile-product-title { font-size: 1.125rem; }
+    .family-mobile-product-category { text-align: left; }
+    .family-mobile-section-heading { flex-wrap: wrap; }
+    .family-mobile-body { overflow-wrap: anywhere; }
   }
 
   @keyframes menu-content-enter {

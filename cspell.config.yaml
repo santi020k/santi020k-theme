@@ -307,6 +307,7 @@ words:
   - webstore
   - walkthrough
   - wordmark
+  - wordmarks
   - workerd
 ignorePaths:
   - node_modules/**

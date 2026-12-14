@@ -10,7 +10,7 @@
     "ink": "#161616",
     "opaqueWindows": false,
     "semanticColors": {
-      "diffAdded": "#28a745",
+      "diffAdded": "#1a732e",
       "diffRemoved": "#c0392b",
       "skill": "#6319be"
     },

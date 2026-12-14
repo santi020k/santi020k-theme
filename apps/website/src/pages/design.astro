@@ -10,7 +10,7 @@ import ProductLayout from '../layouts/ProductLayout.astro'
 const palette = [
   { name: 'Canvas', token: '--theme-bg', description: 'White by day, near-black at night. The sheet every section rises on.' },
   { name: 'Stage', token: '--site-surface', description: 'Whitesmoke for openings and frames.' },
-  { name: 'Soft surface', token: '--site-surface-muted', description: 'A subtle change of rhythm.' },
+  { name: 'Soft surface', token: '--site-surface-muted', description: 'Grouped controls and secondary panels.' },
   { name: 'Ink', token: '--site-ink', description: 'Headings, pills, and strong controls.' },
   { name: 'Soft ink', token: '--site-ink-soft', description: 'Reading copy and useful metadata.' },
   { name: 'Line', token: '--site-line', description: 'Fine rules, without heavy frames.' },
@@ -34,25 +34,18 @@ const rhythm = [
 const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 ---
 <ProductLayout pageKind="guide" name="Visual guide" slug="design" title="Monochrome visual guide — Santi020k Theme" description="Explore the typography, neutral palette, violet accent, controls, surfaces, and spacing shared by Santi020k themes and documentation.">
-  <MonoStage label="The Monochrome line · Visual guide" title="Quiet by design." subtitle="Precise in every detail." headingId="guide-title">
-    <p>A shared visual line for the tools we use every day. Open space, large tight type, and a single violet accent.</p>
-    <p>The same language as the santi020k website. Use the appearance switch in the navigation to explore every example in light and dark.</p>
+  <MonoStage label="Monochrome" title="Design guide." headingId="guide-title">
+    <p>Explore the type, colors, and controls behind Santi020k Theme.</p>
+    <p>Use the appearance switch in the header to compare the examples in light and dark.</p>
     <Fragment slot="actions">
       <ButtonLink class="mono-pill" variant="unstyled" href="#typography"><RollText>Explore the guide</RollText><Icon name="arrow-down" /></ButtonLink>
-      <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/terminal/docs/"><RollText>Read the documentation</RollText><Icon name="arrow-right" /></ButtonLink>
+      <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/terminal/docs/"><RollText>Terminal docs</RollText><Icon name="arrow-right" /></ButtonLink>
     </Fragment>
-    <ul slot="meta" aria-label="Guide contents">
-      <li>Typography</li>
-      <li>Palette</li>
-      <li>Controls</li>
-      <li>Surfaces</li>
-      <li>Rhythm</li>
-    </ul>
   </MonoStage>
 
   <div class="mono-sheet port-sheet design-guide">
     <section id="typography" class="mono-shell port-section" aria-labelledby="typography-title">
-      <MonoHeading label="01 · Typography" title="Let the words carry it." headingId="typography-title">Inter Variable, served locally. Large, tight display type, parenthetical labels, and generous leading for reading copy. Code keeps the monospace face.</MonoHeading>
+      <MonoHeading label="01 · Typography" title="Type scale." headingId="typography-title">Inter Variable, served locally. Large, tight display type, parenthetical labels, and generous leading for reading copy. Code keeps the monospace face.</MonoHeading>
       <ul class="type-specimens" data-mono-reveal="stagger">
         {specimens.map(specimen => (
           <li>
@@ -66,12 +59,12 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
     </section>
 
     <section id="palette" class="mono-shell port-section" aria-labelledby="palette-title">
-      <MonoHeading label="02 · Palette" title="Neutral ground. One violet." count={palette.length} headingId="palette-title">These are live shared tokens. Change the page appearance and the entire palette follows. Theme previews, palettes, and wallpapers keep their own color.</MonoHeading>
+      <MonoHeading label="02 · Palette" title="Interface colors." count={palette.length} headingId="palette-title">These are live shared tokens. Change the page appearance and the entire palette follows. Theme previews, palettes, and wallpapers keep their own color.</MonoHeading>
       <PaletteGrid colors={palette} label="Shared website palette" />
     </section>
 
     <section id="controls" class="mono-shell port-section" aria-labelledby="controls-title">
-      <MonoHeading label="03 · Controls" title="Clear next steps." headingId="controls-title">Black pills for the next step, outline pills for the alternative, and quiet underlined links. A violet fill rises on hover and focus; targets stay at least 44px. Try them with the keyboard.</MonoHeading>
+      <MonoHeading label="03 · Controls" title="Buttons and links." headingId="controls-title">Black pills for the next step, outline pills for the alternative, and quiet underlined links. A violet fill rises on hover and focus; targets stay at least 44px. Try them with the keyboard.</MonoHeading>
       <div class="control-examples" data-mono-reveal>
         <ButtonLink class="mono-pill" variant="unstyled" href="/#themes"><RollText>Browse themes</RollText><Icon name="arrow-right" /></ButtonLink>
         <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/gallery/"><RollText>Explore wallpapers</RollText></ButtonLink>
@@ -80,7 +73,7 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
     </section>
 
     <section id="surfaces" class="mono-shell port-section" aria-labelledby="surfaces-title">
-      <MonoHeading label="04 · Surfaces" title="Structure with restraint." headingId="surfaces-title">Whitesmoke stages open a page, white sheets rise over them on one curve, and fine rules do the rest. One frame per item; captions sit on a paper chip.</MonoHeading>
+      <MonoHeading label="04 · Surfaces" title="Backgrounds and borders." headingId="surfaces-title">Whitesmoke stages open a page, white sheets rise over them on one curve, and fine rules do the rest. One frame per item; captions sit on a paper chip.</MonoHeading>
       <ul class="surface-examples" data-mono-reveal="stagger">
         <li class="surface-example surface-example-stage"><span class="mono-index">(Stage)</span><h3>Room to breathe.</h3><p>The opening of every page: a label, a poster title with the violet period, and the next step.</p></li>
         <li class="surface-example"><span class="mono-index">(Sheet)</span><h3>Same family. Softer rhythm.</h3><p>Content rises on the canvas as ruled rows with parenthetical indexes, never nested cards.</p></li>
@@ -88,7 +81,7 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
     </section>
 
     <section id="rhythm" class="mono-shell port-section" aria-labelledby="spacing-title">
-      <MonoHeading label="05 · Rhythm" title="Space is part of the system." headingId="spacing-title">One studio measure with a fluid gutter, and a rhythm that naturally contracts on smaller screens.</MonoHeading>
+      <MonoHeading label="05 · Rhythm" title="Spacing." headingId="spacing-title">The space between columns and sections adapts to the width of the screen.</MonoHeading>
       <dl class="rhythm-list" data-mono-reveal="stagger">{rhythm.map((space, position) => <div><dt><span class="mono-index" aria-hidden="true">{index(position)}</span> {space.label}</dt><dd><span class="rhythm-bar" style={`width: var(${space.token})`} aria-hidden="true"></span><span>{space.value}</span><code>{space.token}</code></dd></div>)}</dl>
       <p class="guide-note">Motion stays subtle: titles rise, frames lift a curtain, and sheets climb on an arc. Reduced-motion preferences keep everything still and visible.</p>
     </section>
@@ -96,7 +89,7 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 </ProductLayout>
 
 <style>
-  .type-specimens { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--site-line); list-style: none; }
+  .type-specimens { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; margin: 0; padding: 0; border-top: 1px solid var(--site-line); list-style: none; }
   .type-specimens > li { display: grid; gap: 1.25rem; padding-block: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 1px solid var(--site-line); }
   .type-specimens p { margin: 0; }
   .type-display { color: var(--site-ink); font-size: clamp(3rem, 7.5vw, 7.5rem); font-weight: 600; line-height: .92; letter-spacing: -.05em; }

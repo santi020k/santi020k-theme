@@ -14,22 +14,19 @@ const configurations = [
 ]
 ---
 <ProductLayout name="Neovim" slug="neovim" title="Santi020k Theme for Neovim — Focus in every buffer" {description}>
-  <MonoStage label="For the way you work" title="A familiar palette." subtitle="In every buffer." headingId="product-title">
-    <p>Quiet surfaces and clear syntax for your terminal editor.</p>
-    <p>Follow a thought through code, diagnostics, and diffs without losing the thread.</p>
+  <MonoStage label="Native colorscheme" title="Neovim." headingId="product-title" sidePreview>
+    <p>One Lua file adds dark and light colors for Tree-sitter, LSP diagnostics, diffs, and terminal buffers.</p>
     <Fragment slot="actions">
       <ProductAction href="/downloads/ports/santi020k-neovim.zip" download>Download Neovim theme</ProductAction>
       <ProductAction href="#install" variant="secondary">Installation guide</ProductAction>
     </Fragment>
     <ul slot="meta" aria-label="Theme status">
-      <li>Native colorscheme</li>
       <li>Neovim 0.10+</li>
-      <li>Dark &amp; light</li>
       <li>No runtime plugin</li>
     </ul>
     <figure slot="media" class="port-code-frame">
       <div class="mono-frame" data-mono-curtain-frame>
-        <Code label="init.lua" variant="block" code={'local workspace = {\n  theme = "santi020k",\n  appearance = "dark",\n}\n\n-- A little less noise.\nvim.cmd.colorscheme(workspace.theme)'} language="lua" theme="santi020k" />
+        <Code label="init.lua" variant="block" code={'local theme = "santi020k"\n\n-- Use true color\nvim.opt.termguicolors = true\nvim.cmd.colorscheme(theme)'} language="lua" theme="santi020k" wrap />
       </div>
       <figcaption class="port-caption">Code color preview · Neovim uses your own terminal and font</figcaption>
     </figure>
@@ -37,7 +34,7 @@ const configurations = [
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label="One file to get started" title="Keep your configuration. Add the palette." count={3} headingId="install-title" />
+      <MonoHeading label="Installation" title="Add the colorscheme." count={3} headingId="install-title" />
       <div class="port-columns">
         <ol class="port-rows" data-mono-reveal="stagger">
           <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Find your configuration directory</h3><p>In Neovim, run <code>:echo stdpath('config')</code>. This locates the correct directory on macOS, Linux, and Windows.</p></li>
@@ -54,7 +51,7 @@ const configurations = [
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Beyond the main buffer" title="The details belong together." headingId="coverage-title" />
+      <MonoHeading label="Coverage" title="Syntax and diagnostics." headingId="coverage-title" />
       <div class="port-columns">
         <ul class="port-rows" data-mono-reveal="stagger">
           <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Code and editor intelligence</h3><p>Native syntax, Tree-sitter captures, LSP semantic tokens, diagnostic underlines, inlay hints, and references. Tree-sitter and LSP colors apply when those features are configured.</p></li>

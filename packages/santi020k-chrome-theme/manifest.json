@@ -20,9 +20,9 @@
         218
       ],
       "button_background": [
-        19,
-        19,
-        19
+        15,
+        15,
+        15
       ],
       "control_background": [
         25,
@@ -35,9 +35,9 @@
         7
       ],
       "frame_inactive": [
-        6,
-        6,
-        6
+        7,
+        7,
+        7
       ],
       "frame_incognito": [
         5,
@@ -54,6 +54,21 @@
         7,
         7
       ],
+      "background_tab_inactive": [
+        7,
+        7,
+        7
+      ],
+      "background_tab_incognito": [
+        5,
+        5,
+        5
+      ],
+      "background_tab_incognito_inactive": [
+        1,
+        1,
+        1
+      ],
       "ntp_background": [
         7,
         7,
@@ -65,14 +80,14 @@
         15
       ],
       "ntp_link": [
-        148,
-        93,
-        244
+        164,
+        117,
+        245
       ],
       "ntp_link_underline": [
-        148,
-        93,
-        244
+        164,
+        117,
+        245
       ],
       "ntp_section": [
         15,
@@ -115,34 +130,34 @@
         148
       ],
       "tab_background_text_inactive": [
-        126,
-        126,
-        126
+        136,
+        136,
+        136
       ],
       "tab_background_text_incognito": [
-        126,
-        126,
-        126
+        148,
+        148,
+        148
       ],
       "tab_background_text_incognito_inactive": [
-        96,
-        96,
-        96
+        136,
+        136,
+        136
       ],
       "tab_line": [
-        117,
-        45,
-        240
+        148,
+        93,
+        244
       ],
       "tab_text": [
-        218,
-        218,
-        218
+        180,
+        141,
+        247
       ],
       "toolbar": [
-        15,
-        15,
-        15
+        35,
+        35,
+        35
       ],
       "toolbar_button_icon": [
         172,

@@ -3,15 +3,15 @@
 Add a changeset for user-visible theme, website, or release changes:
 
 ```bash
-npm run changeset
+pnpm run changeset
 ```
 
-Choose `patch`, `minor`, or `major`, then commit the generated Markdown file with your PR.
+See [theme family versions](../CONTRIBUTING.md#theme-family-versions) for the shared major and independent minor and patch releases.
 
 Release publishes also run:
 
 ```bash
-npm run release:tag
+pnpm run release:tag
 ```
 
 That keeps a `v<packages/santi020k-theme/package.json version>` GitHub tag for every release commit. To backfill an

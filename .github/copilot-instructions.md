@@ -34,5 +34,5 @@ This repository contains a VS Code color theme extension with dark and light var
 
 - Releases use Changesets.
 - Publishing targets both Visual Studio Marketplace and Open VSX.
-- Required secrets: `VSCE_PAT` and `OVSX_PAT`.
+- Visual Studio Marketplace uses GitHub Actions Trusted Publishing (OIDC). Open VSX uses `OVSX_PAT`.
 - Do not include `.github`, `.changeset`, package-local `scripts`, `website`, or dependencies in the VSIX package.

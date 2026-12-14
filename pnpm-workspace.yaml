@@ -25,7 +25,8 @@ catalog:
   "@santi020k/lumen-astro": 4.0.0
   "@santi020k/og": 1.2.0
   "@types/node": ^26.6.5
-  "@vscode/vsce": ^4.0.0
+  # Keep the Marketplace OIDC exchange in sync with publish-registries.mjs.
+  "@vscode/vsce": 4.1.1
   archiver: ^8.0.0
   astro: ^7.4.13
   cspell: ^10.3.6
@@ -36,6 +37,7 @@ catalog:
   lint-staged: ^16.4.0
   ovsx: ^1.2.0
   oxlint: ~1.87.0
+  playwright-core: 1.66.0
   sharp: ^0.35.5
   smol-toml: ^1.9.1
   turbo: ^2.11.7
@@ -61,13 +63,14 @@ minimumReleaseAgeExclude:
   - svgo@4.1.0
 
 overrides:
+  '@azure/identity@>=4 <4.14.1': 4.14.1
   'glob@>=9 <14.0.2': 14.0.6
   'minimatch@>=7 <11.0.10': 11.0.10
   'cross-spawn@>=7 <7.1.1': 7.1.1
   'ws@>=8 <8.23.0': 8.23.0
   'eslint-plugin-import-x@4': 4.18.1
   # OVSX consumes prebuilt VSIX files; share our VSCE 4 scanner without vulnerable braces.
-  "ovsx>@vscode/vsce": ^4.0.0
+  "ovsx>@vscode/vsce": 4.1.1
   "@fastify/busboy@<3.2.2": ^3.2.2
   "@graphql-tools/executor-legacy-ws@<1.1.35": ^1.1.37
   "@graphql-tools/utils@<12.0.1": ^12.0.3
@@ -93,6 +96,8 @@ overrides:
   qs@>=2.2.5 <6.16.1: 6.17.1
   sharp@<0.35.5: '>=0.35.5'
   smol-toml@<=1.7.0: '>=1.7.1'
+  # SVGO and css-select still request css-what 7. Remove once both use 8.1 or later.
+  'css-what@>=7 <8.1.0': 8.1.0
   svgo: ^4.1.0
   undici: ^8.12.3
   'zod@>=4 <4.6.7': 4.6.7
@@ -102,9 +107,6 @@ overrides:
   valibot: ^1.4.2
   vite: ^8.3.4
   vitest@>=2.1.0 <5.0.2: '>=5.0.2'
-
-patchedDependencies:
-  '@azure/msal-node@6.0.1': patches/@azure__msal-node@6.0.1.patch
 
 peerDependencyRules:
   allowedVersions:
