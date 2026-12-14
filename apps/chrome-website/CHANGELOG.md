@@ -1,5 +1,17 @@
 # @santi020k/santi020k-chrome-theme-website
 
+## 1.1.2
+
+### Patch Changes
+
+- [#87](https://github.com/santi020k/santi020k-theme/pull/87) [`5aace26`](https://github.com/santi020k/santi020k-theme/commit/5aace26902e996b54ca2bc5b19e86fecd4e8105d) Thanks [@santi020k](https://github.com/santi020k)! - Add Echo and Pleat wallpapers, paired Mac downloads, banners and square covers. Share a specific gallery selection or download the complete banners and covers pack. Reduce repeated styles and preview image sizes, split optional phone code, and improve keyboard access and preview accuracy on the VS Code and Terminal pages.
+
+- [#87](https://github.com/santi020k/santi020k-theme/pull/87) [`5aace26`](https://github.com/santi020k/santi020k-theme/commit/5aace26902e996b54ca2bc5b19e86fecd4e8105d) Thanks [@santi020k](https://github.com/santi020k)! - Compare dark and light syntax on the homepage, browse the themes in a grid or list, and reach previews, setup instructions, and artwork downloads faster on desktop and mobile.
+
+- [#87](https://github.com/santi020k/santi020k-theme/pull/87) [`5aace26`](https://github.com/santi020k/santi020k-theme/commit/5aace26902e996b54ca2bc5b19e86fecd4e8105d) Thanks [@santi020k](https://github.com/santi020k)! - Make selected text easier to read in dark, light and high contrast themes, including in diffs and search results. Improve bracket guides, diagnostics, terminal prompts and keyboard focus. Refresh the previews and downloadable presets.
+- Updated dependencies [[`5aace26`](https://github.com/santi020k/santi020k-theme/commit/5aace26902e996b54ca2bc5b19e86fecd4e8105d), [`5aace26`](https://github.com/santi020k/santi020k-theme/commit/5aace26902e996b54ca2bc5b19e86fecd4e8105d), [`5aace26`](https://github.com/santi020k/santi020k-theme/commit/5aace26902e996b54ca2bc5b19e86fecd4e8105d), [`5aace26`](https://github.com/santi020k/santi020k-theme/commit/5aace26902e996b54ca2bc5b19e86fecd4e8105d)]:
+  - @santi020k/theme@5.0.0
+
 ## 1.1.1
 
 ### Patch Changes

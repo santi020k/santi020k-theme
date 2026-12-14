@@ -1,5 +1,11 @@
 # @santi020k/theme-core
 
+## 5.0.0
+
+### Major Changes
+
+- [#87](https://github.com/santi020k/santi020k-theme/pull/87) [`5aace26`](https://github.com/santi020k/santi020k-theme/commit/5aace26902e996b54ca2bc5b19e86fecd4e8105d) Thanks [@santi020k](https://github.com/santi020k)! - Start the Santi020k theme family at 5.0.0. The themes and shared libraries now share a major version. Each package receives its own feature updates and fixes. Existing theme names and settings stay the same.
+
 ## 4.0.0
 
 ### Major Changes
