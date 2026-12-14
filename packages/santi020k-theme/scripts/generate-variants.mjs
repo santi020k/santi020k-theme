@@ -2,13 +2,7 @@ import { readFileSync } from 'node:fs'
 
 import { writeFileAtomicSync } from './atomic-write.mjs'
 import { fromExtensionPackage } from './paths.mjs'
-
-const baseThemes = [
-  { file: fromExtensionPackage('themes/santi020k-dark-color-theme.json'), name: 'santi020k dark' },
-  { file: fromExtensionPackage('themes/santi020k-light-color-theme.json'), name: 'santi020k light' },
-  { file: fromExtensionPackage('themes/santi020k-hc-dark-color-theme.json'), name: 'santi020k hc dark' },
-  { file: fromExtensionPackage('themes/santi020k-hc-light-color-theme.json'), name: 'santi020k hc light' }
-]
+import { baseThemeVariants, themeVariants } from './variants.mjs'
 
 const addFontStyle = function (style, newStyle) {
   if (!style) return newStyle
@@ -18,14 +12,34 @@ const addFontStyle = function (style, newStyle) {
   return `${newStyle} ${style}`.trim()
 }
 
-for (const base of baseThemes) {
-  const themePath = base.file
+const applyFontStyle = (theme, style) => {
+  if (theme.semanticTokenColors) {
+    theme.semanticTokenColors = Object.fromEntries(
+      Object.entries(theme.semanticTokenColors).map(([key, val]) => {
+        if (typeof val === 'string') return [key, { foreground: val, [style]: true }]
+
+        if (val && typeof val === 'object') return [key, { ...val, [style]: true }]
+
+        return [key, val]
+      })
+    )
+  }
+
+  for (const token of theme.tokenColors ?? []) {
+    if (token.settings) {
+      token.settings.fontStyle = addFontStyle(token.settings.fontStyle, style)
+    }
+  }
+}
+
+for (const base of baseThemeVariants) {
+  const themePath = fromExtensionPackage(base.path)
   let raw
 
   try {
     raw = readFileSync(themePath, 'utf8')
   } catch {
-    console.warn(`Could not read ${base.file}, skipping.`)
+    console.warn(`Could not read ${themePath}, skipping.`)
 
     continue
   }
@@ -35,77 +49,20 @@ for (const base of baseThemes) {
     .replaceAll(/^\s*\/\/.*$/gm, '')
 
   if (!cleanRaw.trim()) {
-    console.warn(`Could not parse empty theme file ${base.file}, skipping.`)
+    console.warn(`Could not parse empty theme file ${themePath}, skipping.`)
 
     continue
   }
 
-  const baseThemeObj = JSON.parse(cleanRaw)
-  // Generate Bold Variant
-  const boldTheme = JSON.parse(JSON.stringify(baseThemeObj))
+  for (const { style, label, path } of themeVariants.filter(variant => variant.mode === base.mode && variant.style)) {
+    const theme = JSON.parse(cleanRaw)
 
-  boldTheme.name = `${base.name} bold`
+    theme.name = label
 
-  if (boldTheme.semanticTokenColors) {
-    boldTheme.semanticTokenColors = Object.fromEntries(
-      Object.entries(boldTheme.semanticTokenColors).map(([key, val]) => {
-        if (typeof val === 'string') {
-          return [key, { foreground: val, bold: true }]
-        }
+    applyFontStyle(theme, style)
 
-        if (val && typeof val === 'object') {
-          return [key, { ...val, bold: true }]
-        }
-
-        return [key, val]
-      })
-    )
+    writeFileAtomicSync(fromExtensionPackage(path), JSON.stringify(theme, null, 2))
   }
-
-  if (boldTheme.tokenColors) {
-    for (const token of boldTheme.tokenColors) {
-      if (token.settings) {
-        token.settings.fontStyle = addFontStyle(token.settings.fontStyle, 'bold')
-      }
-    }
-  }
-
-  writeFileAtomicSync(
-    base.file.replace('.json', '').replace('-color-theme', '-bold-color-theme.json'), JSON.stringify(boldTheme, null, 2)
-  )
-
-  // Generate Italic Variant
-  const italicTheme = JSON.parse(JSON.stringify(baseThemeObj))
-
-  italicTheme.name = `${base.name} italic`
-
-  if (italicTheme.semanticTokenColors) {
-    italicTheme.semanticTokenColors = Object.fromEntries(
-      Object.entries(italicTheme.semanticTokenColors).map(([key, val]) => {
-        if (typeof val === 'string') {
-          return [key, { foreground: val, italic: true }]
-        }
-
-        if (val && typeof val === 'object') {
-          return [key, { ...val, italic: true }]
-        }
-
-        return [key, val]
-      })
-    )
-  }
-
-  if (italicTheme.tokenColors) {
-    for (const token of italicTheme.tokenColors) {
-      if (token.settings) {
-        token.settings.fontStyle = addFontStyle(token.settings.fontStyle, 'italic')
-      }
-    }
-  }
-
-  writeFileAtomicSync(
-    base.file.replace('.json', '').replace('-color-theme', '-italic-color-theme.json'), JSON.stringify(italicTheme, null, 2)
-  )
 }
 
 console.log('Variants generated successfully.')

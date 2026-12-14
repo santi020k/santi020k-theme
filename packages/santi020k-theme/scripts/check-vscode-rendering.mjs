@@ -12,13 +12,13 @@ import sharp from 'sharp'
 import { compositeHex, contrastRatio } from '../../../scripts/lib/color-contrast.mjs'
 
 import { fromExtensionPackage } from './paths.mjs'
+import { baseThemeVariants } from './variants.mjs'
 
 const executable = process.env.VSCODE_EXECUTABLE
 
 if (!executable) throw new Error('Set VSCODE_EXECUTABLE to the VS Code desktop executable (not the CLI wrapper).')
 
 const output = fromExtensionPackage('dist/visual')
-const modes = ['dark', 'light', 'hc-dark', 'hc-light']
 
 const settings = {
   'workbench.startupEditor': 'none',
@@ -50,9 +50,9 @@ export function palette(theme: Theme) {
 }
 `
 
-const setTheme = (profile, mode) => writeFile(join(profile, 'User/settings.json'), JSON.stringify({
+const setTheme = (profile, label) => writeFile(join(profile, 'User/settings.json'), JSON.stringify({
   ...settings,
-  'workbench.colorTheme': 'santi020k ' + mode.replaceAll('-', ' ')
+  'workbench.colorTheme': label
 }))
 
 const prepare = async directory => {
@@ -72,7 +72,7 @@ const prepare = async directory => {
 
   await cp(fromExtensionPackage('themes'), join(target, 'themes'), { recursive: true })
 
-  await setTheme(profile, 'dark')
+  await setTheme(profile, baseThemeVariants[0].label)
 
   await writeFile(original, sample('current', '#6600cc'))
 
@@ -134,12 +134,11 @@ const checkWord = async (editor, colors, change, selected) => {
   assert.ok(contrastRatio(ink, actual) >= 4.5, `${ink} on ${actual} in ${change} text`)
 }
 
-const capture = async (page, profile, mode) => {
-  const path = fromExtensionPackage('themes/santi020k-' + mode + '-color-theme.json')
-  const raw = await readFile(path, 'utf8')
+const capture = async (page, profile, { mode, label, path }) => {
+  const raw = await readFile(fromExtensionPackage(path), 'utf8')
   const colors = new Map(Object.entries(JSON.parse(raw.replaceAll(/^\s*\/\/.*$/gm, '')).colors))
 
-  await setTheme(profile, mode)
+  await setTheme(profile, label)
 
   await page.locator('.monaco-workbench.santi020k-santi020k-theme-themes-santi020k-' + mode + '-color-theme-json').waitFor()
 
@@ -203,7 +202,7 @@ try {
 
   await page.locator('.char-insert').first().waitFor()
 
-  for (const mode of modes) await capture(page, profile, mode)
+  for (const variant of baseThemeVariants) await capture(page, profile, variant)
 
   await browser.close()
 

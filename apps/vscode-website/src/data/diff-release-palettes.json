@@ -1,0 +1,126 @@
+{
+  "previous": {
+    "version": "4.1",
+    "sourceCommit": "616e4792cfc904f2030a4bca32985a88d88c0c6e",
+    "themes": {
+      "dark": {
+        "colors": {
+          "editor.background": "#070707",
+          "editor.foreground": "#dadada",
+          "editor.selectionBackground": "#5a0fdb80",
+          "editor.inactiveSelectionBackground": "#5a0fdb40",
+          "editor.selectionForeground": "#dadada",
+          "diffEditor.insertedLineBackground": "#7daea322",
+          "diffEditor.insertedTextBackground": "#7daea328",
+          "diffEditor.removedLineBackground": "#ea696222",
+          "diffEditor.removedTextBackground": "#ea696228"
+        },
+        "string": "#f0c870"
+      },
+      "light": {
+        "colors": {
+          "editor.background": "#ffffff",
+          "editor.foreground": "#161616",
+          "editor.selectionBackground": "#6319be60",
+          "editor.inactiveSelectionBackground": "#6319be30",
+          "editor.selectionForeground": "#ffffff",
+          "diffEditor.insertedLineBackground": "#28a74522",
+          "diffEditor.insertedTextBackground": "#28a74530",
+          "diffEditor.removedLineBackground": "#c0392b22",
+          "diffEditor.removedTextBackground": "#c0392b30"
+        },
+        "string": "#a06000"
+      },
+      "hc-dark": {
+        "colors": {
+          "editor.background": "#070707",
+          "editor.foreground": "#ececec",
+          "editor.selectionBackground": "#4609ae88",
+          "editor.inactiveSelectionBackground": "#4609ae40",
+          "editor.selectionForeground": "#ffffff",
+          "diffEditor.insertedLineBackground": "#60e09822",
+          "diffEditor.insertedTextBackground": "#60e09830",
+          "diffEditor.removedLineBackground": "#ff707022",
+          "diffEditor.removedTextBackground": "#ff707030"
+        },
+        "string": "#c5a3ff"
+      },
+      "hc-light": {
+        "colors": {
+          "editor.background": "#ffffff",
+          "editor.foreground": "#161616",
+          "editor.selectionBackground": "#6319be60",
+          "editor.inactiveSelectionBackground": "#6319be30",
+          "editor.selectionForeground": "#ffffff",
+          "diffEditor.insertedLineBackground": "#28a74522",
+          "diffEditor.insertedTextBackground": "#28a74530",
+          "diffEditor.removedLineBackground": "#c0392b22",
+          "diffEditor.removedTextBackground": "#c0392b30"
+        },
+        "string": "#704300"
+      }
+    }
+  },
+  "current": {
+    "version": "5.0",
+    "sourceCommit": "6b3cf6070be3daff49212ade6f66fbb03ec5b530",
+    "themes": {
+      "dark": {
+        "colors": {
+          "editor.background": "#070707",
+          "editor.foreground": "#dadada",
+          "editor.selectionBackground": "#4d299b",
+          "editor.inactiveSelectionBackground": "#945df45c",
+          "editor.selectionForeground": "#dadada",
+          "diffEditor.insertedLineBackground": "#00483537",
+          "diffEditor.insertedTextBackground": "#00483544",
+          "diffEditor.removedLineBackground": "#811b2630",
+          "diffEditor.removedTextBackground": "#811b263d"
+        },
+        "string": "#f0c870"
+      },
+      "light": {
+        "colors": {
+          "editor.background": "#ffffff",
+          "editor.foreground": "#161616",
+          "editor.selectionBackground": "#c6a8f8",
+          "editor.inactiveSelectionBackground": "#6319be40",
+          "editor.selectionForeground": "#161616",
+          "diffEditor.insertedLineBackground": "#65e0a51c",
+          "diffEditor.insertedTextBackground": "#65e0a537",
+          "diffEditor.removedLineBackground": "#ffaca71c",
+          "diffEditor.removedTextBackground": "#ffaca735"
+        },
+        "string": "#693800"
+      },
+      "hc-dark": {
+        "colors": {
+          "editor.background": "#070707",
+          "editor.foreground": "#ececec",
+          "editor.selectionBackground": "#dcbaff",
+          "editor.inactiveSelectionBackground": "#c7a4ff",
+          "editor.selectionForeground": "#070707",
+          "diffEditor.insertedLineBackground": "#60e09818",
+          "diffEditor.insertedTextBackground": "#60e09822",
+          "diffEditor.removedLineBackground": "#ff707018",
+          "diffEditor.removedTextBackground": "#ff70701e"
+        },
+        "string": "#c5a3ff"
+      },
+      "hc-light": {
+        "colors": {
+          "editor.background": "#ffffff",
+          "editor.foreground": "#161616",
+          "editor.selectionBackground": "#4a148f",
+          "editor.inactiveSelectionBackground": "#511db4",
+          "editor.selectionForeground": "#ffffff",
+          "diffEditor.insertedLineBackground": "#65e0a51c",
+          "diffEditor.insertedTextBackground": "#65e0a537",
+          "diffEditor.removedLineBackground": "#ffaca71c",
+          "diffEditor.removedTextBackground": "#ffaca735"
+        },
+        "string": "#693800"
+      }
+    }
+  }
+}

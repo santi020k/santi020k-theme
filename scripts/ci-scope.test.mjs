@@ -122,6 +122,14 @@ test('narrow validation uses explicit workspace arguments, never root aggregate 
   }
 })
 
+test('affected VS Code validation checks the packaged theme inventory', () => {
+  const packagePath = './packages/santi020k-theme'
+  const tasks = selectValidationTasks(classifyPaths(['packages/santi020k-theme/package.json']))
+  const scripts = tasks.filter(args => args[1] === packagePath && args[2] === 'run').map(args => args[3])
+
+  assert.deepEqual(scripts, ['validate:themes', 'validate:marketplace', 'package', 'check:vsix'])
+})
+
 test('affected ESLint covers exactly selected workspaces after all type generation and builds', () => {
   for (const path of [`${terminal}/README.md`, 'apps/website/src/components/Header.astro', 'packages/theme-core/utils.js']) {
     const plan = classifyPaths([path])

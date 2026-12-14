@@ -1,5 +1,4 @@
 ---
-"@santi020k/theme": minor
 "@santi020k/santi020k-theme-website": minor
 "@santi020k/santi020k-vscode-theme-website": patch
 "@santi020k/santi020k-terminal-theme-website": patch

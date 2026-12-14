@@ -100,7 +100,7 @@ const typecheckTasks = workspace => {
 // Keep workspace lifecycle hooks: the hub prebuild generates the download archives
 // consumed by its build and contract tests without running other port validators.
 const buildValidationTasks = workspace => {
-  if (workspace === 'packages/santi020k-theme') return ['validate:themes', 'validate:marketplace', 'package'].map(script => workspaceTask(workspace, script))
+  if (workspace === 'packages/santi020k-theme') return ['validate:themes', 'validate:marketplace', 'package', 'check:vsix'].map(script => workspaceTask(workspace, script))
 
   const { scripts = {} } = manifest(workspace)
 

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { readFile, stat } from 'node:fs/promises'
+import { readdir, readFile, stat } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 import sharp from 'sharp'
@@ -7,9 +7,8 @@ import { describe, expect, it } from 'vitest'
 
 import { bannerDesigns, bannerDownloadHref, bannerLayouts, bannerPackHref } from '../../artwork/banner-catalog.mjs'
 import { appearances, devices, wallpaperDesigns } from '../../artwork/wallpaper-catalog.mjs'
-import { getAssets } from '../../packages/theme/index.js'
 
-const packageRoot = new URL('../../packages/theme/', import.meta.url)
+const wallpapersRoot = new URL('../../packages/theme/assets/wallpapers/', import.meta.url)
 
 describe('Branded wallpaper downloads', () => {
   it.each([
@@ -20,19 +19,16 @@ describe('Branded wallpaper downloads', () => {
     { directory: 'monochrome-v1', families: ['arc', 'crosshair'], archive: 'santi020k-monochrome-wallpapers-v1.zip' },
     { directory: 'monochrome-v2', families: ['echo', 'pleat'], archive: 'santi020k-monochrome-wallpapers-v2.zip' }
   ])('exposes complete dark/light desktop/phone downloads for $directory', async ({ directory, families, archive }) => {
-    const assets = getAssets('wallpaper').filter(asset => asset.path.includes(`/${directory}/`))
+    const source = new URL(`${directory}/`, wallpapersRoot)
 
-    expect(assets).toHaveLength(families.length * 8)
+    expect(await readdir(source)).toHaveLength(families.length * 8)
 
     for (const family of families) {
       for (const variant of ['dark', 'light']) {
         for (const device of ['desktop', 'mobile']) {
           for (const format of ['png', 'webp']) {
-            const path = `assets/wallpapers/${directory}/${family}-${variant}-${device}.${format}`
-
-            expect(assets.some(asset => asset.path === path)).toBe(true)
-
-            const image = await sharp(fileURLToPath(new URL(path, packageRoot))).metadata()
+            const path = `${family}-${variant}-${device}.${format}`
+            const image = await sharp(fileURLToPath(new URL(path, source))).metadata()
 
             expect(image).toMatchObject(device === 'desktop'
               ? { format, width: 3840, height: 2160, hasAlpha: false }
@@ -53,19 +49,16 @@ describe('Branded wallpaper downloads', () => {
 
 describe('Sculpted wallpaper downloads', () => {
   it('exposes twelve complete light/dark desktop/phone pairs of PNG and WEBP downloads', async () => {
-    const assets = getAssets('wallpaper').filter(asset => asset.path.includes('/sculpted-v2/'))
+    const source = new URL('sculpted-v2/', wallpapersRoot)
 
-    expect(assets).toHaveLength(24)
+    expect(await readdir(source)).toHaveLength(24)
 
     for (const family of ['tide', 'dune', 'veil']) {
       for (const variant of ['dark', 'light']) {
         for (const device of ['desktop', 'mobile']) {
           for (const format of ['png', 'webp']) {
-            const path = `assets/wallpapers/sculpted-v2/${family}-${variant}-${device}.${format}`
-
-            expect(assets.some(asset => asset.path === path)).toBe(true)
-
-            const image = await sharp(fileURLToPath(new URL(path, packageRoot))).metadata()
+            const path = `${family}-${variant}-${device}.${format}`
+            const image = await sharp(fileURLToPath(new URL(path, source))).metadata()
 
             expect(image).toMatchObject(device === 'desktop'
               ? { format, width: 3840, height: 2160, hasAlpha: false }
@@ -77,14 +70,14 @@ describe('Sculpted wallpaper downloads', () => {
   })
 
   it('retains previous Sculpted and Classic files and their archives', async () => {
-    const legacyAssets = getAssets('wallpaper').filter(asset => !asset.path.includes('/sculpted-v2/'))
+    const classic = (await readdir(wallpapersRoot, { withFileTypes: true })).filter(entry => entry.isFile())
+    const sculpted = await readdir(new URL('sculpted/', wallpapersRoot))
+    const paths = [...classic.map(entry => entry.name), ...sculpted.map(name => `sculpted/${name}`)]
 
-    expect(legacyAssets.some(asset => asset.path.endsWith('/fold-dark-desktop.svg'))).toBe(true)
+    expect(paths).toEqual(expect.arrayContaining(['sculpted/fold-dark-desktop.svg', 'wallpaper-1-desktop.png']))
 
-    expect(legacyAssets.some(asset => asset.path.endsWith('/wallpaper-1-desktop.png'))).toBe(true)
-
-    for (const asset of legacyAssets) {
-      expect((await stat(new URL(asset.path, packageRoot))).size).toBeGreaterThan(0)
+    for (const path of paths) {
+      expect((await stat(new URL(path, wallpapersRoot))).size).toBeGreaterThan(0)
     }
 
     for (const name of ['santi020k-wallpapers.zip', 'santi020k-sculpted-wallpapers.zip', 'santi020k-sculpted-wallpapers-v2.zip']) {
@@ -120,7 +113,7 @@ describe('Gallery packs', () => {
     await checkPack('/downloads/santi020k-monochrome-wallpapers-v2.zip', designs.flatMap(design => appearances.flatMap(mode => devices.map(device => {
       const name = `${design.family}-${mode}-${device}.webp`
 
-      return { name, source: new URL(`assets/wallpapers/${design.directory}/${name}`, packageRoot) }
+      return { name, source: new URL(`${design.directory}/${name}`, wallpapersRoot) }
     }))))
   })
 

@@ -2,15 +2,18 @@ import { readFileSync } from 'node:fs'
 
 import { writeFileAtomicSync } from './atomic-write.mjs'
 import { fromExtensionPackage } from './paths.mjs'
+import { baseThemeVariants } from './variants.mjs'
 
-const themePath = fromExtensionPackage('themes/santi020k-light-color-theme.json')
-const outputPath = fromExtensionPackage('themes/santi020k-hc-light-color-theme.json')
+const source = baseThemeVariants.find(({ mode }) => mode === 'light')
+const variant = baseThemeVariants.find(({ mode }) => mode === 'hc-light')
+const themePath = fromExtensionPackage(source.path)
+const outputPath = fromExtensionPackage(variant.path)
 const raw = readFileSync(themePath, 'utf8')
 const theme = JSON.parse(raw.replaceAll(/\/\*[\s\S]*?\*\//g, '').replaceAll(/^\s*\/\/.*$/gm, ''))
 
-theme.name = 'santi020k hc light'
+theme.name = variant.label
 
-theme.type = 'hc-light'
+theme.type = variant.mode
 
 // Light syntax already clears 4.5:1 on violet and 9:1 on white.
 // High contrast editors replace syntax ink on both active and inactive selections.

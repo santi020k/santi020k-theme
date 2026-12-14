@@ -27,6 +27,7 @@
 - [Visual direction](#visual-direction)
 - [Install](#install)
 - [Exports](#exports)
+- [Upgrading to v5](#upgrading-to-v5)
 - [CSS Tokens](#css-tokens)
 - [Typography](#typography)
 - [JavaScript](#javascript)
@@ -50,9 +51,12 @@ Use this package when a website, app, or theme surface needs the public Santi020
 
 ## Visual direction
 
-The Monochrome direction follows the santi020k.com v6 site: self-hosted Inter Variable, an 84rem grid, large tight headings, neutral surfaces, ink pill actions, and violet as the single accent. Use the [canonical visual guide](../../docs/brand-guidelines.md) and [live specimens](https://theme.santi020k.com/design/) when composing a new surface.
+The Monochrome direction follows the santi020k.com v6 site: self-hosted Inter Variable, an 84rem grid, large tight headings, neutral surfaces, ink pill actions, and violet as the single accent. Use the [canonical visual guide](https://github.com/santi020k/santi020k-theme/blob/main/docs/brand-guidelines.md) and [live specimens](https://theme.santi020k.com/design/) when composing a new surface.
 
-Current wallpapers live under `assets/wallpapers/sculpted-v2/`: Tide (flowing satin), Dune
+The wallpaper paths below are relative to `packages/theme/` in the repository. Download individual
+wallpapers and collection ZIPs from the [gallery](https://theme.santi020k.com/gallery/).
+
+Sculpted wallpapers live under `assets/wallpapers/sculpted-v2/`: Tide (flowing satin), Dune
 (violet landscapes), and Veil (frosted glass), each with light/dark desktop and phone artwork.
 PNG and WEBP display exports are available individually; the collection ZIP contains all twelve
 WEBP files. Export dimensions are 3840 × 2160 and 1170 × 2532, resized from native raster masters.
@@ -90,8 +94,7 @@ editions in light and dark.
 Minimal pack includes Halo and Contour. See [Halo sources and prompts](../../artwork/minimal-v2/README.md).
 The website gives each current design a page with PNG/JPG/WEBP format and quality choices,
 three desktop sizes, and two phone sizes. Classic wallpapers remain in the archive at their
-existing file URLs. The shared package retains its original PNG/WEBP asset exports; the
-additional resolution downloads are generated specifically for the static website.
+existing file URLs.
 
 ## Install
 
@@ -117,8 +120,34 @@ This package is ESM-only and expects Node `>=22.18.0`.
 | `@santi020k/theme/shiki/santi020k-hc-light.json` | Shiki-ready high-contrast light VS Code theme JSON      |
 | `@santi020k/theme/shiki/santi020k-light.json`    | Shiki-ready light VS Code theme JSON                    |
 | `@santi020k/theme/tailwind`                      | Tailwind-compatible theme object                        |
-| `@santi020k/theme/assets/*`                      | Package-relative static asset imports                   |
+| `@santi020k/theme/assets/*`                      | Logos, icons, banners, and previews                     |
 | `@santi020k/theme/docs/*`                        | Packaged documentation such as brand guidance           |
+
+## Upgrading to v5
+
+The Chrome helper now maps active and inactive tab colors separately. The Terminal palette helper uses
+`terminalCursor.foreground` when present and falls back to `editorCursor.foreground`.
+See the [v5 upgrade guide](https://github.com/santi020k/santi020k-theme/blob/main/docs/upgrade-v5.md)
+for each installation channel.
+
+### Wallpaper imports
+
+The v5 npm package excludes gallery wallpapers. Replace imports under
+`@santi020k/theme/assets/wallpapers/` with a direct download link for the size and format you need
+or download a collection ZIP.
+[Wallpaper gallery](https://theme.santi020k.com/gallery/) · [Collection packs](https://theme.santi020k.com/gallery/#packs)
+
+For a bundled import, save the chosen file to your application's assets and import that file.
+For example, save the [Arc wallpaper](https://theme.santi020k.com/gallery/arc/) as
+`assets/arc-dark-desktop.webp` next to the module that imports it.
+
+```js
+import wallpaperUrl from './assets/arc-dark-desktop.webp'
+```
+
+The asset manifest lists packaged files. `getAssets('wallpaper')` returns an empty array, and
+`getAsset(oldWallpaperPath)` returns `undefined`. If your app builds a wallpaper picker from the
+manifest, use your own list of downloaded files or link to the gallery.
 
 ## Migrating to v3
 
@@ -231,7 +260,7 @@ import projectCover from '@santi020k/theme/assets/projects/santi020k-theme/cover
 
 The asset tree includes:
 
-- `assets/logos`, `assets/favicons`, `assets/banners`, and `assets/wallpapers`
+- `assets/logos`, `assets/favicons`, and `assets/banners`
 - `assets/vscode` for extension icons and previews
 - `assets/chrome` for Chrome theme icons, images, and store media
 - `assets/projects/santi020k-theme` for portfolio-ready cover, logo, and preview media
@@ -262,7 +291,8 @@ Use these helpers instead of duplicating Chrome color mappings in app or package
 
 ## Brand Source
 
-The canonical brand guide lives in [`../../docs/brand-guidelines.md`](../../docs/brand-guidelines.md). A package copy is available at `@santi020k/theme/docs/brand-guidelines.md` for consumers that need the guidance from the published package.
+Read the [canonical brand guide](https://github.com/santi020k/santi020k-theme/blob/main/docs/brand-guidelines.md).
+The npm package also links to it from `@santi020k/theme/docs/brand-guidelines.md`.
 
 ## License
 

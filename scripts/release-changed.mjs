@@ -9,12 +9,18 @@ import { gitEnvironment } from './ci-scope.mjs'
 
 const npmDirectories = ['packages/theme-core', 'packages/theme']
 const vscodeDirectory = 'packages/santi020k-theme'
+const chromeDirectory = 'packages/santi020k-chrome-theme'
 const terminalDirectory = 'packages/santi020k-terminal-theme'
 const products = ['chrome', 'terminal', 'zed', 'codex', 'raycast', 'slack', 'jetbrains', 'xcode', 'obsidian', 'neovim']
 const directories = [...npmDirectories, vscodeDirectory, ...products.map(name => `packages/santi020k-${name}-theme`)]
-// Unknown history falls back to the legacy publisher, but cannot prove that a
-// Terminal tag belongs to this commit. Only a known version bump may dispatch it.
-const fullPlan = (reason, changed = [], pendingChangesets = true) => ({ mode: 'full', reason, changed: [...directories], npm: [...npmDirectories], vscode: true, terminal: changed.includes(terminalDirectory), neovim: true, pendingChangesets })
+
+// A legacy fallback does not authorize a separate Chrome or Terminal release
+// without a version change confirmed in the committed manifests.
+const fullPlan = (reason, changed = [], pendingChangesets = true) => ({
+  mode: 'full', reason, changed: [...directories], npm: [...npmDirectories], vscode: true,
+  chrome: changed.includes(chromeDirectory), terminal: changed.includes(terminalDirectory), neovim: true, pendingChangesets,
+})
+
 const committedPaths = (git, commit, directory) => git(['ls-tree', '-r', '--name-only', '-z', commit, '--', directory]).split('\0').filter(Boolean)
 
 const packageVersionChanged = (git, directory, parent, commit) => {
@@ -39,7 +45,7 @@ const readChangedVersions = (git, commit) => {
 const changedPlan = (changed, pendingChangesets) => ({
   mode: 'changed', reason: 'Committed versions versus previous main commit', changed,
   npm: npmDirectories.filter(directory => changed.includes(directory)),
-  vscode: changed.includes(vscodeDirectory), terminal: changed.includes(terminalDirectory),
+  vscode: changed.includes(vscodeDirectory), chrome: changed.includes(chromeDirectory), terminal: changed.includes(terminalDirectory),
   neovim: changed.includes('packages/santi020k-neovim-theme'), pendingChangesets,
 })
 
@@ -73,7 +79,7 @@ export const releaseTasks = plan => {
     if (directory === terminalDirectory) continue
 
     if (directory === vscodeDirectory) {
-      tasks.push(...['validate:themes', 'validate:marketplace', 'package'].map(script => ['--filter', `./${directory}`, 'run', script]))
+      tasks.push(...['validate:themes', 'validate:marketplace', 'package', 'check:vsix'].map(script => ['--filter', `./${directory}`, 'run', script]))
     } else {
       tasks.push(['--filter', `./${directory}`, 'run', 'validate'])
     }
@@ -169,7 +175,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (process.env.GITHUB_OUTPUT) {
       appendFileSync(process.env.GITHUB_OUTPUT, Object.entries({
         full: plan.mode === 'full', npm: plan.npm.length > 0, vscode: plan.vscode,
-        terminal: plan.terminal, neovim: plan.neovim, pending: plan.pendingChangesets,
+        chrome: plan.chrome, terminal: plan.terminal, neovim: plan.neovim, pending: plan.pendingChangesets,
       }).map(([key, value]) => `${key}=${value}\n`).join(''))
     }
   } else {

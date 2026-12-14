@@ -126,6 +126,7 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/website/src/**",
+        "$TURBO_ROOT$/scripts/lib/color-contrast.mjs",
         "$TURBO_ROOT$/packages/santi020k-chrome-theme/manifest*.json",
         "$TURBO_ROOT$/packages/santi020k-zed-theme/themes/**",
         "$TURBO_ROOT$/packages/santi020k-codex-theme/themes/**"

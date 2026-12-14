@@ -2,12 +2,7 @@ import { readFileSync } from 'node:fs'
 
 import { writeFileAtomicSync } from './atomic-write.mjs'
 import { fromExtensionPackage } from './paths.mjs'
-
-const themeFiles = [
-  fromExtensionPackage('themes/santi020k-dark-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-light-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-hc-dark-color-theme.json')
-]
+import { sourceThemeVariants } from './variants.mjs'
 
 const categories = [
   { name: 'Base Colors', pattern: /^(foreground|descriptionForeground|disabledForeground|errorForeground|icon\.foreground|textLink\.|focusBorder|selection\.background|widget\.shadow|progressBar\.|badge\.)/ },
@@ -144,6 +139,6 @@ const formatTheme = file => {
   console.log(`Formatted ${file}`)
 }
 
-for (const file of themeFiles) {
-  formatTheme(file)
+for (const { path } of sourceThemeVariants) {
+  formatTheme(fromExtensionPackage(path))
 }

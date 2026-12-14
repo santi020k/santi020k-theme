@@ -4,12 +4,8 @@ on:
   push:
     branches:
       - main
-    # Keep in sync with the publish inputs in "Detect Chrome publish changes".
     paths:
-      - "packages/theme/**"
-      - "packages/theme-core/**"
-      - "packages/santi020k-chrome-theme/**"
-      - "pnpm-workspace.yaml"
+      - "packages/santi020k-chrome-theme/package.json"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -64,36 +60,18 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Detect Chrome publish changes
-        id: chrome-changes
+      - name: Plan Chrome publication
+        id: scope
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "chrome=true" >> "$GITHUB_OUTPUT"
             echo "Manual Chrome release requested." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-
-          changed_files="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- \
-            packages/santi020k-chrome-theme \
-            packages/theme \
-            packages/theme-core \
-            pnpm-workspace.yaml)"
-
-          if [ -n "$changed_files" ]; then
-            echo "should_publish=true" >> "$GITHUB_OUTPUT"
-            {
-              echo "Chrome publish inputs changed:"
-              echo '```'
-              echo "$changed_files"
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "should_publish=false" >> "$GITHUB_OUTPUT"
-            echo "No Chrome publish inputs changed; skipping Chrome Web Store deployment." >> "$GITHUB_STEP_SUMMARY"
+            node scripts/release-changed.mjs --plan
           fi
 
       - name: Set up pnpm workspace
-        if: steps.chrome-changes.outputs.should_publish == 'true'
+        if: steps.scope.outputs.chrome == 'true'
         uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
         with:
           pnpm-version: 10.34.6
@@ -101,19 +79,19 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Verify Chrome Web Store credentials
-        if: steps.chrome-changes.outputs.should_publish == 'true' && env.CHROME_WEBSTORE_DRY_RUN != 'true'
+        if: steps.scope.outputs.chrome == 'true' && env.CHROME_WEBSTORE_DRY_RUN != 'true'
         run: pnpm --filter santi020k-chrome-theme run check:webstore-auth
 
       - name: Validate Chrome theme
-        if: steps.chrome-changes.outputs.should_publish == 'true'
+        if: steps.scope.outputs.chrome == 'true'
         run: pnpm run validate:chrome
 
       - name: Package Chrome theme
-        if: steps.chrome-changes.outputs.should_publish == 'true'
+        if: steps.scope.outputs.chrome == 'true'
         run: pnpm run package:chrome
 
       - name: Upload Chrome theme packages
-        if: steps.chrome-changes.outputs.should_publish == 'true'
+        if: steps.scope.outputs.chrome == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.0
         with:
           name: santi020k-chrome-theme-zips
@@ -122,7 +100,7 @@ jobs:
           retention-days: 14
 
       - name: Publish Chrome Web Store items
-        if: steps.chrome-changes.outputs.should_publish == 'true'
+        if: steps.scope.outputs.chrome == 'true'
         run: |
           publish_args=()
 

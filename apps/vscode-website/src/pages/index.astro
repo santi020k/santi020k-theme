@@ -23,6 +23,7 @@ import RollText from '../../../website/src/components/RollText.astro'
 import SharedFooter from '../../../website/src/components/SharedFooter.astro'
 import SharedHeader from '../../../website/src/components/SharedHeader.astro'
 import { vscodePalette } from '../../../website/src/product-palettes'
+import DiffComparison from '../components/DiffComparison.astro'
 import { jsonPreview, lineNumbers, settingsRecipe } from '../preview'
 
 const initialPreview = jsonPreview({ themeName: dark.name }, dark.type)
@@ -280,6 +281,11 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
               </TabsPanel>
             ))}
           </Tabs>
+          <p class="evidence-links"><Link class="mono-text-link" variant="inherit" href="#compare">Compare diff selections in 4.1 and 5.0</Link></p>
+        </section>
+
+        <section id="compare" class="mono-shell vscode-section" aria-labelledby="compare-title">
+          <DiffComparison />
         </section>
 
         <section id="why" class="mono-shell vscode-section" aria-labelledby="why-title">

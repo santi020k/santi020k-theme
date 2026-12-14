@@ -147,6 +147,7 @@ Use the Node minimum declared in [`package.json`](package.json) and pnpm `10.34.
 | -------------------------------------------- | ------------------------------------------------------- |
 | [Brand guidelines](docs/brand-guidelines.md) | Canonical identity and cross-surface conventions.       |
 | [Architecture](docs/architecture.md)         | Package responsibilities and runtime boundaries.        |
+| [Upgrade to v5](docs/upgrade-v5.md)           | Product upgrade steps and release availability.          |
 | [Contributing](CONTRIBUTING.md)              | Contributor setup and validation workflow.              |
 | [Security policy](SECURITY.md)               | Private vulnerability reporting and support boundaries. |
 

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { gitEnvironment } from './ci-scope.mjs'
 import { executeRelease, planRelease, publishNpmPackage, releaseTasks } from './release-changed.mjs'
 
+const chrome = 'packages/santi020k-chrome-theme'
 const terminal = 'packages/santi020k-terminal-theme'
 const vscode = 'packages/santi020k-theme'
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -93,7 +94,7 @@ test('terminal-only version release does not validate or query other products', 
 
     assert.equal(result.status, 0, result.stderr)
 
-    assert.equal(readFileSync(output, 'utf8'), 'full=false\nnpm=false\nvscode=false\nterminal=true\nneovim=false\npending=false\n')
+    assert.equal(readFileSync(output, 'utf8'), 'full=false\nnpm=false\nvscode=false\nchrome=false\nterminal=true\nneovim=false\npending=false\n')
   } finally {
     repo.close()
   }
@@ -173,6 +174,66 @@ test('source, changelog, dependency and pending-changeset edits do not imply a r
   }
 })
 
+test('Chrome workflow publishes only a committed Chrome version change or a manual request', () => {
+  const repo = fixture()
+
+  try {
+    const workflow = readFileSync(join(root, '.github/workflows/chrome-release.yml'), 'utf8')
+    const planStep = workflow.split('      - name: Plan Chrome publication\n')[1].split('      - name:')[0]
+    const planScript = planStep.split('        run: |\n')[1]
+    const resultPath = join(repo.cwd, 'chrome-plan-output')
+    const summaryPath = join(repo.cwd, 'chrome-step-summary')
+
+    const planChrome = event => {
+      writeFileSync(resultPath, '')
+
+      const result = spawnSync('bash', ['-e', '-c', planScript], {
+        cwd: repo.cwd, encoding: 'utf8',
+        env: {
+          ...gitEnvironment(), GITHUB_EVENT_NAME: event, GITHUB_OUTPUT: resultPath, GITHUB_STEP_SUMMARY: summaryPath,
+        },
+      })
+
+      assert.equal(result.status, 0, result.stderr)
+
+      return readFileSync(resultPath, 'utf8').split('\n').find(line => line.startsWith('chrome='))
+    }
+
+    // The fixture runs the workflow's shell, using the real planner as a CLI.
+    for (const script of ['release-changed.mjs', 'changesets-release-output.mjs', 'ci-scope.mjs']) {
+      repo.write(`scripts/${script}`, readFileSync(join(root, 'scripts', script)))
+    }
+
+    repo.write(`${chrome}/manifest.json`, '{"version":"1.0.0","name":"Changed theme"}')
+
+    repo.write(`${chrome}/package.json`, '{"name":"santi020k-chrome-theme","version":"1.0.0","description":"Changed metadata"}')
+
+    repo.commit()
+
+    repo.version(chrome, '5.0.0')
+
+    assert.equal(planChrome('push'), 'chrome=false')
+
+    repo.commit()
+
+    assert.equal(planChrome('push'), 'chrome=true')
+
+    repo.version('packages/theme', '5.0.0')
+
+    repo.commit()
+
+    assert.equal(planChrome('push'), 'chrome=false')
+
+    assert.equal(planChrome('workflow_dispatch'), 'chrome=true')
+
+    assert.match(workflow, /if: steps\.scope\.outputs\.chrome == 'true' && env\.CHROME_WEBSTORE_DRY_RUN != 'true'/u)
+
+    assert.match(workflow, /publish_args\+=\("--dry-run"\)/u)
+  } finally {
+    repo.close()
+  }
+})
+
 test('first-parent comparison does not re-release a previous main package bump', () => {
   const repo = fixture()
 
@@ -207,7 +268,7 @@ test('VS Code scoped release validates and packages before publishing and preser
 
     assert.deepEqual(calls, [
       [process.execPath, 'scripts/publish-registries.mjs', '--check-access'],
-      ...['validate:themes', 'validate:marketplace', 'package', 'release:validated'].map(script => ['pnpm', '--filter', script === 'release:validated' ? 'santi020k-theme' : `./${vscode}`, 'run', script]),
+      ...['validate:themes', 'validate:marketplace', 'package', 'check:vsix', 'release:validated'].map(script => ['pnpm', '--filter', script === 'release:validated' ? 'santi020k-theme' : `./${vscode}`, 'run', script]),
       [process.execPath, 'scripts/report-vscode-release.mjs'],
     ])
   } finally {
@@ -261,6 +322,8 @@ test('unavailable history, new package layouts and explicit full recovery use th
       assert.equal(plan.neovim, true)
 
       assert.equal(plan.terminal, false, 'never dispatch an unproven terminal version from a full fallback')
+
+      assert.equal(plan.chrome, false, 'never publish an unproven Chrome version from a full fallback')
 
       assert.deepEqual(releaseTasks(plan), [['run', 'release']])
     }
@@ -421,7 +484,7 @@ test('registry access or validation failure prevents all publication', async () 
 
     const plan = planRelease({ cwd: repo.cwd })
 
-    for (const failAt of ['--check-access', 'validate']) {
+    for (const failAt of ['--check-access', 'validate', 'check:vsix']) {
       await assert.rejects(executeRelease(plan, {
         cwd: repo.cwd,
         run: (command, args, { cwd }) => {

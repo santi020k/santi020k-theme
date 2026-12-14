@@ -104,7 +104,7 @@ Store copy and image specs live with this package:
 
 ## Publishing
 
-GitHub Actions publishes through `.github/workflows/chrome-release.yml` after Dashboard setup. The workflow validates the package, builds both dark and light zips, uploads artifacts, and submits new manifest versions.
+GitHub Actions automatically submits a Chrome release after its version change merges into `main`. The workflow validates the package, builds both dark and light zips, and uploads the artifacts. Run the workflow manually with `dry_run` to check packaging without submitting to the store.
 
 For a local release:
 

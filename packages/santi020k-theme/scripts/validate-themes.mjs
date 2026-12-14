@@ -5,21 +5,9 @@ import { compositeHex, contrastRatio } from '../../../scripts/lib/color-contrast
 import { terminalAnsiTokenOrder } from '../../theme/index.js'
 
 import { fromExtensionPackage } from './paths.mjs'
+import { themeVariants } from './variants.mjs'
 
-export const themeFiles = [
-  fromExtensionPackage('themes/santi020k-dark-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-light-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-hc-dark-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-hc-light-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-dark-bold-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-light-bold-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-hc-dark-bold-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-hc-light-bold-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-dark-italic-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-light-italic-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-hc-dark-italic-color-theme.json'),
-  fromExtensionPackage('themes/santi020k-hc-light-italic-color-theme.json')
-]
+export const themeFiles = themeVariants.map(({ path }) => fromExtensionPackage(path))
 
 const requiredColorKeys = [
   'foreground',

@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 
+import { checkVsix } from './check-vsix.mjs'
 import { repoRoot } from './paths.mjs'
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
@@ -169,6 +170,12 @@ if (!shouldPublishMarketplace && !shouldPublishOpenVsx) {
 
   if (!existsSync(vsixPath)) {
     throw new Error(`Expected packaged VSIX at ${vsixPath}`)
+  }
+
+  const packaged = checkVsix(vsixPath)
+
+  if (`${packaged.publisher}.${packaged.name}@${packaged.version}` !== `${extensionId}@${pkg.version}`) {
+    throw new Error(`Unexpected extension identity or version in ${vsixPath}`)
   }
 
   if (shouldPublishMarketplace) {

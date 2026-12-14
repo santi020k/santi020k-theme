@@ -31,12 +31,18 @@
       "types": "./tailwind.d.ts",
       "import": "./tailwind.js"
     },
+    "./assets/wallpapers/*": null,
     "./assets/*": "./assets/*",
     "./docs/*": "./docs/*",
     "./package.json": "./package.json"
   },
   "files": [
-    "assets",
+    "assets/banners",
+    "assets/chrome",
+    "assets/favicons",
+    "assets/logos",
+    "assets/projects",
+    "assets/vscode",
     "docs",
     "shiki",
     "tokens",
@@ -54,7 +60,8 @@
   ],
   "scripts": {
     "build": "node --check index.js && node --check shiki.js && node --check site.js && node --check tailwind.js",
-    "validate": "pnpm run build"
+    "validate": "pnpm run build && pnpm run check:package-size",
+    "check:package-size": "node scripts/check-package-size.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",

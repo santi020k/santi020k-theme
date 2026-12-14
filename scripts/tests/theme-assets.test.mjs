@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
-import { assets } from '../../packages/theme/index.js'
+import { assets, getAsset, getAssets } from '../../packages/theme/index.js'
 import * as tailwind from '../../packages/theme/tailwind.js'
 
 const packageRoot = new URL('../../packages/theme/', import.meta.url)
@@ -26,6 +26,14 @@ describe('public shared theme package', () => {
         expect(Math.min(...rgba), path.pathname).toBeGreaterThanOrEqual(250)
       }
     }
+  })
+
+  it('omits gallery wallpapers from the npm asset manifest and lookups', () => {
+    expect(assets.some(asset => asset.path.startsWith('assets/wallpapers/'))).toBe(false)
+
+    expect(getAssets('wallpaper')).toEqual([])
+
+    expect(getAsset('assets/wallpapers/wallpaper.png')).toBeUndefined()
   })
 
   it('lists each asset once and resolves every manifest entry to a file', async () => {

@@ -88,6 +88,16 @@ Open this repository in VS Code and press `F5` to launch an Extension Developmen
 
 The VS Code extension package lives in `packages/santi020k-theme`, the Chrome theme package lives in `packages/santi020k-chrome-theme`, the hub website lives in `apps/website`, the VS Code website lives in `apps/vscode-website`, and the Chrome website lives in `apps/chrome-website`.
 
+Rehearse an in-place update with the previous and candidate VSIX files. Use the desktop
+executable and its matching CLI. The smoke test installs both archives in a temporary
+profile and verifies the active theme and preferred themes after the upgrade.
+
+```bash
+VSCODE_EXECUTABLE=/path/to/editor-desktop \
+  pnpm --filter santi020k-theme run test:upgrade \
+  /path/to/editor-cli /path/to/previous.vsix /path/to/candidate.vsix
+```
+
 ## Release Checklist
 
 Release preparation happens on `release/v<semver>` from current `main`. Preserve and inspect dirty work, branches, working trees, and stashes before consolidation. A patch release fixes behavior; a minor release adds coverage or capabilities.
