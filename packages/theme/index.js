@@ -37,11 +37,11 @@ export const chromeThemeSourceTokenRoles = [
   { chrome: 'bookmark_text', source: 'editor.foreground' },
   { chrome: 'button_background', source: 'sideBar.background' },
   { chrome: 'control_background', source: 'tab.border' },
-  { chrome: 'frame', source: 'chrome.variant.frame' },
+  { chrome: 'frame', source: 'titleBar.activeBackground' },
   { chrome: 'frame_inactive', source: 'tab.unfocusedInactiveBackground' },
   { chrome: 'frame_incognito', source: 'titleBar.activeBackground', transform: 'incognitoFrame' },
   { chrome: 'frame_incognito_inactive', source: 'titleBar.activeBackground', transform: 'inactiveIncognitoFrame' },
-  { chrome: 'background_tab', source: 'chrome.variant.frame' },
+  { chrome: 'background_tab', source: 'titleBar.activeBackground' },
   { chrome: 'background_tab_inactive', source: 'tab.unfocusedInactiveBackground' },
   { chrome: 'background_tab_incognito', source: 'titleBar.activeBackground', transform: 'incognitoFrame' },
   { chrome: 'background_tab_incognito_inactive', source: 'titleBar.activeBackground', transform: 'inactiveIncognitoFrame' },
@@ -53,7 +53,7 @@ export const chromeThemeSourceTokenRoles = [
   { chrome: 'ntp_section_link', source: 'textLink.activeForeground' },
   { chrome: 'ntp_section_text', source: 'icon.foreground' },
   { chrome: 'ntp_text', source: 'editor.foreground' },
-  { chrome: 'omnibox_background', source: 'tab.inactiveBackground' },
+  { chrome: 'omnibox_background', source: 'chrome.variant.omnibox' },
   { chrome: 'omnibox_text', source: 'editor.foreground' },
   { chrome: 'tab_background_separator', source: 'tab.border' },
   { chrome: 'tab_background_text', source: 'tab.inactiveForeground' },
@@ -62,13 +62,15 @@ export const chromeThemeSourceTokenRoles = [
   { chrome: 'tab_background_text_incognito_inactive', source: 'tab.unfocusedInactiveForeground' },
   { chrome: 'tab_line', source: 'tab.activeBorder' },
   { chrome: 'tab_text', source: 'chrome.variant.activeTabText' },
-  { chrome: 'toolbar', source: 'chrome.variant.toolbar' },
+  { chrome: 'toolbar', source: 'tab.activeBackground' },
   { chrome: 'toolbar_button_icon', source: 'icon.foreground' },
   { chrome: 'toolbar_text', source: 'editor.foreground' }
 ]
 
 export const chromeThemeContrastPairs = [
   { fg: 'tab_text', bg: 'toolbar', label: 'Active Tab Text' },
+  { fg: 'tab_line', bg: 'toolbar', label: 'Active Tab Indicator', minRatio: 3 },
+  { fg: 'tab_line', bg: 'frame', label: 'Tab Indicator on Frame', minRatio: 3 },
   { fg: 'tab_background_text', bg: 'background_tab', label: 'Inactive Tab Text' },
   { fg: 'tab_background_text_inactive', bg: 'background_tab_inactive', label: 'Unfocused Tab Text' },
   { fg: 'tab_background_text_incognito', bg: 'background_tab_incognito', label: 'Incognito Tab Text' },
@@ -138,15 +140,14 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
 
   const dark = variant === 'dark'
   const sidebar = hex('sideBar.background')
-  const titleBar = hex('titleBar.activeBackground')
-  const frame = dark ? titleBar : hex('tab.border')
+  const frame = hex('titleBar.activeBackground')
   const tabInactiveBg = hex('tab.inactiveBackground')
   const inactiveFrame = hex('tab.unfocusedInactiveBackground', tabInactiveBg)
-  const incognitoFrame = dark ? darkenHex(titleBar, 0.72) : [25, 25, 25]
-  const inactiveIncognitoFrame = dark ? darkenHex(titleBar, 0.2) : [20, 20, 20]
+  const incognitoFrame = dark ? darkenHex(frame, 0.55) : [25, 25, 25]
+  const inactiveIncognitoFrame = dark ? darkenHex(frame, 0.4) : [20, 20, 20]
   // Chrome paints the active tab with the toolbar surface. Its supported
   // tab_text color carries the accent even when the legacy tab_line is ignored.
-  const toolbar = dark ? hex('button.secondaryHoverBackground', sidebar) : hex('tab.activeBackground', sidebar)
+  const toolbar = hex('tab.activeBackground', sidebar)
   const editorBg = hex('editor.background')
   const editorFg = hex('editor.foreground')
   const iconFg = hex('icon.foreground')
@@ -181,7 +182,7 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
     ntp_section_text: hexToRgb(iconFg),
     ntp_text: hexToRgb(editorFg),
 
-    omnibox_background: hexToRgb(tabInactiveBg),
+    omnibox_background: hexToRgb(dark ? editorBg : tabInactiveBg),
     omnibox_text: hexToRgb(editorFg),
 
     tab_background_separator: hexToRgb(tabBorder),
@@ -249,19 +250,19 @@ export const createTerminalPaletteFromVSCodeColors = vscodeColors => {
 }
 
 export const colors = [
-  { name: 'theme-bg', light: '268 20% 98%', dark: '260 43% 8%', lightContrast: '268 20% 98%', darkContrast: '260 43% 8%', description: 'Page background' },
-  { name: 'surface', light: '268 20% 100%', dark: '260 30% 12%', description: 'Card and panel surfaces' },
-  { name: 'surface-muted', light: '268 20% 96%', dark: '260 25% 15%', lightContrast: '268 18% 94%', darkContrast: '260 25% 15%', description: 'Muted surfaces' },
-  { name: 'surface-strong', light: '268 15% 90%', dark: '260 20% 21%', lightContrast: '268 14% 88%', darkContrast: '260 20% 20%', description: 'Strong surfaces' },
-  { name: 'line', light: '268 15% 84%', dark: '260 15% 30%', lightContrast: '268 18% 66%', darkContrast: '260 15% 48%', description: 'Borders and dividers' },
-  { name: 'ink', light: '268 10% 20%', dark: '260 10% 88%', description: 'Primary text and headings' },
-  { name: 'ink-soft', light: '268 8% 36%', dark: '260 8% 72%', lightContrast: '268 12% 24%', darkContrast: '260 10% 84%', description: 'Body and secondary text' },
-  { name: 'ink-muted', light: '268 6% 28%', dark: '260 6% 56%', lightContrast: '268 10% 18%', darkContrast: '260 8% 76%', description: 'Muted labels and captions' },
-  { name: 'brand', light: '264 92% 47%', dark: '264 90% 58%', lightContrast: '264 92% 40%', darkContrast: '264 90% 62%', description: 'Primary brand purple' },
-  { name: 'brand-solid', light: '264 92% 42%', dark: '264 90% 52%', lightContrast: '264 92% 38%', darkContrast: '264 90% 55%', description: 'Saturated fills for accessible controls' },
-  { name: 'brand-soft', light: '264 60% 94%', dark: '264 45% 18%', lightContrast: '264 60% 92%', darkContrast: '264 45% 22%', description: 'Tinted surfaces and selections' },
-  { name: 'accent', light: '264 95% 57%', dark: '264 90% 68%', description: 'Hovers and active states' },
-  { name: 'glow', light: '264 95% 70%', dark: '264 85% 50%', description: 'Background gradients and highlights' }
+  { name: 'theme-bg', light: '0 0% 98%', dark: '0 0% 8%', lightContrast: '0 0% 100%', darkContrast: '0 0% 4%', description: 'Page background' },
+  { name: 'surface', light: '0 0% 95%', dark: '0 0% 12%', description: 'Card and panel surfaces' },
+  { name: 'surface-muted', light: '0 0% 92%', dark: '0 0% 14%', lightContrast: '0 0% 96%', darkContrast: '0 0% 10%', description: 'Muted surfaces' },
+  { name: 'surface-strong', light: '0 0% 91%', dark: '0 0% 17%', lightContrast: '0 0% 92%', darkContrast: '0 0% 13%', description: 'Strong surfaces' },
+  { name: 'line', light: '0 0% 87%', dark: '0 0% 22%', lightContrast: '0 0% 64%', darkContrast: '0 0% 38%', description: 'Borders and dividers' },
+  { name: 'ink', light: '0 0% 22%', dark: '0 0% 78%', description: 'Primary text and headings' },
+  { name: 'ink-soft', light: '0 0% 32%', dark: '0 0% 69%', lightContrast: '0 0% 13%', darkContrast: '0 0% 81%', description: 'Body and secondary text' },
+  { name: 'ink-muted', light: '0 0% 38%', dark: '0 0% 60%', lightContrast: '0 0% 8%', darkContrast: '0 0% 72%', description: 'Muted labels and captions' },
+  { name: 'brand', light: '265 39% 45%', dark: '260 60% 75%', lightContrast: '264 92% 40%', darkContrast: '264 90% 62%', description: 'Primary brand purple' },
+  { name: 'brand-solid', light: '265 43% 39%', dark: '263 38% 45%', lightContrast: '264 92% 38%', darkContrast: '264 90% 55%', description: 'Fills for primary controls' },
+  { name: 'brand-soft', light: '0 0% 92%', dark: '0 0% 14%', lightContrast: '0 0% 93%', darkContrast: '0 0% 13%', description: 'Neutral backgrounds for selected controls' },
+  { name: 'accent', light: '265 40% 43%', dark: '260 77% 79%', description: 'Hovers and active states' },
+  { name: 'glow', light: '265 39% 45%', dark: '260 60% 75%', description: 'Background gradients and highlights' }
 ]
 
 export const typography = {

@@ -78,6 +78,11 @@ describe('theme validation', () => {
   })
 
   test.each([
+    ['tab.activeBorder', 'tab.activeBackground'],
+    ['tab.inactiveForeground', 'tab.inactiveBackground'],
+    ['tab.hoverForeground', 'tab.hoverBackground'],
+    ['tab.unfocusedActiveForeground', 'tab.unfocusedActiveBackground'],
+    ['tab.unfocusedInactiveForeground', 'tab.unfocusedInactiveBackground'],
     ['input.placeholderForeground', 'input.background'],
     ['menu.selectionForeground', 'menu.selectionBackground'],
     ['list.inactiveSelectionForeground', 'list.inactiveSelectionBackground'],
@@ -114,6 +119,14 @@ describe('theme validation', () => {
     const theme = makeTheme({ 'button.hoverBackground': completeColors['button.foreground'] })
 
     expect(() => validateThemes([writeTheme('hover', theme)])).toThrow('button.foreground on button.hoverBackground')
+  })
+
+  test('rejects a prominent extension button with low contrast only on hover', () => {
+    const theme = makeTheme({ 'extensionButton.prominentHoverBackground': '#875fc5' })
+
+    expect(() => validateThemes([writeTheme('extension-hover', theme)])).toThrow(
+      'extensionButton.prominentForeground on extensionButton.prominentHoverBackground'
+    )
   })
 
   test('rejects occurrences that look selected', () => {

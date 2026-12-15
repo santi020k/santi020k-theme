@@ -45,7 +45,7 @@ const variables = appearance => {
     'color-yellow': p.string,
     'color-green': p.success,
     'color-cyan': p.info,
-    'color-blue': p.function,
+    'color-blue': p.type,
     'color-purple': p.accent,
     'color-pink': p.property,
     'code-background': p.surface,

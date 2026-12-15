@@ -26,6 +26,18 @@ const validateSyntax = entry => {
   }
 }
 
+const validateTerminalContrast = (style, check) => {
+  const terminal = style['terminal.background']
+
+  for (const [role, color] of Object.entries(style)) {
+    if (role.startsWith('terminal.ansi.') && role !== 'terminal.ansi.background') check(role, color, terminal)
+  }
+
+  for (const role of ['terminal.foreground', 'terminal.dim_foreground', 'terminal.bright_foreground']) {
+    check(role, style[role], terminal)
+  }
+}
+
 const validateContrast = ({ name, style }) => {
   const player = style.players?.[0]
 
@@ -52,6 +64,8 @@ const validateContrast = ({ name, style }) => {
   check('cursor on selection', player.cursor, player.selection, 3)
 
   check('keyboard focus', style['border.focused'], style['surface.background'], 3)
+
+  validateTerminalContrast(style, check)
 
   for (const key of ['element.selected', 'ghost_element.selected']) {
     check(key, style[key], style['surface.background'], 1.8)

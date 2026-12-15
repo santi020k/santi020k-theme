@@ -17,11 +17,11 @@
   --mono-radius: 0.625rem;
   --mono-stage: var(--site-surface);
   --mono-sheet: var(--theme-bg);
-  --mono-night: #0a0a0a;
-  --mono-night-ink: #f2f2f2;
-  --mono-night-soft: #b8b8b8;
-  --mono-night-line: #2b2b2b;
-  --mono-violet: #b48df7;
+  --mono-night: #141414;
+  --mono-night-ink: #e4e4e4;
+  --mono-night-soft: #afafaf;
+  --mono-night-line: #383838;
+  --mono-violet: #bda2f3;
   --mono-stop: var(--site-brand);
   /* The two ends of the arc every rising sheet and the footer share. */
   --mono-arc-flat: clamp(1.5rem, 3vw, 3rem);
@@ -31,7 +31,7 @@
 }
 
 :root[data-theme="dark"] {
-  --mono-night: #141414;
+  --mono-night: var(--site-surface);
   --mono-stop: var(--site-accent);
 }
 
@@ -136,7 +136,7 @@ body {
 
 .mono-title {
   margin: 0;
-  color: var(--site-ink);
+  color: var(--site-heading);
   font-size: clamp(3rem, 7.5vw, 7.5rem);
   font-weight: 600;
   line-height: 0.92;
@@ -148,7 +148,7 @@ body {
   overflow-wrap: anywhere;
   font-optical-sizing: none;
   margin: 0;
-  color: var(--site-ink);
+  color: var(--site-heading);
   font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 600;
   line-height: 1.04;
@@ -269,7 +269,7 @@ body {
 
 .mono-pill[data-tone="paper"] {
   --pill-bg: #fff;
-  --pill-fg: #0a0a0a;
+  --pill-fg: #141414;
   --pill-ring: #fff;
 }
 
@@ -453,7 +453,7 @@ main > :first-child > [data-mono-stage]:first-child {
   padding: 0.4375rem 0.625rem;
   border-radius: 0.375rem;
   background: #fff;
-  color: #0a0a0a;
+  color: #141414;
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.2;

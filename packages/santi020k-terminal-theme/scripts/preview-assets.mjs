@@ -4,18 +4,14 @@ const escapeXml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;'
 
 export const renderPreviewSvg = palette => {
   const dark = palette.slug === 'dark'
-
-  const colors = new Map(Object.entries(dark ?
-    { os: '#602cba', directory: '#752df0', git: '#945df4', runtime: '#89b8c8', time: '#212121' } :
-    { os: '#5a14b0', directory: '#6319be', git: '#945df4', runtime: '#a8d6e5', time: '#e9e9e9' }))
-
+  const colors = new Map(Object.entries(palette.prompt))
   const widths = [76, 210, 140, 142, 104]
   let x = 38
 
   const segments = promptSegments.map((segment, index) => {
     const width = widths.at(index)
     const fill = colors.get(segment.key)
-    const foreground = ['git', 'runtime'].includes(segment.key) || (!dark && segment.key === 'time') ? '#0a0a0a' : '#ffffff'
+    const foreground = ['git', 'runtime'].includes(segment.key) || (!dark && segment.key === 'time') ? palette.prompt.darkText : palette.prompt.lightText
     const node = `<rect x="${x}" y="72" width="${width}" height="46" fill="${fill}"/><text x="${x + 18}" y="101" fill="${foreground}">${escapeXml(segment.preview)}</text>`
 
     x += width

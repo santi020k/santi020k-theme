@@ -22,7 +22,7 @@ const xcodeColors = appearance => {
     type: p.class,
     systemType: p.type,
     function: p.function,
-    systemFunction: p.accent,
+    systemFunction: p.function,
     variable: p.parameter,
     systemVariable: p.property,
     attribute: p.property,

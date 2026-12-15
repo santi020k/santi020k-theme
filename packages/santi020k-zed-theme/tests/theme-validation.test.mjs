@@ -40,7 +40,7 @@ describe('Zed native theme validation', () => {
   test('rejects syntax readable on the canvas but lost on selection', () => {
     const theme = makeTheme()
 
-    theme.style.syntax.keyword.color = '#945df4'
+    theme.style.syntax.keyword.color = '#a475f5'
 
     expect(() => validateZedTheme(theme)).toThrow(/keyword on selection/)
   })
@@ -51,6 +51,14 @@ describe('Zed native theme validation', () => {
     theme.style['element.selected'] = theme.style.text
 
     expect(() => validateZedTheme(theme)).toThrow(/text on element.selected/)
+  })
+
+  test.each(['terminal.dim_foreground', 'terminal.ansi.red'])('rejects faint output in %s', role => {
+    const theme = makeTheme()
+
+    theme.style[role] = theme.style['terminal.background']
+
+    expect(() => validateZedTheme(theme)).toThrow(role)
   })
 
   test('rejects invalid UI color', () => {

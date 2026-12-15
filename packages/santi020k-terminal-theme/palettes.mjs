@@ -1,25 +1,10 @@
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
-
 import { createTerminalPaletteFromVSCodeColors } from '@santi020k/theme'
 
 import { compositeHex } from '../../scripts/lib/color-contrast.mjs'
+import { readBaseTheme } from '../../scripts/lib/port-palette.mjs'
 
-const root = resolve(import.meta.dirname, '..')
-
-const parseVSCodeColors = raw => {
-  const stripped = raw.replaceAll(/\/\/.*$/gm, '').replaceAll(/\/\*[\s\S]*?\*\//g, '')
-
-  return JSON.parse(stripped).colors
-}
-
-const [darkRaw, lightRaw] = await Promise.all([
-  readFile(resolve(root, 'santi020k-theme', 'themes', 'santi020k-dark-color-theme.json'), 'utf8'),
-  readFile(resolve(root, 'santi020k-theme', 'themes', 'santi020k-light-color-theme.json'), 'utf8')
-])
-
-const dark = parseVSCodeColors(darkRaw)
-const light = parseVSCodeColors(lightRaw)
+const dark = readBaseTheme('dark').colors
+const light = readBaseTheme('light').colors
 
 const terminalColors = colors => {
   const base = createTerminalPaletteFromVSCodeColors(colors)
@@ -28,6 +13,9 @@ const terminalColors = colors => {
   // hit and reserve violet for selections, even on colored command output.
   return {
     ...base,
+    bold: colors['terminal.ansiBrightWhite'],
+    link: colors['textLink.foreground'],
+    badge: colors['badge.background'],
     cursorText: colors['terminalCursor.background'],
     selection: colors['terminal.selectionBackground'],
     selectedText: colors['terminal.selectionForeground'],
@@ -42,17 +30,29 @@ export const palettes = {
   dark: {
     name: 'Santi020k Dark',
     slug: 'dark',
-    bold: '#ffffff',
-    link: '#b48df7',
-    badge: '#5a0fdb',
+    prompt: {
+      os: '#4b317c',
+      directory: '#69479f',
+      git: dark['terminal.ansiMagenta'],
+      runtime: dark['terminal.ansiCyan'],
+      time: dark['button.secondaryBackground'],
+      lightText: '#e7e7e7',
+      darkText: '#242424'
+    },
     ...terminalColors(dark)
   },
   light: {
     name: 'Santi020k Light',
     slug: 'light',
-    bold: '#070707',
-    link: '#6319be',
-    badge: '#6319be',
+    prompt: {
+      os: '#573886',
+      directory: '#7555ab',
+      git: light['editor.selectionBackground'],
+      runtime: '#b4d4cd',
+      time: light['button.secondaryBackground'],
+      lightText: '#f1f1f1',
+      darkText: '#303030'
+    },
     ...terminalColors(light)
   }
 }

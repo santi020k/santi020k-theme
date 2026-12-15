@@ -135,9 +135,7 @@ export const renderStarship = (palette, variantKey = 'rich') => {
     .map(([name, symbol]) => `"${name}" = "${symbol}"`)
     .join('\n')
 
-  const colors = dark ?
-    { os: '#602cba', directory: '#752df0', git: '#945df4', runtime: '#89b8c8', time: '#212121', lightText: '#ffffff', darkText: '#0a0a0a', error: '#ea6962' } :
-    { os: '#5a14b0', directory: '#6319be', git: '#945df4', runtime: '#a8d6e5', time: '#e9e9e9', lightText: '#ffffff', darkText: '#0a0a0a', error: '#c0392b' }
+  const colors = palette.prompt
 
   return `"$schema" = "https://starship.rs/config-schema.json"
 
@@ -172,7 +170,7 @@ time = "${colors.time}"
 light_text = "${colors.lightText}"
 dark_text = "${colors.darkText}"
 success = "${palette.cursor}"
-error = "${colors.error}"
+error = "${palette.ansi[1]}"
 
 [os]
 disabled = false

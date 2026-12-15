@@ -25,9 +25,9 @@ describe('generated base themes', () => {
 
       for (const script of ['generate-base-themes', 'format-themes']) {
         execFileSync(process.execPath, [`scripts/${script}.mjs`], { cwd: fixture, stdio: 'pipe' })
-      }
 
-      expect(readBaseThemes(fixture)).toEqual(readBaseThemes(extensionPackageDir))
+        expect(readBaseThemes(fixture)).toEqual(readBaseThemes(extensionPackageDir))
+      }
     } finally {
       rmSync(fixture, { force: true, recursive: true })
     }

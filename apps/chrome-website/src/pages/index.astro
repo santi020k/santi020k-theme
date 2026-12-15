@@ -56,12 +56,12 @@ const principles = [
   { title: 'Shared colors', body: 'The sync script maps VS Code color tokens to Chrome’s theme manifest.' },
   { title: 'No permissions', body: 'Chrome reads the theme from a JSON manifest. It contains no content scripts, background workers, or host permissions.' },
   { title: 'Incognito windows', body: 'A darker window frame sets Incognito windows apart in both themes.' },
-  { title: 'Open source', body: 'Edit manifest.json and reload the unpacked theme to try your own colors.' }
+  { title: 'Open source', body: 'Edit the VS Code palette and run the sync script to try your own colors.' }
 ]
 
 const installOptions = [
-  { edition: 'Dark', title: 'Near-black canvas', body: 'Light text and violet accents on near-black tabs and toolbars.', href: storeLinks.dark, action: 'Install dark theme' },
-  { edition: 'Light', title: 'White canvas', body: 'Dark text and deep violet accents on white and light gray surfaces.', href: storeLinks.light, action: 'Install light theme' }
+  { edition: 'Dark', title: 'Charcoal canvas', body: 'Soft gray text on charcoal tabs, with a violet title for the active tab.', href: storeLinks.dark, action: 'Install dark theme' },
+  { edition: 'Light', title: 'Soft white canvas', body: 'Graphite text on soft white, with a violet title for the active tab.', href: storeLinks.light, action: 'Install light theme' }
 ]
 
 const structuredData = {
@@ -74,7 +74,7 @@ const structuredData = {
   softwareVersion: chromePackage.version,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   url: 'https://theme.santi020k.com/chrome/',
-  description: 'A Chrome browser theme matching the Santi020k VS Code palette — near-black neutral surfaces, soft ink text, and violet accents.',
+  description: 'A Chrome browser theme matching the Santi020k VS Code palette — charcoal and soft white surfaces with muted violet accents.',
   screenshot: 'https://theme.santi020k.com/chrome/og-image.png',
   author: {
     '@type': 'Person',
@@ -97,7 +97,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
-    <meta name="description" content="A Chrome browser theme with near-black neutral surfaces, soft ink text, and violet accents, in dark and light. Mapped directly from the Santi020k VS Code theme for a consistent developer experience." />
+    <meta name="description" content="A Chrome browser theme with charcoal and soft white surfaces with muted violet accents, in dark and light. Mapped directly from the Santi020k VS Code theme for a consistent developer experience." />
     <meta name="author" content="Santiago Molina" />
     <meta name="language" content="en" />
     <meta name="keywords" content="Chrome theme, browser theme, dark theme, violet theme, Santi020k, developer theme, VS Code theme, minimalist theme" />
@@ -106,8 +106,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <link rel="canonical" href="https://theme.santi020k.com/chrome/" />
     <link rel="icon" href="/chrome/icons/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/chrome/site.webmanifest" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://theme.santi020k.com/chrome/" />
     <meta property="og:site_name" content="Santi020k Theme" />

@@ -8,10 +8,11 @@ import RollText from '../components/RollText.astro'
 import ProductLayout from '../layouts/ProductLayout.astro'
 
 const palette = [
-  { name: 'Canvas', token: '--theme-bg', description: 'White by day, near-black at night. The sheet every section rises on.' },
-  { name: 'Stage', token: '--site-surface', description: 'Whitesmoke for openings and frames.' },
+  { name: 'Canvas', token: '--theme-bg', description: 'Soft white in light mode and charcoal in dark mode.' },
+  { name: 'Stage', token: '--site-surface', description: 'Neutral gray for openings and frames.' },
   { name: 'Soft surface', token: '--site-surface-muted', description: 'Grouped controls and secondary panels.' },
-  { name: 'Ink', token: '--site-ink', description: 'Headings, pills, and strong controls.' },
+  { name: 'Heading', token: '--site-heading', description: 'Page and section titles.' },
+  { name: 'Ink', token: '--site-ink', description: 'Primary text and controls.' },
   { name: 'Soft ink', token: '--site-ink-soft', description: 'Reading copy and useful metadata.' },
   { name: 'Line', token: '--site-line', description: 'Fine rules, without heavy frames.' },
   { name: 'Violet', token: '--site-brand', description: 'The single accent: links, focus, and the period.' },
@@ -92,8 +93,8 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
   .type-specimens { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; margin: 0; padding: 0; border-top: 1px solid var(--site-line); list-style: none; }
   .type-specimens > li { display: grid; gap: 1.25rem; padding-block: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 1px solid var(--site-line); }
   .type-specimens p { margin: 0; }
-  .type-display { color: var(--site-ink); font-size: clamp(3rem, 7.5vw, 7.5rem); font-weight: 600; line-height: .92; letter-spacing: -.05em; }
-  .type-heading { color: var(--site-ink); font-size: clamp(2.25rem, 5vw, 4.5rem); font-weight: 600; line-height: .96; letter-spacing: -.045em; }
+  .type-display { color: var(--site-heading); font-size: clamp(3rem, 7.5vw, 7.5rem); font-weight: 600; line-height: .92; letter-spacing: -.05em; }
+  .type-heading { color: var(--site-heading); font-size: clamp(2.25rem, 5vw, 4.5rem); font-weight: 600; line-height: .96; letter-spacing: -.045em; }
   .port-section .type-body { max-width: 36rem; color: var(--site-ink-soft); }
   .control-examples { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
   .surface-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mono-gutter); margin: 0; padding: 0; list-style: none; }

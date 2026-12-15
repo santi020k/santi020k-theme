@@ -38,7 +38,7 @@ describe('generated package Shiki themes', () => {
 
     expect(darkTheme).toMatchObject({
       colors: {
-        'editor.background': '#070707'
+        'editor.background': '#141414'
       },
       name: 'santi020k dark',
       semanticHighlighting: true,
@@ -71,7 +71,7 @@ describe('generated package Shiki themes', () => {
 
     expect(lightTheme).toMatchObject({
       colors: {
-        'editor.background': '#ffffff'
+        'editor.background': '#fafafa'
       },
       name: 'santi020k light',
       semanticHighlighting: true,
