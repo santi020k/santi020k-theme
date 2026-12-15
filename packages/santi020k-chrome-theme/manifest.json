@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Santi020k Theme",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "A charcoal browser theme with soft gray text and a muted violet active tab title. Matches Santi020k Dark in VS Code.",
   "homepage_url": "https://chrome.santi020k.com",
   "icons": {
