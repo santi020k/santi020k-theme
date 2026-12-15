@@ -9,12 +9,14 @@ const mix = (from, to, amount) => '#' + [1, 3, 5].map(offset => {
   return Math.round(start + (end - start) * amount).toString(16).padStart(2, '0')
 }).join('')
 
-/** Keep native ports on the canonical palette, with opaque, readable selections. */
-export const readPortPalette = (appearance, sourceTheme) => {
+export const readBaseTheme = appearance => {
   if (!['dark', 'light'].includes(appearance)) throw new Error('Unsupported appearance')
 
-  const theme = sourceTheme ?? JSON.parse(readFileSync(new URL(`../../packages/santi020k-theme/src/tokens/vscode/base-themes/${appearance}.json`, import.meta.url), 'utf8'))
+  return JSON.parse(readFileSync(new URL(`../../packages/santi020k-theme/src/tokens/vscode/base-themes/${appearance}.json`, import.meta.url), 'utf8'))
+}
 
+/** Keep native ports on the canonical palette, with opaque, readable selections. */
+export const readPortPalette = (appearance, theme = readBaseTheme(appearance)) => {
   const color = (name, canvas) => {
     const value = theme.colors[name]
 
@@ -76,8 +78,8 @@ export const readPortPalette = (appearance, sourceTheme) => {
     parameter: syntax('parameter'),
     property: syntax('property'),
     operator: syntax('operator'),
-    error: readable(color('editorError.foreground')),
-    warning: readable(color('editorWarning.foreground')),
+    error: readable(color('terminal.ansiRed')),
+    warning: readable(color('terminal.ansiYellow')),
     success: readable(color('terminal.ansiGreen')),
     info: readable(color('terminal.ansiCyan')),
     terminal: ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White',

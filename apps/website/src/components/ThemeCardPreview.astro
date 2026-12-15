@@ -4,6 +4,8 @@ import { Image } from 'astro:assets'
 import darkTheme from '@santi020k/theme/shiki/santi020k-dark.json'
 import lightTheme from '@santi020k/theme/shiki/santi020k-light.json'
 
+import jetbrainsDark from '../../../../packages/santi020k-jetbrains-theme/src/main/resources/themes/santi020k-dark.theme.json'
+import jetbrainsLight from '../../../../packages/santi020k-jetbrains-theme/src/main/resources/themes/santi020k-light.theme.json'
 import obsidianDark from '../../../../packages/santi020k-obsidian-theme/assets/previews/preview-dark.png'
 import obsidianLight from '../../../../packages/santi020k-obsidian-theme/assets/previews/preview-light.png'
 import raycastDark from '../../../../packages/santi020k-raycast-theme/themes/santi020k-dark.json'
@@ -37,26 +39,27 @@ if (slug === 'obsidian') previewImages = [obsidianDark, obsidianLight]
 if (slug === 'iphone') previewImages = [phoneDark, phoneLight]
 
 const palettes = [
-  ['dark', darkTheme, raycastDark.colors, slackDark.roles],
-  ['light', lightTheme, raycastLight.colors, slackLight.roles]
+  ['dark', darkTheme, raycastDark.colors, slackDark.roles, jetbrainsDark.colors],
+  ['light', lightTheme, raycastLight.colors, slackLight.roles, jetbrainsLight.colors]
 ] as const
 
-const paletteStyle = palettes.flatMap(([variant, { colors }, raycast, slack]) => {
+const paletteStyle = palettes.flatMap(([variant, { colors }, raycast, slack, jetbrains]) => {
   const selected = {
+    jetbrains: [jetbrains.selection, jetbrains.selectionText],
     raycast: [raycast.selection, raycast.text],
     slack: [slack.activeItem, slack.activeItemText],
     terminal: [colors['terminal.selectionBackground'], colors['terminal.selectionForeground']]
   }
 
-  const [selection, selectedInk] = slug === 'slack' || slug === 'raycast' || slug === 'terminal' ?
+  const [selection, selectedInk] = slug === 'slack' || slug === 'raycast' || slug === 'terminal' || slug === 'jetbrains' ?
     selected[slug] :
     [colors['list.activeSelectionBackground'], colors['list.activeSelectionForeground']]
 
   return [
     `--preview-${variant}-bg:${colors['editor.background']}`,
-    `--preview-${variant}-surface:${colors['sideBar.background']}`,
-    `--preview-${variant}-ink:${colors['editor.foreground']}`,
-    `--preview-${variant}-accent:${colors['textLink.foreground']}`,
+    `--preview-${variant}-surface:${slug === 'raycast' ? raycast.backgroundSecondary : colors['sideBar.background']}`,
+    `--preview-${variant}-ink:${slug === 'raycast' ? raycast.text : colors['editor.foreground']}`,
+    `--preview-${variant}-accent:${slug === 'codex' || slug === 'terminal' ? colors.focusBorder : colors['textLink.foreground']}`,
     `--preview-${variant}-line:${colors['panel.border']}`,
     `--preview-${variant}-selection:${selection}`,
     `--preview-${variant}-selected-ink:${selectedInk}`,
@@ -167,7 +170,7 @@ const previewCaption = captions[slug] ?? 'Illustrative preview'
   .family-dots i { width: 5px; height: 5px; background: var(--preview-accent); opacity: .6; border-radius: 50%; }
   .family-preview-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin-top: 12px; color: var(--site-ink-soft); font-size: .75rem; font-weight: 500; }
   .family-window p { margin: 0; font-size: inherit; line-height: inherit; }
-  .family-muted { opacity: .72; }
+  .family-muted { opacity: .76; }
   .family-success, .family-code em { color: var(--preview-success); font-style: normal; }
   .family-terminal { padding: 20px 16px; line-height: 2; }
   .family-prompt { display: flex; margin-bottom: 8px; gap: 10px; color: var(--preview-accent); }

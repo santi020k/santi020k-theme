@@ -343,7 +343,7 @@ const buildTheme = variant => {
         colors, 'terminal.ansiBrightWhite', hex(colors, 'terminal.foreground')
       ),
       'terminal.dim_foreground': hex(
-        colors, 'disabledForeground', hex(colors, 'terminal.foreground')
+        colors, 'editorLineNumber.foreground', hex(colors, 'terminal.foreground')
       ),
       'terminal.foreground': hex(colors, 'terminal.foreground'),
       text: hex(colors, 'foreground'),

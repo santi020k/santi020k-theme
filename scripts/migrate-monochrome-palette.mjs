@@ -118,20 +118,6 @@ const mapAppearanceList = text => {
 const mapKeyedJson = text => text.replace(/("(light|dark)(?:Contrast)?":\s*")([^"]+)(")/g,
   (_, open, appearance, value, close) => `${open}${mapChunk(value, appearance, { hsl: true })}${close}`)
 
-/** A `marker` line followed by one dark palette line and then one light palette line. */
-const mapDarkLightAfter = marker => text => {
-  const lines = text.split(/(?<=\n)/)
-  const index = lines.findIndex(line => line.includes(marker))
-
-  if (index === -1 || index + 2 >= lines.length) throw new Error(`Expected ${marker}`)
-
-  lines[index + 1] = mapChunk(lines[index + 1], 'dark')
-
-  lines[index + 2] = mapChunk(lines[index + 2], 'light')
-
-  return lines.join('')
-}
-
 /** Map a dark/light pair written as `variant === 'light' ? '<light>' : '<dark>'`. */
 const mapTernary = text => text.replace(/(=== 'light' \? ')(#[\da-f]{6})(' : ')(#[\da-f]{6})/gi,
   (_, open, light, middle, dark) => `${open}${toMonochrome(light, 'light')}${middle}${toMonochrome(dark, 'dark')}`)
@@ -183,8 +169,8 @@ const sources = [
   ['packages/santi020k-chrome-theme/scripts/generate-ntp-image-light.mjs', light],
   ['packages/santi020k-chrome-theme/incognito-screenshot.svg', dark],
   ['packages/santi020k-terminal-theme/palettes.mjs', mapDarkThenLight('\n  light: {')],
-  ['packages/santi020k-terminal-theme/scripts/build.mjs', mapDarkLightAfter('const colors = dark ?')],
-  ['packages/santi020k-terminal-theme/scripts/preview-assets.mjs', mapDarkLightAfter('Object.entries(dark ?')],
+  ['packages/santi020k-terminal-theme/scripts/build.mjs', dark],
+  ['packages/santi020k-terminal-theme/scripts/preview-assets.mjs', dark],
   ['scripts/generate-og-images.mjs', dark],
   ['docs/assets/readme/hero-dark.svg', dark],
   ['docs/assets/readme/hero-light.svg', light],

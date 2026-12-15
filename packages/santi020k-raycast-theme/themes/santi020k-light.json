@@ -5,17 +5,17 @@
   "name": "Santi020k Light",
   "appearance": "light",
   "colors": {
-    "background": "#FFFFFF",
-    "backgroundSecondary": "#EDEDED",
-    "text": "#161616",
-    "selection": "#9B67EF",
-    "loader": "#6319BE",
-    "red": "#C0392B",
-    "orange": "#A84F18",
-    "yellow": "#905600",
-    "green": "#1A732E",
-    "blue": "#2060C8",
-    "purple": "#6319BE",
-    "magenta": "#7730B8"
+    "background": "#fafafa",
+    "backgroundSecondary": "#f1f1f1",
+    "text": "#242424",
+    "selection": "#997cce",
+    "loader": "#66429a",
+    "red": "#a14140",
+    "orange": "#994d25",
+    "yellow": "#83561d",
+    "green": "#306848",
+    "blue": "#3d5f94",
+    "purple": "#6b469e",
+    "magenta": "#7953ac"
   }
 }

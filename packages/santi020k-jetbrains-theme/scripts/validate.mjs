@@ -70,6 +70,18 @@ for (const appearance of ['dark', 'light']) {
 
   check('link', uiColor('Link.activeForeground'), colors.surface)
 
+  check('editor tab', uiColor('EditorTabs.selectedForeground'), uiColor('EditorTabs.underlinedTabBackground'))
+
+  check('tab underline', uiColor('EditorTabs.underlineColor'), uiColor('EditorTabs.underlinedTabBackground'), 3)
+
+  for (const role of ['error', 'warning', 'success', 'info']) {
+    check(role, colors[role], colors.surface)
+  }
+
+  for (const role of ['error', 'warning']) {
+    check(`${role} notification`, colors[role], uiColor(`Notification.${role}Background`))
+  }
+
   const { document } = new JSDOM(scheme, { contentType: 'text/xml' }).window
 
   if (document.querySelector('scheme')?.getAttribute('name') !== theme.name) {
@@ -87,6 +99,10 @@ for (const appearance of ['dark', 'light']) {
   const selection = editorColor('SELECTION_BACKGROUND')
   const inactive = editorColor('SELECTION_BACKGROUND_INACTIVE')
   const gutter = editorColor('GUTTER_BACKGROUND')
+
+  if (canvas !== colors.canvas || option('option[name="DEFAULT_TEXT"] option[name="FOREGROUND"]') !== colors.text) {
+    throw new Error(`${theme.name} editor and interface must share the same canvas and text.`)
+  }
 
   check('editor text', colors.text, colors.canvas)
 

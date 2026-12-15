@@ -145,7 +145,7 @@ button:focus-visible,
 }
 
 .window-heading small {
-  color: color-mix(in srgb, var(--preview-ink) 68%, transparent);
+  color: color-mix(in srgb, var(--preview-ink) 72%, transparent);
   font-size: 0.68rem;
   font-weight: 500;
 }
@@ -176,7 +176,7 @@ button:focus-visible,
   padding: 11px 12px 11px 16px;
   border: 1px solid color-mix(in srgb, var(--preview-ink) 18%, var(--preview-surface));
   border-radius: 11px;
-  color: color-mix(in srgb, var(--preview-ink) 63%, transparent);
+  color: color-mix(in srgb, var(--preview-ink) 72%, transparent);
   font-size: 0.78rem;
 }
 
@@ -188,14 +188,14 @@ button:focus-visible,
   place-items: center;
   border-radius: 8px;
   background: var(--preview-accent);
-  color: #fff;
+  color: var(--preview-surface);
 }
 
 .window-status {
   justify-content: space-between;
   gap: 14px;
   margin-top: 18px;
-  color: color-mix(in srgb, var(--preview-ink) 66%, transparent);
+  color: color-mix(in srgb, var(--preview-ink) 72%, transparent);
   font-size: 0.65rem;
   font-weight: 500;
 }

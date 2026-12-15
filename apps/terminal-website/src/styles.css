@@ -227,7 +227,7 @@ p {
   /* Window chrome and quiet text are neutral mixes of the palette's own ink and canvas. */
   --term-chrome: color-mix(in srgb, var(--term-fg) 6%, var(--term-bg));
   --term-line: color-mix(in srgb, var(--term-fg) 14%, var(--term-bg));
-  --term-muted: color-mix(in srgb, var(--term-fg) 64%, var(--term-bg));
+  --term-muted: color-mix(in srgb, var(--term-fg) 74%, var(--term-bg));
   position: relative;
   width: 100%;
   min-width: 0;

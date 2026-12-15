@@ -41,7 +41,7 @@
 
 <!-- Badge URLs: do NOT change these. For VS Marketplace version use badgen.net (shields.io visual-studio-marketplace is retired). shields.io is used for Open VSX and CI. vsmarketplacebadges.dev is dead. See AGENTS.md §README Rules. -->
 
-A coordinated VS Code theme family with near-black neutral dark variants, white light variants, high-contrast siblings, and optional bold or italic syntax styles. It is built for long technical sessions: calm contrast, semantic highlighting, and violet as the single accent.
+A coordinated VS Code theme family with charcoal dark variants, soft white light variants, high-contrast siblings, and optional bold or italic syntax styles. It is built for long technical sessions: calm contrast, semantic highlighting, and violet as the single accent.
 
 **Website:** [vscode.santi020k.com](https://vscode.santi020k.com)
 
@@ -85,8 +85,8 @@ Open VSX listing: [open-vsx.org/extension/santi020k/santi020k-theme](https://ope
 
 | Variant                     | UI theme            | Notes                                                          |
 | --------------------------- | ------------------- | -------------------------------------------------------------- |
-| `santi020k dark`            | Dark                | Near-black neutral canvas with violet accents                  |
-| `santi020k light`           | Light               | White paper and whitesmoke chrome with a rich violet accent     |
+| `santi020k dark`            | Dark                | Charcoal with soft gray text and muted violet accents                  |
+| `santi020k light`           | Light               | Soft white with graphite text and muted violet accents     |
 | `santi020k hc dark`         | High contrast dark  | Stronger borders and clearer separation on near-black surfaces |
 | `santi020k hc light`        | High contrast light | White canvas, black structure, saturated syntax accents        |
 | `santi020k dark bold`       | Dark                | Dark palette with bold syntax tokens                           |

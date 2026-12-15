@@ -38,7 +38,7 @@
 
 </details>
 
-Chrome browser themes that match the Santi020k VS Code palette. The dark listing uses near-black neutral browser chrome, editor-like surfaces, and bright violet accents. The light listing carries the same language into white and whitesmoke surfaces.
+The Chrome themes match the Santi020k VS Code palette. Choose charcoal or soft white. Both use a muted violet title to mark the active tab.
 
 [Explore the Chrome theme](https://theme.santi020k.com/chrome/) for the product preview and store links.
 
@@ -85,12 +85,12 @@ The active tab shares the toolbar surface. Its violet title stands out against t
 
 | Role                  | Dark source                        | Light source              |
 | --------------------- | ---------------------------------- | ------------------------- |
-| Frame and background tabs | `titleBar.activeBackground`    | `tab.border`              |
-| Toolbar and active tab | `button.secondaryHoverBackground` | `tab.activeBackground`    |
+| Frame and background tabs | `titleBar.activeBackground`    | `titleBar.activeBackground` |
+| Toolbar and active tab | `tab.activeBackground`            | `tab.activeBackground`    |
 | Active tab title      | `textLink.activeForeground`        | `textLink.foreground`     |
 | Background tab titles | `tab.inactiveForeground`           | `tab.inactiveForeground`  |
 | New Tab               | `editor.background`                | `editor.background`       |
-| Omnibox               | `tab.inactiveBackground`           | `tab.inactiveBackground`  |
+| Omnibox               | `editor.background`                | `tab.inactiveBackground`  |
 | Primary text          | `editor.foreground`                | `editor.foreground`       |
 
 ## Store Assets

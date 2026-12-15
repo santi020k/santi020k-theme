@@ -42,8 +42,8 @@ const structuredData = {
 const canvasOf = (appearance: string) => zedPalettes.find(palette => palette.appearance === appearance)?.colors.find(color => color.name === 'Canvas')?.value
 
 const previews = [
-  { name: 'Santi020k Dark', mode: 'Dark', image: '/preview-dark.png', alt: 'VS Code showing the dark source palette for Zed', canvas: canvasOf('dark'), description: 'Light text on a near-black background with violet selections and links.' },
-  { name: 'Santi020k Light', mode: 'Light', image: '/preview-light.png', alt: 'VS Code showing the light source palette for Zed', canvas: canvasOf('light'), description: 'Dark text on white with deeper violet accents.' }
+  { name: 'Santi020k Dark', mode: 'Dark', image: '/preview-dark.png', alt: 'VS Code showing the dark source palette for Zed', canvas: canvasOf('dark'), description: 'Soft gray text on charcoal with violet selections and links.' },
+  { name: 'Santi020k Light', mode: 'Light', image: '/preview-light.png', alt: 'VS Code showing the light source palette for Zed', canvas: canvasOf('light'), description: 'Charcoal text on soft white with deeper violet accents.' }
 ]
 
 const installSteps = [
@@ -80,8 +80,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="https://theme.santi020k.com/zed/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://theme.santi020k.com/zed/" />
     <meta property="og:site_name" content="Santi020k Theme" />

@@ -1,36 +1,32 @@
+import { readBaseTheme } from '../../scripts/lib/port-palette.mjs'
+
+const workspaceColors = (appearance, { activeItem, mention }) => {
+  const { colors } = readBaseTheme(appearance)
+
+  return {
+    canvas: colors['editor.background'],
+    sidebar: colors['sideBar.background'],
+    sidebarHover: colors['list.hoverBackground'],
+    activeItem,
+    activeItemText: '#fafafa',
+    primaryText: colors['editor.foreground'],
+    secondaryText: colors.descriptionForeground,
+    link: colors['textLink.foreground'],
+    focus: colors.focusBorder,
+    online: colors['terminal.ansiGreen'],
+    mention
+  }
+}
+
 export const slackThemes = [
   {
     appearance: 'dark',
     name: 'Santi020k Dark',
-    roles: {
-      canvas: '#070707',
-      sidebar: '#0f0f0f',
-      sidebarHover: '#232323',
-      activeItem: '#8348ED',
-      activeItemText: '#FFFFFF',
-      primaryText: '#DADADA',
-      secondaryText: '#ACACAC',
-      link: '#B48DF7',
-      focus: '#945DF4',
-      online: '#7DAEA3',
-      mention: '#C83B3B'
-    }
+    roles: workspaceColors('dark', { activeItem: '#825fb8', mention: '#b94f54' })
   },
   {
     appearance: 'light',
     name: 'Santi020k Light',
-    roles: {
-      canvas: '#FFFFFF',
-      sidebar: '#F5F5F5',
-      sidebarHover: '#E3E3E3',
-      activeItem: '#6319BE',
-      activeItemText: '#FFFFFF',
-      primaryText: '#161616',
-      secondaryText: '#484848',
-      link: '#6319BE',
-      focus: '#6319BE',
-      online: '#1A732E',
-      mention: '#C0392B'
-    }
+    roles: workspaceColors('light', { activeItem: '#69479f', mention: '#a14140' })
   }
 ]

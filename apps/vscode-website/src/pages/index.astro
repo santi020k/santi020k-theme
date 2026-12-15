@@ -4,7 +4,7 @@ import { Image } from 'astro:assets'
 import '../../../website/src/base.css'
 import '../styles.css'
 
-import { Button, ButtonLink, Checkbox, Icon, Link, Select, Tabs, TabsList, TabsPanel, TabsTrigger } from '@santi020k/lumen-astro'
+import { Button, ButtonLink, Checkbox, Icon, Link, RadioGroup, Select, Tabs, TabsList, TabsPanel, TabsTrigger } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 import dark from '@santi020k/theme/shiki/santi020k-dark.json'
 import hcDark from '@santi020k/theme/shiki/santi020k-hc-dark.json'
@@ -24,50 +24,58 @@ import SharedFooter from '../../../website/src/components/SharedFooter.astro'
 import SharedHeader from '../../../website/src/components/SharedHeader.astro'
 import { vscodePalette } from '../../../website/src/product-palettes'
 import DiffComparison from '../components/DiffComparison.astro'
+import originalPreview from '../data/preview-5.0.0.json'
 import { jsonPreview, lineNumbers, settingsRecipe } from '../preview'
 
 const initialPreview = jsonPreview({ themeName: dark.name }, dark.type)
 
 const screenshots = [
-  { image: previewDark, mode: 'dark', name: 'Dark', detail: 'Near-black neutral chrome. Violet focus.', alt: 'santi020k dark theme in VS Code with the Explorer and a TypeScript file' },
-  { image: previewLight, mode: 'light', name: 'Light', detail: 'White paper with a rich violet accent.', alt: 'santi020k light theme in VS Code with purple syntax on a light canvas' },
+  { image: previewDark, mode: 'dark', name: 'Dark', detail: 'Charcoal with soft gray text and muted violet keywords.', alt: 'santi020k dark theme in VS Code with the Explorer and a TypeScript file' },
+  { image: previewLight, mode: 'light', name: 'Light', detail: 'Graphite text and violet keywords on soft white.', alt: 'santi020k light theme in VS Code with muted syntax colors on soft white' },
   { image: previewHcDark, mode: 'hc', name: 'High contrast dark', detail: 'Near-black surfaces. Clearly defined edges.', alt: 'santi020k high contrast dark theme in VS Code with strong borders and vivid syntax accents' },
   { image: previewHcLight, mode: 'hclight', name: 'High contrast light', detail: 'A white canvas. Strong, readable structure.', alt: 'santi020k high contrast light theme in VS Code with clear syntax and dark borders' }
 ]
 
 const variants = [
-  { mode: 'dark', name: 'Dark', title: 'Near-black canvas', theme: dark },
-  { mode: 'light', name: 'Light', title: 'White canvas', theme: light },
+  { mode: 'dark', name: 'Dark', title: 'Charcoal canvas', theme: dark },
+  { mode: 'light', name: 'Light', title: 'Soft white canvas', theme: light },
   { mode: 'hc', name: 'HC Dark', title: 'Brighter accents', theme: hcDark },
   { mode: 'hclight', name: 'HC Light', title: 'Darker outlines', theme: hcLight }
-]
+] as const
 
-// Use the shipped palette for both the initial render and changes to the preview mode.
-const previewStyles = variants.map(({ mode, theme }) => {
-  const { colors, semanticTokenColors: syntax } = theme
+// Only the published 5.0.0 sample is frozen. The current colors come from the extension.
+const previewStyles = variants.flatMap(({ mode, theme }) => {
+  const palettes = [
+    { palette: theme, selector: '' },
+    { palette: originalPreview[mode], selector: ':has(input[name="preview-release"][value="original"]:checked)' }
+  ]
 
-  return `.editor-preview[data-preview-theme="${mode}"] {
-    --preview-bg: ${colors['editor.background']};
-    --preview-border: ${colors['editorWidget.border']};
-    --preview-gutter-color: ${colors['editorLineNumber.foreground']};
-    --preview-gutter-active: ${colors['editorLineNumber.activeForeground']};
-    --preview-accent: ${colors.focusBorder};
-    --preview-pre-color: ${colors['editor.foreground']};
-    --preview-selection: ${colors['editor.selectionBackground']};
-    --preview-selection-ink: ${theme.type.startsWith('hc-') ? colors['editor.selectionForeground'] : 'currentColor'};
-    --preview-muted: ${syntax.comment.foreground};
-    --preview-keyword: ${syntax.keyword.foreground};
-    --preview-string: ${syntax.string};
-    --preview-function: ${syntax.function};
-    --preview-property: ${syntax.property};
-    --preview-number: ${syntax.number};
-  }`
+  return palettes.map(({ palette, selector }) => {
+    const { colors, semanticTokenColors: syntax } = palette
+
+    return `.editor-preview[data-preview-theme="${mode}"]${selector} {
+      --preview-bg: ${colors['editor.background']};
+      --preview-border: ${colors['editorWidget.border']};
+      --preview-gutter-color: ${colors['editorLineNumber.foreground']};
+      --preview-gutter-active: ${colors['editorLineNumber.activeForeground']};
+      --preview-accent: ${colors.focusBorder};
+      --preview-pre-color: ${colors['editor.foreground']};
+      --preview-selection: ${colors['editor.selectionBackground']};
+      --preview-selection-ink: ${theme.type.startsWith('hc-') ? colors['editor.selectionForeground'] : 'currentColor'};
+      --preview-muted: ${syntax.comment.foreground};
+      --preview-keyword: ${syntax.keyword.foreground};
+      --preview-string: ${syntax.string};
+      --preview-function: ${syntax.function};
+      --preview-property: ${syntax.property};
+      --preview-number: ${syntax.number};
+    }`
+  })
 }).join('\n')
 
 const principles = [
   { title: 'Violet accents', body: 'The cursor, selection, and links use violet against a neutral editor background.' },
   { title: 'Control flow', body: 'Muted italic keywords help distinguish branches and loops from identifiers and values.' },
-  { title: 'Semantic highlighting', body: 'Classes, type parameters, and mutable variables get distinct colors when your language server supplies semantic tokens.' },
+  { title: 'Semantic highlighting', body: 'When your language server supplies semantic tokens, types appear in blue and functions in teal.' },
   { title: 'Integrated terminal', body: 'All 16 ANSI colors use the same palette as the editor.' }
 ]
 
@@ -121,8 +129,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <!-- Icons -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- Theme color — separate media queries so the browser chrome matches -->
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://theme.santi020k.com/vscode/" />
@@ -140,7 +148,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta name="twitter:creator" content="@santi020k" />
     <meta name="twitter:url" content="https://theme.santi020k.com/vscode/" />
     <meta name="twitter:title" content="Santi020k Theme — VS Code Color Theme" />
-    <meta name="twitter:description" content="A purple-forward VS Code color theme with dark, light, and high-contrast variants. Free on the VS Code Marketplace." />
+    <meta name="twitter:description" content="A quiet VS Code theme with dark, light, and high-contrast variants. Free on the VS Code Marketplace." />
     <meta name="twitter:image" content="https://theme.santi020k.com/vscode/og-image.png" />
     <meta name="twitter:image:alt" content="Santi020k Theme - Dark, Light, and High Contrast" />
     <!-- JSON-LD: SoftwareApplication -->
@@ -238,6 +246,11 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
               <aside aria-hidden="true">{lineNumbers(initialPreview)}</aside>
               <pre tabindex="0" role="region" aria-label="Editor code sample"><code class="preview-code" set:html={initialPreview} /></pre>
             </div>
+            <RadioGroup class="preview-release">
+              <legend class="preview-control-label">Compare palettes</legend>
+              <label><input type="radio" name="preview-release" value="original" /> 5.0.0</label>
+              <label><input type="radio" name="preview-release" value="current" checked /> Current</label>
+            </RadioGroup>
           </div>
         </div>
       </MonoStage>

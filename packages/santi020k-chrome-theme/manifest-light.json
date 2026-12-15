@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Santi020k Theme (Light)",
   "version": "5.0.0",
-  "description": "Light version of the Santi020k theme - white and whitesmoke surfaces, violet accents, and high legibility.",
+  "description": "A soft white browser theme with graphite text and a muted violet active tab title. Matches Santi020k Light in VS Code.",
   "homepage_url": "https://chrome.santi020k.com",
   "icons": {
     "16": "icons/icon-light16.png",
@@ -15,29 +15,29 @@
     },
     "colors": {
       "bookmark_text": [
-        22,
-        22,
-        22
+        55,
+        55,
+        55
       ],
       "button_background": [
-        245,
-        245,
-        245
+        241,
+        241,
+        241
       ],
       "control_background": [
-        227,
-        227,
-        227
+        222,
+        222,
+        222
       ],
       "frame": [
-        227,
-        227,
-        227
+        231,
+        231,
+        231
       ],
       "frame_inactive": [
-        237,
-        237,
-        237
+        235,
+        235,
+        235
       ],
       "frame_incognito": [
         25,
@@ -50,14 +50,14 @@
         20
       ],
       "background_tab": [
-        227,
-        227,
-        227
+        231,
+        231,
+        231
       ],
       "background_tab_inactive": [
-        237,
-        237,
-        237
+        235,
+        235,
+        235
       ],
       "background_tab_incognito": [
         25,
@@ -70,69 +70,69 @@
         20
       ],
       "ntp_background": [
-        255,
-        255,
-        255
+        250,
+        250,
+        250
       ],
       "ntp_header": [
-        245,
-        245,
-        245
+        241,
+        241,
+        241
       ],
       "ntp_link": [
-        99,
-        25,
-        190
+        107,
+        70,
+        158
       ],
       "ntp_link_underline": [
-        99,
-        25,
-        190
+        107,
+        70,
+        158
       ],
       "ntp_section": [
-        245,
-        245,
-        245
+        241,
+        241,
+        241
       ],
       "ntp_section_link": [
-        119,
-        48,
-        184
+        102,
+        66,
+        154
       ],
       "ntp_section_text": [
-        72,
-        72,
-        72
+        81,
+        81,
+        81
       ],
       "ntp_text": [
-        22,
-        22,
-        22
+        55,
+        55,
+        55
       ],
       "omnibox_background": [
-        237,
-        237,
-        237
+        231,
+        231,
+        231
       ],
       "omnibox_text": [
-        22,
-        22,
-        22
+        55,
+        55,
+        55
       ],
       "tab_background_separator": [
-        227,
-        227,
-        227
+        222,
+        222,
+        222
       ],
       "tab_background_text": [
-        86,
-        86,
-        86
-      ],
-      "tab_background_text_inactive": [
         98,
         98,
         98
+      ],
+      "tab_background_text_inactive": [
+        102,
+        102,
+        102
       ],
       "tab_background_text_incognito": [
         172,
@@ -145,29 +145,29 @@
         136
       ],
       "tab_line": [
-        99,
-        25,
-        190
+        116,
+        81,
+        170
       ],
       "tab_text": [
-        99,
-        25,
-        190
+        107,
+        70,
+        158
       ],
       "toolbar": [
-        255,
-        255,
-        255
+        250,
+        250,
+        250
       ],
       "toolbar_button_icon": [
-        72,
-        72,
-        72
+        81,
+        81,
+        81
       ],
       "toolbar_text": [
-        22,
-        22,
-        22
+        55,
+        55,
+        55
       ]
     }
   }

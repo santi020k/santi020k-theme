@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Santi020k Theme",
   "version": "5.0.0",
-  "description": "Browser chrome aligned with the Santi020k VS Code theme - near-black neutral surfaces, soft ink text, and violet accents.",
+  "description": "A charcoal browser theme with soft gray text and a muted violet active tab title. Matches Santi020k Dark in VS Code.",
   "homepage_url": "https://chrome.santi020k.com",
   "icons": {
     "16": "icons/icon16.png",
@@ -15,159 +15,159 @@
     },
     "colors": {
       "bookmark_text": [
-        218,
-        218,
-        218
+        200,
+        200,
+        200
       ],
       "button_background": [
-        15,
-        15,
-        15
+        30,
+        30,
+        30
       ],
       "control_background": [
-        25,
-        25,
-        25
+        48,
+        48,
+        48
       ],
       "frame": [
-        7,
-        7,
-        7
-      ],
-      "frame_inactive": [
-        7,
-        7,
-        7
-      ],
-      "frame_incognito": [
-        5,
-        5,
-        5
-      ],
-      "frame_incognito_inactive": [
-        1,
-        1,
-        1
-      ],
-      "background_tab": [
-        7,
-        7,
-        7
-      ],
-      "background_tab_inactive": [
-        7,
-        7,
-        7
-      ],
-      "background_tab_incognito": [
-        5,
-        5,
-        5
-      ],
-      "background_tab_incognito_inactive": [
-        1,
-        1,
-        1
-      ],
-      "ntp_background": [
-        7,
-        7,
-        7
-      ],
-      "ntp_header": [
-        15,
-        15,
-        15
-      ],
-      "ntp_link": [
-        164,
-        117,
-        245
-      ],
-      "ntp_link_underline": [
-        164,
-        117,
-        245
-      ],
-      "ntp_section": [
-        15,
-        15,
-        15
-      ],
-      "ntp_section_link": [
-        180,
-        141,
-        247
-      ],
-      "ntp_section_text": [
-        172,
-        172,
-        172
-      ],
-      "ntp_text": [
-        218,
-        218,
-        218
-      ],
-      "omnibox_background": [
-        7,
-        7,
-        7
-      ],
-      "omnibox_text": [
-        218,
-        218,
-        218
-      ],
-      "tab_background_separator": [
         25,
         25,
         25
       ],
+      "frame_inactive": [
+        28,
+        28,
+        28
+      ],
+      "frame_incognito": [
+        14,
+        14,
+        14
+      ],
+      "frame_incognito_inactive": [
+        10,
+        10,
+        10
+      ],
+      "background_tab": [
+        25,
+        25,
+        25
+      ],
+      "background_tab_inactive": [
+        28,
+        28,
+        28
+      ],
+      "background_tab_incognito": [
+        14,
+        14,
+        14
+      ],
+      "background_tab_incognito_inactive": [
+        10,
+        10,
+        10
+      ],
+      "ntp_background": [
+        20,
+        20,
+        20
+      ],
+      "ntp_header": [
+        30,
+        30,
+        30
+      ],
+      "ntp_link": [
+        179,
+        154,
+        230
+      ],
+      "ntp_link_underline": [
+        179,
+        154,
+        230
+      ],
+      "ntp_section": [
+        30,
+        30,
+        30
+      ],
+      "ntp_section_link": [
+        189,
+        162,
+        243
+      ],
+      "ntp_section_text": [
+        175,
+        175,
+        175
+      ],
+      "ntp_text": [
+        200,
+        200,
+        200
+      ],
+      "omnibox_background": [
+        20,
+        20,
+        20
+      ],
+      "omnibox_text": [
+        200,
+        200,
+        200
+      ],
+      "tab_background_separator": [
+        48,
+        48,
+        48
+      ],
       "tab_background_text": [
-        148,
-        148,
-        148
+        153,
+        153,
+        153
       ],
       "tab_background_text_inactive": [
-        136,
-        136,
-        136
+        144,
+        144,
+        144
       ],
       "tab_background_text_incognito": [
-        148,
-        148,
-        148
+        153,
+        153,
+        153
       ],
       "tab_background_text_incognito_inactive": [
-        136,
-        136,
-        136
+        144,
+        144,
+        144
       ],
       "tab_line": [
-        148,
-        93,
-        244
+        160,
+        132,
+        212
       ],
       "tab_text": [
-        180,
-        141,
-        247
+        189,
+        162,
+        243
       ],
       "toolbar": [
-        35,
-        35,
-        35
+        46,
+        46,
+        46
       ],
       "toolbar_button_icon": [
-        172,
-        172,
-        172
+        175,
+        175,
+        175
       ],
       "toolbar_text": [
-        218,
-        218,
-        218
+        200,
+        200,
+        200
       ]
     }
   }

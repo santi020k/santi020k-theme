@@ -1,6 +1,6 @@
 # Santi020k Theme Brand Guidelines
 
-**Canonical source of truth.** Last updated: November 2026 (v4 Monochrome). Owner: Santiago Molina, `@santi020k`.
+**Canonical source of truth.** Last updated: December 2026 (v5 Monochrome). Owner: Santiago Molina, `@santi020k`.
 
 Use this guide for every Santi020k theme-family surface:
 
@@ -72,11 +72,10 @@ Theme variant names stay lowercase in VS Code UI contexts:
 
 ## Visual Identity
 
-v4 follows the santi020k.com v6 Monochrome era: the interface is true neutral ink on white and
-whitesmoke, or light ink on near-black, and violet is the one accent. Violet is not decoration;
-it marks the logo, focus, cursor, selection, active state, badges, links, and the violet period
-on poster titles. Syntax keeps a restrained, violet-led set of semantic hues so code stays
-readable.
+The standard palettes pair soft gray text with charcoal, or graphite with soft white. Muted
+violet marks focus, the cursor, selections, active states, badges, links and the period on poster
+titles. Keep the brand mark in its original violet. Use stronger ink for headings, teal for
+functions, blue for types and sand for strings. Preserve the distinct high-contrast variants.
 
 Non-negotiables:
 
@@ -121,9 +120,9 @@ Core palette language:
 
 | Role           | Dark direction                                                          | Light direction                                         |
 | -------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
-| Canvas         | night, near-black neutral (`#070707` editor, `#0a0a0a` canvas)          | white paper                                             |
-| Surfaces       | layered neutral grays up to 20% lightness for lines                     | whitesmoke stages and neutral 89% lines                 |
-| Brand accent   | violet, only for focus, cursor, selection, active, badges, and links    | rich violet for the same accent roles                   |
+| Canvas         | charcoal (`#141414`)                                                    | soft white (`#fafafa`)                                  |
+| Surfaces       | layered neutral grays with 22% lightness for lines                      | light neutral stages with 87% lines                     |
+| Brand accent   | violet, only for focus, cursor, selection, active, badges, and links    | muted violet for the same accent roles                  |
 | Syntax support | muted semantic hues for strings, numbers, errors, warnings, and success | stronger semantic hues where light contrast requires it |
 | High contrast  | same family with stronger borders and clearer separation                | white canvas, black structure, saturated accents        |
 
@@ -131,10 +130,10 @@ Current known anchor colors from package and website docs:
 
 | Token purpose                    | Example colors                             |
 | -------------------------------- | ------------------------------------------ |
-| Dark canvas                      | `#0a0a0a`, `#070707` editor                |
-| Dark accent                      | `#752df0`, `#945df4`                       |
-| Light canvas                     | `#ffffff`, `#f5f5f5` stage                 |
-| Light accent                     | `#6319be`, `#5a14b0`, `#7730b8`            |
+| Dark canvas                      | `#141414`                                  |
+| Dark accent                      | `#b39ae6`, `#bda2f3`                       |
+| Light canvas                     | `#fafafa`                                  |
+| Light accent                     | `#6b469e`, `#66429a`                       |
 | High-contrast dark border/accent | `#602cba`, `#60c8e0`, `#ffc060`, `#ff7070` |
 
 ### Color format reference
@@ -147,48 +146,50 @@ these tables document the reusable core colors exposed by `packages/theme/site.c
 
 | Role and default usage             | Shared CSS token        | HEX       | RGB                 | HSL                  |
 | ---------------------------------- | ----------------------- | --------- | ------------------- | -------------------- |
-| Canvas — page or editor base       | `--theme-bg`            | `#0a0a0a` | `rgb(10 10 10)`     | `hsl(0 0% 4%)`       |
-| Surface — cards and primary panels | `--site-surface`        | `#141414` | `rgb(20 20 20)`     | `hsl(0 0% 8%)`       |
-| Surface muted — quiet regions      | `--site-surface-muted`  | `#191919` | `rgb(25 25 25)`     | `hsl(0 0% 10%)`      |
-| Surface strong — raised regions    | `--site-surface-strong` | `#232323` | `rgb(35 35 35)`     | `hsl(0 0% 14%)`      |
-| Line — borders and dividers        | `--site-line`           | `#333333` | `rgb(51 51 51)`     | `hsl(0 0% 20%)`      |
-| Ink — primary text                 | `--site-ink`            | `#dadada` | `rgb(218 218 218)`  | `hsl(0 0% 85%)`      |
-| Ink soft — supporting text         | `--site-ink-soft`       | `#acacac` | `rgb(172 172 172)`  | `hsl(0 0% 67%)`      |
-| Ink muted — metadata               | `--site-ink-muted`      | `#7e7e7e` | `rgb(126 126 126)`  | `hsl(0 0% 49%)`      |
-| Brand — links and focus            | `--site-brand`          | `#945df4` | `rgb(148 93 244)`   | `hsl(262 87% 66%)`   |
-| Brand solid — primary controls     | `--site-brand-solid`    | `#5a0fdb` | `rgb(90 15 219)`    | `hsl(262 87% 46%)`   |
-| Brand hover — active controls      | `--site-brand-hover`    | `#752df0` | `rgb(117 45 240)`   | `hsl(262 87% 56%)`   |
-| Accent — secondary highlights      | `--site-accent`         | `#b48df7` | `rgb(180 141 247)`  | `hsl(262 87% 76%)`   |
-| Success — positive status          | `--site-success`        | `#7daea3` | `rgb(125 174 163)`  | `hsl(167 23% 59%)`   |
-| Warning — caution status           | `--site-warning`        | `#e8b44a` | `rgb(232 180 74)`   | `hsl(40 77% 60%)`    |
-| Danger — error status              | `--site-danger`         | `#ea6962` | `rgb(234 105 98)`   | `hsl(3 76% 65%)`     |
+| Canvas — page or editor base       | `--theme-bg`            | `#141414` | `rgb(20 20 20)`     | `hsl(0 0% 8%)`       |
+| Surface — cards and primary panels | `--site-surface`        | `#1e1e1e` | `rgb(30 30 30)`     | `hsl(0 0% 12%)`      |
+| Surface muted — quiet regions      | `--site-surface-muted`  | `#242424` | `rgb(36 36 36)`     | `hsl(0 0% 14%)`      |
+| Surface strong — raised regions    | `--site-surface-strong` | `#2c2c2c` | `rgb(44 44 44)`     | `hsl(0 0% 17%)`      |
+| Line — borders and dividers        | `--site-line`           | `#383838` | `rgb(56 56 56)`     | `hsl(0 0% 22%)`      |
+| Heading — titles and headings      | `--site-heading`        | `#e4e4e4` | `rgb(228 228 228)`  | `hsl(0 0% 89%)`      |
+| Ink — primary text                 | `--site-ink`            | `#c8c8c8` | `rgb(200 200 200)`  | `hsl(0 0% 78%)`      |
+| Ink soft — supporting text         | `--site-ink-soft`       | `#afafaf` | `rgb(175 175 175)`  | `hsl(0 0% 69%)`      |
+| Ink muted — metadata               | `--site-ink-muted`      | `#999999` | `rgb(153 153 153)`  | `hsl(0 0% 60%)`      |
+| Brand — links and focus            | `--site-brand`          | `#b39ae6` | `rgb(179 154 230)`  | `hsl(260 60% 75%)`   |
+| Brand solid — primary controls     | `--site-brand-solid`    | `#69479f` | `rgb(105 71 159)`   | `hsl(263 38% 45%)`   |
+| Brand hover — active controls      | `--site-brand-hover`    | `#7555ab` | `rgb(117 85 171)`   | `hsl(262 34% 50%)`   |
+| Accent — secondary highlights      | `--site-accent`         | `#bda2f3` | `rgb(189 162 243)`  | `hsl(260 77% 79%)`   |
+| Success — positive status          | `--site-success`        | `#88b69d` | `rgb(136 182 157)`  | `hsl(147 24% 62%)`   |
+| Warning — caution status           | `--site-warning`        | `#d3ad73` | `rgb(211 173 115)`  | `hsl(36 52% 64%)`    |
+| Danger — error status              | `--site-danger`         | `#de8985` | `rgb(222 137 133)`  | `hsl(3 57% 70%)`     |
 
 #### Light palette
 
 | Role and default usage             | Shared CSS token        | HEX       | RGB                 | HSL                  |
 | ---------------------------------- | ----------------------- | --------- | ------------------- | -------------------- |
-| Canvas — page or editor base       | `--theme-bg`            | `#ffffff` | `rgb(255 255 255)`  | `hsl(0 0% 100%)`     |
-| Surface — cards and primary panels | `--site-surface`        | `#f5f5f5` | `rgb(245 245 245)`  | `hsl(0 0% 96%)`      |
-| Surface muted — quiet regions      | `--site-surface-muted`  | `#f2f2f2` | `rgb(242 242 242)`  | `hsl(0 0% 95%)`      |
-| Surface strong — raised regions    | `--site-surface-strong` | `#ededed` | `rgb(237 237 237)`  | `hsl(0 0% 93%)`      |
-| Line — borders and dividers        | `--site-line`           | `#e3e3e3` | `rgb(227 227 227)`  | `hsl(0 0% 89%)`      |
-| Ink — primary text                 | `--site-ink`            | `#161616` | `rgb(22 22 22)`     | `hsl(0 0% 9%)`       |
-| Ink soft — supporting text         | `--site-ink-soft`       | `#262626` | `rgb(38 38 38)`     | `hsl(0 0% 15%)`      |
-| Ink muted — metadata               | `--site-ink-muted`      | `#5c5c5c` | `rgb(92 92 92)`     | `hsl(0 0% 36%)`      |
-| Brand — links and focus            | `--site-brand`          | `#6319be` | `rgb(99 25 190)`    | `hsl(267 77% 42%)`   |
-| Brand solid — primary controls     | `--site-brand-solid`    | `#5a14b0` | `rgb(90 20 176)`    | `hsl(267 80% 38%)`   |
-| Brand hover — active controls      | `--site-brand-hover`    | `#7730b8` | `rgb(119 48 184)`   | `hsl(271 59% 45%)`   |
-| Accent — secondary highlights      | `--site-accent`         | `#7030b0` | `rgb(112 48 176)`   | `hsl(270 57% 44%)`   |
-| Success — positive status          | `--site-success`        | `#28a745` | `rgb(40 167 69)`    | `hsl(134 61% 41%)`   |
-| Warning — caution status           | `--site-warning`        | `#c07a10` | `rgb(192 122 16)`   | `hsl(36 85% 41%)`    |
-| Danger — error status              | `--site-danger`         | `#c0392b` | `rgb(192 57 43)`    | `hsl(6 63% 46%)`     |
+| Canvas — page or editor base       | `--theme-bg`            | `#fafafa` | `rgb(250 250 250)`  | `hsl(0 0% 98%)`      |
+| Surface — cards and primary panels | `--site-surface`        | `#f1f1f1` | `rgb(241 241 241)`  | `hsl(0 0% 95%)`      |
+| Surface muted — quiet regions      | `--site-surface-muted`  | `#ebebeb` | `rgb(235 235 235)`  | `hsl(0 0% 92%)`      |
+| Surface strong — raised regions    | `--site-surface-strong` | `#e7e7e7` | `rgb(231 231 231)`  | `hsl(0 0% 91%)`      |
+| Line — borders and dividers        | `--site-line`           | `#dedede` | `rgb(222 222 222)`  | `hsl(0 0% 87%)`      |
+| Heading — titles and headings      | `--site-heading`        | `#242424` | `rgb(36 36 36)`     | `hsl(0 0% 14%)`      |
+| Ink — primary text                 | `--site-ink`            | `#373737` | `rgb(55 55 55)`     | `hsl(0 0% 22%)`      |
+| Ink soft — supporting text         | `--site-ink-soft`       | `#515151` | `rgb(81 81 81)`     | `hsl(0 0% 32%)`      |
+| Ink muted — metadata               | `--site-ink-muted`      | `#626262` | `rgb(98 98 98)`     | `hsl(0 0% 38%)`      |
+| Brand — links and focus            | `--site-brand`          | `#6b469e` | `rgb(107 70 158)`   | `hsl(265 39% 45%)`   |
+| Brand solid — primary controls     | `--site-brand-solid`    | `#5d398e` | `rgb(93 57 142)`    | `hsl(265 43% 39%)`   |
+| Brand hover — active controls      | `--site-brand-hover`    | `#69479f` | `rgb(105 71 159)`   | `hsl(263 38% 45%)`   |
+| Accent — secondary highlights      | `--site-accent`         | `#66429a` | `rgb(102 66 154)`   | `hsl(265 40% 43%)`   |
+| Success — positive status          | `--site-success`        | `#306848` | `rgb(48 104 72)`    | `hsl(146 37% 30%)`   |
+| Warning — caution status           | `--site-warning`        | `#83561d` | `rgb(131 86 29)`    | `hsl(34 64% 31%)`    |
+| Danger — error status              | `--site-danger`         | `#a14140` | `rgb(161 65 64)`    | `hsl(1 43% 44%)`     |
 
 Format guidance:
 
 - Use six-digit HEX in JSON, store metadata, and platform theme files that do not support semantic
   variables. VS Code also accepts eight-digit `#RRGGBBAA` when a token needs opacity.
 - Use modern space-separated `rgb()` in CSS when an alpha channel is useful, for example
-  `rgb(148 93 244 / 40%)`.
+  `rgb(179 154 230 / 40%)`.
 - Use `hsl()` for controlled tone adjustments in CSS. Keep the semantic role stable when changing
   lightness or saturation; do not create a new named color for a temporary state.
 - Prefer the shared CSS token over a literal value in website code. Platform ports should map the
@@ -203,8 +204,8 @@ Rules:
   the full validation gate) rejects violet-tinted neutrals in palette sources; the migration
   documents how v3 colors map onto the v4 scale.
 - Validate contrast for any new foreground/background pair.
-- In editors that retain syntax on selection, use violet `#4d299b` on dark and `#c6a8f8`
-  on light. Keep syntax readable at 4.5:1 on both the canvas and the selected range.
+- In VS Code and its generated editor ports, use violet `#533888` on dark and `#bda7ef`
+  on light for selections that retain syntax. Keep syntax readable at 4.5:1 on both the canvas and the selected range.
   Aim for at least 2:1 between that range and the canvas to preserve distinct syntax hues.
 - Where a dedicated selected foreground is available, use a stronger violet fill with
   at least 3:1 contrast against the canvas and 4.5:1 for the text. Check unfocused
@@ -216,6 +217,12 @@ Rules:
 ### VS Code
 
 VS Code is the lead product surface. Changes to the core palette start here unless the user explicitly scopes work to another surface.
+
+Standard VS Code and Chrome themes use `#c8c8c8` on `#141414` and `#373737` on `#fafafa`
+for editor text and New Tab pages. Use the same neutral frame and active tab surfaces in
+both apps. Keep violet for keywords and interaction, blue for types, muted teal for functions
+and sand for strings. Keep punctuation neutral. High contrast retains the near-black and
+white canvases.
 
 Maintain:
 
@@ -238,7 +245,17 @@ Maintain:
 - New Tab and store images that show actual browser UI, not abstract art
 - side-by-side alignment with VS Code when screenshots compare surfaces
 
-### Raycast, Slack, JetBrains, and Xcode
+### Editors, terminals and app presets
+
+Carry the editor canvas and ink through to Codex, Slack, JetBrains and the terminal.
+Use the same muted green and red for added and removed lines, sand for warnings,
+and violet for focus. The integrated terminal supplies the ANSI colors for shell
+presets and embedded terminals. Keep prompt segments and their preview in sync.
+
+Raycast uses one text color for ordinary and selected rows. Give that ink a little
+more contrast so it remains readable on both surfaces and the violet selection.
+JetBrains can replace selected text, so keep its selection distinct from the
+current line and check diagnostic marks on top of it.
 
 - Raycast dark and light exports must preserve the official 12-color Theme Studio shape and matching one-click import URLs.
 - Slack presets must keep the supported eight-color legacy import string aligned with the richer semantic role map.

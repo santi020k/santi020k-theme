@@ -1,0 +1,106 @@
+{
+  "dark": {
+    "colors": {
+      "editor.background": "#070707",
+      "editorWidget.border": "#333333",
+      "editorLineNumber.foreground": "#888888",
+      "editorLineNumber.activeForeground": "#b48df7",
+      "focusBorder": "#b48df7",
+      "editor.foreground": "#dadada",
+      "editor.selectionBackground": "#4d299b",
+      "editor.selectionForeground": "#dadada"
+    },
+    "semanticTokenColors": {
+      "comment": {
+        "foreground": "#b0b0b0",
+        "italic": true
+      },
+      "keyword": {
+        "foreground": "#caadff",
+        "italic": true
+      },
+      "string": "#f0c870",
+      "function": "#89b8c8",
+      "property": "#d09cff",
+      "number": "#a8d0e0"
+    }
+  },
+  "light": {
+    "colors": {
+      "editor.background": "#ffffff",
+      "editorWidget.border": "#e3e3e3",
+      "editorLineNumber.foreground": "#6c6c6c",
+      "editorLineNumber.activeForeground": "#6319be",
+      "focusBorder": "#6319be",
+      "editor.foreground": "#161616",
+      "editor.selectionBackground": "#c6a8f8",
+      "editor.selectionForeground": "#161616"
+    },
+    "semanticTokenColors": {
+      "comment": {
+        "foreground": "#474747",
+        "italic": true
+      },
+      "keyword": {
+        "foreground": "#5a1ab0",
+        "italic": true
+      },
+      "string": "#693800",
+      "function": "#004c58",
+      "property": "#64169e",
+      "number": "#004777"
+    }
+  },
+  "hc": {
+    "colors": {
+      "editor.background": "#070707",
+      "editorWidget.border": "#a570ff",
+      "editorLineNumber.foreground": "#acacac",
+      "editorLineNumber.activeForeground": "#c5a3ff",
+      "focusBorder": "#c5a3ff",
+      "editor.foreground": "#ececec",
+      "editor.selectionBackground": "#dcbaff",
+      "editor.selectionForeground": "#070707"
+    },
+    "semanticTokenColors": {
+      "comment": {
+        "foreground": "#acacac",
+        "italic": true
+      },
+      "keyword": {
+        "foreground": "#c5a3ff",
+        "italic": true
+      },
+      "string": "#c5a3ff",
+      "function": "#b48df7",
+      "property": "#b8a6ff",
+      "number": "#cdcdcd"
+    }
+  },
+  "hclight": {
+    "colors": {
+      "editor.background": "#ffffff",
+      "editorWidget.border": "#484848",
+      "editorLineNumber.foreground": "#484848",
+      "editorLineNumber.activeForeground": "#4a148f",
+      "focusBorder": "#6319be",
+      "editor.foreground": "#161616",
+      "editor.selectionBackground": "#4a148f",
+      "editor.selectionForeground": "#ffffff"
+    },
+    "semanticTokenColors": {
+      "comment": {
+        "foreground": "#474747",
+        "italic": true
+      },
+      "keyword": {
+        "foreground": "#5a1ab0",
+        "italic": true
+      },
+      "string": "#693800",
+      "function": "#004c58",
+      "property": "#64169e",
+      "number": "#004777"
+    }
+  }
+}
