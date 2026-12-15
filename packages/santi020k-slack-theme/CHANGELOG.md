@@ -1,5 +1,11 @@
 # santi020k-slack-theme
 
+## 5.0.1
+
+### Patch Changes
+
+- [#90](https://github.com/santi020k/santi020k-theme/pull/90) [`8904dbe`](https://github.com/santi020k/santi020k-theme/commit/8904dbe82c550a03f43322249bdd3fdf7312f7c8) Thanks [@santi020k](https://github.com/santi020k)! - Bring charcoal and soft white backgrounds to Codex, JetBrains, Raycast, Slack and the terminal. Soften Starship prompts and diagnostic colors across editors. Refresh the app previews, Obsidian screenshots and downloadable presets.
+
 ## 5.0.0
 
 ### Major Changes

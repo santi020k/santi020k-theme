@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Santi020k Theme (Light)",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "A soft white browser theme with graphite text and a muted violet active tab title. Matches Santi020k Light in VS Code.",
   "homepage_url": "https://chrome.santi020k.com",
   "icons": {
