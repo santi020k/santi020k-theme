@@ -36,7 +36,9 @@
     "packages/santi020k-chrome-theme/manifest*.json",
     "packages/santi020k-slack-theme/themes/*.json",
     "packages/santi020k-zed-theme/themes/*.json",
-    "packages/theme/shiki/*.json"
+    "packages/theme/shiki/*.json",
+    "docs/accessibility-report.md",
+    "apps/vscode-website/public/accessibility-report.md"
   ],
   "overrides": [
     {
