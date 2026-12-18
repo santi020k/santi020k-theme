@@ -95,7 +95,7 @@ pnpm install
 pnpm run validate
 ```
 
-Use the Node minimum declared in [`package.json`](package.json) and pnpm `10.34.6`.
+Use the Node minimum declared in [`package.json`](package.json) and pnpm `12.30.1`.
 
 ## Common Commands
 
