@@ -1,21 +1,27 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 # quality.yml — one code-quality workflow for this repository
 # Tools are auto-detected; entries below make the selected policy explicit.
-# A canonical repository script replaces analyzer checks when one is detected,
-# while the analyzers remain available to `quality format` and `quality fix`.
+# `pnpm run validate:repo` runs the analyzers below that keep `check: false`, so they stay
+# available to `quality format` and `quality fix` without running twice.
 version: 1
 output: pretty
-baseline: .quality-baseline.json
 tools:
-  santi-og:
-    enabled: true
-    check: false
-    required: true
-  tilde:
+  astro-check:
     enabled: true
     check: false
     required: true
   knip:
+    enabled: true
+    check: false
+    required: true
+  santi-og:
+    enabled: true
+    required: true
+    # The card catalog lives with the generator script instead of og.config.mjs. The apps import
+    # OG's metadata helpers but generate no cards, so the check runs once, from the root.
+    working_directory: .
+    check_args: [check, --config, scripts/generate-og-images.mjs, --json]
+  tilde:
     enabled: true
     check: false
     required: true
@@ -26,6 +32,31 @@ tasks:
     args: [--silent, exec, pawl, check, --ci, --format, json]
     required: true
     parser: pawl-json
+  astro-doctor:
+    name: Astro Doctor
+    command: pnpm
+    # Scans all six Astro apps. The baseline holds the 18 findings that predate it.
+    args:
+      [
+        --silent,
+        exec,
+        astro-doctor,
+        --require-files,
+        --format,
+        github,
+        --no-telemetry,
+        --fail-on,
+        warning,
+        --baseline,
+        .astro-doctor-baseline.json,
+      ]
+    required: true
+    extensions: [astro]
+    config_files:
+      - package.json
+      - .astro-doctor-baseline.json
+      - pnpm-lock.yaml
+    parser: github-annotations
   dependency-audit:
     name: Dependency audit
     command: pnpm
@@ -33,25 +64,33 @@ tasks:
     required: true
     parser: generic
   repository-check:
-    name: Repository check (validate)
+    name: Repository check (validate:repo)
     command: pnpm
-    args:
-      - run
-      - validate
+    # pnpm run validate is Pawl, Astro Doctor and this check, so each runs once here.
+    args: [run, validate:repo]
     required: true
     parser: generic
+  og-audit:
+    name: Social image and metadata audit
+    command: pnpm
+    # Reads apps/website/dist, which the repository check builds.
+    args: [--silent, exec, santi-og, audit, --json]
+    required: true
+    parser: santi-og-json
+    depends_on: [repository-check]
 hooks:
   commit-msg:
     steps:
+      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
       - name: Validate commit message
-        command: pnpm
-        args: [exec, commitprompt, validate, --input]
+        command: quality
+        args: [commit, check]
         pass_hook_args: true
   pre-commit:
     steps:
-      - name: Check staged files
+      - name: Check staged files with Pawl
         command: pnpm
-        args: [run, pre-commit]
+        args: [--silent, exec, pawl, check, --changed]
   pre-push:
     steps:
       - name: Run repository validation

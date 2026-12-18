@@ -214,6 +214,23 @@ test('affected Pawl covers exactly selected workspaces after all type generation
   }
 })
 
+test('affected Astro Doctor checks only the selected apps', () => {
+  const tasks = selectValidationTasks(classifyPaths(['apps/website/src/components/Header.astro']))
+  const doctor = tasks.filter(args => args[1] === 'lint:astro')
+
+  assert.equal(doctor.length, 1)
+
+  assert.deepEqual(doctor[0].slice(0, 2), ['run', 'lint:astro'])
+
+  assert.ok(doctor[0].includes('apps/website'))
+
+  assert.ok(
+    !selectValidationTasks(classifyPaths(['packages/santi020k-xcode-theme/README.md'])).some(
+      args => args[1] === 'lint:astro'
+    )
+  )
+})
+
 test('policy-only scope keeps global contracts without an empty-path Pawl invocation', () => {
   const plan = classifyPaths(['.changeset/terminal-fix.md', 'tilde.toml'])
 

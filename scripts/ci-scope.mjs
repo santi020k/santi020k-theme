@@ -234,6 +234,11 @@ export const selectValidationTasks = plan => {
   // Native port tests also consume archives produced by the hub's prebuild.
   for (const workspace of ordered) tasks.push(...workspaceTestTasks(workspace))
 
+  // Check only the selected Astro apps with Astro Doctor, against the shared baseline.
+  const apps = plan.workspaces.filter(workspace => workspace.startsWith('apps/'))
+
+  if (apps.length) tasks.push(['run', 'lint:astro', ...apps.flatMap(app => ['--project', app])])
+
   // Lint only the selected workspaces, so unrelated apps stay out of an affected run.
   if (plan.workspaces.length) tasks.push(['exec', 'pawl', 'check', ...plan.workspaces])
 

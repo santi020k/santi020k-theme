@@ -8,26 +8,29 @@ pnpm install --frozen-lockfile
 
 ## Quality and Git hooks
 
-`pnpm install` runs Husky to activate `.husky/_` as Git's hook directory. The tracked
-launchers enforce these checks:
+Install the Quality CLI release pinned in `.quality-version` (4.0.1), then activate the
+hooks declared in `quality.yml`:
 
-- `pre-commit`: zero-warning ESLint on staged JavaScript, TypeScript, JSX, and Astro files.
-- `commit-msg`: Commitprompt validation of the exact message supplied by Git.
+```bash
+pnpm run hooks:install   # quality hooks install
+quality hooks status
+```
+
+The managed launchers run these steps:
+
+- `pre-commit`: `pawl check --changed` on the files the commit contains.
+- `commit-msg`: `quality commit check`, which reads the rules in `.commitlintrc.json`.
+  Commitprompt (`pnpm run commit`) follows the same rules.
 - `pre-push`: the full dependency audit followed by `pnpm run validate`.
 
-Verify the active hook directory with `git config --get core.hooksPath`; it should print
-`.husky/_`. Keep the hooks enabled and correct failures before committing or pushing.
+Keep the hooks enabled and correct failures before committing or pushing. If an older
+checkout still sets `core.hooksPath` to `.husky/_`, run `git config --unset core.hooksPath`
+before installing.
 
-Quality is a separately installed CLI, not a pnpm dependency. With `quality --version`
-available, run `pnpm run quality:check` to execute the dependency audit and canonical
-repository validation declared in `quality.yml`. CI uses the same audit and validation
-scripts through the existing Quality pnpm setup action.
-
-The hook steps in `quality.yml` support direct execution with `quality hooks run`, but
-Husky currently owns activation. `quality hooks status` therefore reports that Quality's
-managed launchers are inactive; this does not mean the Husky hooks are missing. Do not
-install a second hook manager over the active setup. The standard `pnpm run validate`
-command and Husky hooks work without the separately installed Quality CLI.
+`pnpm run quality:check` runs every gate in `quality.yml`: Pawl, Astro Doctor for the six
+Astro apps, the social image check, the dependency audit and `pnpm run validate:repo`, then
+audits the built site's metadata. CI installs the same Quality release through
+`.github/actions/setup-quality`.
 
 ## Validate Changes
 
@@ -37,7 +40,7 @@ Run the full validation before opening a PR or publishing:
 pnpm run validate
 ```
 
-This checks types, theme output, accessibility, SEO, spelling, tests, lint, and package readiness; builds the consolidated website; and packages the VS Code extension locally. Run `pnpm run audit:dependencies` for the complete dependency gate. It blocks every advisory at low severity or above. The [MSAL regression tests](scripts/check-msal.mjs) exercise the publishing tools' installed dependency in both CommonJS and ES modules.
+This runs Pawl and Astro Doctor, then checks types, theme output, accessibility, SEO, spelling, tests, unused code, and package readiness; builds the consolidated website; and packages the VS Code extension locally. Run `pnpm run audit:dependencies` for the complete dependency gate. It blocks every advisory at low severity or above. The [MSAL regression tests](scripts/check-msal.mjs) exercise the publishing tools' installed dependency in both CommonJS and ES modules.
 
 For a faster package metadata check, run:
 
@@ -127,9 +130,10 @@ preview the selected commands with `pnpm run ci:check --plan`.
 For example, terminal-only changes validate and test the terminal package, its
 website, and the consuming consolidated hub. They do not validate unrelated theme
 ports, package the VS Code extension, or install native Neovim. Workspace
-lifecycle hooks still generate the assets required by selected builds. Scoped
-ESLint runs after type generation; CI planning tests, dependency-security policy,
-spelling, and ESLint configuration checks remain shared contracts.
+lifecycle hooks still generate the assets required by selected builds. Astro
+Doctor checks the selected apps and Pawl lints the selected workspaces after the
+builds; CI planning tests, dependency-security policy and spelling remain shared
+contracts.
 
 Shared tooling, root configuration, dependency changes, unknown paths, unavailable
 history, manual CI dispatch, or `pnpm run ci:check --full` retain full validation.
