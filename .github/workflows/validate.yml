@@ -26,12 +26,12 @@ jobs:
       pull-requests: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version: 22
           cache-dependency-path: pnpm-lock.yaml
@@ -48,7 +48,7 @@ jobs:
         run: bash scripts/check-pr-metadata.sh
 
   impact:
-    name: Validation scope and Quality v2 shadow plan
+    name: Validation scope, Quality stack and impact plan
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -58,7 +58,7 @@ jobs:
       neovim: ${{ steps.scope.outputs.neovim }}
       audit: ${{ steps.scope.outputs.audit }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -68,15 +68,16 @@ jobs:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           CI_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/ci-scope.mjs
-      - name: Install pinned Quality
-        run: |
-          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh -o "$RUNNER_TEMP/install-quality.sh"
-          sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality "v$(cat .quality-version)"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+      # Fails when a santi020k tool that the repository uses is older than the stack that
+      # this Quality release lists. It reads manifests and workflows, so it needs no install.
+      - name: Check the santi020k tool versions
+        run: quality stack check
       - name: Test policy and deployment failure handling
         run: node --test scripts/quality-impact.node-test.mjs
-      # This legacy policy is shadow-only; the scope step above selects validation.
-      - name: Record independent Quality shadow policy
+      # Recorded for comparison only; the scope step above selects validation.
+      - name: Record the Quality impact plan
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -97,12 +98,12 @@ jobs:
       pull-requests: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version: 22
           cache-dependency-path: pnpm-lock.yaml
@@ -138,10 +139,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version: 22
           cache-dependency-path: pnpm-lock.yaml
@@ -158,7 +159,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate appearance frames and source fingerprints
         run: node scripts/build-appearance-wallpapers.mjs --check
 
