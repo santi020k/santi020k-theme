@@ -1,5 +1,5 @@
 name: Release task
-description: Track marketplace, Open VSX, Changesets, or validation release work.
+description: Track marketplace, Open VSX, release pull request, or validation release work.
 title: "release: "
 labels:
   - release
@@ -16,7 +16,7 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: Changeset is present for user-visible changes.
+        - label: A change file is present for user-visible changes.
         - label: "'pnpm run validate' passes."
         - label: VSIX contents were checked.
         - label: Visual Studio Marketplace publish was checked.

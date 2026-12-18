@@ -205,19 +205,19 @@ Application ports for Raycast, Slack, JetBrains IDEs, Android Studio, and Xcode 
 ## CI And Release Boundaries
 
 - Validation can run from the root because it proves the whole workspace still composes.
-- Release publishing should stay package-driven through Changesets and only run when package/release paths change.
+- Release publishing should stay package-driven through `quality release` and only run when package/release paths change.
 - Website deployment is a single atomic build so shared navigation, canonical URLs, assets, and product routes cannot drift across independent deployments.
 
 ## Versioning
 
-- The eleven themes and both shared libraries use Changesets and share a major version starting with v5. Each workspace can ship its own minor and patch releases. The version PR updates package versions and changelogs, syncs affected product manifests, and updates the VS Code website's `softwareVersion`. See [theme family versions](../CONTRIBUTING.md#theme-family-versions).
+- The eleven themes and both shared libraries use `quality release` and share a major version starting with v5. Each workspace can ship its own minor and patch releases. The release pull request updates package versions and changelogs, syncs affected product manifests, and updates the VS Code website's `softwareVersion`. See [theme family versions](../CONTRIBUTING.md#theme-family-versions).
 - `packages/santi020k-chrome-theme` is private but its Chrome Web Store manifests are release artifacts. The store workflow validates that `package.json`, `manifest.json`, and `manifest-light.json` agree before packaging. Automatic publication starts from a committed Chrome version change.
 - `apps/website` is a private deployable website. Its package version is workspace metadata, not a public theme version.
 
 Recommended workflow split:
 
 - `validate.yml`: root validation for PR confidence.
-- `release.yml`: Changesets and marketplace publishing for package/release changes only.
+- `release.yml`: Quality release pull requests, tags, and marketplace publishing for package/release changes only.
 - `deploy-websites.yml`: one Cloudflare Pages direct-upload deployment for `theme.santi020k.com` containing every product route.
 
 The VS Code extension uses [Marketplace Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
@@ -264,7 +264,7 @@ When adding a new public theme surface:
 4. Keep low-level helpers in `@santi020k/theme-core` only when they are package-neutral.
 5. Use the shared `site:dev`, `site:build`, and `site:preview` scripts; do not add product-specific website commands.
 6. Add validation or release commands at the root only when they orchestrate workspace-owned scripts.
-7. Add a changeset for public package, website, theme, or docs changes.
+7. Add a change file for public package, website, theme, or docs changes.
 
 ## Validation Strategy
 

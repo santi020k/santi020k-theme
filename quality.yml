@@ -99,3 +99,28 @@ hooks:
       - name: Run repository validation
         command: pnpm
         args: [run, pre-push]
+# .github/workflows/release.yml prepares the release pull request on release/next. After it merges,
+# scripts/release-changed.mjs validates and publishes the npm libraries and the VS Code extension,
+# then Quality tags them and creates their GitHub Releases. The Terminal keeps its own tag and
+# release workflow.
+release:
+  repository: santi020k/santi020k-theme
+  workspace:
+    # Every theme and website keeps a version and a changelog. Private packages get no tag.
+    private: true
+  packages:
+    # scripts/release-changed.mjs publishes both libraries with npm trusted publishing.
+    "@santi020k/theme":
+      npm: []
+    "@santi020k/theme-core":
+      npm: []
+    santi020k-theme:
+      tag: v{version}
+      latest: true
+  after_version:
+    # Checks the shared major, syncs the product manifests and the website version, and refreshes
+    # the lockfile.
+    - command: pnpm
+      args: [run, version:sync]
+  # scripts/release-changed.mjs validates and builds what it publishes, so nothing runs again here.
+  before_publish: []

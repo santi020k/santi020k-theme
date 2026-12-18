@@ -15,7 +15,7 @@ This is a Santi020k theme family monorepo centered on the `santi020k-theme` VS C
 - The theme hub website lives in `apps/website/`.
 - The VS Code theme website lives in `apps/vscode-website/`.
 - The Chrome theme website lives in `apps/chrome-website/`.
-- Release automation uses Changesets and publishes to both the Visual Studio Marketplace and Open VSX.
+- Release automation uses `quality release` and publishes to both the Visual Studio Marketplace and Open VSX.
 - VS Code extension validation and release scripts live in `packages/santi020k-theme/scripts/`.
 - App-specific scripts live inside their owning `apps/*` workspace.
 
@@ -64,9 +64,9 @@ Prefer `pnpm run validate` before finishing any user-visible change. It parses t
 
 ## Release Rules
 
-- Add a changeset for user-visible changes: `pnpm run changeset`.
+- Add a change file for user-visible changes: `pnpm run changeset` (runs `quality release add`).
 - Use `patch` for fixes/docs/release automation, `minor` for new theme coverage or significant capability additions, and `major` only for breaking compatibility changes.
-- Do not manually bump `packages/santi020k-theme/package.json` or `packages/santi020k-theme/CHANGELOG.md` for normal feature PRs; Changesets handles that in the release PR.
+- Do not manually bump `packages/santi020k-theme/package.json` or `packages/santi020k-theme/CHANGELOG.md` for normal feature PRs; `quality release pr` handles that in the release pull request on `release/next`.
 - The release script is expected to be idempotent and skip already-published versions.
 - Visual Studio Marketplace uses GitHub Actions Trusted Publishing (OIDC). Open VSX uses `OVSX_PAT`.
 

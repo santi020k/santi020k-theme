@@ -1,6 +1,6 @@
 # Santi020k Theme
 
-> A theme-family monorepo with VS Code and Chrome themes, dedicated websites, Changesets releases, Visual Studio Marketplace publishing, and Open VSX publishing.
+> A theme-family monorepo with VS Code and Chrome themes, dedicated websites, Quality releases, Visual Studio Marketplace publishing, and Open VSX publishing.
 
 ## Important Files
 
@@ -15,10 +15,10 @@
 - `packages/santi020k-theme/scripts/validate-themes.mjs`: Theme JSON, token coverage, hex, duplicate-key, and contrast validation.
 - `packages/santi020k-theme/scripts/check-marketplace-readiness.mjs`: Marketplace package preflight checks.
 - `packages/santi020k-theme/scripts/publish-registries.mjs`: Idempotent publisher for Visual Studio Marketplace and Open VSX.
-- `.changeset/config.json`: Changesets release configuration.
+- `quality.yml`: Quality checks, hooks, release, and deployment configuration.
+- `.changeset/`: Pending release change files.
 - `.github/workflows/validate.yml`: CI validation.
 - `.github/workflows/release.yml`: Release PR and publish workflow.
-- `.github/workflows/changeset-check.yml`: Pull request changeset guard.
 - `.vscodeignore`: Controls VSIX contents.
 - `docs/architecture.md`: Monorepo boundaries and growth pattern.
 - `AGENTS.md`: Instructions for AI coding agents.
@@ -39,6 +39,6 @@ pnpm run release
 - Read `docs/brand-guidelines.md` before brand-sensitive changes and treat it as the authority when docs conflict.
 - Keep both theme variants in sync unless asked otherwise.
 - Preserve theme identity: neutral monochrome surfaces with violet as the single accent, calm contrast (v4 Monochrome).
-- Add changesets for user-visible changes.
+- Add change files for user-visible changes.
 - Validate before release.
 - Visual Studio Marketplace uses GitHub Actions Trusted Publishing (OIDC). Open VSX uses `OVSX_PAT`.

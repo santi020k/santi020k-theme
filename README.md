@@ -117,7 +117,7 @@ Use the Node minimum declared in [`package.json`](package.json) and pnpm `10.34.
 | `pnpm run site:dev`             | Starts the consolidated theme-family website on port 4174                                                                     |
 | `pnpm run site:build`           | Builds the consolidated website and synchronized product routes                                                               |
 | `pnpm run site:preview`         | Previews the consolidated production build locally                                                                            |
-| `pnpm run changeset`            | Creates a release changeset                                                                                                   |
+| `pnpm run changeset`            | Creates a release change file with `quality release add`                                                                      |
 | `pnpm run commit`               | Opens the conventional commit prompt                                                                                          |
 
 ## Working On The Theme Family
@@ -126,7 +126,7 @@ Use the Node minimum declared in [`package.json`](package.json) and pnpm `10.34.
 - Keep VS Code dark and light theme changes paired unless the task is explicitly single-variant.
 - Keep Chrome manifests synced from the VS Code theme through `pnpm run sync:themes`.
 - Keep website copy concrete, developer-facing, and aligned with the published domains.
-- Add a changeset for user-visible package, docs, release, website, or theme changes.
+- Add a change file for user-visible package, docs, release, website, or theme changes.
 
 ## Documentation Map
 

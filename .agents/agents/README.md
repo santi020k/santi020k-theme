@@ -18,7 +18,7 @@ Available roles:
 - `accessibility-auditor`: contrast, focus states, readability, screenshots, reduced motion.
 - `website-maintainer`: hub, VS Code website, Chrome website, shared frontend code.
 - `chrome-theme-maintainer`: Chrome theme generation, NTP images, manifest packaging.
-- `release-manager`: Changesets, VSIX packaging, Marketplace and Open VSX publishing.
+- `release-manager`: Quality releases, VSIX packaging, Marketplace and Open VSX publishing.
 - `ci-triager`: failing builds, lint, tests, validation, GitHub Actions.
 
 Provider-specific launchers may mirror these files into their expected config directories, but the authored repo guidance should stay here.

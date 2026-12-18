@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   metadata:
-    name: Pull request title and changeset
+    name: Pull request title and change file
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -36,7 +36,11 @@ jobs:
           node-version: 22
           cache-dependency-path: pnpm-lock.yaml
 
-      - name: Validate pull request title and changeset
+      - name: Set up Quality
+        if: github.event_name == 'pull_request'
+        uses: ./.github/actions/setup-quality
+
+      - name: Validate pull request title and change file
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}

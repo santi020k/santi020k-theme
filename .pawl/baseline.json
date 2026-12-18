@@ -292,16 +292,13 @@
     "scripts/build-theme-downloads.mjs": {
       "no-await-in-loop": 4
     },
-    "scripts/changesets-release-output.mjs": {
-      "@typescript-eslint/no-dynamic-delete": 1
-    },
     "scripts/check-msal.mjs": {
       "no-await-in-loop": 1,
       "require-await": 2
     },
     "scripts/check-theme-versions.mjs": {
       "@typescript-eslint/no-unsafe-return": 1,
-      "prefer-template": 3
+      "prefer-template": 2
     },
     "scripts/check-website-links.mjs": {
       "max-depth": 1,
@@ -358,7 +355,7 @@
     },
     "scripts/publish-npm-packages.mjs": {
       "@typescript-eslint/no-unsafe-return": 1,
-      "no-await-in-loop": 3
+      "no-await-in-loop": 1
     },
     "scripts/quality-impact.node-test.mjs": {
       "@typescript-eslint/no-unsafe-return": 1
@@ -368,10 +365,9 @@
     },
     "scripts/release-changed.test.mjs": {
       "biome:correctness/noUnusedFunctionParameters": 1,
-      "biome:suspicious/noTemplateCurlyInString": 1,
       "no-await-in-loop": 2,
       "no-shadow": 1,
-      "require-await": 4
+      "require-await": 2
     },
     "scripts/sync-brand-assets.mjs": {
       "no-await-in-loop": 4
@@ -558,7 +554,7 @@
       "masks": 0
     },
     "scripts/ci-scope.test.mjs": {
-      "assertions": 70,
+      "assertions": 72,
       "skipped": 0,
       "masks": 0
     },
@@ -568,7 +564,7 @@
       "masks": 0
     },
     "scripts/release-changed.test.mjs": {
-      "assertions": 99,
+      "assertions": 101,
       "skipped": 0,
       "masks": 0
     },
@@ -588,11 +584,6 @@
       "masks": 0
     },
     "scripts/tests/banner-downloads.test.mjs": {
-      "assertions": 11,
-      "skipped": 0,
-      "masks": 0
-    },
-    "scripts/tests/changesets-release-output.test.mjs": {
       "assertions": 11,
       "skipped": 0,
       "masks": 0
@@ -618,7 +609,7 @@
       "masks": 0
     },
     "scripts/tests/git-hooks.test.mjs": {
-      "assertions": 2,
+      "assertions": 5,
       "skipped": 0,
       "masks": 0
     },
@@ -658,7 +649,7 @@
       "masks": 0
     },
     "scripts/tests/release-workflow-commit.test.mjs": {
-      "assertions": 8,
+      "assertions": 4,
       "skipped": 0,
       "masks": 0
     },

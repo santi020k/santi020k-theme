@@ -52,12 +52,12 @@ pnpm run validate:marketplace
 
 Read [`docs/brand-guidelines.md`](docs/brand-guidelines.md) before changing colors, product copy, screenshots, icons, website UI, store metadata, or shared assets. That file is the canonical brand source of truth across all packages and apps.
 
-## Changesets
+## Change files
 
-For user-visible changes, add a changeset:
+For user-visible changes, add a change file to `.changeset/`:
 
 ```bash
-pnpm run changeset
+pnpm run changeset   # runs quality release add
 ```
 
 Use `patch` for fixes, `minor` for new theme coverage or project capabilities, and `major` only for breaking marketplace or compatibility changes.
@@ -69,13 +69,11 @@ The first coordinated release is 5.0.0. Each product can then ship its own fixes
 and features. For example, Terminal can move from 5.0.0 to 5.0.1 while VS Code
 stays at 5.2.0. The six sites in `apps/` keep their own versions.
 
-- Add patch or minor changesets only for the workspaces you changed. Changesets
+- Add patch or minor change files only for the workspaces you changed. Quality
   handles updates required by workspace dependencies.
-- For a new family major, include every theme and both libraries in a major changeset.
-- Preview the plan with `pnpm exec changeset status --verbose`. The PR check and
-  version task reject a split major. The temporary Changesets link brings the
-  original versions to 5.0.0 and is removed by the generated version PR. Keeping
-  that link would make a patch inherit the highest minor in the family.
+- For a new family major, include every theme and both libraries in a major change file.
+- Preview the plan with `quality release status`. The PR check and
+  `pnpm run version:sync` reject a split major.
 
 ## Environment Files
 
@@ -108,8 +106,8 @@ Release preparation happens on `release/v<semver>` from current `main`. Preserve
 - Run `pnpm run validate`
 - Review the complete release diff independently and open a pull request into `main`
 - Wait for current required checks and resolve review findings before merging
-- Changesets creates the version pull request; `pnpm run version-packages` generates version and changelog changes, never hand-edit them
-- Merge the version pull request after validation
+- `quality release pr` prepares the release pull request on `release/next`; `pnpm run version-packages` (`quality release version`) generates version and changelog changes, never hand-edit them
+- Merge the release pull request after validation. The release workflow publishes the changed packages, then `quality release publish` creates their tags and GitHub Releases
 - Verify the [Marketplace Trusted Publishing policy](https://marketplace.visualstudio.com/manage/publishers/santi020k/trustedpublishing) matches `santi020k/santi020k-theme`, workflow `release.yml`, and environment `release`. Keep this environment restricted to `main`.
 - The release job needs `id-token: write`. It checks Marketplace access before npm uploads and requests a fresh credential for `vsce publish --oidc`.
 - The release workflow publishes the same VSIX to Open VSX with `OVSX_PAT`
@@ -137,7 +135,7 @@ contracts.
 
 Shared tooling, root configuration, dependency changes, unknown paths, unavailable
 history, manual CI dispatch, or `pnpm run ci:check --full` retain full validation.
-Changeset Markdown and spelling-dictionary edits alone do not expand workspace
+Change file Markdown and spelling-dictionary edits alone do not expand workspace
 scope. Dependency audits and native wallpaper checks can be skipped only when the
 plan explicitly says they are unnecessary; the stable Required checks job rejects
 failed or unplanned skipped jobs. Scheduled dependency audits remain independent.
@@ -147,7 +145,7 @@ Release publication compares package versions with the merged commit's first
 parent. Only versioned products are validated and published; a terminal-only bump
 does not query npm or the VS Code registries. The dedicated macOS terminal workflow
 runs terminal type checks, validation, security/CLI tests, and packaging before
-updating Homebrew. Pending changesets still go through the generated version PR.
+updating Homebrew. Pending change files still go through the release pull request.
 For recovery, dispatch the release workflow on `main` with the original merged
 `release_commit`; explicit `full` recovery retains the legacy complete release.
 

@@ -1,19 +1,16 @@
-# Changesets
+# Change files
 
-Add a changeset for user-visible theme, website, or release changes:
-
-```bash
-pnpm run changeset
-```
-
-See [theme family versions](../CONTRIBUTING.md#theme-family-versions) for the shared major and independent minor and patch releases.
-
-Release publishes also run:
+Each Markdown file in this directory describes one change that users of a theme, library, or website can
+observe. Quality reads them to choose versions, write changelogs, and prepare the release pull request:
 
 ```bash
-pnpm run release:tag
+pnpm run changeset        # runs quality release add
+quality release status    # shows the versions the pending files produce
 ```
 
-That keeps a `v<packages/santi020k-theme/package.json version>` GitHub tag for every release commit. To backfill an
-older version, check out the commit that contains that version in `packages/santi020k-theme/package.json`, run the same
-command, then return to your branch.
+See [theme family versions](../CONTRIBUTING.md#theme-family-versions) for the shared major and independent minor and
+patch releases.
+
+After the release pull request on `release/next` merges, the release workflow publishes the changed packages, then
+`quality release publish` creates the `v<packages/santi020k-theme/package.json version>` tag, the library tags, and
+their GitHub Releases. Running it again on the same commit continues an interrupted release.

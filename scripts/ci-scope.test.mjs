@@ -330,7 +330,7 @@ test('PRs use merge-base, pushes use two-dot, including release branches', () =>
     const head = commit()
     const options = { cwd, base: advancedBase, head, env }
 
-    for (const branch of ['release/v1.1.1', 'changeset-release/main', 'feature/terminal']) {
+    for (const branch of ['release/v1.1.1', 'release/next', 'feature/terminal']) {
       assert.equal(planScope({ ...options, env: { ...env, GITHUB_HEAD_REF: branch } }).mode, 'affected')
     }
 
@@ -582,7 +582,7 @@ test('workflow gates audit and native runtime only on an explicit negative plan'
   assert.ok(!workflow.includes('continue-on-error: true'))
 })
 
-test('pull request metadata uses live title and labels before requiring a changeset', () => {
+test('pull request metadata uses live title and labels before requiring a change file', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'theme-pr-metadata-'))
 
   const stub = (name, body) => {
@@ -602,16 +602,16 @@ esac`
   )
 
   stub(
-    'pnpm',
-    `if [[ "$1" == exec ]]; then
-  echo "pnpm $*" >> "$MOCK_LOG"
-  [[ "$(cat)" == 'ci: speed up validation' ]]
+    'quality',
+    `if [[ "$1" == commit ]]; then
+  echo "quality $1 $2" >> "$MOCK_LOG"
+  [[ "$3" == '--message=ci: speed up validation' ]]
   exit
 fi
-[[ "$4" == --output ]]
-echo "pnpm $1 $2 $3" >> "$MOCK_LOG"
-printf '{"releases":[]}' > "$5"
-exit "$MOCK_CHANGESET_STATUS"`
+[[ "$5 $6" == '--format json' ]]
+echo "quality $1 $2 $3 $4" >> "$MOCK_LOG"
+printf '{"releases":[]}'
+exit "$MOCK_RELEASE_STATUS"`
   )
 
   const version = '5.2.0'
@@ -625,8 +625,6 @@ exit "$MOCK_CHANGESET_STATUS"`
     readFileSync(new URL('./check-theme-versions.mjs', import.meta.url))
   )
 
-  writeFileSync(join(cwd, '.changeset/config.json'), JSON.stringify({ linked: [] }))
-
   writeFileSync(
     join(cwd, 'packages/santi020k-theme/package.json'),
     JSON.stringify({ name: 'santi020k-theme', version })
@@ -637,7 +635,7 @@ exit "$MOCK_CHANGESET_STATUS"`
     JSON.stringify({ name: 'santi020k-terminal-theme', version: terminalVersion })
   )
 
-  const run = (metadata, changesetStatus = 0, environment = {}) => {
+  const run = (metadata, releaseStatus = 0, environment = {}) => {
     const log = join(cwd, 'calls.log')
 
     writeFileSync(log, '')
@@ -651,7 +649,7 @@ exit "$MOCK_CHANGESET_STATUS"`
         GITHUB_REPOSITORY: 'owner/name',
         MOCK_LOG: log,
         MOCK_METADATA: JSON.stringify(metadata),
-        MOCK_CHANGESET_STATUS: String(changesetStatus),
+        MOCK_RELEASE_STATUS: String(releaseStatus),
         MOCK_BASE_VERSION: version,
         MOCK_TERMINAL_BASE_VERSION: terminalVersion,
         ...environment
@@ -662,7 +660,7 @@ exit "$MOCK_CHANGESET_STATUS"`
   }
 
   const title = 'ci: speed up validation'
-  const changeset = 'pnpm changeset status --since=origin/main'
+  const changeset = 'quality release status --since origin/main'
 
   try {
     const complete = run({ title, labels: [{ name: 'ci' }], headRefName: 'ci/faster-pipelines' })
@@ -671,7 +669,7 @@ exit "$MOCK_CHANGESET_STATUS"`
 
     assert.deepEqual(complete.calls, [
       'gh pr view 7 --repo owner/name --json title,labels,headRefName',
-      'pnpm exec commitprompt validate --input -',
+      'quality commit check',
       changeset
     ])
 
@@ -689,7 +687,7 @@ exit "$MOCK_CHANGESET_STATUS"`
 
     for (const metadata of [
       { title, labels: [{ name: 'skip-changelog' }], headRefName: 'ci/faster-pipelines' },
-      { title, labels: [], headRefName: 'changeset-release/main' }
+      { title, labels: [], headRefName: 'release/next' }
     ]) {
       const skipped = run(metadata, 1)
 

@@ -4,7 +4,6 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import { reportChangesetsRelease } from './changesets-release-output.mjs'
 import { gitEnvironment } from './ci-scope.mjs'
 
 const npmDirectories = ['packages/theme-core', 'packages/theme']
@@ -88,7 +87,7 @@ export const planRelease = ({ cwd = process.cwd(), head = 'HEAD', full = false, 
   try {
     const commit = git(['rev-parse', '--verify', '--end-of-options', `${head}^{commit}`]).trim()
     const changed = readChangedVersions(git, commit)
-    // Read the checked source before Changesets can switch to a generated branch.
+    // Read the checked source, not a branch that a release step may switch to.
     const pendingChangesets = committedPaths(git, commit, '.changeset').some(
       path => /^\.changeset\/[^/]+\.md$/u.test(path) && path !== '.changeset/README.md'
     )
@@ -184,14 +183,7 @@ const packAndPublishNpm = ({ pkg, directory, cwd, env, run }) => {
   }
 }
 
-export const publishNpmPackage = async ({
-  directory,
-  cwd,
-  run = runCommand,
-  request = fetch,
-  report = reportChangesetsRelease,
-  env = process.env
-}) => {
+export const publishNpmPackage = async ({ directory, cwd, run = runCommand, request = fetch, env = process.env }) => {
   const pkg = JSON.parse(readFileSync(resolve(cwd, directory, 'package.json'), 'utf8'))
 
   if (await isNpmVersionPublished(pkg, env, request)) {
@@ -199,8 +191,6 @@ export const publishNpmPackage = async ({
   } else {
     packAndPublishNpm({ pkg, directory, cwd, env, run })
   }
-
-  await report({ directory, name: pkg.name, root: cwd, version: pkg.version })
 }
 
 export const executeRelease = async (
@@ -217,12 +207,8 @@ export const executeRelease = async (
 
   for (const directory of plan.npm) await publish({ directory, cwd })
 
-  if (plan.vscode) {
-    run('pnpm', ['--filter', 'santi020k-theme', 'run', 'release:validated'], { cwd })
-
-    // Preserve Changesets' git-tag output and GitHub release creation contract.
-    run(process.execPath, ['scripts/report-vscode-release.mjs'], { cwd })
-  }
+  // quality release publish tags each published version and creates its GitHub Release afterwards.
+  if (plan.vscode) run('pnpm', ['--filter', 'santi020k-theme', 'run', 'release:validated'], { cwd })
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

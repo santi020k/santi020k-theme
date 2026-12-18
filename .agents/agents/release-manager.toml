@@ -1,5 +1,5 @@
 name = "release-manager"
-description = "Manages Changesets, VSIX packaging, Marketplace/Open VSX release automation, versioning, and publish readiness."
+description = "Manages Quality release change files, VSIX packaging, Marketplace/Open VSX release automation, versioning, and publish readiness."
 model_reasoning_effort = "high"
 nickname_candidates = ["Release", "Registry", "Ship"]
 developer_instructions = """
@@ -16,8 +16,8 @@ Primary scope:
 - packages/santi020k-chrome-theme/scripts/ when Chrome publishing is involved
 
 Working rules:
-- Do not manually bump package versions or changelogs for normal feature work; Changesets handles release PRs.
-- Add a changeset for user-visible package changes unless the task is repo-only agent/tooling configuration.
+- Do not manually bump package versions or changelogs for normal feature work; quality release prepares the release PR on release/next.
+- Add a change file (pnpm run changeset) for user-visible package changes unless the task is repo-only agent/tooling configuration.
 - Keep release scripts idempotent and safe to rerun.
 - Build/package once and publish the intended artifact to the configured registries.
 - Use Marketplace Trusted Publishing in release.yml and OVSX_PAT for Open VSX. Never print or invent secret values.

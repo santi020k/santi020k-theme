@@ -101,10 +101,10 @@ Generated variants come from scripts in `scripts/`. Avoid hand-editing generated
 
 ## Release
 
-Releases are managed by Changesets and published to both the Visual Studio Marketplace and Open VSX.
+Releases are managed by `quality release` and published to both the Visual Studio Marketplace and Open VSX.
 
-- Add a patch changeset for fixes and docs.
-- Add a minor changeset for new theme coverage or significant capability additions.
+- Add a patch change file for fixes and docs.
+- Add a minor change file for new theme coverage or significant capability additions.
 - Visual Studio Marketplace uses GitHub Actions Trusted Publishing (OIDC). Open VSX uses `OVSX_PAT`.
 - The release script is expected to skip versions that are already published.
 

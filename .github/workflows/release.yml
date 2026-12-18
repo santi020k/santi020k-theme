@@ -7,14 +7,13 @@ on:
     paths:
       - ".github/workflows/release.yml"
       - ".changeset/**"
+      - "quality.yml"
       - "package.json"
       - "packages/**"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "scripts/release-changed*.mjs"
       - "scripts/publish-npm-packages.mjs"
-      - "scripts/report-vscode-release.mjs"
-      - "scripts/changesets-release-output.mjs"
       - "apps/vscode-website/scripts/sync-website-version.mjs"
   workflow_dispatch:
     inputs:
@@ -55,6 +54,8 @@ jobs:
         with:
           ref: ${{ inputs.release_commit || github.sha }}
           fetch-depth: 0
+          # The token stays out of .git/config, so installing and building the project cannot push.
+          persist-credentials: false
 
       - name: Verify release source is merged into main
         run: |
@@ -94,27 +95,41 @@ jobs:
           npm install --global npm@12.1.0
           test "$(npm --version)" = "12.1.0"
 
-      - name: Create release pull request or publish
-        id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
-        with:
-          github-token: ${{ secrets.CHANGESETS_TOKEN || github.token }}
-          version-script: pnpm run version-packages
-          publish-script: node scripts/release-changed.mjs
-          commit-message: "chore(release): version package"
-          pr-title: "chore(release): version package"
-          create-github-releases: true
-          push-with-git-cli: true
+      - name: Prepare release comparison ref
+        run: git update-ref refs/heads/main "$RELEASE_COMMIT"
+
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+
+      - name: Let release steps push with their own token
+        # Git asks gh for credentials from here on, and gh reads the GH_TOKEN of each step that pushes.
         env:
-          HUSKY: 0
+          GH_TOKEN: ${{ github.token }}
+        run: gh auth setup-git
+
+      # Quality versions the change files on release/next and opens or updates its pull request. It
+      # does nothing while another release/* pull request is open, such as a release candidate branch.
+      - name: Prepare the release pull request
+        if: steps.scope.outputs.pending == 'true'
+        env:
+          # A fine-grained token starts the checks on the release pull request by itself.
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.CHANGESETS_TOKEN || github.token }}
+        run: quality release pr
+
+      - name: Validate and publish changed packages
+        if: steps.scope.outputs.pending == 'false'
+        env:
           REQUIRE_NATIVE_NEOVIM: ${{ steps.scope.outputs.neovim == 'true' && '1' || '0' }}
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: node scripts/release-changed.mjs
 
-      - name: Ensure GitHub release tag exists
-        if: steps.scope.outputs.vscode == 'true' && steps.scope.outputs.pending == 'false'
-        run: |
-          git checkout --detach "$RELEASE_COMMIT"
-          pnpm run release:tag
+      # Tags each version that is not released yet, including v<version> for the VS Code extension,
+      # and creates its GitHub Release. A rerun continues an interrupted publication.
+      - name: Tag and create GitHub Releases
+        if: steps.scope.outputs.pending == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.CHANGESETS_TOKEN || github.token }}
+        run: quality release publish
 
       - name: Dispatch Terminal publication
         if: steps.scope.outputs.terminal == 'true' && steps.scope.outputs.pending == 'false'

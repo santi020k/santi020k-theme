@@ -237,7 +237,7 @@ test('Chrome workflow publishes only a committed Chrome version change or a manu
     }
 
     // The fixture runs the workflow's shell, using the real planner as a CLI.
-    for (const script of ['release-changed.mjs', 'changesets-release-output.mjs', 'ci-scope.mjs']) {
+    for (const script of ['release-changed.mjs', 'ci-scope.mjs']) {
       repo.write(`scripts/${script}`, readFileSync(join(root, 'scripts', script)))
     }
 
@@ -298,7 +298,7 @@ test('first-parent comparison does not re-release a previous main package bump',
   }
 })
 
-test('VS Code scoped release validates and packages before publishing and preserves Changesets reporting', async () => {
+test('VS Code scoped release validates and packages before publishing', async () => {
   const repo = fixture()
 
   try {
@@ -322,8 +322,7 @@ test('VS Code scoped release validates and packages before publishing and preser
         script === 'release:validated' ? 'santi020k-theme' : `./${vscode}`,
         'run',
         script
-      ]),
-      [process.execPath, 'scripts/report-vscode-release.mjs']
+      ])
     ])
   } finally {
     repo.close()
@@ -600,11 +599,10 @@ test('registry access or validation failure prevents all publication', async () 
   }
 })
 
-test('npm recovery skips an existing version but still reports it to Changesets', async () => {
+test('npm recovery skips an existing version', async () => {
   const repo = fixture()
 
   try {
-    const reports = []
     const requests = []
 
     await publishNpmPackage({
@@ -616,17 +614,10 @@ test('npm recovery skips an existing version but still reports it to Changesets'
 
         return { ok: true, json: async () => ({ versions: { '1.0.0': {} } }) }
       },
-      run: () => assert.fail('must not republish'),
-      report: async value => {
-        reports.push(value)
-      }
+      run: () => assert.fail('must not republish')
     })
 
     assert.deepEqual(requests, ['https://registry.npmjs.org/%40santi020k%2Ftheme-core'])
-
-    assert.equal(reports.length, 1)
-
-    assert.equal(reports[0].version, '1.0.0')
   } finally {
     repo.close()
   }
@@ -646,8 +637,7 @@ test('npm registry errors fail closed; unpublished versions require OIDC', async
           cwd: repo.cwd,
           env: {},
           request: async () => response,
-          run: () => assert.fail('must not publish'),
-          report: () => assert.fail('must not report')
+          run: () => assert.fail('must not publish')
         }),
         message
       )
@@ -692,9 +682,6 @@ test('npm publishes only the selected package using token-free OIDC and cleans i
 
           writeFileSync(join(archiveDirectory, 'theme.tgz'), 'archive')
         }
-      },
-      report: async ({ name }) => {
-        assert.equal(name, '@santi020k/theme')
       }
     })
 
@@ -708,7 +695,7 @@ test('npm publishes only the selected package using token-free OIDC and cleans i
   }
 })
 
-test('metadata checks ordinary pending-changeset branches and exempts genuine prepared VS Code and terminal releases', () => {
+test('metadata checks ordinary pending-change branches and exempts genuine prepared VS Code and terminal releases', () => {
   const repo = fixture()
 
   try {
@@ -725,25 +712,23 @@ test('metadata checks ordinary pending-changeset branches and exempts genuine pr
     )
 
     writeFileSync(
-      join(bin, 'pnpm'),
+      join(bin, 'quality'),
       `#!${process.execPath}
 const fs = require('node:fs')
 fs.appendFileSync(process.env.TEST_CALLS, process.argv.slice(2).join(' ')+'\\n')
-if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSON.stringify({releases: []}))
+if (process.argv[2] === 'release') console.log(JSON.stringify({releases: []}))
 `
     )
 
     repo.write('scripts/check-theme-versions.mjs', readFileSync(join(root, 'scripts/check-theme-versions.mjs')))
 
-    repo.write('.changeset/config.json', JSON.stringify({ linked: [] }))
-
     chmodSync(join(bin, 'gh'), 0o755)
 
-    chmodSync(join(bin, 'pnpm'), 0o755)
+    chmodSync(join(bin, 'quality'), 0o755)
 
-    repo.write('.changeset/pending.md', 'pending changeset')
+    repo.write('.changeset/pending.md', 'pending change')
 
-    for (const [branch, vscodeVersion, terminalVersion, changesetRequired] of [
+    for (const [branch, vscodeVersion, terminalVersion, changeRequired] of [
       ['release/v1.1.1', '1.0.0', '1.0.0', true],
       ['release/v1.0.0', '1.0.0', '1.0.0', true],
       ['release/v999.0.0', '1.0.0', '1.0.0', true],
@@ -751,7 +736,7 @@ if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSO
       ['release/v1.1.1', '1.0.0', '1.1.1', false],
       ['release/v1.1.1', '1.0.0', '1.1.2', true],
       ['release/v4.1.0', '1.0.0', '1.1.1', true],
-      ['changeset-release/main', '1.0.0', '1.0.0', false]
+      ['release/next', '1.0.0', '1.0.0', false]
     ]) {
       repo.version(vscode, vscodeVersion)
 
@@ -775,8 +760,8 @@ if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSO
       assert.equal(result.status, 0, result.stderr)
 
       assert.equal(
-        readFileSync(calls, 'utf8').includes('changeset status --since=origin/main'),
-        changesetRequired,
+        readFileSync(calls, 'utf8').includes('release status --since origin/main --format json'),
+        changeRequired,
         branch
       )
     }
@@ -785,7 +770,7 @@ if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSO
   }
 })
 
-test('release workflow keeps Changesets, conditional runtimes and exact-commit terminal recovery', () => {
+test('release workflow keeps Quality releases, conditional runtimes and exact-commit terminal recovery', () => {
   const workflow = readFileSync(join(root, '.github/workflows/release.yml'), 'utf8')
 
   assert.match(workflow, /environment:\s+name: release\s/u)
@@ -794,33 +779,45 @@ test('release workflow keeps Changesets, conditional runtimes and exact-commit t
 
   assert.doesNotMatch(workflow, /VSCE_PAT/u)
 
-  assert.match(workflow, /uses: changesets\/action@/u)
+  assert.doesNotMatch(workflow, /changesets\/action/u)
 
-  assert.ok(workflow.includes('github-token: ${{ secrets.CHANGESETS_TOKEN || github.token }}'))
+  assert.match(workflow, /persist-credentials: false/u)
 
-  const changesetsStep = workflow
-    .split('      - name: Create release pull request or publish')[1]
-    .split('      - name:')[0]
+  const step = name => workflow.split(`      - name: ${name}\n`)[1].split('      - name:')[0]
 
-  assert.doesNotMatch(changesetsStep, /GITHUB_TOKEN:/u)
+  assert.match(step('Prepare the release pull request'), /if: steps\.scope\.outputs\.pending == 'true'/u)
 
-  assert.match(workflow, /publish-script: node scripts\/release-changed\.mjs/u)
+  assert.match(step('Prepare the release pull request'), /run: quality release pr\n/u)
+
+  assert.match(step('Validate and publish changed packages'), /run: node scripts\/release-changed\.mjs\n/u)
+
+  assert.match(step('Tag and create GitHub Releases'), /run: quality release publish\n/u)
+
+  for (const name of ['Validate and publish changed packages', 'Tag and create GitHub Releases']) {
+    assert.match(step(name), /if: steps\.scope\.outputs\.pending == 'false'/u)
+
+    assert.doesNotMatch(step(name), /GITHUB_TOKEN:/u)
+  }
+
+  assert.equal(
+    workflow.indexOf('run: node scripts/release-changed.mjs\n') < workflow.indexOf('run: quality release publish\n'),
+    true,
+    'versions must be published before Quality tags them'
+  )
 
   assert.match(workflow, /if: steps\.scope\.outputs\.neovim == 'true'/u)
 
   assert.match(workflow, /if: steps\.scope\.outputs\.npm == 'true'/u)
 
-  for (const product of ['vscode', 'terminal']) {
-    assert.equal(
-      workflow.includes(`if: steps.scope.outputs.${product} == 'true' && steps.scope.outputs.pending == 'false'`),
-      true
-    )
-  }
+  assert.equal(
+    workflow.includes("if: steps.scope.outputs.terminal == 'true' && steps.scope.outputs.pending == 'false'"),
+    true
+  )
 
   assert.equal(
-    workflow.indexOf('id: scope') < workflow.indexOf('id: changesets'),
+    workflow.indexOf('id: scope') < workflow.indexOf('run: quality release pr'),
     true,
-    'pending state must be captured before Changesets switches branches'
+    'pending state must be captured before Quality switches branches'
   )
 
   assert.match(workflow, /gh workflow run terminal-release\.yml --ref main -f release_commit="\$RELEASE_COMMIT"/u)

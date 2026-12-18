@@ -54,7 +54,7 @@ Then select `Santi020k Dark` or `Santi020k Light` from Zed's theme selector.
 
 ## Publishing
 
-Changesets manages the package version. Release preparation syncs `extension.toml` to that version, then `.github/workflows/zed-release.yml` opens a PR against `zed-industries/extensions`.
+`quality release` manages the package version. Release preparation syncs `extension.toml` to that version, then `.github/workflows/zed-release.yml` opens a PR against `zed-industries/extensions`.
 
 Required GitHub configuration:
 

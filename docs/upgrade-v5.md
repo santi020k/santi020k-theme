@@ -35,7 +35,7 @@ and updates Terminal colors. Each product can ship later minor and patch updates
 
 ## Release sequence
 
-Changesets generates the version pull request and synchronizes the affected package and product
+`quality release pr` generates the release pull request and synchronizes the affected package and product
 manifests. The merged version commit is the source for publication. Confirm 5.0.0 from VS Code
 Marketplace, Open VSX, npm, and the Terminal Homebrew tap. Check the two Chrome listings and the Zed
 registry separately while their reviews complete, and verify that the hub delivers the expected
