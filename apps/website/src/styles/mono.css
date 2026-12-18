@@ -43,6 +43,13 @@
   --ui-code-fg: var(--site-ink);
   --ui-code-muted: var(--site-ink-soft);
   --ui-code-token-comment: var(--site-ink-soft);
+  /* Lumen 6 hides the window dots by default; these panels keep them. */
+  --ui-code-dots-display: flex;
+}
+
+/* Lumen 6 starts the label after the dots; keep it centered in the panel header. */
+:root[data-theme] .ui-code[data-code-theme="santi020k"] > .ui-code__header > .ui-code__meta {
+  justify-content: center;
 }
 
 :root[data-theme="light"] [data-code-theme="santi020k"] {

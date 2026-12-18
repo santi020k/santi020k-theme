@@ -951,6 +951,11 @@ p {
   color: var(--site-ink-soft);
 }
 
+/* Lumen 6 adds an info icon; these bands stay text-only. */
+.docs-content .docs-callout::before {
+  content: none;
+}
+
 .docs-content .docs-callout b {
   color: var(--site-ink);
 }
