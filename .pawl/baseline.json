@@ -312,14 +312,6 @@
       "@typescript-eslint/no-unsafe-return": 1,
       "biome:suspicious/noTemplateCurlyInString": 1
     },
-    "scripts/deployment-scope.mjs": {
-      "no-await-in-loop": 1,
-      "unicorn/catch-error-name": 1
-    },
-    "scripts/deployment-scope.test.mjs": {
-      "no-await-in-loop": 6,
-      "require-await": 2
-    },
     "scripts/export-raster-wallpapers.mjs": {
       "no-await-in-loop": 2
     },
@@ -558,11 +550,6 @@
       "skipped": 0,
       "masks": 0
     },
-    "scripts/deployment-scope.test.mjs": {
-      "assertions": 53,
-      "skipped": 0,
-      "masks": 0
-    },
     "scripts/release-changed.test.mjs": {
       "assertions": 101,
       "skipped": 0,
@@ -734,7 +721,7 @@
       "masks": 0
     },
     "scripts/tests/website-deployment-inputs.test.mjs": {
-      "assertions": 1,
+      "assertions": 4,
       "skipped": 0,
       "masks": 0
     },

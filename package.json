@@ -57,7 +57,7 @@
     "sync:website-version": "node apps/vscode-website/scripts/sync-website-version.mjs",
     "pretest": "pnpm run build:themes && node scripts/generate-wallpaper-downloads.mjs && node scripts/generate-banner-downloads.mjs && node scripts/build-theme-downloads.mjs",
     "test": "vitest run scripts/tests packages/*/tests apps/*/tests",
-    "test:ci": "node --test scripts/check-theme-versions.test.mjs scripts/ci-scope.test.mjs scripts/release-changed.test.mjs scripts/deployment-scope.test.mjs",
+    "test:ci": "node --test scripts/check-theme-versions.test.mjs scripts/ci-scope.test.mjs scripts/release-changed.test.mjs",
     "test:visual": "pnpm --filter santi020k-theme run test:visual",
     "typecheck": "pnpm --filter './apps/*' exec astro check --minimumFailingSeverity warning && pnpm exec tsc -p packages/theme-core/tsconfig.json && pnpm exec tsc -p packages/theme/tsconfig.json && pnpm exec tsc -p packages/santi020k-terminal-theme/tsconfig.json",
     "validate": "pnpm run lint && pnpm run lint:astro && pnpm run validate:repo",

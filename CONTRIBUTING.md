@@ -150,33 +150,20 @@ For recovery, dispatch the release workflow on `main` with the original merged
 `release_commit`; explicit `full` recovery retains the legacy complete release.
 
 There is one consolidated website artifact, so affected product pages rebuild and
-deploy that site as a unit. Legacy redirect projects deploy only when their own
-files change. Changes to shared redirect-deployment tooling or a manual website
-dispatch refresh every legacy redirect. Once the serialized deployment job starts,
-pushes query the deployment workflow's run history through the GitHub API and
-compare against the most recently completed successful `main` push or manual
-dispatch (including reruns), not the push event's `before` commit. GitHub can
-replace pending concurrency runs even with `cancel-in-progress: false`; comparing
-from the last success retains redirect edits from those canceled runs. A failed
-or partially completed deployment does not advance that baseline. If an attempt
-failed or was canceled at or after that success, the next deployment conservatively
-refreshes the site and all redirects: an earlier attempt may have published a
-target that the current commit reverts, leaving no net diff from the last success.
-Completion timestamps, not run IDs or commit order, determine recovery, so failed
-or canceled reruns of older commits are included. Rerunning the current workflow
-also forces full recovery because the runs API replaces previous attempt status.
-Ordinary pushes without uncertain attempts remain scoped to affected targets.
+deploy that site as a unit. `quality deploy` plans the website and the five legacy
+redirect projects from the `deploy` section of `quality.yml`: each target is compared
+with its own last successful deployment, recorded as a GitHub deployment such as
+`production-website`, not with the previous push. A failed or canceled deployment
+records nothing, so its target stays pending until a later run deploys it. Legacy
+redirect projects deploy only when their own `cloudflare/legacy-pages/` files change.
 
-Recovery still checks the successful baseline and current head for available,
-ancestral history. Failed attempt commits need not be available because full
-recovery overwrites every target rather than comparing those historical trees.
-
-A verified empty successful history triggers a full site and redirect deployment.
-Failed, incomplete, or ambiguous history lookups fail closed. Unknown commits or
-a baseline that is not an ancestor of the requested head also stop deployment,
-rather than deploying a stale/unrelated comparison. Retry after a lookup failure;
-use a manual website dispatch on current `main` for an explicit full recovery.
-The history query requires only `actions: read` and the job's GitHub token.
+Preview the selection with `quality deploy plan`, or `quality deploy plan --base <ref>`
+without GitHub. The website target audits its metadata and links, uploads
+`apps/website/dist/`, then must answer at its check URLs and serve the deployed commit
+in `release.json`. After it is live, the workflow inspects the metadata of every
+sitemap page. Dispatch the workflow with `force` to redeploy every target, for example
+after rotating a secret; `quality deploy run --target website --force` does the same
+for one target.
 
 If selection regresses, force full validation or revert the focused selection
 change through a reviewed PR. Never replace a published version to recover.

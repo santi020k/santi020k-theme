@@ -218,7 +218,7 @@ Recommended workflow split:
 
 - `validate.yml`: root validation for PR confidence.
 - `release.yml`: Quality release pull requests, tags, and marketplace publishing for package/release changes only.
-- `deploy-websites.yml`: one Cloudflare Pages direct-upload deployment for `theme.santi020k.com` containing every product route.
+- `deploy-websites.yml`: `quality deploy` plans and runs one Cloudflare Pages direct-upload deployment for `theme.santi020k.com` containing every product route, plus the legacy redirect projects whose files changed.
 
 The VS Code extension uses [Marketplace Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
 from `santi020k/santi020k-theme`, workflow `release.yml`, and environment `release`. The policy applies to the whole publisher.
