@@ -1,0 +1,4 @@
+self-hosted-runner:
+  # The appearance wallpaper job runs on the Xcode 27 macOS runner.
+  labels:
+    - xcode-27

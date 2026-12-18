@@ -6,6 +6,9 @@
 version: 1
 output: pretty
 tools:
+  actionlint:
+    enabled: true
+    required: true
   astro-check:
     enabled: true
     check: false

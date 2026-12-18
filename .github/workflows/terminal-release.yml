@@ -74,7 +74,8 @@ jobs:
           archive=$(find packages/santi020k-terminal-theme/dist -maxdepth 1 -name '*.tar.gz' -print -quit)
           asset=$(basename "$archive")
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | grep -Fxq "$asset"; then
+            assets=$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name')
+            if grep -Fxq "$asset" <<< "$assets"; then
               mkdir -p "$RUNNER_TEMP/existing-release"
               gh release download "$RELEASE_TAG" --pattern "$asset" --dir "$RUNNER_TEMP/existing-release"
               cmp "$archive" "$RUNNER_TEMP/existing-release/$asset" || {
