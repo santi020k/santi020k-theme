@@ -1,9 +1,8 @@
 {
   "lsp": {
-    "eslint": {
+    "biome": {
       "settings": {
-        "onIgnoredFiles": "off",
-        "workingDirectories": ["."]
+        "require_config_file": true
       }
     }
   }

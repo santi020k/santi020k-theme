@@ -19,7 +19,9 @@ scripts/**
 tests/**
 CONTRIBUTING.md
 AGENTS.md
-eslint.config.mjs
+pawl.config.json
+biome.json
+.pawl/**
 tilde.toml
 knip.json
 renovate.json

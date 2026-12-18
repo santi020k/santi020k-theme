@@ -1,35 +1,61 @@
-import { ESLint } from 'eslint'
-import { beforeAll, describe, expect, it } from 'vitest'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 
-const eslint = new ESLint()
-const filePath = 'apps/website/src/components/WallpaperWorkspace.astro'
+import { afterAll, describe, expect, it } from 'vitest'
 
-const policyMessages = async source => {
-  const [result] = await eslint.lintText(source, { filePath })
+const root = resolve(import.meta.dirname, '../..')
+const biome = join(root, 'node_modules/.bin/biome')
+const directory = mkdtempSync(join(tmpdir(), 'custom-select-policy-'))
 
-  expect(result.fatalErrorCount).toBe(0)
+// Biome applies pawl.config.json's noRestrictedImports to Astro frontmatter, so lint a file with the repository config.
+const importMessages = source => {
+  const file = join(directory, `${crypto.randomUUID()}.astro`)
 
-  return result.messages.filter(message => message.ruleId === 'no-restricted-syntax')
+  writeFileSync(file, source)
+
+  const result = spawnSync(
+    biome,
+    ['lint', '--reporter=json', `--config-path=${root}`, '--only=style/noRestrictedImports', file],
+    {
+      cwd: root,
+      encoding: 'utf8'
+    }
+  )
+
+  return JSON.parse(result.stdout).diagnostics.filter(
+    diagnostic => diagnostic.category === 'lint/style/noRestrictedImports'
+  )
 }
 
-describe('custom selection policy', () => {
-  beforeAll(async () => {
-    // Initialize the workspace lint configuration and typed Astro parser before assertions.
-    await eslint.lintText('---\n---\n<div />', { filePath })
-  }, 30000)
+// Biome reads Astro frontmatter but not templates, so a raw select in a template is found here instead.
+const templatesWithRawSelect = () =>
+  execFileSync('git', ['ls-files', '-z', 'apps/**/*.astro'], { cwd: root, encoding: 'utf8' })
+    .split('\0')
+    .filter(Boolean)
+    .filter(path => /<select[\s>]/u.test(readFileSync(join(root, path), 'utf8').replace(/^---\n[\s\S]*?\n---\n/u, '')))
 
-  it('rejects native imports, including aliases, and raw browser controls', async () => {
-    const imported = await policyMessages('---\nimport { NativeSelect as Choice } from "@santi020k/lumen-astro"\n---\n<Choice />')
-    const raw = await policyMessages('<select><option>Dark</option></select>')
+describe('custom selection policy', () => {
+  afterAll(() => rmSync(directory, { force: true, recursive: true }))
+
+  it('rejects native imports, including aliases', () => {
+    const imported = importMessages(
+      '---\nimport { NativeSelect as Choice } from "@santi020k/lumen-astro"\n---\n<Choice />\n'
+    )
 
     expect(imported).toHaveLength(1)
-
-    expect(raw).toHaveLength(1)
   })
 
-  it('accepts Lumen Select with its built-in fallback', async () => {
-    const messages = await policyMessages('---\nimport { Select } from "@santi020k/lumen-astro"\n---\n<Select options={["Dark", "Light"]} />')
+  it('accepts Lumen Select with its built-in fallback', () => {
+    const messages = importMessages(
+      '---\nimport { Select } from "@santi020k/lumen-astro"\n---\n<Select options={["Dark", "Light"]} />\n'
+    )
 
     expect(messages).toEqual([])
+  })
+
+  it('keeps raw browser selects out of Astro templates', () => {
+    expect(templatesWithRawSelect()).toEqual([])
   })
 })

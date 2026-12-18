@@ -10,7 +10,9 @@
     "pnpm-lock.yaml",
     "pnpm-workspace.yaml",
     "turbo.json",
-    "eslint.config.mjs",
+    "pawl.config.json",
+    "biome.json",
+    ".pawl/",
     "artwork/",
     "packages/theme/",
     "packages/theme-core/"
@@ -18,14 +20,9 @@
   "ignored_inputs": [],
   "nodes": {
     "themes": {
-      "inputs": [
-        "packages/santi020k-theme/"
-      ],
+      "inputs": ["packages/santi020k-theme/"],
       "command": "pnpm",
-      "args": [
-        "run",
-        "build:themes"
-      ]
+      "args": ["run", "build:themes"]
     },
     "ports": {
       "inputs": [
@@ -41,48 +38,25 @@
         "packages/santi020k-neovim-theme/"
       ],
       "command": "pnpm",
-      "args": [
-        "exec",
-        "turbo",
-        "run",
-        "build",
-        "--filter=./packages/*"
-      ],
-      "depends_on": [
-        "themes"
-      ]
+      "args": ["exec", "turbo", "run", "build", "--filter=./packages/*"],
+      "depends_on": ["themes"]
     },
     "website": {
-      "inputs": [
-        "apps/"
-      ],
+      "inputs": ["apps/"],
       "command": "pnpm",
-      "args": [
-        "run",
-        "site:build"
-      ],
-      "depends_on": [
-        "ports"
-      ]
+      "args": ["run", "site:build"],
+      "depends_on": ["ports"]
     },
     "links": {
       "inputs": [],
       "command": "pnpm",
-      "args": [
-        "run",
-        "validate:links"
-      ],
-      "depends_on": [
-        "website"
-      ]
+      "args": ["run", "validate:links"],
+      "depends_on": ["website"]
     },
     "security": {
       "inputs": [],
       "command": "pnpm",
-      "args": [
-        "run",
-        "audit:dependencies"
-      ],
+      "args": ["run", "audit:dependencies"],
       "always": true
     }
   }

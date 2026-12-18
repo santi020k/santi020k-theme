@@ -62,7 +62,9 @@ export const requiredIgnorePatterns = [
   'scripts/**',
   'tests/**',
   'AGENTS.md',
-  'eslint.config.mjs',
+  'pawl.config.json',
+  'biome.json',
+  '.pawl/**',
   'tilde.toml',
   'knip.json',
   'renovate.json',
@@ -90,10 +92,13 @@ const getWebsiteSoftwareVersion = html => {
   return match?.[2]
 }
 
-export const checkMarketplaceReadiness = (packageDir = extensionPackageDir, {
-  repositoryDir = packageDir === extensionPackageDir ? repoRoot : packageDir,
-  websiteRoot = packageDir === extensionPackageDir ? vscodeWebsiteDir : join(packageDir, 'website')
-} = {}) => {
+export const checkMarketplaceReadiness = (
+  packageDir = extensionPackageDir,
+  {
+    repositoryDir = packageDir === extensionPackageDir ? repoRoot : packageDir,
+    websiteRoot = packageDir === extensionPackageDir ? vscodeWebsiteDir : join(packageDir, 'website')
+  } = {}
+) => {
   const resolvePath = path => join(packageDir, path)
   const resolveRepoPath = path => join(repositoryDir, path)
   const resolveWebsitePath = path => join(websiteRoot, path)
@@ -162,7 +167,7 @@ export const checkMarketplaceReadiness = (packageDir = extensionPackageDir, {
     throw new Error('package.json must declare at least 10 marketplace keywords')
   }
 
-  if (!pnpmLock.includes('lockfileVersion: \'9.0\'') || !pnpmLock.includes('importers:')) {
+  if (!pnpmLock.includes("lockfileVersion: '9.0'") || !pnpmLock.includes('importers:')) {
     throw new Error('pnpm-lock.yaml must be a pnpm v9 lockfile')
   }
 
