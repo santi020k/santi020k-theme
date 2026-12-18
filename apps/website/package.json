@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@santi020k/lumen-astro": "catalog:",
+    "@santi020k/og": "catalog:",
     "@santi020k/theme": "workspace:^"
   },
   "devDependencies": {

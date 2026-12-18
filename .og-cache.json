@@ -1,227 +1,271 @@
 {
-  "cacheKey": "preset-v6",
+  "cacheKey": "preset-v8",
   "entries": {
     "apps/website/public/og-image.png": {
-      "digest": "2ce74d1ef9840bc79d6690950e6a89e18314c31fa7770365003bbb461d091a37",
-      "fingerprint": "4931e7c6be0e2b43a10cbfd3049378fd47746dadb4ac6656b099c9f46d4d3a5f",
+      "baseDirectory": ".",
+      "digest": "e9e46aa17dccff3ae37bfbace8216cb7a0e0198481059c1ccf8c1fe9a3b88f79",
+      "fingerprint": "96dec8f15a1204a26524c3adbe02a67e00f4ac10d7906ecb954017d81c4ba2ea",
       "output": "apps/website/public/og-image.png"
     },
     "apps/website/public/og-image.svg": {
-      "digest": "4759f4fa5dd70f0ddb8769f60cc6c55f82216141b85e5b145f21d76f43818cea",
-      "fingerprint": "13d22e2b4b00999af41e0b945ee09230bc2775ea0bca84f44d884e8d9e671e07",
+      "baseDirectory": ".",
+      "digest": "2ff487c0aa7b34a4b9bdb40dba98c293d7f61e09cbaed2c3887c2df3dbe070d1",
+      "fingerprint": "a8f7f477754c4fa07ef9b7219d2c4b7aa82d06c11cd3b004d09be39bd16c11be",
       "output": "apps/website/public/og-image.svg"
     },
     "apps/vscode-website/public/og-image.png": {
-      "digest": "19f9e40b06b7206ca5a610b7714e53989aa1dc03ffccd3f0bf7343308920a21e",
-      "fingerprint": "57e47e935239df21617a9024614596e3760a2dcebc950494a9b23627827b51ff",
+      "baseDirectory": ".",
+      "digest": "c8deca366ef566f3f679ec7b7ef7c528e9315afba7bf58a4ab89788c01b0d268",
+      "fingerprint": "5cfdc0223e16525edcebdf730be8e238f211914dd5cbd00147c2f962a0979199",
       "output": "apps/vscode-website/public/og-image.png"
     },
     "apps/vscode-website/public/og-image.svg": {
-      "digest": "d0ff0f0aaa1380b079e6dc5c00ee7880df8e179ac58a03deebb862d0eb84f9c6",
-      "fingerprint": "a0dc113c9eb7626441e8742f11c795c72a7d93f4d94b26dd6c217fb80e652d3f",
+      "baseDirectory": ".",
+      "digest": "cc3d6837abb692ccfe6ed275edaa1117fa9c3a3b77f5b4e35e8cac5b5885c54b",
+      "fingerprint": "b8d972f6e8f99ae5e44175eedc32ac5166733b249919b5bb22dd97f88ca7115d",
       "output": "apps/vscode-website/public/og-image.svg"
     },
     "apps/chrome-website/public/og-image.png": {
-      "digest": "d6cad96335c56641329c7e67c223bb922fdeff70da50c00949f45fbbabff7a3e",
-      "fingerprint": "c9a52d134d1c1fa0216669d2fd03a53f9eb84e75af69392ab980bac6b89eb5a6",
+      "baseDirectory": ".",
+      "digest": "62afc210b8ae85af145f319bb491df54dba2feb0404ca80ebd3e456d19ddac0e",
+      "fingerprint": "5f6c1036f9b0cc243113737f611041c8ed181a912a255229e6b74f2dd772c28c",
       "output": "apps/chrome-website/public/og-image.png"
     },
     "apps/chrome-website/public/og-image.svg": {
-      "digest": "726a882dbd5e19e98f1edba7afc840d20335c502731c03f8d855d1b614d4e6fc",
-      "fingerprint": "57c6dbe9e7c7f70708cbc30bc67cb05065a2cfe5bca09fdea791272e2e5373e5",
+      "baseDirectory": ".",
+      "digest": "9b5ac74467100cd2355c275dee504470ced05e68102a3e04db02720ebb7faccc",
+      "fingerprint": "718ee05809bd01f284f3d0656486eef5276b1289a1ffb3cfe63a25f09308d8da",
       "output": "apps/chrome-website/public/og-image.svg"
     },
     "apps/zed-website/public/og-image.png": {
-      "digest": "6246e1d1aba6ad9c4057b263857f6969f6865589f5f1dbfa83d33e3f09bc1ff9",
-      "fingerprint": "1a14a450fa8fa2c7963e31da0dcd98136388e3aa71f7a50a4bc1e83ef1c0a721",
+      "baseDirectory": ".",
+      "digest": "1d95bc393de6d1225755bd89d9b613a6c323838575769d2ddb24960fbcc8a183",
+      "fingerprint": "8087ac3bf97bfe6a5d235457b341c6c25c62405467d569a8b05e617de9d1de76",
       "output": "apps/zed-website/public/og-image.png"
     },
     "apps/zed-website/public/og-image.svg": {
-      "digest": "97f0d0b4907e688ebf5164c4855f337c269fac1da00656cf7c31ea007a2c45b3",
-      "fingerprint": "7237067b1710b73c0bc1b2c5e59f18016449667b720a2c92f9d8df693fc29a36",
+      "baseDirectory": ".",
+      "digest": "861ebb63ebfc51267f967dacbb1e7af24fcefaa5fe007be46119d647652ba15b",
+      "fingerprint": "8a00d1c0bab56a8ea81b57c9d0475c4cd6c3b5444aec23e8887da437a5f2e968",
       "output": "apps/zed-website/public/og-image.svg"
     },
     "apps/codex-website/public/og-image.png": {
-      "digest": "32d099e7acc5509179a6f88305529fc025c6783f257d1831ccda9ee5d4f39922",
-      "fingerprint": "395069c87b4ea5dc67d16820291e3febf2c799135f538cb221af87abd7c8f478",
+      "baseDirectory": ".",
+      "digest": "03487af6a9311aba240cc071d4fef450d98d1ff5488cfc49da322700d4ea1f01",
+      "fingerprint": "9d790392363dec96fa21b88b52508a674b006fbe911ac1087ff7b80bfb20cdd9",
       "output": "apps/codex-website/public/og-image.png"
     },
     "apps/codex-website/public/og-image.svg": {
-      "digest": "894519ff1c8c3850c2ec90a98fe7a4c60bcb0039baca06479907fa94ff054343",
-      "fingerprint": "2c21f06827efe696c1d7ce7b94b0b299c612cd7a117ce17ef46fe867cd25493b",
+      "baseDirectory": ".",
+      "digest": "1512a7ade8ac866a4f006800d993cdc16586d8cd095ccabd166d4863f037d615",
+      "fingerprint": "c9dae4eefa7522892edb1529f23d724dd9df9e292ff39964ddee211764e79b7a",
       "output": "apps/codex-website/public/og-image.svg"
     },
     "apps/website/public/og-raycast.png": {
-      "digest": "0203b68806d07736b5b12f17d89f3cfdbf05f2db7abae18b54e125102f13584b",
-      "fingerprint": "465bf0c01fae43318330cfc8863e56bf477283c106e3ccaec4865f60ec89c9a5",
+      "baseDirectory": ".",
+      "digest": "ffddb3c5fbddf3973e5eedda62f9ed4eb83578f45a76871583d2281dc24620a7",
+      "fingerprint": "9eb39c7ef7709cd570dcbcdf6db333007f2f19304c3d64fdef662be8e78d0a6b",
       "output": "apps/website/public/og-raycast.png"
     },
     "apps/website/public/og-raycast.svg": {
-      "digest": "66189f70404fbd0469daa3954cbb423e56e34ab2be049e31b8dc141c284d2254",
-      "fingerprint": "29fe92f6812db8742ee055586d4340099b5b0bd76df0e5fc606fbacd9ebd1113",
+      "baseDirectory": ".",
+      "digest": "d28a0582150dbd1c49cdfaa3019374f6937d73c5d8810f5ef8a6970e067ddc3c",
+      "fingerprint": "6da9e2569ddb37584462e5fa639d7ce8c12356905b87cce83adadd1ecc902e7b",
       "output": "apps/website/public/og-raycast.svg"
     },
     "apps/website/public/og-slack.png": {
-      "digest": "46f1682040a172c8cb2f94cab8ccba28ab894f0a6aca949e2748ee8a354fd120",
-      "fingerprint": "1c6451c8d7d228e45fb9d142a92e7f29863d9858ad79de758e2265be49aa7e38",
+      "baseDirectory": ".",
+      "digest": "9b6927aaab848cf245eea1e8abdae4964ccba7f1e9ca883d8bfc682c25013eb6",
+      "fingerprint": "302ea04321433a5bf502954e5ef9d67cb1d2d70908fc2da543ae3c7de059dd2f",
       "output": "apps/website/public/og-slack.png"
     },
     "apps/website/public/og-slack.svg": {
-      "digest": "17e05e6950ff07ec13be3e8c62cb6f68238c143fc767c7ced0881852ac46893f",
-      "fingerprint": "a068ef506bc78f56f91002f0cad8061cf962139716ee83886ccf80c4d928c494",
+      "baseDirectory": ".",
+      "digest": "79adc344c60c03e73f61cba1e382419eaef9d4948f710a297d195cf256e1f421",
+      "fingerprint": "efb959bb5ee157ff40f034b6638bd92f7966d5215e19a67f4a63fd812bdd42df",
       "output": "apps/website/public/og-slack.svg"
     },
     "apps/website/public/og-jetbrains.png": {
-      "digest": "b7ad4a726e9d20f73701bc0cff9389c76d6584dfeaae046ebde972afc9107fc7",
-      "fingerprint": "8d38fe627f47c6ec5f18a3d776d54b7d1def07afc18f327694e81ebe2a322e74",
+      "baseDirectory": ".",
+      "digest": "aa181b81c2f6010b8f2d4aa048d852327e7831512a2b10a095178889df9dbfaa",
+      "fingerprint": "c571b457e2acda23c11120e52f460adf6bcca4920b310d4d1f461338e2529198",
       "output": "apps/website/public/og-jetbrains.png"
     },
     "apps/website/public/og-jetbrains.svg": {
-      "digest": "33cef8cf432c31547f8f6396f622fdc24435cfe54a8ad1287b3abec38f25157e",
-      "fingerprint": "1514c4194d8bb584a41b56fad9130c2e5415fb55bcbb03f6999d0ec8171ee2c1",
+      "baseDirectory": ".",
+      "digest": "4ec9ddad45fca02fcff6b31c289b87f0a7e46f0b2e083355c4ceff0ab0225662",
+      "fingerprint": "92c187b0715f18bc6977b56d93349644407fa9fd61833c14cd56049acac461bf",
       "output": "apps/website/public/og-jetbrains.svg"
     },
     "apps/website/public/og-xcode.png": {
-      "digest": "b791a778103ee9d69680571a93f0fe79f2f87e237a3317f41f2e16fde55aeba2",
-      "fingerprint": "bf486a99beacc594df8dee5d7ad298e8fef9aed98e5955216c1a00ac6aeacc7d",
+      "baseDirectory": ".",
+      "digest": "5c70f5bb1166a9508a60e0c21191058c0e4853324fe288e98fb79f1c16e5d598",
+      "fingerprint": "25a55ba5081e5b5a729d3d19e13ec7400443b25e51cfc8278a292fc995a3c90a",
       "output": "apps/website/public/og-xcode.png"
     },
     "apps/website/public/og-xcode.svg": {
-      "digest": "2dfcad1bb140bdbd43bdb5183ffc32c7822a625386815e4e69408c14ce84f621",
-      "fingerprint": "4a3736707ab4d1434aa37eb6532879d08a15576a71d601a143807b4a061d9f44",
+      "baseDirectory": ".",
+      "digest": "6fbc0b0b818dcfcd49f06eb43836a43ed2d43dd80178b9693d587687ef91c9f8",
+      "fingerprint": "65f98e0667c918585036616be895ffebb1d7eb4344e7c75f9de5ebef49fafd6f",
       "output": "apps/website/public/og-xcode.svg"
     },
     "apps/website/public/og-obsidian.png": {
-      "digest": "aacc302cddfb2c46f843a26149a42f24d25dbcd1db4f00ca7389400e4aced3d5",
-      "fingerprint": "7cccda25e25a93bdadbe3dcfa95974566ce657bebcf387ccdd98b18b8cf4b3c7",
+      "baseDirectory": ".",
+      "digest": "94398601c06e7c672ea0d8d5595b53c3ffa61033c9244f3ac5c93c358fea9a25",
+      "fingerprint": "e37dcd7ed1afe6c178ad3e8f756eeeab6d6c3f7aac7359e33940fd8fde811e15",
       "output": "apps/website/public/og-obsidian.png"
     },
     "apps/website/public/og-obsidian.svg": {
-      "digest": "33f29a2f895614abac025f5a6696a7eb6e9ef973ab893d691ee69848d0d0306d",
-      "fingerprint": "b3e5fd44a011ebe39a5b15cd7f55d050fae4f6f98b232e8e24f94f39d644cae4",
+      "baseDirectory": ".",
+      "digest": "52e597203b634b97a9970918757356d3990f49a02b3d2615b2f10ea4fb57f8b6",
+      "fingerprint": "3d0fccac044ef1e505bfebc14b6225a9a367563dad80e020c87ef4f2576c6047",
       "output": "apps/website/public/og-obsidian.svg"
     },
     "apps/website/public/og-neovim.png": {
-      "digest": "85c944cf07f81fc690222893d18ac6f6784c72d47b83446e3a7770aa1f21158f",
-      "fingerprint": "0e3185f32557f007e376d86e221ca3909789157c3175645e0a461cbaab9d494c",
+      "baseDirectory": ".",
+      "digest": "8cb6078fea377d7baee94e8369345064f10658980de72c9abe01e724997c354f",
+      "fingerprint": "0ca10b04ad4cec342782a4374db4914c73b5a79024a7b35b7d9e9bc913dcb968",
       "output": "apps/website/public/og-neovim.png"
     },
     "apps/website/public/og-neovim.svg": {
-      "digest": "a67f8ed65ffd30267159b0e950f3b64891c653b2c9a6349fa043c4c08b9a5c95",
-      "fingerprint": "160421218ae11ca766c1ef62a641817e867e901b7ab49c175bd12d682686a955",
+      "baseDirectory": ".",
+      "digest": "35e8a384f5fa21ef63da9403994484708ab3b75e7338943f52d6c09a04964661",
+      "fingerprint": "b89b13a1978165be66f356d939007cccfa2bd27f989344e537ac58f720723333",
       "output": "apps/website/public/og-neovim.svg"
     },
     "apps/website/public/og-iphone.png": {
-      "digest": "376ae516722b6b613daa61d7f9a7aedc1deeb1e576c6ba26543de87c641fa4a3",
-      "fingerprint": "69434c6cfe2ec4c258bec96ebcd8058dd9b347fdd33085ca4faa627d1907c129",
+      "baseDirectory": ".",
+      "digest": "e0e503049079302b886e9c34c0bd29169b72f2f9f17c9f1262dbc60f36ddde0e",
+      "fingerprint": "9921226aeae61a3d2904aabd40a6ddabd5d7dbd12345fc1238841625e235391e",
       "output": "apps/website/public/og-iphone.png"
     },
     "apps/website/public/og-iphone.svg": {
-      "digest": "2531549461ca31ce55d869155c238cad63a813a880739a062d4ffb1ff91c230e",
-      "fingerprint": "c74ac3c14f2ca3a630e59fc5c9bbdcdb4a4923355265c1e1d843fdac68f9cba0",
+      "baseDirectory": ".",
+      "digest": "569964b12b34a5b80135bfb9c415f575447ea34952271f294f4efdd75a8a9030",
+      "fingerprint": "3f04a5467ac38af472b25de6de3bea8346e258b2444974268d55421de92a5b44",
       "output": "apps/website/public/og-iphone.svg"
     },
     "apps/website/public/og-appearance.png": {
-      "digest": "9a65206f2572b1e99832494e6abfe37d32f1b435494845411d41e6cd6a33d907",
-      "fingerprint": "0ee7f9a254e4994b7ab6791a80a125411b478c6182c24ecea0173efdb4311636",
+      "baseDirectory": ".",
+      "digest": "0af30eeb3c8d6e3bbaabb1923ef68e2057a68e22d0e0b7dc2ed9421fd8531c1b",
+      "fingerprint": "8022716d2ecf105ed47ef2bf6e9e3a62af0507552e37ffebf90b3338fb5e7a59",
       "output": "apps/website/public/og-appearance.png"
     },
     "apps/website/public/og-appearance.svg": {
-      "digest": "df563fb830d8ff2cf4fbd501b3fe7a39723ac8d6aa6de2f2ed1104355b1a5994",
-      "fingerprint": "7152028905ed452dcf6a346b6c09563695f360e560aa5c0befcb8b734c4a6657",
+      "baseDirectory": ".",
+      "digest": "9aa5e556ba527d515b800d3c5d7ba384cf2013191d01acc04095853975fd9518",
+      "fingerprint": "62ce427629c4fb546bb52311e8a4d866c574b68d049b118dfc2abbcbfbfde4c2",
       "output": "apps/website/public/og-appearance.svg"
     },
     "apps/website/public/og-design.png": {
-      "digest": "9cf00b0eea0191a91361b636a2bf23e5c238c510eec1896207e0459324afa561",
-      "fingerprint": "e96fca887f9e87723c37cc597b5ab536ed202cd4f1a014e7ee98155512527f4e",
+      "baseDirectory": ".",
+      "digest": "62fb9f1837dabe38281c0f094cff817ad13ed00d789c85900bef47b54e241153",
+      "fingerprint": "da184f52b8e1a718bf6f0cb175aff1fed39e551612d357d524fb204d557b0d29",
       "output": "apps/website/public/og-design.png"
     },
     "apps/website/public/og-design.svg": {
-      "digest": "d356077468ef4659e6f66d4266388481d7b1562a3d55bc3d1e65ebbb6f82eb40",
-      "fingerprint": "06b7e978aed3653e1d437e3b316e34f11521988acf6789ad13515e8f737f7369",
+      "baseDirectory": ".",
+      "digest": "d3796d2956dfc0b55cde19da73312f398503c44dd963ab9f35786036598f1bbe",
+      "fingerprint": "28b0aeb3ada1d8b68b3cc4081b99a0db9cce66a1eaaf328e0682c4eac8fe1c63",
       "output": "apps/website/public/og-design.svg"
     },
     "apps/website/public/og-support.png": {
-      "digest": "cc8d6a0a3eb2d8a538f00edc673641deca4a25027423e2ee26b535eb6370aeb5",
-      "fingerprint": "fcc8228462d52cb6d185b6f7262501e9fa7161dea7163f6d71f46576c6a8102e",
+      "baseDirectory": ".",
+      "digest": "c4b177003632fcdc8a1d4c31aa8d9966633d948906fed5a11a3d49ed1e76a1f0",
+      "fingerprint": "ce46e18038b36ed348542eccb276bb2c2ed5365536f852b2c347f9a12e557bb0",
       "output": "apps/website/public/og-support.png"
     },
     "apps/website/public/og-support.svg": {
-      "digest": "d2eb5af2ec5677e059d2deeed4f340e0ea02dfa1d2c7e2500ed1f18c4d438577",
-      "fingerprint": "72de803e1abe1edd15007067363413bc974a2ffdd510425a0cda5ccba91e1a4e",
+      "baseDirectory": ".",
+      "digest": "bc82527e31725a955c179d0555c8806b892a3e430303d35908bc82c42674114d",
+      "fingerprint": "bd70f6875dfc26f35b55287a21e157bb5fad26a2061d6f96a6a596b413378d0c",
       "output": "apps/website/public/og-support.svg"
     },
     "apps/website/public/og-gallery.png": {
-      "digest": "92ac1322099eca182e4929a16f7189c9de6f6d62ee4b0ed9d37bd5b7257beb68",
-      "fingerprint": "ccaed3a3026b45723dba9300a8d6c747c72cb28445622dcc43ec86e915d934c6",
+      "baseDirectory": ".",
+      "digest": "ba00d76234288f4bea8d3a5b280bc7d23bad1a792853419d2240bb4af842a81f",
+      "fingerprint": "6cff83dfff8028cb09cc72a73b3ef02e5ffac247ae1d45d53e8d0a91503c6c73",
       "output": "apps/website/public/og-gallery.png"
     },
     "apps/website/public/og-gallery.svg": {
-      "digest": "f67932b9beca6448612b91c10c95025fc4999c47d94935d0d65da2d33606618a",
-      "fingerprint": "f5e218898ae5fe4cf2e266b28f0d1350cf32c968cb643ec2256be8a2fc0c3520",
+      "baseDirectory": ".",
+      "digest": "8881b6e20efd4c54219e15b66ea32ad35455b0679a3b2699a37600d93d5e45a7",
+      "fingerprint": "c644595c4bc0a93179afaed23af6acabe234d7a421700cd610ebefa3cda402c5",
       "output": "apps/website/public/og-gallery.svg"
     },
     "apps/website/public/og-archive.png": {
-      "digest": "4584c3f0ee29b540a173fb4212817f8cbf3d274be53269ef18e679ce7515ff06",
-      "fingerprint": "6bc3469b0334484c394746d3c27263336c1d3837ee72cd25e0f745a7ad8cae45",
+      "baseDirectory": ".",
+      "digest": "d28850743554508d4b16ede77f72b7ac0a3bfaf991a7be2d846be1d50725fe58",
+      "fingerprint": "692e284e5757e0dbf5d977663f05c1cb5cd5922a4b84b71ebacdca0a9d8df956",
       "output": "apps/website/public/og-archive.png"
     },
     "apps/website/public/og-archive.svg": {
-      "digest": "d3f90a083013be959cf88ead17248631afb4dc5fad2d12d4f7ce10346cb10a21",
-      "fingerprint": "bb1620adfc6a93e3a0c076ba2856988002951f5d52a3a65d2e1da9c7c1912a2a",
+      "baseDirectory": ".",
+      "digest": "901e9fc85ffb78a6eca1ae713a68320f30350816d1b4ccb2c9608762edb3ebd6",
+      "fingerprint": "06fdd87b05fee65bb7f8af0f5241ba65c620b1a5315ffa3debad38acc62265a2",
       "output": "apps/website/public/og-archive.svg"
     },
     "apps/terminal-website/public/og-image.png": {
-      "digest": "e04b6b8f4881714efca0c31c0746e551d9b1a8d923e916d3255a8d2360460d7b",
-      "fingerprint": "d4cbab7a1c451d8b51fe745081cc7684eaa40be4c33df019ec94bac050853ca0",
+      "baseDirectory": ".",
+      "digest": "d580a3b9acfddf0fa89b1098fe4aa04c2070bde78fea3e7ec613196e5f4461b8",
+      "fingerprint": "79e2409bb923ce11ce148c504055fdef33c037d86aaf11021a0651981f03e277",
       "output": "apps/terminal-website/public/og-image.png"
     },
     "apps/terminal-website/public/og-image.svg": {
-      "digest": "fbd326b98ab20b2be3c007c7a4370c814538c1b56982039c12c97dc9b98df45c",
-      "fingerprint": "98fb5238e429ca0d46193bb768156441ada6a180864091afda0817bee899f996",
+      "baseDirectory": ".",
+      "digest": "bd092d4a7808b2b4a21f6d6593c955367fd38faae54d2573da6095fb828d0b66",
+      "fingerprint": "f6ee1dc255a57378cd745ee1a448676c54ee8546cb42b89c97ab3b115b9e2529",
       "output": "apps/terminal-website/public/og-image.svg"
     },
     "apps/terminal-website/public/og-zsh.png": {
-      "digest": "03eaac7b17e6f4e603e47f943e119290d2c4c7aeaf0458c237ada3da60816086",
-      "fingerprint": "1050f3fc070c287e30fddb0e61926a24f0166c2b2ed1164fdd8f8cc135a8048a",
+      "baseDirectory": ".",
+      "digest": "0e6b13ff0116cc43f8ced2bad9b848258d8e62422322a73ea9c96225414560e9",
+      "fingerprint": "2b5a89255373c10c4d830b6520ab5045f021c669a71449e59df62a965b99df72",
       "output": "apps/terminal-website/public/og-zsh.png"
     },
     "apps/terminal-website/public/og-zsh.svg": {
-      "digest": "3948b419ee48fef92ddd01ffd13d4c14247330aa909eff96e4a2511492be3d7f",
-      "fingerprint": "d76cc3fe9137f4b47f383643738bfaa3e512cd7bd819c193d85068ffd6274a6c",
+      "baseDirectory": ".",
+      "digest": "b195e8b3022b4b053a8f5bfe49737360f7f42605d47e22057c1efdfddaab616e",
+      "fingerprint": "b02465a36238c5aff2624fa6a40269be350d8572677670265724cae143f25215",
       "output": "apps/terminal-website/public/og-zsh.svg"
     },
     "apps/terminal-website/public/og-iterm2.png": {
-      "digest": "a09a79b8598d5b75bd47b4854c87c85b9f3f501efe21506f2c97cd4bba3ffe6c",
-      "fingerprint": "731a206662be764ec49e875b3fd7cd31e1ff5c857f9f786a7b6a1084fac5ffe7",
+      "baseDirectory": ".",
+      "digest": "475144baaf2db1d76b9cbc526af11f4c797e905133409cc8ff253118ee5023df",
+      "fingerprint": "f6236b820e77681f76f816f061ca3c117c1eebf2bac74ce83bb7f3a7ebf4dc06",
       "output": "apps/terminal-website/public/og-iterm2.png"
     },
     "apps/terminal-website/public/og-iterm2.svg": {
-      "digest": "eec686e1219d1392f850c496b97604e752d51eb82add751d87c316536b93be54",
-      "fingerprint": "1b9aefe238e9d24195fd3549cb7874e8ed56fcd213e1fb9c5e10c66cec43e028",
+      "baseDirectory": ".",
+      "digest": "75fc8f68657c01e50f2ebaefc73e8bf18c798c2710f5b60c1efa3950e1fa0fee",
+      "fingerprint": "b8cc9641bac2316d9006205a749419b76128e15ba9c7251f1c92ae4f63da6ae7",
       "output": "apps/terminal-website/public/og-iterm2.svg"
     },
     "apps/terminal-website/public/og-starship.png": {
-      "digest": "e020b1857d80074149c03fa051f253b75026cf188d79bd302ce99ae86933c1f2",
-      "fingerprint": "29b650c3eb57d0783471d8944ad01b016ec2132c3a69f05729766d594a66e071",
+      "baseDirectory": ".",
+      "digest": "aca523d76717d341ae1d44204f4c6a7c75218d8bd4a397242932491eb7efd248",
+      "fingerprint": "a83041b20b8118e3a4655643b009323f496dd93a86ce924a019d4a046f1db534",
       "output": "apps/terminal-website/public/og-starship.png"
     },
     "apps/terminal-website/public/og-starship.svg": {
-      "digest": "6b5882c0e55ba59f77dc05bf96bb20e58e388cdba62bcdebe32569ea25a4acb9",
-      "fingerprint": "a158cb84b7cfdc70237924a06a1378e259773e78c2706b79d053f9f23f282f10",
+      "baseDirectory": ".",
+      "digest": "2829fd1ccf6630550c9debc397090096d0608651ec6ae7e5fab863b65b8091ad",
+      "fingerprint": "8d6ef0cb5009d75f8066d48bee74aea56a2146e50312dba72b741af116c4f53d",
       "output": "apps/terminal-website/public/og-starship.svg"
     },
     "apps/terminal-website/public/og-ports.png": {
-      "digest": "02580027871256beda89cc0022510aa1620c2b2037d578f1a5aecf92c2476365",
-      "fingerprint": "e19f3ad4a0ccf19d4cf0e651cb3aec8d53e86e4dbac731fbb23668b4f8bbab55",
+      "baseDirectory": ".",
+      "digest": "1331f9d7e6773514fafe5742e9679cb5e534d84afa41e476195ded924ad7f00e",
+      "fingerprint": "0b6e9196f692ad92f2f1cbf40bf66c98ee498ae65de237f03804a549e8b86d02",
       "output": "apps/terminal-website/public/og-ports.png"
     },
     "apps/terminal-website/public/og-ports.svg": {
-      "digest": "49e1c903fc79a456cd6bc8ffa4fa040a5cc5c6ceb530decc18977692f9fcae4a",
-      "fingerprint": "ed0a4de03d993cbe746078f3b7e220a294411aea0d6c5032e71c872dd9d8a815",
+      "baseDirectory": ".",
+      "digest": "c702bb6d862d1c1ad5b357dcc3fedcb49b871ea373cd88c54a66d96b9fe7217b",
+      "fingerprint": "d7f80ef6e975c100fcf68f64a26d7c509c37aa14399dcb6b3208db0d9d2b2436",
       "output": "apps/terminal-website/public/og-ports.svg"
     }
   },
-  "generatorVersion": "1.2.0",
+  "generatorVersion": "2.0.1",
   "version": 3
 }

@@ -23,12 +23,6 @@
     "apps/terminal-website/scripts/sync-themes.mjs": {
       "no-await-in-loop": 2
     },
-    "apps/terminal-website/src/layouts/DocsLayout.astro": {
-      "import/no-extraneous-dependencies": 1
-    },
-    "apps/terminal-website/src/layouts/SiteLayout.astro": {
-      "import/no-extraneous-dependencies": 1
-    },
     "apps/terminal-website/src/styles.css": {
       "biome:complexity/noImportantStyles": 1,
       "biome:style/noDescendingSpecificity": 31,
@@ -58,20 +52,11 @@
     "apps/website/src/components/SharedHeader.astro": {
       "unicorn/no-useless-undefined": 1
     },
-    "apps/website/src/layouts/ArtworkLayout.astro": {
-      "import/no-extraneous-dependencies": 3
-    },
-    "apps/website/src/layouts/ProductLayout.astro": {
-      "import/no-extraneous-dependencies": 3
-    },
     "apps/website/src/pages/gallery/[slug].astro": {
       "no-shadow": 1
     },
     "apps/website/src/pages/gallery/banners/[slug].astro": {
       "no-shadow": 1
-    },
-    "apps/website/src/pages/support.astro": {
-      "import/no-extraneous-dependencies": 3
     },
     "apps/website/src/scripts/banner-downloads.ts": {
       "unicorn/no-useless-undefined": 1
