@@ -32,7 +32,7 @@ catalog:
   sharp: ^0.35.6
   smol-toml: ^1.9.1
   turbo: ^2.11.17
-  typescript: ^5.9.3
+  typescript: ^6.0.3
   vite: ^8.4.4
   vitest: ^5.1.2
   wrangler: ^4.176.0
