@@ -11,6 +11,8 @@
     "dev": "pnpm run dev:dark",
     "dev:dark": "node scripts/prepare-dev-extension.mjs --variant=dark",
     "dev:light": "node scripts/prepare-dev-extension.mjs --variant=light",
+    "lint": "pawl check .",
+    "lint:fix": "pawl fix .",
     "package": "node scripts/package-extension.mjs",
     "package:dry": "node scripts/package-extension.mjs --dry-run",
     "preview:dark": "node scripts/launch-dev-chrome.mjs --variant=dark",
