@@ -42,6 +42,20 @@ const assertSyntaxDictionaries = contents => {
   }
 }
 
+const assertMarkupAndMarkers = (entries, editorBackgrounds) => {
+  for (const role of ['Analyzer', 'Breakpoint', 'Diff', 'DiffConflict', 'Error', 'RuntimeIssue', 'Warning']) {
+    for (const background of editorBackgrounds) {
+      assertContrast(entries, `DVTScrollbarMarker${role}Color`, background, 3)
+    }
+  }
+
+  for (const role of ['Normal', 'Emphasis', 'Strong', 'InlineCode', 'Link', 'PrimaryHeading', 'SecondaryHeading', 'OtherHeading']) {
+    assertContrast(entries, `DVTMarkupText${role}Color`, 'DVTMarkupTextBackgroundColor', 4.5)
+
+    assertContrast(entries, `DVTMarkupText${role}Color`, 'DVTSourceTextSelectionColor', 4.5)
+  }
+}
+
 export const validateXcodeTheme = contents => {
   assertSyntaxDictionaries(contents)
 
@@ -54,10 +68,21 @@ export const validateXcodeTheme = contents => {
     readColor(entries, key)
   }
 
-  for (const key of syntaxKeys) {
-    const minimum = key.startsWith('xcode.syntax.comment') ? 3 : 4.5
+  // Check the actual selection extent as well as the ink on top of it.
+  assertContrast(entries, 'DVTSourceTextSelectionColor', 'DVTSourceTextBackground', 2)
 
-    for (const background of editorBackgrounds) assertContrast(entries, key, background, minimum)
+  assertContrast(entries, 'DVTSourceTextSelectionColor', 'DVTSourceTextCurrentLineHighlightColor', 1.8)
+
+  assertContrast(entries, 'DVTConsoleTextSelectionColor', 'DVTConsoleTextBackgroundColor', 2)
+
+  assertMarkupAndMarkers(entries, editorBackgrounds)
+
+  for (const background of editorBackgrounds) {
+    for (const key of syntaxKeys) assertContrast(entries, key, background, 4.5)
+
+    assertContrast(entries, 'DVTSourceTextInsertionPointColor', background, 3)
+
+    assertContrast(entries, 'DVTSourceTextInvisiblesColor', background, 3)
   }
 
   for (const foreground of ['DVTConsoleDebuggerInputTextColor', 'DVTConsoleDebuggerOutputTextColor', 'DVTConsoleDebuggerPromptTextColor', 'DVTConsoleExectuableInputTextColor', 'DVTConsoleExectuableOutputTextColor']) {
@@ -65,6 +90,4 @@ export const validateXcodeTheme = contents => {
       assertContrast(entries, foreground, background, 4.5)
     }
   }
-
-  assertContrast(entries, 'DVTSourceTextInsertionPointColor', 'DVTSourceTextBackground', 3)
 }

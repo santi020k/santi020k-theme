@@ -5,13 +5,32 @@ import { resolve } from 'node:path'
 
 import { parse } from 'smol-toml'
 
+import { contrastRatio } from '../../../scripts/lib/color-contrast.mjs'
 import { palettes } from '../palettes.mjs'
 import { promptVariants, runtimeModules, starshipFilename } from '../prompt-presets.mjs'
 
 const root = resolve(import.meta.dirname, '..')
-const requiredKeys = ['Background Color', 'Foreground Color', 'Cursor Color', 'Selection Color', ...Array.from({ length: 16 }, (_, index) => `Ansi ${index} Color`)]
+const requiredKeys = ['Background Color', 'Foreground Color', 'Cursor Color', 'Selection Color', 'Selected Text Color', ...Array.from({ length: 16 }, (_, index) => `Ansi ${index} Color`)]
 
 for (const palette of Object.values(palettes)) {
+  const { name, selection, selectedText, background, cursor, cursorText } = palette
+
+  for (const color of [selection, selectedText]) {
+    if (!/^#[\da-f]{6}$/i.test(color)) throw new Error(`${name}: selection colors must be opaque.`)
+  }
+
+  if (contrastRatio(selection, background) < 3 || contrastRatio(selectedText, selection) < 4.5) {
+    throw new Error(`${name}: selection needs 3:1 against the terminal and 4.5:1 against selected text.`)
+  }
+
+  if (contrastRatio(cursor, background) < 3 || contrastRatio(cursorText, cursor) < 4.5) {
+    throw new Error(`${name}: cursor needs 3:1 against the terminal and 4.5:1 against cursor text.`)
+  }
+
+  for (const color of [palette.foreground, palette.bold, palette.link, ...palette.ansi]) {
+    if (contrastRatio(color, background) < 4.5) throw new Error(`${name}: ${color} must meet 4.5:1 on ${background}.`)
+  }
+
   const path = resolve(root, 'iterm2', `${palette.name}.itermcolors`)
   const contents = await readFile(path, 'utf8')
 
@@ -34,11 +53,12 @@ for (const palette of Object.values(palettes)) {
   for (const [directory, filename] of portFiles) {
     const port = await readFile(resolve(root, directory, filename), 'utf8')
 
-    for (const color of [palette.background, palette.foreground, palette.cursor, ...palette.ansi]) {
+    for (const color of [background, palette.foreground, cursor, selection, ...palette.ansi]) {
       if (!port.includes(color)) throw new Error(`${palette.name} ${directory}: missing canonical color ${color}`)
     }
 
     if (directory === 'windows-terminal') JSON.parse(port)
+    else if (!port.includes(selectedText)) throw new Error(`${name} ${directory}: missing selected text color.`)
 
     if (directory === 'alacritty') parse(port)
   }
@@ -76,9 +96,24 @@ if (spawnSync(starship, ['--version'], { stdio: 'ignore' }).status === 0) {
   for (const palette of Object.values(palettes)) {
     for (const variantKey of Object.keys(promptVariants)) {
       const config = resolve(root, 'starship', starshipFilename(palette.slug, variantKey))
-      const prompt = execFileSync(starship, ['prompt', '--path', root, '--status', '1'], { env: { ...process.env, TERM: 'xterm-256color', STARSHIP_CONFIG: config }, encoding: 'utf8' })
+      const env = { ...process.env, TERM: 'xterm-256color', STARSHIP_CONFIG: config }
+      const render = status => execFileSync(starship, ['prompt', '--path', root, '--status', status], { env, encoding: 'utf8' })
 
-      if (!prompt.includes('\u001B[')) throw new Error(`${palette.name} ${variantKey}: Starship smoke test did not render a styled prompt`)
+      delete env.SSH_CONNECTION
+
+      const local = render('0')
+
+      env.SSH_CONNECTION = 'example-connection'
+
+      const remote = render('1')
+
+      if (!local.includes('\u001B[') || !local.includes('❯') || !remote.includes('✗')) {
+        throw new Error(`${palette.name} ${variantKey}: missing styled success or failure prompt`)
+      }
+
+      if (local.includes(' ssh ') || !remote.includes(' ssh ') || remote.includes(env.SSH_CONNECTION)) {
+        throw new Error(`${palette.name} ${variantKey}: expected only the SSH label in remote sessions`)
+      }
     }
   }
 } else console.log('Skipped Starship rendering smoke tests because the Starship CLI is unavailable.')

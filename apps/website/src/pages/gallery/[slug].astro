@@ -3,7 +3,8 @@ import '../../styles/wallpapers.css'
 
 import { Breadcrumb, Icon, Link } from '@santi020k/lumen-astro'
 
-import { appearances, artworkCredit, devices, downloadHref, exportProfiles, previewHref, resolutions, socialPreviewHref, wallpaperDesigns, wallpaperHref } from '../../../../../artwork/wallpaper-catalog.mjs'
+import { bannerDesigns, bannerHref } from '../../../../../artwork/banner-catalog.mjs'
+import { appearances, artworkCredit, devices, downloadHref, exportProfiles, previewHref, resolutions, socialPreviewHref, thumbnailHref, wallpaperDesigns, wallpaperHref } from '../../../../../artwork/wallpaper-catalog.mjs'
 import MonoHeading from '../../components/MonoHeading.astro'
 import MonoStage from '../../components/MonoStage.astro'
 import WallpaperWorkspace from '../../components/WallpaperWorkspace.astro'
@@ -19,6 +20,7 @@ const pathname = wallpaperHref(design.slug)
 const canonical = `https://theme.santi020k.com${pathname}`
 const title = `${design.name} Wallpaper — Light & Dark Downloads | Santi020k`
 const variants = appearances.flatMap(appearance => devices.map(device => ({ appearance, device, src: previewHref(design.slug, appearance, device), alt: `${design.alt}, ${appearance} ${device === 'mobile' ? 'phone' : 'desktop'} composition` })))
+const banner = bannerDesigns.find(item => item.slug === design.slug)
 const related = [...wallpaperDesigns.filter(item => item.collection === design.collection), ...wallpaperDesigns.filter(item => item.collection !== design.collection)].filter(item => item.slug !== design.slug).slice(0, 3)
 
 const imageObjects = variants.map(variant => ({
@@ -52,9 +54,10 @@ const structuredData = {
 ---
 <ArtworkLayout {title} description={design.description} {pathname} image={socialPreviewHref(design.slug)} imageAlt={design.alt} {structuredData}>
   <MonoStage label={`${capitalize(design.collection)} collection · Wallpaper`} title={`${design.name}.`} headingId="wallpaper-title">
-    <p>{design.tagline}</p>
+    <p>{design.alt}.</p>
     <Fragment slot="actions">
-      <Link class="mono-text-link" variant="inherit" href="#all-downloads">All versions &amp; downloads <Icon name="arrow-down" /></Link>
+      <Link class="mono-text-link" variant="inherit" href="#preview">Preview &amp; download <Icon name="arrow-down" /></Link>
+      {banner && <Link class="mono-text-link" variant="inherit" href={bannerHref(banner.slug)}>Matching banner &amp; cover <Icon name="arrow-right" /></Link>}
     </Fragment>
     <Breadcrumb slot="aside" class="wallpaper-breadcrumb">
       <ol>
@@ -62,25 +65,19 @@ const structuredData = {
         <li aria-current="page"><span>{design.name}</span></li>
       </ol>
     </Breadcrumb>
-    <ul slot="meta" aria-label="Wallpaper at a glance">
-      <li>Light &amp; dark</li>
-      <li>Desktop &amp; phone</li>
-      <li>{exportProfiles.length} formats</li>
-      <li>Free download</li>
-    </ul>
   </MonoStage>
 
   <div class="mono-sheet wallpaper-detail">
-    <div class="mono-shell">
+    <div class="mono-shell" id="preview">
       <WallpaperWorkspace {design} />
     </div>
     <section class="mono-shell wallpaper-files" id="all-downloads" aria-labelledby="files-heading">
-      <MonoHeading label="Every option" title="Find your fit." count={variants.length} headingId="files-heading">WEBP keeps files compact. JPG offers broad compatibility. PNG preserves the export without lossy compression. Use your screen’s closest size; its wallpaper settings can adjust the crop.</MonoHeading>
+      <MonoHeading label="Downloads" title="All versions." count={variants.length} headingId="files-heading">WEBP keeps files compact. JPG offers broad compatibility. PNG preserves the export without lossy compression. Choose the closest size for your screen, then adjust the crop in wallpaper settings.</MonoHeading>
       <div class="wallpaper-file-groups">{variants.map((variant, position) => <details><summary><span class="mono-index" aria-hidden="true">({String(position + 1).padStart(2, '0')})</span><span>{variant.appearance === 'dark' ? 'Dark' : 'Light'} · {variant.device === 'mobile' ? 'Phone' : 'Desktop'}</span><Icon name="plus" /></summary><div class="wallpaper-file-body"><img class="wallpaper-file-preview" src={variant.src} alt={variant.alt} width={variant.device === 'desktop' ? 1920 : 1080} height={variant.device === 'desktop' ? 1080 : 2340} loading="lazy" />{resolutions.filter(size => size.device === variant.device).map(size => <div class="wallpaper-file-row"><h3>{size.label}</h3><div>{exportProfiles.map(profile => <a class="mono-pill" data-tone="outline" data-size="small" href={downloadHref(design.slug, variant.appearance, size.id, profile.id)} download>{profile.label}<span class="sr-only"> — {design.name}, {variant.appearance}, {size.label}</span></a>)}</div></div>)}</div></details>)}</div>
     </section>
     <section class="mono-shell wallpaper-related" aria-labelledby="related-heading">
-      <MonoHeading label="Keep exploring" title="More for your screen." count={related.length} headingId="related-heading" />
-      <ul data-mono-reveal="stagger">{related.map(item => <li><a href={wallpaperHref(item.slug)}><div class="mono-frame" data-mono-curtain-frame><img src={previewHref(item.slug)} width="1920" height="1080" loading="lazy" alt={item.alt} /><span class="mono-chip" aria-hidden="true">{capitalize(item.collection)}</span></div><div class="wallpaper-related-heading"><h3>{item.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div><p>{item.tagline}</p></a></li>)}</ul>
+      <MonoHeading label="Related artwork" title="More wallpapers." count={related.length} headingId="related-heading" />
+      <ul data-mono-reveal="stagger">{related.map(item => <li><a href={wallpaperHref(item.slug)}><div class="mono-frame" data-mono-curtain-frame><img src={thumbnailHref(item.slug)} width="960" height="540" loading="lazy" alt={item.alt} /><span class="mono-chip" aria-hidden="true">{capitalize(item.collection)}</span></div><div class="wallpaper-related-heading"><h3>{item.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div><p>{item.tagline}</p></a></li>)}</ul>
     </section>
   </div>
 </ArtworkLayout>

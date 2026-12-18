@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 import { writeFileAtomicSync } from './atomic-write.mjs'
 import { fromExtensionPackage } from './paths.mjs'
@@ -52,9 +53,7 @@ const categories = [
   { name: 'Other', pattern: /.*/ }
 ]
 
-const formatTheme = file => {
-  const raw = readFileSync(file, 'utf8')
-
+export const formatTheme = raw => {
   const cleanRaw = raw
     .replaceAll(/\/\*[\s\S]*?\*\//g, '')
     .replaceAll(/^\s*\/\/.*$/gm, '')
@@ -139,11 +138,13 @@ const formatTheme = file => {
       output.slice(Math.max(0, colorsEnd))
   }
 
-  writeFileAtomicSync(file, output + '\n')
-
-  console.log(`Formatted ${file}`)
+  return output + '\n'
 }
 
-for (const file of themeFiles) {
-  formatTheme(file)
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  for (const file of themeFiles) {
+    writeFileAtomicSync(file, formatTheme(readFileSync(file, 'utf8')))
+
+    console.log(`Formatted ${file}`)
+  }
 }

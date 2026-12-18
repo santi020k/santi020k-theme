@@ -87,6 +87,9 @@ catalogs:
     oxlint:
       specifier: ~1.87.0
       version: 1.87.0
+    playwright-core:
+      specifier: 1.66.0
+      version: 1.66.0
     sharp:
       specifier: ^0.35.5
       version: 0.35.5
@@ -367,7 +370,14 @@ importers:
         specifier: 'catalog:'
         version: 1.9.1
 
-  packages/santi020k-theme: {}
+  packages/santi020k-theme:
+    devDependencies:
+      playwright-core:
+        specifier: 'catalog:'
+        version: 1.66.0
+      sharp:
+        specifier: 'catalog:'
+        version: 0.35.5(@types/node@26.6.5)
 
   packages/santi020k-xcode-theme: {}
 
@@ -6264,6 +6274,11 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   pluralize@8.0.0:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
@@ -13757,6 +13772,8 @@ snapshots:
   picomatch@4.0.5: {}
 
   picomatch@4.0.7: {}
+
+  playwright-core@1.66.0: {}
 
   pluralize@8.0.0: {}
 

@@ -15,15 +15,14 @@ import ProductLayout from '../../layouts/ProductLayout.astro'
 const description = 'A coordinated iPhone setup with Halo and Contour wallpapers, light and dark editions, and a simple guide to native violet icon tinting.'
 ---
 <ProductLayout name="iPhone" slug="iphone" title="Santi020k iPhone setup — Wallpapers and violet icons" {description} pageKind="guide">
-  <MonoStage label="From your workspace to your pocket" title="A little violet." subtitle="Everywhere you go." headingId="product-title">
-    <p>Halo for your Lock Screen. Contour for your Home Screen. A quiet pair of wallpapers, with room for the things you reach for every day.</p>
+  <MonoStage label="Wallpapers and icon tint" title="iPhone setup." headingId="product-title" sidePreview>
+    <p>Pair Halo on your Lock Screen with Contour on your Home Screen. On iOS 18 or later, match your icons to the violet accent.</p>
     <p>No app or configuration profile required.</p>
     <Fragment slot="actions">
       <ProductAction href="/downloads/ports/santi020k-iphone.zip" download>Download iPhone pack</ProductAction>
       <ProductAction href="#install" variant="secondary">Set up your iPhone</ProductAction>
     </Fragment>
     <ul slot="meta" aria-label="Setup pack at a glance">
-      <li>Free setup pack</li>
       <li>4 PNGs</li>
       <li>Dark &amp; light</li>
       <li>1170 × 2532</li>
@@ -54,7 +53,7 @@ const description = 'A coordinated iPhone setup with Halo and Contour wallpapers
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label="Make it yours" title="Two screens. One calm pairing." count={4} headingId="install-title" />
+      <MonoHeading label="Setup" title="Pair your wallpapers." count={4} headingId="install-title" />
       <div class="port-columns">
         <ol class="port-rows" data-mono-reveal="stagger">
           <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Save the images</h3><p>Download the ZIP, tap it in Files to extract it, then open each PNG and choose Share → Save Image. Individual files are also available here.</p></li>
@@ -84,9 +83,9 @@ const description = 'A coordinated iPhone setup with Halo and Contour wallpapers
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Your phone, your choices" title="A setup you can change at any time." headingId="coverage-title" />
+      <MonoHeading label="Options" title="Widgets and appearance." headingId="coverage-title" />
       <ul class="port-rows" data-mono-reveal="stagger">
-        <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Keep your own widgets</h3><p>Add the widgets you already use. You can optionally link the saved Lock Screen to a Focus. This pack supplies wallpaper artwork and tinting guidance; apps keep their own interfaces, while iOS applies the icon tint.</p></li>
+        <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Keep your own widgets</h3><p>Add the widgets you already use. You can optionally link the saved Lock Screen to a Focus. iOS applies the icon tint. Apps keep their own interfaces.</p></li>
         <li><span class="mono-index" aria-hidden="true">(02)</span><h3>Return to your previous look</h3><p>Keep your old wallpaper pair until you are happy. Select it again from the Lock Screen gallery and restore your preferred icon appearance whenever you want.</p></li>
       </ul>
       <nav class="port-related" aria-label="Related pages">

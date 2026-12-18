@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 
 import { writeFileAtomicSync } from './atomic-write.mjs'
+import { formatTheme } from './format-themes.mjs'
 import { fromExtensionPackage } from './paths.mjs'
 
 const baseThemeSources = [
@@ -19,9 +20,8 @@ const baseThemeSources = [
 ]
 
 for (const { source, target } of baseThemeSources) {
-  const theme = JSON.parse(readFileSync(source, 'utf8'))
-
-  writeFileAtomicSync(target, `${JSON.stringify(theme, null, 2)}\n`)
+  // Shiki and the styled variants can read this file as soon as it appears.
+  writeFileAtomicSync(target, formatTheme(readFileSync(source, 'utf8')))
 
   console.log(`Generated ${target}`)
 }

@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path'
 
 import sharp from 'sharp'
 
-import { appearances, downloadHref, exportProfiles, resolutions, socialPreviewHref, wallpaperDesigns } from '../artwork/wallpaper-catalog.mjs'
+import { appearances, downloadHref, exportProfiles, resolutions, socialPreviewHref, thumbnailHref, wallpaperDesigns } from '../artwork/wallpaper-catalog.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const publicDirectory = resolve(root, 'apps/website/public')
@@ -43,7 +43,10 @@ for (const { design, appearance, device } of variants) {
     return { size, profile, destination: resolve(publicDirectory, `.${href}`) }
   }))
 
-  if (await hasCachedFiles(cachePath, fingerprint, outputs.map(output => output.destination))) continue
+  // Gallery and related cards never need the full-size chooser previews.
+  const thumbnail = resolve(publicDirectory, `.${thumbnailHref(design.slug, appearance, device)}`)
+
+  if (await hasCachedFiles(cachePath, fingerprint, [thumbnail, ...outputs.map(output => output.destination)])) continue
 
   // Limit memory to four encoders at a time.
   for (let index = 0; index < outputs.length; index += 4) {
@@ -59,6 +62,10 @@ for (const { design, appearance, device } of variants) {
       created += 1
     }))
   }
+
+  const [width, height] = device === 'desktop' ? [960, 540] : [300, 650]
+
+  await sharp(source).resize(width, height).webp({ quality: 84 }).toFile(thumbnail)
 
   await writeFile(cachePath, fingerprint)
 }

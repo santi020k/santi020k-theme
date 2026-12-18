@@ -24,6 +24,8 @@ describe('generated base themes', () => {
       stdio: 'pipe'
     })
 
+    expect(readBaseThemes()).toEqual(before)
+
     execFileSync(process.execPath, ['scripts/format-themes.mjs'], {
       cwd: extensionPackageDir,
       stdio: 'pipe'

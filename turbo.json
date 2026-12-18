@@ -33,6 +33,7 @@
       "dependsOn": ["^build"]
     },
     "santi020k-terminal-theme#build": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/scripts/lib/color-contrast.mjs"],
       "outputs": [
         "alacritty/**",
         "assets/previews/**",
@@ -50,6 +51,11 @@
       ]
     },
     "santi020k-zed-theme#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/lib/port-palette.mjs",
+        "$TURBO_ROOT$/scripts/lib/color-contrast.mjs"
+      ],
       "outputs": ["themes/santi020k.json"],
       "outputLogs": "errors-only",
       "dependsOn": [
@@ -85,6 +91,9 @@
         "santi020k-terminal-theme#build",
         "santi020k-obsidian-theme#build",
         "santi020k-neovim-theme#build",
+        "santi020k-raycast-theme#build",
+        "santi020k-slack-theme#build",
+        "santi020k-xcode-theme#build",
         "santi020k-chrome-theme#build",
         "santi020k-codex-theme#build",
         "santi020k-zed-theme#build"
@@ -215,6 +224,16 @@
       "outputs": [
         "colors/**"
       ],
+      "outputLogs": "errors-only"
+    },
+    "santi020k-xcode-theme#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/lib/port-palette.mjs",
+        "$TURBO_ROOT$/scripts/lib/color-contrast.mjs",
+        "$TURBO_ROOT$/packages/santi020k-theme/src/tokens/vscode/base-themes/**"
+      ],
+      "outputs": ["themes/**"],
       "outputLogs": "errors-only"
     }
   },

@@ -1,62 +1,40 @@
-export const xcodeThemes = [
-  {
-    appearance: 'dark',
-    name: 'Santi020k Dark',
-    colors: {
-      background: '#070707',
-      foreground: '#DADADA',
-      selection: '#232323',
-      currentLine: '#0f0f0f',
-      whitespace: '#333333',
-      caret: '#945DF4',
-      comment: '#9D80D0',
-      docComment: '#9D80D0',
-      docKeyword: '#B48DF7',
-      keyword: '#AB7EF8',
-      string: '#F0C870',
-      number: '#A8D0E0',
-      type: '#AB7EF8',
-      systemType: '#AB7EF8',
-      function: '#89B8C8',
-      systemFunction: '#B48DF7',
-      variable: '#D3D3D3',
-      systemVariable: '#AB7EF8',
-      attribute: '#AB7EF8',
-      preprocessor: '#E8B44A',
-      url: '#B48DF7',
-      error: '#EA6962',
-      warning: '#E8B44A',
-      success: '#7DAEA3'
-    }
-  },
-  {
-    appearance: 'light',
-    name: 'Santi020k Light',
-    colors: {
-      background: '#FFFFFF',
-      foreground: '#161616',
-      selection: '#EDEDED',
-      currentLine: '#F5F5F5',
-      whitespace: '#E3E3E3',
-      caret: '#6319BE',
-      comment: '#7860A8',
-      docComment: '#7860A8',
-      docKeyword: '#6319BE',
-      keyword: '#5A1AB0',
-      string: '#905600',
-      number: '#006090',
-      type: '#5A18A8',
-      systemType: '#6020B8',
-      function: '#006080',
-      systemFunction: '#6319BE',
-      variable: '#292929',
-      systemVariable: '#6020B8',
-      attribute: '#6020B8',
-      preprocessor: '#905600',
-      url: '#6319BE',
-      error: '#C0392B',
-      warning: '#905600',
-      success: '#1A732E'
-    }
+import { readPortPalette } from '../../scripts/lib/port-palette.mjs'
+
+const xcodeColors = appearance => {
+  const p = readPortPalette(appearance)
+
+  return {
+    background: p.background,
+    foreground: p.foreground,
+    selection: p.selection,
+    currentLine: p.currentLine,
+    whitespace: p.whitespace,
+    border: p.border,
+    caret: p.accent,
+    muted: p.muted,
+    info: p.info,
+    comment: p.comment,
+    docComment: p.comment,
+    docKeyword: p.accent,
+    keyword: p.keyword,
+    string: p.string,
+    number: p.number,
+    type: p.class,
+    systemType: p.type,
+    function: p.function,
+    systemFunction: p.function,
+    variable: p.parameter,
+    systemVariable: p.property,
+    attribute: p.property,
+    preprocessor: p.warning,
+    url: p.accent,
+    error: p.error,
+    warning: p.warning,
+    success: p.success
   }
+}
+
+export const xcodeThemes = [
+  { appearance: 'dark', name: 'Santi020k Dark', colors: xcodeColors('dark') },
+  { appearance: 'light', name: 'Santi020k Light', colors: xcodeColors('light') }
 ]

@@ -38,9 +38,7 @@
 
 </details>
 
-Chrome browser themes that match the Santi020k VS Code palette. The dark listing uses near-black neutral browser chrome, editor-like surfaces, and bright violet accents. The light listing carries the same language into white and whitesmoke surfaces.
-
-Website: [chrome.santi020k.com](https://chrome.santi020k.com)
+The Chrome themes match the Santi020k VS Code palette. Choose charcoal or soft white. Both use a muted violet title to mark the active tab.
 
 [Explore the Chrome theme](https://theme.santi020k.com/chrome/) for the product preview and store links.
 
@@ -83,15 +81,17 @@ The sync script reads `packages/santi020k-theme/themes/`, applies the Chrome tok
 
 ## Key Color Roles
 
-| Role                    | Dark value           | VS Code source                                        |
-| ----------------------- | -------------------- | ----------------------------------------------------- |
-| Frame                   | `#0d0a15`            | `titleBar.activeBackground`, `activityBar.background` |
-| Toolbar and tab strip   | `#151221`            | `sideBar.background`                                  |
-| Active tab accent       | `#752df0`            | `tab.activeBorder`                                    |
-| New Tab and omnibox     | `#0d0a15`            | `editor.background`                                   |
-| Separators and controls | `#231d30`            | `activityBar.border`, `tab.border`                    |
-| Primary text            | `#dfdde3`            | `editor.foreground`, `foreground`                     |
-| Links and accents       | `#945df4`, `#b48df7` | `textLink.foreground`, `textLink.activeForeground`    |
+The active tab shares the toolbar surface. Its violet title stands out against the neutral background tabs. Chrome controls text selection in the address bar and on web pages.
+
+| Role                  | Dark source                        | Light source              |
+| --------------------- | ---------------------------------- | ------------------------- |
+| Frame and background tabs | `titleBar.activeBackground`    | `titleBar.activeBackground` |
+| Toolbar and active tab | `tab.activeBackground`            | `tab.activeBackground`    |
+| Active tab title      | `textLink.activeForeground`        | `textLink.foreground`     |
+| Background tab titles | `tab.inactiveForeground`           | `tab.inactiveForeground`  |
+| New Tab               | `editor.background`                | `editor.background`       |
+| Omnibox               | `editor.background`                | `tab.inactiveBackground`  |
+| Primary text          | `editor.foreground`                | `editor.foreground`       |
 
 ## Store Assets
 

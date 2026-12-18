@@ -57,6 +57,7 @@
     "generate:brand-assets": "node scripts/sync-brand-assets.mjs",
     "generate:wallpapers": "node scripts/generate-wallpaper-assets.mjs && node scripts/export-raster-wallpapers.mjs",
     "generate:vscode-previews": "node scripts/generate-vscode-preview-assets.mjs",
+    "test:visual": "pnpm --filter santi020k-theme run test:visual",
     "report:accessibility": "node scripts/generate-accessibility-report.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm --filter santi020k-chrome-theme run sync:manifest-version && pnpm --filter santi020k-zed-theme run sync:extension-version && pnpm --filter santi020k-jetbrains-theme run sync:plugin-version && pnpm --filter santi020k-obsidian-theme run build && pnpm install --lockfile-only && pnpm run sync:website-version",

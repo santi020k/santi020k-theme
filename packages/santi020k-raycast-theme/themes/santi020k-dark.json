@@ -5,17 +5,17 @@
   "name": "Santi020k Dark",
   "appearance": "dark",
   "colors": {
-    "background": "#070707",
+    "background": "#141414",
     "backgroundSecondary": "#191919",
-    "text": "#DADADA",
-    "selection": "#945DF4",
-    "loader": "#752DF0",
-    "red": "#EA6962",
-    "orange": "#D98A55",
-    "yellow": "#E8B44A",
-    "green": "#7DAEA3",
-    "blue": "#6B82C8",
-    "purple": "#945DF4",
-    "magenta": "#B48DF7"
+    "text": "#e4e4e4",
+    "selection": "#7456aa",
+    "loader": "#bda2f3",
+    "red": "#de8985",
+    "orange": "#d49a71",
+    "yellow": "#d3ad73",
+    "green": "#88b69d",
+    "blue": "#89a7cf",
+    "purple": "#b39ae6",
+    "magenta": "#c5aefa"
   }
 }

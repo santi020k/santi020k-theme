@@ -1,7 +1,3 @@
-@import '@santi020k/lumen-astro/styles.css';
-@import '@santi020k/theme/site.css';
-@import './styles/mono.css';
-
 /* The hub's base layer. The v4 Monochrome primitives live in styles/mono.css, the shell in
    SharedHeader/SharedFooter, home in styles/home.css, product and guide routes in
    styles/ports.css, and the gallery in styles/wallpapers.css. */

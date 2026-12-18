@@ -1,3 +1,5 @@
+import { compositeHex, contrastRatio } from '../../../scripts/lib/color-contrast.mjs'
+
 const hexColorPattern = /^#(?:[\da-f]{6}|[\da-f]{8})$/i
 
 const validateStyleColors = entry => {
@@ -11,7 +13,7 @@ const validateStyleColors = entry => {
 }
 
 const validateSyntax = entry => {
-  for (const key of ['comment', 'function', 'keyword', 'string', 'type', 'variable']) {
+  for (const key of ['comment', 'comment.doc', 'function', 'keyword', 'punctuation.bracket', 'string', 'type', 'variable']) {
     if (!(key in entry.style.syntax)) throw new Error(`Missing required syntax key for ${entry.name}: ${key}`)
   }
 
@@ -20,6 +22,73 @@ const validateSyntax = entry => {
       if (color !== null && color !== undefined && !hexColorPattern.test(color)) {
         throw new Error(`Invalid Zed syntax color for ${entry.name}: ${key}`)
       }
+    }
+  }
+}
+
+const validateTerminalContrast = (style, check) => {
+  const terminal = style['terminal.background']
+
+  for (const [role, color] of Object.entries(style)) {
+    if (role.startsWith('terminal.ansi.') && role !== 'terminal.ansi.background') check(role, color, terminal)
+  }
+
+  for (const role of ['terminal.foreground', 'terminal.dim_foreground', 'terminal.bright_foreground']) {
+    check(role, style[role], terminal)
+  }
+}
+
+const validateContrast = ({ name, style }) => {
+  const player = style.players?.[0]
+
+  for (const key of ['cursor', 'background', 'selection']) {
+    if (!hexColorPattern.test(player?.[key])) throw new Error(`Missing or invalid local player ${key} for ${name}.`)
+  }
+
+  const canvas = style['editor.background']
+  const line = compositeHex(style['editor.active_line.background'], canvas)
+
+  const check = (label, foreground, background, minimum = 4.5) => {
+    const ratio = contrastRatio(foreground, background, canvas)
+
+    if (ratio < minimum) throw new Error(`${name} ${label} is ${ratio.toFixed(2)}:1, expected ${minimum}:1.`)
+  }
+
+  // Zed keeps token colors when selected, so the fill and the ink need separate checks.
+  check('selection on canvas', player.selection, canvas, 2)
+
+  check('selection on active line', player.selection, line, 1.8)
+
+  check('cursor', player.cursor, line, 3)
+
+  check('cursor on selection', player.cursor, player.selection, 3)
+
+  check('keyboard focus', style['border.focused'], style['surface.background'], 3)
+
+  validateTerminalContrast(style, check)
+
+  for (const key of ['element.selected', 'ghost_element.selected']) {
+    check(key, style[key], style['surface.background'], 1.8)
+
+    for (const role of ['text', 'text.accent', 'text.muted', 'error', 'warning', 'success', 'info', 'modified', 'renamed']) {
+      check(`${role} on ${key}`, style[role], style[key])
+    }
+  }
+
+  const backgrounds = {
+    canvas,
+    line,
+    selection: player.selection,
+    search: style['search.match_background'],
+    read: style['editor.document_highlight.read_background'],
+    write: style['editor.document_highlight.write_background']
+  }
+
+  for (const [state, background] of Object.entries(backgrounds)) {
+    check(`editor text on ${state}`, style['editor.foreground'], background)
+
+    for (const [key, token] of Object.entries(style.syntax)) {
+      if (token.color) check(`${key} on ${state}`, token.color, background)
     }
   }
 }
@@ -57,4 +126,6 @@ export const validateZedTheme = entry => {
   validateStyleColors(entry)
 
   validateSyntax(entry)
+
+  validateContrast(entry)
 }

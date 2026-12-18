@@ -44,7 +44,7 @@ Xcode color themes style the editor and console; Xcode does not expose a support
 pnpm --filter santi020k-xcode-theme run validate
 ```
 
-Validation regenerates both themes and reads the serialized native colors. Editor and console text must meet 4.5:1 contrast on their canvas and selection backgrounds; syntax also remains readable on the highlighted current line. Comments retain a 3:1 minimum. On macOS, validation also runs Apple's property-list validator.
+Validation regenerates both themes from the shared editor palette and reads the serialized native colors. Editor text, comments and console text must meet 4.5:1 contrast on the canvas and selection backgrounds. The checks also cover the highlighted current line, selection visibility, caret and whitespace markers. On macOS, validation also runs Apple's property-list validator.
 
 ## Resources
 

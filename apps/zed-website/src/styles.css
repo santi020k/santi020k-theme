@@ -1,9 +1,5 @@
-@import "@santi020k/lumen-astro/styles.css";
-@import "@santi020k/theme/site.css";
-@import '../../website/src/styles/mono.css';
-
 /* Zed follows the v4 Monochrome studio voice (website/src/styles/mono.css): a whitesmoke stage,
-   then one white sheet with the hero frame, the previews, the palettes, the install rows, and the
+   then one white sheet with the previews, the palettes, the install rows, and the
    reasons. Previews and palette swatches keep the theme's own colors. */
 
 * {
@@ -62,20 +58,17 @@ code {
   padding-block: clamp(3rem, 6vw, 5rem) calc(var(--mono-arc-flat) + clamp(4rem, 8vw, 7rem));
 }
 
-.zed-hero {
-  margin-block: 0;
+.zed-section:first-child {
+  padding-top: 0;
 }
 
-.zed-hero-frame {
-  aspect-ratio: 16 / 9;
-}
-
-.zed-hero-frame .mono-chip > span:last-child,
 .zed-preview-frame .mono-chip {
   font-weight: 500;
 }
 
 .zed-section {
+  container: zed-section / inline-size;
+  overflow-wrap: anywhere;
   padding-top: clamp(5rem, 10vw, 9rem);
   scroll-margin-top: 6rem;
 }
@@ -152,6 +145,7 @@ code {
 
 .zed-palette h3 {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 0.75rem;
 }
@@ -258,9 +252,17 @@ code {
   .zed-preview-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .zed-hero-frame {
-    aspect-ratio: 4 / 3;
+@container zed-section (width < 16rem) {
+  .zed-rows li,
+  .zed-reasons li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .zed-reasons p {
+    grid-column: auto;
   }
 }
 

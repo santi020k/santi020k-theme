@@ -1,6 +1,6 @@
 /** The header's site links in menu order, after Home and the theme menu. */
 const SITE_LINKS = [
-  { href: '/gallery/', label: 'Gallery', matches: (pathname: string) => pathname === '/gallery/' },
+  { href: '/gallery/', label: 'Gallery', matches: (pathname: string) => pathname.startsWith('/gallery/') },
   { href: '/design/', label: 'Design', matches: (pathname: string) => pathname === '/design/' },
   { href: '/terminal/docs/', label: 'Terminal docs', matches: (pathname: string) => pathname.startsWith('/terminal/docs/') },
   { href: '/support/', label: 'Support', matches: (pathname: string) => pathname === '/support/' }

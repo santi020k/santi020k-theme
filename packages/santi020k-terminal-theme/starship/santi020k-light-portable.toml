@@ -3,7 +3,7 @@
 add_newline = true
 palette = "santi020k"
 format = """
-[](os)$os$username[](fg:os bg:directory)$directory[](fg:directory bg:git)$git_branch$git_status[](fg:git bg:runtime)$c\
+[](os)$os$username$env_var[](fg:os bg:directory)$directory[](fg:directory bg:git)$git_branch$git_status[](fg:git bg:runtime)$c\
 $cpp\
 $deno\
 $golang\
@@ -16,14 +16,15 @@ $rust\
 [](fg:runtime bg:time)$docker_context$cmd_duration$time[](fg:time)$line_break$character"""
 
 [palettes.santi020k]
-os = "#5a14b0"
-directory = "#6319be"
-git = "#9451cf"
-runtime = "#a8d6e5"
-time = "#e9e9e9"
-light_text = "#ffffff"
-dark_text = "#0a0a0a"
-error = "#c0392b"
+os = "#573886"
+directory = "#7555ab"
+git = "#bda7ef"
+runtime = "#b4d4cd"
+time = "#ebebeb"
+light_text = "#f1f1f1"
+dark_text = "#303030"
+success = "#66429a"
+error = "#a14140"
 
 [os]
 disabled = false
@@ -66,8 +67,8 @@ style = "bg:git fg:dark_text"
 format = "[$all_status$ahead_behind  ]($style)"
 
 [character]
-success_symbol = "[❯](bold directory)"
-error_symbol = "[❯](bold error)"
+success_symbol = "[❯](bold success)"
+error_symbol = "[✗](bold error)"
 
 [cmd_duration]
 disabled = false

@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 const catalog = [
   ['website', 'og-image', 'Theme family', 'theme.santi020k.com', 'Theme Family', 'One monochrome system, one violet accent.', '#945df4'],
-  ['vscode-website', 'og-image', 'VS Code color theme', 'theme.santi020k.com/vscode/', 'VS Code Theme', 'Six focused variants for long sessions.', '#945df4'],
+  ['vscode-website', 'og-image', 'VS Code color theme', 'theme.santi020k.com/vscode/', 'VS Code Theme', 'Twelve variants for long sessions.', '#945df4'],
   ['chrome-website', 'og-image', 'Chrome browser theme', 'theme.santi020k.com/chrome/', 'Chrome Theme', 'Dark and light browser chrome.', '#b48df7'],
   ['zed-website', 'og-image', 'Zed theme', 'theme.santi020k.com/zed/', 'Zed Theme', 'Monochrome variants for a fast editor.', '#945df4'],
   ['codex-website', 'og-image', 'Codex custom themes', 'theme.santi020k.com/codex/', 'Codex Theme', 'Dark and light. One-line import.', '#945df4'],
@@ -23,7 +23,7 @@ const catalog = [
   ['website', 'og-appearance', 'Wallpaper Appearance', 'theme.santi020k.com/gallery/appearance/', 'Wallpaper Appearance', 'Paired light and dark wallpaper setup.', '#945df4'],
   ['website', 'og-design', 'Visual Guide', 'theme.santi020k.com/design/', 'Visual Guide', 'Color, typography, and shared tokens.', '#945df4'],
   ['website', 'og-support', 'Theme Support', 'theme.santi020k.com/support/', 'Theme Support', 'Bug reports, coverage, and releases.', '#945df4'],
-  ['website', 'og-gallery', 'Wallpaper Gallery', 'theme.santi020k.com/gallery/', 'Wallpaper Gallery', 'Eight designs. Light and dark downloads.', '#945df4'],
+  ['website', 'og-gallery', 'Artwork Gallery', 'theme.santi020k.com/gallery/', 'Artwork Gallery', 'Wallpapers, banners and square covers.', '#945df4'],
   ['website', 'og-archive', 'Classic Archive', 'theme.santi020k.com/gallery/archive/', 'Classic Archive', 'Earlier wallpapers, banners, and logos.', '#945df4'],
   ['terminal-website', 'og-image', 'Terminal theme', 'theme.santi020k.com/terminal/', 'Terminal Theme', 'Color and prompt, in sync.', '#945df4'],
   ['terminal-website', 'og-zsh', 'Curated shell setup', 'theme.santi020k.com/terminal/docs/zsh/', 'Zsh Setup', 'Fast shell tools, configured together.', '#b48df7'],

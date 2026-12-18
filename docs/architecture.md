@@ -187,7 +187,7 @@ The VS Code extension package is the lead product surface. Its themes live in `p
 Contrast math used by generators and validators lives in `scripts/lib/color-contrast.mjs`.
 It is internal build tooling, shared by native ports and VS Code without importing a
 product validator. Six- and eight-digit hex colors are validated before calculation;
-translucent backgrounds resolve over white and foregrounds resolve over that background.
+translucent backgrounds resolve over the supplied canvas (white by default) before the foreground is applied.
 Native artifact parsing, token requirements, and minimum contrast thresholds stay package-owned.
 
 Keep these behaviors package-owned:
@@ -265,6 +265,18 @@ Run the narrowest useful check first, then broaden when the change crosses works
 | Raycast, Slack, JetBrains, or Xcode theme changes | The matching `pnpm run validate:<surface>` command |
 | Website-only changes | `pnpm run site:build` |
 | Cross-surface or release-ready changes | `pnpm run validate` |
+
+### Checking selections in VS Code
+
+Run `pnpm run test:visual` on a desktop with VS Code installed. Set `VSCODE_EXECUTABLE`
+to the application executable. On macOS this is usually
+`/Applications/Visual Studio Code.app/Contents/MacOS/Code`.
+
+The test launches a separate VS Code profile, opens a TypeScript diff and selects
+both panes. It compares the rendered backgrounds of an inserted and a removed word
+with the expected colors, then checks comment contrast against each sampled fill.
+The four screenshots are in `packages/santi020k-theme/dist/visual/`. A rerun replaces
+these local review images. The VSIX excludes them.
 
 If pnpm policy checks block local script execution, document the exact policy failure and run direct equivalent checks where practical, such as package entrypoint syntax checks and direct Astro builds from the affected apps.
 

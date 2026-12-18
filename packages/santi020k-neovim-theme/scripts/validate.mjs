@@ -20,8 +20,24 @@ for (const [, appearance, block] of modes) {
     return value
   }
 
-  for (const group of ['Normal', 'Comment', 'String', 'Function', 'Statement', 'Type', 'Constant', 'DiagnosticError', 'DiagnosticWarn', 'DiagnosticInfo', 'DiagnosticHint']) {
-    for (const background of ['Normal', 'NormalFloat', 'Visual']) {
+  const selection = field('Visual', 'bg')
+
+  assert.ok(contrastRatio(selection, field('Normal', 'bg')) >= 2, `${appearance}: selection on canvas`)
+
+  assert.ok(contrastRatio(selection, field('CursorLine', 'bg')) >= 1.8, `${appearance}: selection on current line`)
+
+  for (const group of ['Search', 'IncSearch', 'MatchParen', 'DiffChange', 'DiffText', 'LspReferenceText', 'LspReferenceWrite']) {
+    assert.notEqual(selection, field(group, 'bg'), `${appearance}: ${group} looks like a selection`)
+  }
+
+  for (const group of ['Search', 'IncSearch', 'Cursor', 'MatchParen', 'PmenuSel', 'StatusLine', 'DiffText', 'Todo']) {
+    assert.ok(contrastRatio(field(group, 'fg'), field(group, 'bg')) >= 4.5, `${appearance}: unreadable ${group}`)
+  }
+
+  assert.ok(contrastRatio(field('PmenuSel', 'bg'), field('Pmenu', 'bg')) >= 3, `${appearance}: completion focus`)
+
+  for (const group of ['Normal', 'Comment', 'String', 'Function', 'Statement', 'Type', 'Constant', 'Operator', 'Special', 'Delimiter', 'Underlined', 'DiagnosticError', 'DiagnosticWarn', 'DiagnosticInfo', 'DiagnosticHint', 'DiagnosticOk']) {
+    for (const background of ['Normal', 'NormalFloat', 'CursorLine', 'LspReferenceText', 'Visual']) {
       assert.ok(contrastRatio(field(group, 'fg'), field(background, 'bg')) >= 4.5, `${appearance}: ${group} on ${background}`)
     }
   }

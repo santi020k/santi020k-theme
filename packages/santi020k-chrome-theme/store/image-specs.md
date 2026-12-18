@@ -27,8 +27,8 @@
 
 **What to capture (recommended sequence):**
 
-1. **Toolbar + tabs** — several open tabs showing active vs inactive distinction and the purple `tab_line` accent. Include the omnibox with text typed.
-2. **New Tab page** — NTP showing the near-black `#070707` background with links and section headers.
+1. **Toolbar + tabs** — show the active tab’s violet title beside several inactive tabs. Include text in the omnibox.
+2. **New Tab page** — NTP showing the charcoal `#141414` background with links and section headers.
 3. **Incognito window** — slightly darker frame variant.
 4. **Side-by-side with VS Code** — optional, shows palette alignment.
 5. **Multiple tabs + bookmarks bar** — shows `bookmark_text` color and tab strip at scale.
@@ -45,12 +45,12 @@
 |------|-------|
 | Size | **440×280 px** |
 | Format | PNG or JPEG |
-| Content | Theme name + palette swatches on a `#0b0712` background |
+| Content | Theme name and palette swatches on the theme canvas |
 
 Design guide:
-- Background: `#0b0712` (frame color)
-- Wordmark: "Santi020k" in `#dfdde3`, small "Theme" subtitle in `#b6b2bd`
-- Accent bar or dot row in `#752df0` / `#945df4` / `#b48df7`
+- Use `#141414` for the dark canvas and `#fafafa` for light.
+- Set the wordmark in `#c8c8c8` on dark or `#373737` on light.
+- Use the active tab title color for the violet swatch.
 - No white borders — Chrome adds padding in the listing card
 
 ## Marquee banner (optional — improves featuring odds)
@@ -61,7 +61,7 @@ Design guide:
 | Format | PNG or JPEG |
 | Content | Same visual language as promo tile, wider composition |
 
-Use a horizontal gradient from `#070707` → `#141414` as the base.
+Use a subtle gradient from the New Tab background to the section surface.
 
 ## Generated assets
 

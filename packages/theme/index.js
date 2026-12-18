@@ -35,13 +35,16 @@ export const chromeThemeImageRequirements = {
 
 export const chromeThemeSourceTokenRoles = [
   { chrome: 'bookmark_text', source: 'editor.foreground' },
-  { chrome: 'button_background', source: 'sideBar.background', transform: 'buttonSurface' },
+  { chrome: 'button_background', source: 'sideBar.background' },
   { chrome: 'control_background', source: 'tab.border' },
   { chrome: 'frame', source: 'titleBar.activeBackground' },
-  { chrome: 'frame_inactive', source: 'titleBar.activeBackground', transform: 'inactiveFrame' },
+  { chrome: 'frame_inactive', source: 'tab.unfocusedInactiveBackground' },
   { chrome: 'frame_incognito', source: 'titleBar.activeBackground', transform: 'incognitoFrame' },
   { chrome: 'frame_incognito_inactive', source: 'titleBar.activeBackground', transform: 'inactiveIncognitoFrame' },
-  { chrome: 'background_tab', source: 'tab.inactiveBackground' },
+  { chrome: 'background_tab', source: 'titleBar.activeBackground' },
+  { chrome: 'background_tab_inactive', source: 'tab.unfocusedInactiveBackground' },
+  { chrome: 'background_tab_incognito', source: 'titleBar.activeBackground', transform: 'incognitoFrame' },
+  { chrome: 'background_tab_incognito_inactive', source: 'titleBar.activeBackground', transform: 'inactiveIncognitoFrame' },
   { chrome: 'ntp_background', source: 'editor.background' },
   { chrome: 'ntp_header', source: 'sideBar.background' },
   { chrome: 'ntp_link', source: 'textLink.foreground' },
@@ -50,27 +53,28 @@ export const chromeThemeSourceTokenRoles = [
   { chrome: 'ntp_section_link', source: 'textLink.activeForeground' },
   { chrome: 'ntp_section_text', source: 'icon.foreground' },
   { chrome: 'ntp_text', source: 'editor.foreground' },
-  { chrome: 'omnibox_background', source: 'editor.background' },
+  { chrome: 'omnibox_background', source: 'chrome.variant.omnibox' },
   { chrome: 'omnibox_text', source: 'editor.foreground' },
   { chrome: 'tab_background_separator', source: 'tab.border' },
-  { chrome: 'tab_background_text', source: 'chrome.variant.inactiveTabText' },
-  { chrome: 'tab_background_text_inactive', source: 'tab.inactiveForeground' },
+  { chrome: 'tab_background_text', source: 'tab.inactiveForeground' },
+  { chrome: 'tab_background_text_inactive', source: 'tab.unfocusedInactiveForeground' },
   { chrome: 'tab_background_text_incognito', source: 'tab.inactiveForeground' },
   { chrome: 'tab_background_text_incognito_inactive', source: 'tab.unfocusedInactiveForeground' },
   { chrome: 'tab_line', source: 'tab.activeBorder' },
-  { chrome: 'tab_text', source: 'tab.activeForeground' },
-  { chrome: 'toolbar', source: 'sideBar.background' },
+  { chrome: 'tab_text', source: 'chrome.variant.activeTabText' },
+  { chrome: 'toolbar', source: 'tab.activeBackground' },
   { chrome: 'toolbar_button_icon', source: 'icon.foreground' },
   { chrome: 'toolbar_text', source: 'editor.foreground' }
 ]
 
 export const chromeThemeContrastPairs = [
-  { fg: 'tab_text', bg: 'frame', label: 'Active Tab Text' },
+  { fg: 'tab_text', bg: 'toolbar', label: 'Active Tab Text' },
+  { fg: 'tab_line', bg: 'toolbar', label: 'Active Tab Indicator', minRatio: 3 },
+  { fg: 'tab_line', bg: 'frame', label: 'Tab Indicator on Frame', minRatio: 3 },
   { fg: 'tab_background_text', bg: 'background_tab', label: 'Inactive Tab Text' },
-  { fg: 'tab_background_text_inactive', bg: 'background_tab', label: 'Unfocused Tab Text', minRatio: 3 },
-  { fg: 'tab_background_text_incognito', bg: 'frame_incognito', label: 'Incognito Tab Text', minRatio: 3 },
-  { fg: 'tab_background_text_incognito_inactive', bg: 'frame_incognito_inactive', label: 'Incognito Inactive Tab Text', minRatio: 3 },
-  { fg: 'tab_line', bg: 'frame', label: 'Active Tab Accent', minRatio: 3 },
+  { fg: 'tab_background_text_inactive', bg: 'background_tab_inactive', label: 'Unfocused Tab Text' },
+  { fg: 'tab_background_text_incognito', bg: 'background_tab_incognito', label: 'Incognito Tab Text' },
+  { fg: 'tab_background_text_incognito_inactive', bg: 'background_tab_incognito_inactive', label: 'Incognito Inactive Tab Text' },
   { fg: 'bookmark_text', bg: 'toolbar', label: 'Bookmark Text' },
   { fg: 'ntp_text', bg: 'ntp_background', label: 'NTP Text' },
   { fg: 'ntp_link', bg: 'ntp_background', label: 'NTP Link' },
@@ -134,53 +138,61 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
     return value.slice(0, 7)
   }
 
+  const dark = variant === 'dark'
+  const sidebar = hex('sideBar.background')
   const frame = hex('titleBar.activeBackground')
-  const toolbar = hex('sideBar.background')
+  const tabInactiveBg = hex('tab.inactiveBackground')
+  const inactiveFrame = hex('tab.unfocusedInactiveBackground', tabInactiveBg)
+  const incognitoFrame = dark ? darkenHex(frame, 0.55) : [25, 25, 25]
+  const inactiveIncognitoFrame = dark ? darkenHex(frame, 0.4) : [20, 20, 20]
+  // Chrome paints the active tab with the toolbar surface. Its supported
+  // tab_text color carries the accent even when the legacy tab_line is ignored.
+  const toolbar = hex('tab.activeBackground', sidebar)
   const editorBg = hex('editor.background')
   const editorFg = hex('editor.foreground')
   const iconFg = hex('icon.foreground')
   const link = hex('textLink.foreground')
   const linkActive = hex('textLink.activeForeground')
   const tabBorder = hex('tab.border')
-  const tabInactiveBg = hex('tab.inactiveBackground')
-  const tabActiveFg = hex('tab.activeForeground')
   const tabInactiveFg = hex('tab.inactiveForeground')
   const tabAccent = hex('tab.activeBorder')
   const unfocusedFg = hex('tab.unfocusedInactiveForeground')
-  const tabBackgroundText = variant === 'light' ? '#494949' : '#949494'
 
   const colors = {
     bookmark_text: hexToRgb(editorFg),
-    button_background: darkenHex(toolbar, variant === 'dark' ? 1.25 : 0.95),
+    button_background: hexToRgb(sidebar),
     control_background: hexToRgb(tabBorder),
 
     frame: hexToRgb(frame),
-    frame_inactive: darkenHex(frame, 0.85),
-    frame_incognito: variant === 'dark' ? darkenHex(frame, 0.72) : [25, 25, 25],
-    frame_incognito_inactive: variant === 'dark' ? darkenHex(frame, 0.2) : [20, 20, 20],
+    frame_inactive: hexToRgb(inactiveFrame),
+    frame_incognito: incognitoFrame,
+    frame_incognito_inactive: inactiveIncognitoFrame,
 
-    background_tab: hexToRgb(tabInactiveBg),
+    background_tab: hexToRgb(frame),
+    background_tab_inactive: hexToRgb(inactiveFrame),
+    background_tab_incognito: incognitoFrame,
+    background_tab_incognito_inactive: inactiveIncognitoFrame,
 
     ntp_background: hexToRgb(editorBg),
-    ntp_header: hexToRgb(toolbar),
+    ntp_header: hexToRgb(sidebar),
     ntp_link: hexToRgb(link),
     ntp_link_underline: hexToRgb(link),
-    ntp_section: hexToRgb(toolbar),
+    ntp_section: hexToRgb(sidebar),
     ntp_section_link: hexToRgb(linkActive),
     ntp_section_text: hexToRgb(iconFg),
     ntp_text: hexToRgb(editorFg),
 
-    omnibox_background: hexToRgb(editorBg),
+    omnibox_background: hexToRgb(dark ? editorBg : tabInactiveBg),
     omnibox_text: hexToRgb(editorFg),
 
     tab_background_separator: hexToRgb(tabBorder),
-    tab_background_text: hexToRgb(tabBackgroundText),
-    tab_background_text_inactive: hexToRgb(tabInactiveFg),
+    tab_background_text: hexToRgb(tabInactiveFg),
+    tab_background_text_inactive: hexToRgb(unfocusedFg),
     // Light incognito keeps a night frame, so its tab text uses the night ink scale.
-    tab_background_text_incognito: variant === 'dark' ? hexToRgb(tabInactiveFg) : [172, 172, 172],
-    tab_background_text_incognito_inactive: variant === 'dark' ? hexToRgb(unfocusedFg) : [126, 126, 126],
+    tab_background_text_incognito: dark ? hexToRgb(tabInactiveFg) : [172, 172, 172],
+    tab_background_text_incognito_inactive: dark ? hexToRgb(unfocusedFg) : [136, 136, 136],
     tab_line: hexToRgb(tabAccent),
-    tab_text: hexToRgb(tabActiveFg),
+    tab_text: hexToRgb(dark ? linkActive : link),
 
     toolbar: hexToRgb(toolbar),
     toolbar_button_icon: hexToRgb(iconFg),
@@ -188,7 +200,7 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
   }
 
   const properties = {
-    ntp_logo_alternate: variant === 'dark' ? 1 : 0
+    ntp_logo_alternate: Number(dark)
   }
 
   return {
@@ -232,7 +244,7 @@ export const createTerminalPaletteFromVSCodeColors = vscodeColors => {
   return {
     background: hex('terminal.background'),
     foreground: hex('terminal.foreground'),
-    cursor: hex('editorCursor.foreground'),
+    cursor: hex(vscodeColorMap.has('terminalCursor.foreground') ? 'terminalCursor.foreground' : 'editorCursor.foreground'),
     ansi: terminalAnsiTokenOrder.map(hex)
   }
 }
@@ -372,6 +384,22 @@ const assetPaths = [
   'assets/wallpapers/monochrome-v1/crosshair-light-desktop.webp',
   'assets/wallpapers/monochrome-v1/crosshair-light-mobile.png',
   'assets/wallpapers/monochrome-v1/crosshair-light-mobile.webp',
+  'assets/wallpapers/monochrome-v2/echo-dark-desktop.png',
+  'assets/wallpapers/monochrome-v2/echo-dark-desktop.webp',
+  'assets/wallpapers/monochrome-v2/echo-dark-mobile.png',
+  'assets/wallpapers/monochrome-v2/echo-dark-mobile.webp',
+  'assets/wallpapers/monochrome-v2/echo-light-desktop.png',
+  'assets/wallpapers/monochrome-v2/echo-light-desktop.webp',
+  'assets/wallpapers/monochrome-v2/echo-light-mobile.png',
+  'assets/wallpapers/monochrome-v2/echo-light-mobile.webp',
+  'assets/wallpapers/monochrome-v2/pleat-dark-desktop.png',
+  'assets/wallpapers/monochrome-v2/pleat-dark-desktop.webp',
+  'assets/wallpapers/monochrome-v2/pleat-dark-mobile.png',
+  'assets/wallpapers/monochrome-v2/pleat-dark-mobile.webp',
+  'assets/wallpapers/monochrome-v2/pleat-light-desktop.png',
+  'assets/wallpapers/monochrome-v2/pleat-light-desktop.webp',
+  'assets/wallpapers/monochrome-v2/pleat-light-mobile.png',
+  'assets/wallpapers/monochrome-v2/pleat-light-mobile.webp',
   'assets/wallpapers/minimal-v2/halo-dark-desktop.png',
   'assets/wallpapers/minimal-v2/halo-dark-desktop.webp',
   'assets/wallpapers/minimal-v2/halo-dark-mobile.png',

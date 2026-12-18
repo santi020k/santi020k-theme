@@ -1,5 +1,5 @@
 ---
-import { Button, Checkbox, Field, Label, RadioGroup, Select } from '@santi020k/lumen-astro'
+import { Checkbox, CopyButton, Field, Label, Link, RadioGroup, Select } from '@santi020k/lumen-astro'
 
 import MonoStage from '../../../website/src/components/MonoStage.astro'
 import TerminalPreview from '../components/TerminalPreview.astro'
@@ -16,23 +16,46 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', na
   </MonoStage>
 
   <div class="mono-sheet configurator-sheet">
-    <section class="mono-shell configurator-page" data-configurator aria-labelledby="configure-title">
+    <div class="mono-shell configurator-page" data-configurator>
+      <noscript><p>The example shows the default setup. To choose your settings in the terminal, run <code>santi020k-terminal configure</code>.</p></noscript>
       <div class="configurator-layout">
         <form class="configurator-controls" aria-label="Terminal configuration">
           <RadioGroup><legend><span class="mono-label">Shell</span></legend><label><input type="radio" name="shell" value="zsh" checked /> Zsh</label><label><input type="radio" name="shell" value="bash" /> Bash</label><label><input type="radio" name="shell" value="fish" /> Fish</label><label><input type="radio" name="shell" value="all" /> All</label></RadioGroup>
           <RadioGroup><legend><span class="mono-label">Prompt</span></legend><label><input type="radio" name="prompt" value="rich" checked /> Rich icons</label><label><input type="radio" name="prompt" value="portable" /> Portable labels</label><label><input type="radio" name="prompt" value="minimal" /> Minimal</label></RadioGroup>
           <div class="configurator-row"><Field><Label for="configure-terminal">Terminal</Label><Select id="configure-terminal" name="terminal" value="skip" options={[{ value: 'skip', label: 'Skip colors' }, { value: 'iterm2', label: 'iTerm2' }, { value: 'ghostty', label: 'Ghostty' }, { value: 'kitty', label: 'Kitty' }, { value: 'wezterm', label: 'WezTerm' }, { value: 'alacritty', label: 'Alacritty' }, { value: 'windows-terminal', label: 'Windows Terminal' }]} /></Field><Field><Label for="configure-palette">Palette</Label><Select id="configure-palette" name="palette" value="dark" options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]} /></Field></div>
-          <fieldset><legend><span class="mono-label">Runtime modules</span></legend><label><Checkbox name="module" value="nodejs" checked /> Node.js</label><label><Checkbox name="module" value="python" checked /> Python</label><label><Checkbox name="module" value="rust" /> Rust</label><label><Checkbox name="module" value="golang" /> Go</label><label><Checkbox name="module" value="docker_context" checked /> Docker</label></fieldset>
+          <fieldset data-runtime-modules>
+            <legend><span class="mono-label">Runtime modules</span></legend>
+            <p class="module-hint">Choose Rich icons or Portable labels to preview runtime modules.</p>
+            <label><Checkbox name="module" value="nodejs" checked /> Node.js</label>
+            <label><Checkbox name="module" value="python" checked /> Python</label>
+            <label><Checkbox name="module" value="rust" /> Rust</label>
+            <label><Checkbox name="module" value="golang" /> Go</label>
+            <label><Checkbox name="module" value="docker_context" checked /> Docker</label>
+          </fieldset>
         </form>
-        <div class="configurator-result" aria-live="polite">
+        <div class="configurator-result">
           <div class="mono-frame terminal-stage-frame" data-mono-curtain-frame>
-            <TerminalPreview prompt id="configurator-preview" />
+            <TerminalPreview prompt id="configurator-preview" showPaletteSwitch={false} />
           </div>
-          <h2>Your setup command</h2><p>Install the formula first, then run:</p><div class="command"><code data-config-command>santi020k-terminal configure zsh rich skip dark</code><Button variant="ghost" data-copy-dynamic aria-label="Copy generated setup command">Copy</Button></div>
-          <div data-custom-command hidden><h3>Optional custom prompt</h3><div class="command"><code data-prompt-command></code><Button variant="ghost" data-copy-dynamic aria-label="Copy custom prompt command">Copy</Button></div></div>
+          <h2>Your setup command</h2>
+          <p><Link href="/terminal/docs/#install">Install the formula</Link> before running this command.</p>
+          <div class="command">
+            <code id="setup-command" data-config-command aria-live="polite">santi020k-terminal configure zsh rich skip dark</code>
+            <CopyButton variant="ghost" target="#setup-command" label="Copy generated setup command" copiedLabel="Copied" errorLabel="Select text" />
+          </div>
+          <div aria-live="polite">
+            <div data-custom-command hidden>
+              <h3>Optional custom prompt</h3>
+              <p>This creates a separate Rich icons preset with your chosen modules. Your active prompt stays the same.</p>
+              <div class="command">
+                <code id="prompt-command" data-prompt-command></code>
+                <CopyButton variant="ghost" target="#prompt-command" label="Copy custom prompt command" copiedLabel="Copied" errorLabel="Select text" />
+              </div>
+            </div>
+          </div>
           <p class="configurator-note">The CLI backs up managed files. Use <code>colors install … --dry-run</code> to inspect a color installation before writing it.</p>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 </SiteLayout>

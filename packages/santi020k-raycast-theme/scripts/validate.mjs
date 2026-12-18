@@ -33,8 +33,22 @@ for (const appearance of ['dark', 'light']) {
     }
   }
 
-  if (contrastRatio(theme.colors.text, theme.colors.background) < 4.5) {
-    throw new Error(`Raycast ${appearance} primary text must meet 4.5:1 contrast.`)
+  const { background, backgroundSecondary, text, selection } = theme.colors
+
+  for (const surface of [background, backgroundSecondary]) {
+    if (contrastRatio(selection, surface) < 3) {
+      throw new Error(`Raycast ${appearance} selection must stand out against ${surface} at 3:1.`)
+    }
+
+    for (const key of ['text', 'loader', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'magenta']) {
+      if (contrastRatio(theme.colors[key], surface) < 4.5) {
+        throw new Error(`Raycast ${appearance} ${key} must meet 4.5:1 contrast on ${surface}.`)
+      }
+    }
+  }
+
+  if (contrastRatio(text, selection) < 4.5) {
+    throw new Error(`Raycast ${appearance} selected text must meet 4.5:1 contrast.`)
   }
 
   const parsedUrl = new URL(importUrl)
@@ -43,8 +57,8 @@ for (const appearance of ['dark', 'light']) {
     throw new Error(`Raycast ${appearance} import URL is invalid.`)
   }
 
-  if (parsedUrl.searchParams.get('colors')?.split(',').length !== requiredColors.length) {
-    throw new Error(`Raycast ${appearance} import URL must include all colors.`)
+  if (parsedUrl.searchParams.get('colors') !== requiredColors.map(key => theme.colors[key]).join(',')) {
+    throw new Error(`Raycast ${appearance} import URL must match the exported colors in Theme Studio order.`)
   }
 }
 

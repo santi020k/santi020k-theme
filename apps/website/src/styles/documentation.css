@@ -64,6 +64,18 @@
   outline-offset: 3px;
 }
 
+/* Forced colors can turn every transparent tab border into a visible underline. */
+@media (forced-colors: active) {
+  .documentation-page :is([data-slot="code-tabs"], .screenshot-showcase) [role="tab"] {
+    border-bottom: 0;
+  }
+
+  :is([data-slot="code-tabs"], .screenshot-showcase) [role="tab"][aria-selected="true"] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+}
+
 .documentation-page [data-slot="code-tabs"] {
   min-width: 0;
   max-width: 100%;
@@ -76,6 +88,26 @@
 
 .documentation-page [data-slot="code-tabs"] [role="tabpanel"] { padding: 1rem 0 0; }
 .documentation-page [data-slot="code-tabs"] [data-slot="code"] { margin: 0; }
+
+/* Keep long commands and preset strings from scrolling behind the copy button. */
+[data-slot="code-tabs"] figure[data-slot="code"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--ui-code-bg);
+}
+
+[data-slot="code-tabs"] figure[data-slot="code"] > pre {
+  grid-area: 1 / 1;
+  padding-inline-end: 0.75rem;
+}
+
+[data-slot="code-tabs"] figure[data-slot="code"] > figcaption {
+  position: static;
+  grid-area: 1 / 2;
+  align-self: start;
+  margin: 0.375rem 0.75rem 0.375rem 0.375rem;
+}
+
 .documentation-page figure[data-slot="code"] {
   min-width: 0;
   max-width: 100%;
@@ -117,14 +149,14 @@
   .documentation-page .hero-copy > h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
 }
 
-.documentation-page [data-slot="code"] [data-ui-code-copy] {
+:is(.documentation-page, [data-slot="code-tabs"]) [data-slot="code"] [data-ui-code-copy] {
   min-width: var(--site-control-min-height);
   min-height: var(--site-control-min-height);
   border-radius: var(--site-arrow-radius);
   background: var(--site-surface);
   color: var(--site-ink);
 }
-.documentation-page [data-slot="code"] [data-ui-code-copy]:focus-visible {
+:is(.documentation-page, [data-slot="code-tabs"]) [data-slot="code"] [data-ui-code-copy]:focus-visible {
   outline: 2px solid var(--site-brand);
   outline-offset: 2px;
 }

@@ -8,10 +8,38 @@ await import('../../apps/website/src/scripts/wallpaper-dialogs.ts')
 
 const initialize = lifecycle.mock.calls[0][1]
 
+const select = (value, ...others) => Object.assign(new EventTarget(), {
+  value,
+  options: [value, ...others].map(option => ({ value: option, defaultSelected: option === value }))
+})
+
 class Dialog extends EventTarget {
   open = false
   share = { dataset: {} }
-  querySelector = () => this.share
+  form = new EventTarget()
+
+  constructor (banner) {
+    super()
+
+    this.controls = {
+      appearance: select('dark', 'light'),
+      profile: select('webp-high', 'webp-small', 'png-lossless', 'jpg-high'),
+      ...banner ? { layout: select('wide', 'square') } : {
+        device: select('desktop', 'mobile'),
+        'desktop-resolution': select('2560x1440', '1920x1080', '3840x2160'),
+        'mobile-resolution': select('1170x2532', '1080x2340')
+      }
+    }
+  }
+
+  querySelector = selector => {
+    if (selector === 'form') return this.form
+
+    if (selector.startsWith('select')) return this.controls[selector.match(/name="([\w-]+)"/u)?.[1]]
+
+    return this.share
+  }
+
   showModal = vi.fn(() => { this.open = true })
   close = vi.fn(() => {
     this.open = false
@@ -28,7 +56,7 @@ const setup = ({ missing = false, url = 'https://theme.example/gallery/' } = {})
       dataset: ['studio', 'orbit'].includes(slug) ? { bannerDialog: `banner-dialog-${slug}`, bannerSlug: slug } : { wallpaperDialog: `wallpaper-dialog-${slug}`, wallpaperSlug: slug },
       setAttribute: vi.fn(), focus: vi.fn(), isConnected: true, getClientRects: () => [{}]
     }),
-    dialog: new Dialog()
+    dialog: new Dialog(['studio', 'orbit'].includes(slug))
   }))
 
   const controller = new AbortController()
@@ -126,6 +154,78 @@ describe('wallpaper preview navigation', () => {
     expect(dialog.share.dataset.copyValue).toBe(browser.location.href)
 
     expect(browser.history.replaceState).not.toHaveBeenCalled()
+  })
+
+  it('shares only the active phone size and nondefault options, and clears those on close', async () => {
+    const { browser, click, dialog } = setup({ url: 'https://theme.example/gallery/?from=home#art' })
+
+    click()
+
+    const { controls } = dialog
+
+    controls.appearance.value = 'light'
+
+    controls.device.value = 'mobile'
+
+    controls['desktop-resolution'].value = '3840x2160'
+
+    controls['mobile-resolution'].value = '1080x2340'
+
+    controls.profile.value = 'png-lossless'
+
+    dialog.dispatchEvent(new Event('change'))
+
+    expect(browser.location.href).toBe('https://theme.example/gallery/?from=home&wallpaper=halo&appearance=light&device=mobile&resolution=1080x2340&profile=png-lossless#art')
+
+    expect(dialog.share.dataset.copyValue).toBe(browser.location.href)
+
+    dialog.close()
+
+    await Promise.resolve()
+
+    expect(browser.location.href).toBe('https://theme.example/gallery/?from=home#art')
+  })
+
+  it('restores phone choices and defaults on same-design history changes without new entries', () => {
+    const { browser, dialog, restore } = setup({ url: 'https://theme.example/gallery/?wallpaper=halo&appearance=light&device=mobile&resolution=1080x2340&profile=jpg-high' })
+    const { controls } = dialog
+    const update = vi.fn()
+
+    dialog.form.addEventListener('change', update)
+
+    expect(controls.appearance.value).toBe('light')
+
+    expect(controls.device.value).toBe('mobile')
+
+    expect(controls['mobile-resolution'].value).toBe('1080x2340')
+
+    expect(controls.profile.value).toBe('jpg-high')
+
+    restore('?wallpaper=halo&resolution=3840x2160')
+
+    expect(controls.appearance.value).toBe('dark')
+
+    expect(controls.device.value).toBe('desktop')
+
+    expect(controls['desktop-resolution'].value).toBe('3840x2160')
+
+    expect(controls.profile.value).toBe('webp-high')
+
+    expect(update).toHaveBeenCalledTimes(1)
+
+    expect(dialog.showModal).toHaveBeenCalledTimes(1)
+
+    expect(dialog.share.dataset.copyValue).toBe(browser.location.href)
+
+    expect(browser.history.replaceState).not.toHaveBeenCalled()
+  })
+
+  it('rejects invalid options and sizes for the other screen when sharing', () => {
+    const { dialog } = setup({ url: 'https://theme.example/gallery/?wallpaper=halo&appearance=unknown&device=mobile&resolution=3840x2160&profile=svg&layout=square' })
+
+    expect(dialog.controls['mobile-resolution'].value).toBe('1170x2532')
+
+    expect(dialog.share.dataset.copyValue).toBe('https://theme.example/gallery/?wallpaper=halo&device=mobile')
   })
 
   it.each(['unknown', encodeURIComponent('<script>'), ''])('ignores unknown preview values without rewriting the URL: %s', slug => {
@@ -227,6 +327,25 @@ describe('wallpaper preview navigation', () => {
 
 
 describe('banner preview navigation', () => {
+  it('restores a square cover and updates the share link when the layout changes', () => {
+    const { entries, browser } = setup({ url: 'https://theme.example/gallery/?banner=studio&appearance=light&layout=square&profile=webp-small' })
+    const { dialog } = entries[2]
+
+    expect(dialog.controls.layout.value).toBe('square')
+
+    expect(dialog.controls.profile.value).toBe('webp-small')
+
+    expect(dialog.share.dataset.copyValue).toBe(browser.location.href)
+
+    dialog.controls.layout.value = 'wide'
+
+    dialog.dispatchEvent(new Event('change'))
+
+    expect(browser.location.search).toBe('?banner=studio&appearance=light&profile=webp-small')
+
+    expect(dialog.share.dataset.copyValue).toBe(browser.location.href)
+  })
+
   it('restores a banner and shares its own URL without altering wallpaper links', async () => {
     const { entries, browser } = setup({ url: 'https://theme.example/gallery/?banner=studio' })
     const { dialog, link } = entries[2]

@@ -1,7 +1,7 @@
 ---
 import { ButtonLink, Icon, Link } from '@santi020k/lumen-astro'
 
-import { previewHref, wallpaperDesigns, wallpaperHref } from '../../../../../artwork/wallpaper-catalog.mjs'
+import { thumbnailHref, wallpaperDesigns, wallpaperHref } from '../../../../../artwork/wallpaper-catalog.mjs'
 import MonoHeading from '../../components/MonoHeading.astro'
 import MonoStage from '../../components/MonoStage.astro'
 import ProductAction from '../../components/ProductAction.astro'
@@ -11,23 +11,16 @@ import ProductLayout from '../../layouts/ProductLayout.astro'
 const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 ---
 <ProductLayout name="Wallpaper appearance" slug="gallery/appearance" pageKind="guide" title="Light and dark wallpapers for Mac and iPhone — Santi020k" description="Download paired macOS HEIC wallpapers and learn how to switch saved iPhone wallpaper pairs with Shortcuts or Focus.">
-  <MonoStage label="For the rhythm of your day" title="A different light." subtitle="The same feeling." headingId="appearance-title">
-    <p>Keep the wallpaper you love as your screen moves between light and dark.</p>
-    <p>One paired file for Mac. Two saved setups and a simple automation for iPhone.</p>
+  <MonoStage label="Mac & iPhone" title="Wallpaper pairs." headingId="appearance-title">
+    <p>Match your wallpaper to light and dark mode. Use a paired HEIC on Mac or switch between saved wallpapers with Shortcuts or Focus on iPhone.</p>
     <Fragment slot="actions">
       <ProductAction href="#downloads">Choose a Mac wallpaper</ProductAction>
       <ProductAction href="#iphone" variant="secondary">Set up iPhone switching</ProductAction>
     </Fragment>
-    <ul slot="meta" aria-label="Guide at a glance">
-      <li>Mac: paired HEIC</li>
-      <li>iPhone: Shortcuts or Focus</li>
-      <li>{wallpaperDesigns.length} designs</li>
-      <li>Free download</li>
-    </ul>
     <figure slot="media" class="appearance-pair">
       <div class="appearance-pair-frames">
-        <div class="mono-frame" data-mono-curtain-frame><img src={previewHref('halo', 'light')} alt="Halo in pale lilac for light appearance" width="1920" height="1080" /><span class="mono-chip" aria-hidden="true">Light</span></div>
-        <div class="mono-frame" data-mono-curtain-frame><img src={previewHref('halo', 'dark')} alt="Halo in deep violet for dark appearance" width="1920" height="1080" /><span class="mono-chip" aria-hidden="true">Dark</span></div>
+        <div class="mono-frame" data-mono-curtain-frame><img src={thumbnailHref('halo', 'light')} alt="Halo in pale lilac for light appearance" width="960" height="540" /><span class="mono-chip" aria-hidden="true">Light</span></div>
+        <div class="mono-frame" data-mono-curtain-frame><img src={thumbnailHref('halo', 'dark')} alt="Halo in deep violet for dark appearance" width="960" height="540" /><span class="mono-chip" aria-hidden="true">Dark</span></div>
       </div>
       <figcaption class="port-caption">Halo · Two appearances, paired in one Mac wallpaper.</figcaption>
     </figure>
@@ -35,7 +28,7 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label="On your Mac" title="Let the wallpaper follow your appearance." count={3} headingId="install-title" />
+      <MonoHeading label="On your Mac" title="Set up automatic switching." count={3} headingId="install-title" />
       <div class="port-columns">
         <ol class="port-rows" data-mono-reveal="stagger">
           <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Save a paired HEIC</h3><p>Choose a design below and keep its file in a permanent folder. Each HEIC contains the original desktop composition in light and dark.</p></li>
@@ -52,14 +45,14 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
     </section>
 
     <section id="downloads" class="mono-shell port-section" aria-labelledby="pairing-heading">
-      <MonoHeading label="One design. Two appearances." title="Find your day-to-night pairing." count={wallpaperDesigns.length} headingId="pairing-heading">See both sides before you choose. Each Mac download pairs the light and dark artwork in one file. Free HEIC download · Original desktop dimensions.</MonoHeading>
+      <MonoHeading label="Downloads" title="Mac wallpapers." count={wallpaperDesigns.length} headingId="pairing-heading">Each HEIC pairs the light and dark artwork at its original desktop size. Choose a design to see individual images and phone versions.</MonoHeading>
       <ul class="appearance-downloads" data-mono-reveal="stagger">
         {wallpaperDesigns.map((design, position) => (
           <li class="appearance-design">
             <article aria-labelledby={`pairing-${design.slug}`}>
               <div class="appearance-previews">
-                <figure class="mono-frame" data-mono-curtain-frame><img src={previewHref(design.slug, 'light')} alt={`${design.name} light desktop artwork`} width="1920" height="1080" loading="lazy" decoding="async" /><figcaption class="mono-chip">Light</figcaption></figure>
-                <figure class="mono-frame" data-mono-curtain-frame><img src={previewHref(design.slug, 'dark')} alt={`${design.name} dark desktop artwork`} width="1920" height="1080" loading="lazy" decoding="async" /><figcaption class="mono-chip">Dark</figcaption></figure>
+                <figure class="mono-frame" data-mono-curtain-frame><img src={thumbnailHref(design.slug, 'light')} alt={`${design.name} light desktop artwork`} width="960" height="540" loading="lazy" decoding="async" /><figcaption class="mono-chip">Light</figcaption></figure>
+                <figure class="mono-frame" data-mono-curtain-frame><img src={thumbnailHref(design.slug, 'dark')} alt={`${design.name} dark desktop artwork`} width="960" height="540" loading="lazy" decoding="async" /><figcaption class="mono-chip">Dark</figcaption></figure>
               </div>
               <div class="appearance-design-heading">
                 <span class="mono-index" aria-hidden="true">{index(position)}</span>
@@ -79,7 +72,7 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
     </section>
 
     <section id="iphone" class="mono-shell port-section" aria-labelledby="iphone-title">
-      <MonoHeading label="On your iPhone" title="Two saved pairs. A daily rhythm." count={3} headingId="iphone-title" />
+      <MonoHeading label="On your iPhone" title="Schedule a wallpaper change." count={3} headingId="iphone-title" />
       <div class="port-columns">
         <ol class="port-rows" data-mono-reveal="stagger">
           <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Save both wallpaper pairs</h3><p>Use the <Link class="mono-text-link" variant="inherit" href="/iphone/">iPhone setup pack</Link> to create a light pair and a dark pair in Settings → Wallpaper. Keep their clocks and widgets readable.</p></li>
@@ -99,7 +92,7 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Keep it simple" title="Your artwork. Your choice." headingId="coverage-title">Mac downloads contain appearance metadata and two still images. iPhone uses your own saved wallpaper pairs; a Mac HEIC does not install a pair on iOS. No app, subscription, or configuration profile is required.</MonoHeading>
+      <MonoHeading label="Compatibility" title="Mac and iPhone formats." headingId="coverage-title">A Mac HEIC contains both images and their appearance settings. On iPhone, save each wallpaper separately. Neither setup needs an extra app or a configuration profile.</MonoHeading>
       <nav class="port-related" aria-label="Related pages">
         <Link class="mono-text-link" variant="inherit" href="/gallery/">Explore all wallpaper formats</Link>
         <Link class="mono-text-link" variant="inherit" href="/iphone/">Get the iPhone setup pack</Link>
@@ -109,6 +102,7 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 </ProductLayout>
 <style>
   .appearance-pair { margin: 0; }
+  .appearance-pair .mono-chip, .appearance-previews .mono-chip { inset: .75rem auto auto .75rem; }
   .appearance-pair-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mono-gutter); }
   .appearance-pair-frames > .mono-frame,
   .appearance-previews > .mono-frame { aspect-ratio: 16 / 9; margin: 0; }
@@ -122,5 +116,5 @@ const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
   .appearance-design-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
   .port-section .appearance-archive { margin-block: clamp(2.5rem, 5vw, 4rem) 0; }
   @media (max-width: 52rem) { .appearance-downloads { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 30rem) { .appearance-pair-frames { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 30rem) { .appearance-pair-frames, .appearance-previews { grid-template-columns: minmax(0, 1fr); } }
 </style>

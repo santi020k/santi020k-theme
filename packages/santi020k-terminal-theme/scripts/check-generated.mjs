@@ -12,8 +12,16 @@ const websiteStarship = resolve(root, '../../apps/terminal-website/public/starsh
 const websitePorts = resolve(root, '../../apps/terminal-website/public/ports')
 const checks = []
 
+const snapshot = Object.fromEntries(Object.entries(palettes).map(([mode, { background, foreground, cursor, ansi }]) => [
+  mode, { background, foreground, cursor, ansi }
+]))
+
+checks.push([resolve(root, 'vscode-colors.json'), `${JSON.stringify(snapshot, null, 2)}\n`])
+
 for (const palette of Object.values(palettes)) {
   checks.push([resolve(root, 'iterm2', `${palette.name}.itermcolors`), renderIterm(palette)])
+
+  checks.push([resolve(root, '../../apps/terminal-website/public/themes', `${palette.name}.itermcolors`), renderIterm(palette)])
 
   const portChecks = [
     ['ghostty', `santi020k-${palette.slug}`, renderGhostty(palette)],

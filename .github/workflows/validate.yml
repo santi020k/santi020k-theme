@@ -137,7 +137,7 @@ jobs:
     needs: impact
     # Skipped only when the plan positively reports that no wallpaper input changed.
     if: needs.impact.outputs.appearance != 'false'
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 10
     steps:
       - name: Check out repository

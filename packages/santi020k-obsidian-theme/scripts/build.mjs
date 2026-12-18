@@ -15,15 +15,15 @@ const variables = appearance => {
     'background-modifier-border': p.border,
     'background-modifier-border-hover': p.muted,
     'background-modifier-border-focus': p.accent,
-    'background-modifier-hover': p.selection,
+    'background-modifier-hover': p.hover,
     'background-modifier-active-hover': p.selection,
     'background-modifier-form-field': p.background,
     'background-modifier-error': `color-mix(in srgb, ${p.error} 15%, ${p.background})`,
     'background-modifier-success': `color-mix(in srgb, ${p.success} 15%, ${p.background})`,
     'interactive-normal': p.surface,
-    'interactive-hover': p.selection,
+    'interactive-hover': p.hover,
     'interactive-accent': p.button,
-    'interactive-accent-hover': p.button,
+    'interactive-accent-hover': p.buttonHover,
     'text-on-accent': p.buttonText,
     'text-normal': p.foreground,
     'text-muted': p.muted,
@@ -34,7 +34,8 @@ const variables = appearance => {
     'text-warning': p.warning,
     'text-success': p.success,
     'text-selection': p.selection,
-    'text-highlight-bg': p.selection,
+    'text-highlight-bg': p.highlight,
+    'text-selection-inactive': p.inactiveSelection,
     'caret-color': p.accent,
     'color-accent': p.accent,
     'color-accent-1': p.accent,
@@ -44,7 +45,7 @@ const variables = appearance => {
     'color-yellow': p.string,
     'color-green': p.success,
     'color-cyan': p.info,
-    'color-blue': p.function,
+    'color-blue': p.type,
     'color-purple': p.accent,
     'color-pink': p.property,
     'code-background': p.surface,
@@ -64,7 +65,7 @@ const variables = appearance => {
     'link-external-color': p.accent,
     'link-external-color-hover': p.accent,
     'tag-color': p.accent,
-    'tag-background': p.selection,
+    'tag-background': p.hover,
     'nav-item-color': p.muted,
     'nav-item-color-active': p.foreground,
     'nav-item-background-active': p.selection,
@@ -80,7 +81,7 @@ const variables = appearance => {
     'table-border-color': p.border,
     'blockquote-border-color': p.accent,
     'checkbox-color': p.button,
-    'checkbox-color-hover': p.button,
+    'checkbox-color-hover': p.buttonHover,
     'checkbox-marker-color': p.buttonText
   }
 }
@@ -103,6 +104,28 @@ body {
 
 body.is-mobile {
   --file-margins: var(--size-4-4);
+}
+
+/* CodeMirror paints its selection behind the text. A filled search decoration
+   on top of it can hide the selected range or wash out the text. */
+@media (forced-colors: none) {
+  .markdown-source-view.mod-cm6 .cm-editor .cm-selectionLayer .cm-selectionBackground {
+    background-color: var(--text-selection-inactive);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-editor.cm-focused .cm-selectionLayer .cm-selectionBackground {
+    background-color: var(--text-selection);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-editor .cm-searchMatch {
+    background-color: transparent;
+    box-shadow: inset 0 -2px var(--text-warning);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-editor .cm-searchMatch.cm-searchMatch-selected {
+    outline: 1px solid var(--text-warning);
+    outline-offset: -1px;
+  }
 }
 `
 ].join('\n\n')

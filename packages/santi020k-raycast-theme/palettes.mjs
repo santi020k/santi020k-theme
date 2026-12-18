@@ -1,3 +1,26 @@
+import { readBaseTheme } from '../../scripts/lib/port-palette.mjs'
+
+// Raycast keeps the same text color on a selected result. These pairs keep
+// labels readable while separating the fill from both launcher surfaces.
+const launcherColors = (appearance, { text, selection, orange }) => {
+  const { colors } = readBaseTheme(appearance)
+
+  return {
+    background: colors['editor.background'],
+    backgroundSecondary: appearance === 'dark' ? colors['titleBar.activeBackground'] : colors['sideBar.background'],
+    text,
+    selection,
+    loader: colors.focusBorder,
+    red: colors['terminal.ansiRed'],
+    orange,
+    yellow: colors['terminal.ansiYellow'],
+    green: colors['terminal.ansiGreen'],
+    blue: colors['terminal.ansiBlue'],
+    purple: colors['terminal.ansiMagenta'],
+    magenta: colors['terminal.ansiBrightMagenta']
+  }
+}
+
 export const raycastThemes = [
   {
     author: 'Santiago Molina',
@@ -5,20 +28,7 @@ export const raycastThemes = [
     version: '1',
     name: 'Santi020k Dark',
     appearance: 'dark',
-    colors: {
-      background: '#070707',
-      backgroundSecondary: '#191919',
-      text: '#DADADA',
-      selection: '#945DF4',
-      loader: '#752DF0',
-      red: '#EA6962',
-      orange: '#D98A55',
-      yellow: '#E8B44A',
-      green: '#7DAEA3',
-      blue: '#6B82C8',
-      purple: '#945DF4',
-      magenta: '#B48DF7'
-    }
+    colors: launcherColors('dark', { text: '#e4e4e4', selection: '#7456aa', orange: '#d49a71' })
   },
   {
     author: 'Santiago Molina',
@@ -26,19 +36,6 @@ export const raycastThemes = [
     version: '1',
     name: 'Santi020k Light',
     appearance: 'light',
-    colors: {
-      background: '#FFFFFF',
-      backgroundSecondary: '#EDEDED',
-      text: '#161616',
-      selection: '#6319BE',
-      loader: '#6319BE',
-      red: '#C0392B',
-      orange: '#A84F18',
-      yellow: '#A06000',
-      green: '#20823A',
-      blue: '#2060C8',
-      purple: '#6319BE',
-      magenta: '#7730B8'
-    }
+    colors: launcherColors('light', { text: '#242424', selection: '#997cce', orange: '#994d25' })
   }
 ]

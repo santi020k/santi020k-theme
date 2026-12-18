@@ -173,13 +173,13 @@ with a violet glow) and **Crosshair** (the site's guide lines meeting at a viole
 **Crest** banner and cover. They are vector artwork from a Figma file; masters are exported at native size into
 `artwork/monochrome-v1/` and display sizes are downscaled, never upscaled; see its [README](artwork/monochrome-v1/README.md).
 
-The [gallery](https://theme.santi020k.com/gallery/) also includes Studio, Orbit, and Crest banners
-and square covers, each in light and dark. Their separately composed artwork downloads as
-2160 × 720 wide banners or 1200 × 1200 covers in PNG, JPG, or WEBP. Studio and Orbit masters and prompts live
-in `artwork/banners-v1/`, Crest masters in `artwork/monochrome-v1/`; `scripts/generate-banner-downloads.mjs` generates website exports.
-All ten current wallpaper designs, including Dune and Veil, remain in the main gallery.
+[Echo and Pleat](artwork/monochrome-v2/README.md) extend Monochrome with a mountain lake and
+a fan of folded paper. Both designs include light and dark wallpapers, banners and covers.
+The [gallery](https://theme.santi020k.com/gallery/) also offers Studio, Orbit and Crest as
+2160 × 720 banners and 1200 × 1200 covers. Choose PNG, JPG or WEBP, or get all five designs
+in the [banners and covers pack](apps/website/public/downloads/santi020k-banners-and-covers-v1.zip).
 
-All ten paired gallery designs include a paired macOS HEIC download. Visit the
+Each of the twelve wallpapers has a paired macOS HEIC download. Visit the
 [appearance guide](https://theme.santi020k.com/gallery/appearance/) for Mac setup and iPhone
 Shortcuts instructions. iPhone switching uses locally saved wallpaper pairs; it is not installed
 by the Mac file. On macOS, regenerate with `pnpm run generate:appearance` and validate with

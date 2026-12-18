@@ -40,7 +40,7 @@ The JSON files match Raycast Theme Studio exports and can also be contributed to
 pnpm --filter santi020k-raycast-theme run validate
 ```
 
-The validator checks the official 12-color shape, import URLs, mode parity, and primary text contrast.
+The validator checks both 12-color exports and their import URLs. It measures the contrast of selected text, the selection against both surfaces, and the ink and support colors in both modes.
 
 ## Resources
 

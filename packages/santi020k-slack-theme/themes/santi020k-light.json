@@ -2,26 +2,26 @@
   "appearance": "light",
   "name": "Santi020k Light",
   "legacy": [
-    "#FFFFFF",
-    "#F5F5F5",
-    "#6319BE",
-    "#FFFFFF",
-    "#F2F2F2",
-    "#161616",
-    "#20823A",
-    "#C0392B"
+    "#fafafa",
+    "#f1f1f1",
+    "#69479f",
+    "#fafafa",
+    "#e9e9e9",
+    "#373737",
+    "#306848",
+    "#a14140"
   ],
   "roles": {
-    "canvas": "#FFFFFF",
-    "sidebar": "#F5F5F5",
-    "sidebarHover": "#F2F2F2",
-    "activeItem": "#6319BE",
-    "activeItemText": "#FFFFFF",
-    "primaryText": "#161616",
-    "secondaryText": "#484848",
-    "link": "#6319BE",
-    "focus": "#6319BE",
-    "online": "#20823A",
-    "mention": "#C0392B"
+    "canvas": "#fafafa",
+    "sidebar": "#f1f1f1",
+    "sidebarHover": "#e9e9e9",
+    "activeItem": "#69479f",
+    "activeItemText": "#fafafa",
+    "primaryText": "#373737",
+    "secondaryText": "#515151",
+    "link": "#6b469e",
+    "focus": "#66429a",
+    "online": "#306848",
+    "mention": "#a14140"
   }
 }

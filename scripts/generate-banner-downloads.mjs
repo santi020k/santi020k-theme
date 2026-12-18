@@ -1,10 +1,13 @@
 import { createHash } from 'node:crypto'
+import { createWriteStream } from 'node:fs'
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { finished } from 'node:stream/promises'
 
+import { ZipArchive } from 'archiver'
 import sharp from 'sharp'
 
-import { bannerDesigns, bannerDownloadHref, bannerLayouts, bannerPreviewHref, bannerSocialHref } from '../artwork/banner-catalog.mjs'
+import { bannerDesigns, bannerDownloadHref, bannerLayouts, bannerPackHref, bannerPreviewHref, bannerSocialHref } from '../artwork/banner-catalog.mjs'
 import { appearances, exportProfiles } from '../artwork/wallpaper-catalog.mjs'
 
 const root = resolve(import.meta.dirname, '..')
@@ -75,5 +78,30 @@ for (const design of bannerDesigns) {
   // A dedicated landscape social crop leaves the downloadable compositions intact.
   await sharp(resolve(root, 'artwork', design.directory, `${design.slug}-light-square.png`)).resize(1200, 630).webp({ quality: 90 }).toFile(destination(bannerSocialHref(design.slug)))
 }
+
+// Keep the Classic archive intact. This pack contains the same high-quality WEBPs
+// as the individual buttons, in a stable order and with a fixed timestamp.
+const output = createWriteStream(destination(bannerPackHref))
+const archive = new ZipArchive({ store: true })
+const completion = finished(output)
+const date = new Date('2026-01-01T00:00:00Z')
+
+archive.on('error', error => output.destroy(error))
+
+archive.on('warning', error => output.destroy(error))
+
+archive.pipe(output)
+
+for (const { slug } of bannerDesigns) {
+  for (const { appearance, layout } of variants) {
+    const href = bannerDownloadHref(slug, appearance, layout.id, 'webp-high')
+
+    if (!href) throw new Error(`Missing pack image for ${slug}`)
+
+    archive.append(await readFile(destination(href)), { date, name: `${slug}-${appearance}-${layout.id}.webp`, mode: 0o644 })
+  }
+}
+
+await Promise.all([archive.finalize(), completion])
 
 console.log(`Generated ${created} banner downloads and ${bannerDesigns.length} social previews; unchanged downloads reused.`)

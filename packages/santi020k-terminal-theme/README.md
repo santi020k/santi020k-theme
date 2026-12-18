@@ -109,12 +109,16 @@ Detection follows macOS rather than an independently selected iTerm2 profile col
 ## Build and validate
 
 ```sh
+pnpm run build:themes
+pnpm --filter santi020k-terminal-theme run sync:themes
 pnpm --filter santi020k-terminal-theme run build
+node apps/terminal-website/scripts/sync-themes.mjs
 pnpm --filter santi020k-terminal-theme run validate
 ```
 
-Edit `palettes.mjs` for terminal colors, `prompt-presets.mjs` for shared prompt metadata, and `scripts/build.mjs` for output mappings. Validation parses every TOML file, checks generated assets and website downloads for drift, and renders smoke prompts when the Starship CLI is installed. Generated files should not be hand-edited.
-The shared dark and light palette is generated for iTerm2, Ghostty, Kitty, WezTerm, Windows Terminal, and Alacritty, with coordinated Starship and Zsh presets.
+Run these commands from the repository root. The terminal background, foreground, cursor, selection, and ANSI colors come from the VS Code base themes. Edit `palettes.mjs` for terminal-specific accents, `prompt-presets.mjs` for shared prompt metadata, and `scripts/build.mjs` for output mappings.
+
+Validation checks contrast, parses every TOML file, compares generated assets with website downloads, and renders smoke prompts when the Starship CLI is installed.
 
 ## Generated color presets
 

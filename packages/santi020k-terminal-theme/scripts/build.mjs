@@ -38,11 +38,38 @@ export const renderIterm = palette => {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n${entries.join('\n')}\n</dict>\n</plist>\n`
 }
 
-export const renderGhostty = palette => `# ${palette.name}\nbackground = ${palette.background}\nforeground = ${palette.foreground}\ncursor-color = ${palette.cursor}\ncursor-text = ${palette.cursorText}\nselection-background = ${palette.selection}\nselection-foreground = ${palette.selectedText}\n${palette.ansi.map((color, index) => `palette = ${index}=${color}`).join('\n')}\n`
+export const renderGhostty = palette => `# ${palette.name}
+background = ${palette.background}
+foreground = ${palette.foreground}
+cursor-color = ${palette.cursor}
+cursor-text = ${palette.cursorText}
+selection-background = ${palette.selection}
+selection-foreground = ${palette.selectedText}
+search-foreground = ${palette.searchText}
+search-background = ${palette.search}
+search-selected-foreground = ${palette.activeSearchText}
+search-selected-background = ${palette.activeSearch}
+${palette.ansi.map((color, index) => `palette = ${index}=${color}`).join('\n')}
+`
 
 export const renderKitty = palette => `# ${palette.name}\nbackground ${palette.background}\nforeground ${palette.foreground}\ncursor ${palette.cursor}\ncursor_text_color ${palette.cursorText}\nselection_background ${palette.selection}\nselection_foreground ${palette.selectedText}\nurl_color ${palette.link}\n${palette.ansi.map((color, index) => `color${index} ${color}`).join('\n')}\n`
 
-export const renderWezterm = palette => `return {\n  foreground = '${palette.foreground}',\n  background = '${palette.background}',\n  cursor_bg = '${palette.cursor}',\n  cursor_fg = '${palette.cursorText}',\n  cursor_border = '${palette.cursor}',\n  selection_fg = '${palette.selectedText}',\n  selection_bg = '${palette.selection}',\n  ansi = { ${palette.ansi.slice(0, 8).map(color => `'${color}'`).join(', ')} },\n  brights = { ${palette.ansi.slice(8).map(color => `'${color}'`).join(', ')} },\n}\n`
+export const renderWezterm = palette => `return {
+  foreground = '${palette.foreground}',
+  background = '${palette.background}',
+  cursor_bg = '${palette.cursor}',
+  cursor_fg = '${palette.cursorText}',
+  cursor_border = '${palette.cursor}',
+  selection_fg = '${palette.selectedText}',
+  selection_bg = '${palette.selection}',
+  copy_mode_active_highlight_fg = { Color = '${palette.activeSearchText}' },
+  copy_mode_active_highlight_bg = { Color = '${palette.activeSearch}' },
+  copy_mode_inactive_highlight_fg = { Color = '${palette.searchText}' },
+  copy_mode_inactive_highlight_bg = { Color = '${palette.search}' },
+  ansi = { ${palette.ansi.slice(0, 8).map(color => `'${color}'`).join(', ')} },
+  brights = { ${palette.ansi.slice(8).map(color => `'${color}'`).join(', ')} },
+}
+`
 
 export const renderWindowsTerminal = palette => `${JSON.stringify({
   name: palette.name,
@@ -74,7 +101,28 @@ export const renderAlacritty = palette => {
   const normal = colorNames.map((name, index) => `${name} = '${palette.ansi.at(index)}'`).join('\n')
   const bright = colorNames.map((name, index) => `${name} = '${palette.ansi.at(index + 8)}'`).join('\n')
 
-  return `[colors.primary]\nbackground = '${palette.background}'\nforeground = '${palette.foreground}'\n\n[colors.cursor]\ncursor = '${palette.cursor}'\ntext = '${palette.cursorText}'\n\n[colors.selection]\nbackground = '${palette.selection}'\ntext = '${palette.selectedText}'\n\n[colors.normal]\n${normal}\n\n[colors.bright]\n${bright}\n`
+  return `[colors.primary]
+background = '${palette.background}'
+foreground = '${palette.foreground}'
+
+[colors.cursor]
+cursor = '${palette.cursor}'
+text = '${palette.cursorText}'
+
+[colors.selection]
+background = '${palette.selection}'
+text = '${palette.selectedText}'
+
+[colors.search]
+matches = { foreground = '${palette.searchText}', background = '${palette.search}' }
+focused_match = { foreground = '${palette.activeSearchText}', background = '${palette.activeSearch}' }
+
+[colors.normal]
+${normal}
+
+[colors.bright]
+${bright}
+`
 }
 
 export const renderStarship = (palette, variantKey = 'rich') => {
@@ -87,9 +135,7 @@ export const renderStarship = (palette, variantKey = 'rich') => {
     .map(([name, symbol]) => `"${name}" = "${symbol}"`)
     .join('\n')
 
-  const colors = dark ?
-    { os: '#602cba', directory: '#752df0', git: '#945df4', runtime: '#89b8c8', time: '#212121', lightText: '#ffffff', darkText: '#0a0a0a', error: '#ea6962' } :
-    { os: '#5a14b0', directory: '#6319be', git: '#9451cf', runtime: '#a8d6e5', time: '#e9e9e9', lightText: '#ffffff', darkText: '#0a0a0a', error: '#c0392b' }
+  const colors = palette.prompt
 
   return `"$schema" = "https://starship.rs/config-schema.json"
 
@@ -99,6 +145,7 @@ format = """
 [](os)\
 $os\
 $username\
+$env_var\
 [](fg:os bg:directory)\
 $directory\
 [](fg:directory bg:git)\
@@ -122,7 +169,8 @@ runtime = "${colors.runtime}"
 time = "${colors.time}"
 light_text = "${colors.lightText}"
 dark_text = "${colors.darkText}"
-error = "${colors.error}"
+success = "${palette.cursor}"
+error = "${palette.ansi[1]}"
 
 [os]
 disabled = false
@@ -165,8 +213,8 @@ style = "bg:git fg:dark_text"
 format = "[$all_status$ahead_behind${pad}]($style)"
 
 [character]
-success_symbol = "[❯](bold directory)"
-error_symbol = "[❯](bold error)"
+success_symbol = "[❯](bold success)"
+error_symbol = "[✗](bold error)"
 
 [cmd_duration]
 disabled = false
