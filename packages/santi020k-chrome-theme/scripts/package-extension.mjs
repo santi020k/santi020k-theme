@@ -3,16 +3,11 @@
  * Supports packaging both Dark and Light variants.
  */
 
+import { chromeRuntimeAssetEntries, chromeThemeImageRequirements, chromeThemeVariantManifests } from '@santi020k/theme'
+import { ZipArchive } from 'archiver'
 import { createWriteStream, existsSync, mkdirSync, readFileSync } from 'fs'
 import { dirname, join, resolve } from 'path'
 import { fileURLToPath } from 'url'
-
-import {
-  chromeRuntimeAssetEntries,
-  chromeThemeImageRequirements,
-  chromeThemeVariantManifests
-} from '@santi020k/theme'
-import { ZipArchive } from 'archiver'
 
 import { assertStoreSafeNtpPng } from './png-utils.mjs'
 
@@ -37,12 +32,8 @@ const resolveRuntimeAsset = assetPath => {
   return join(themePackageRoot, entry.source, assetPath.slice(assetRoot.length + 1))
 }
 
-const getManifestRuntimeAssets = manifest => [
-  ...new Set([
-    ...Object.values(manifest.icons ?? {}),
-    ...Object.values(manifest.theme?.images ?? {})
-  ])
-].sort()
+const getManifestRuntimeAssets = manifest =>
+  [...new Set([...Object.values(manifest.icons ?? {}), ...Object.values(manifest.theme?.images ?? {})])].sort()
 
 // eslint-disable-next-line complexity -- Manifest validation reports all independent packaging invariants in one pass.
 const validate = manifestFile => {
@@ -58,8 +49,7 @@ const validate = manifestFile => {
   if (!manifest.version || !/^\d+\.\d+\.\d+/.test(manifest.version))
     throw new Error(`${manifestFile}: Invalid or missing version: ${manifest.version}`)
 
-  if (!manifest.theme?.colors?.frame)
-    throw new Error(`${manifestFile}: Missing theme.colors.frame`)
+  if (!manifest.theme?.colors?.frame) throw new Error(`${manifestFile}: Missing theme.colors.frame`)
 
   // Keep package.json and manifest versions in sync
   const pkgPath = join(root, 'package.json')
@@ -72,15 +62,13 @@ const validate = manifestFile => {
   }
 
   for (const iconPath of Object.values(manifest.icons ?? {})) {
-    if (!existsSync(resolveRuntimeAsset(iconPath)))
-      throw new Error(`Missing required icon: ${iconPath}`)
+    if (!existsSync(resolveRuntimeAsset(iconPath))) throw new Error(`Missing required icon: ${iconPath}`)
   }
 
   for (const [imageKey, imagePath] of Object.entries(manifest.theme.images ?? {})) {
     const absImagePath = resolveRuntimeAsset(imagePath)
 
-    if (!existsSync(absImagePath))
-      throw new Error(`Missing required image: ${imagePath}`)
+    if (!existsSync(absImagePath)) throw new Error(`Missing required image: ${imagePath}`)
 
     if (!imagePath.endsWith('.png'))
       throw new Error(`${imagePath}: Chrome theme images must be PNG files. Run: pnpm run sync:ntp-images`)
@@ -98,38 +86,39 @@ const validate = manifestFile => {
   }
 }
 
-const build = (manifestFile, manifest, outputName, version) => new Promise((resolve, reject) => {
-  mkdirSync(join(root, 'dist'), { recursive: true })
+const build = (manifestFile, manifest, outputName, version) =>
+  new Promise((resolve, reject) => {
+    mkdirSync(join(root, 'dist'), { recursive: true })
 
-  const outPath = join(root, 'dist', outputName)
-  const output = createWriteStream(outPath)
-  const archive = new ZipArchive({ zlib: { level: 9 } })
+    const outPath = join(root, 'dist', outputName)
+    const output = createWriteStream(outPath)
+    const archive = new ZipArchive({ zlib: { level: 9 } })
 
-  output.on('close', () => {
-    console.log(`✓ Packed: dist/${outputName} (v${version}, ${archive.pointer()} bytes)`)
+    output.on('close', () => {
+      console.log(`✓ Packed: dist/${outputName} (v${version}, ${archive.pointer()} bytes)`)
 
-    resolve()
+      resolve()
+    })
+
+    archive.on('error', reject)
+
+    archive.pipe(output)
+
+    // Add manifest as manifest.json in the zip
+    archive.file(join(root, manifestFile), { name: 'manifest.json' })
+
+    const licensePath = join(root, 'LICENSE')
+
+    if (existsSync(licensePath)) {
+      archive.file(licensePath, { name: 'LICENSE' })
+    }
+
+    for (const assetPath of getManifestRuntimeAssets(manifest)) {
+      archive.file(resolveRuntimeAsset(assetPath), { name: assetPath })
+    }
+
+    archive.finalize()
   })
-
-  archive.on('error', reject)
-
-  archive.pipe(output)
-
-  // Add manifest as manifest.json in the zip
-  archive.file(join(root, manifestFile), { name: 'manifest.json' })
-
-  const licensePath = join(root, 'LICENSE')
-
-  if (existsSync(licensePath)) {
-    archive.file(licensePath, { name: 'LICENSE' })
-  }
-
-  for (const assetPath of getManifestRuntimeAssets(manifest)) {
-    archive.file(resolveRuntimeAsset(assetPath), { name: assetPath })
-  }
-
-  archive.finalize()
-})
 
 const run = async () => {
   try {

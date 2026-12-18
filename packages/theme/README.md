@@ -162,7 +162,7 @@ manifest, use your own list of downloaded files or link to the gallery.
 ## CSS Tokens
 
 ```css
-@import '@santi020k/theme/tokens.css';
+@import "@santi020k/theme/tokens.css";
 
 .panel {
   color: hsl(var(--ink));
@@ -176,7 +176,7 @@ The CSS export includes raw HSL custom properties and Tailwind v4 `@theme` mappi
 For Santi020k product websites, use the site stylesheet instead. It exposes the same public color language as CSS-ready colors, plus the shared typography variables:
 
 ```css
-@import '@santi020k/theme/site.css';
+@import "@santi020k/theme/site.css";
 
 .panel {
   color: var(--ink);
@@ -192,7 +192,7 @@ Use `data-santi020k-site="hub"` on the root element for the family hub palette o
 Inter Variable is the canonical Santi020k web font. Import the typography-only CSS when a project only needs the shared font variables:
 
 ```css
-@import '@santi020k/theme/typography.css';
+@import "@santi020k/theme/typography.css";
 
 html {
   font-family: var(--santi020k-font-sans);
@@ -219,11 +219,7 @@ The VS Code theme package generates clean JSON copies for syntax highlighters th
 JSONC comments:
 
 ```js
-import {
-  getSanti020kShikiTheme,
-  santi020kShikiThemes,
-  santi020kShikiThemeVariants
-} from '@santi020k/theme/shiki'
+import { getSanti020kShikiTheme, santi020kShikiThemes, santi020kShikiThemeVariants } from '@santi020k/theme/shiki'
 
 const themes = {
   dark: santi020kShikiThemes.dark,

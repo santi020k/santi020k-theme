@@ -14,38 +14,38 @@ Use one root monorepo with two kinds of workspaces:
 
 Every public theme surface pairs its package with a route in the consolidated site:
 
-| Surface | Theme package | Website app |
-| --- | --- | --- |
-| Theme hub | none | `/` |
-| VS Code | `packages/santi020k-theme` | `/vscode/` |
-| Zed | `packages/santi020k-zed-theme` | `/zed/` |
-| Chrome | `packages/santi020k-chrome-theme` | `/chrome/` |
-| Codex | `packages/santi020k-codex-theme` | `/codex/` |
-| Terminal | `packages/santi020k-terminal-theme` | `/terminal/` and `/terminal/docs/` |
-| Raycast | `packages/santi020k-raycast-theme` | `/raycast/` |
-| Slack | `packages/santi020k-slack-theme` | `/slack/` |
-| JetBrains / Android Studio | `packages/santi020k-jetbrains-theme` | `/jetbrains/` |
-| Xcode | `packages/santi020k-xcode-theme` | `/xcode/` |
-| Shared brand assets | `packages/theme` / `packages/theme-core` | none |
-| Future surface | `packages/santi020k-<surface>-theme` | `apps/website/src/pages/<surface>/` |
+| Surface                    | Theme package                            | Website app                         |
+| -------------------------- | ---------------------------------------- | ----------------------------------- |
+| Theme hub                  | none                                     | `/`                                 |
+| VS Code                    | `packages/santi020k-theme`               | `/vscode/`                          |
+| Zed                        | `packages/santi020k-zed-theme`           | `/zed/`                             |
+| Chrome                     | `packages/santi020k-chrome-theme`        | `/chrome/`                          |
+| Codex                      | `packages/santi020k-codex-theme`         | `/codex/`                           |
+| Terminal                   | `packages/santi020k-terminal-theme`      | `/terminal/` and `/terminal/docs/`  |
+| Raycast                    | `packages/santi020k-raycast-theme`       | `/raycast/`                         |
+| Slack                      | `packages/santi020k-slack-theme`         | `/slack/`                           |
+| JetBrains / Android Studio | `packages/santi020k-jetbrains-theme`     | `/jetbrains/`                       |
+| Xcode                      | `packages/santi020k-xcode-theme`         | `/xcode/`                           |
+| Shared brand assets        | `packages/theme` / `packages/theme-core` | none                                |
+| Future surface             | `packages/santi020k-<surface>-theme`     | `apps/website/src/pages/<surface>/` |
 
 ## Workspace Map
 
-| Workspace | Kind | Purpose |
-| --- | --- | --- |
-| `packages/santi020k-theme` | Published VS Code extension | Owns VS Code `package.json`, marketplace metadata, theme JSON files, validation scripts, VSIX packaging, and Visual Studio Marketplace/Open VSX publishing. |
-| `packages/santi020k-chrome-theme` | Chrome Web Store theme package | Owns Chrome manifests, browser-theme generation, Web Store packaging, Chrome-specific validation, store copy, and store media. |
-| `packages/santi020k-zed-theme` | Generated Zed themes | Owns dark/light editor mappings, generated theme JSON, and native token validation. |
-| `packages/santi020k-codex-theme` | Codex custom theme presets | Owns copy-ready dark/light presets derived from the VS Code palette and validates their schema values. |
-| `packages/santi020k-terminal-theme` | Generated terminal presets | Owns the dark and light palette source, `.itermcolors` and Starship TOML generation, and preset validation. |
-| `packages/santi020k-raycast-theme` | Raycast custom themes | Owns Theme Studio-compatible JSON, one-click import URLs, generation, and contrast validation. |
-| `packages/santi020k-slack-theme` | Slack custom themes | Owns legacy import strings, semantic color maps, generation, and contrast validation. |
-| `packages/santi020k-jetbrains-theme` | IntelliJ Platform theme plugin | Owns dark/light UI themes, editor schemes, plugin metadata, JAR packaging, and Android Studio compatibility. |
-| `packages/santi020k-xcode-theme` | Xcode editor themes | Owns generated `.xccolortheme` files and native property-list validation. |
-| `packages/theme` | Public shared package | Public entry point for reusable Santi020k tokens, website CSS variables, typography variables, assets, project metadata, and Chrome color mapping helpers. Most consumers should use this package. |
-| `packages/theme-core` | Public low-level helper package | Package-neutral types, token CSS generation helpers, asset manifest helpers, and shared browser behavior used by `@santi020k/theme`. Use directly only when building shared packages or lower-level tooling. |
-| `apps/website` | Static Astro app | The only deployed website. Owns the hub, all product routes, shared product navigation, consolidated SEO, and the Cloudflare Pages output for `theme.santi020k.com`. |
-| `apps/*-website` | Product source modules | Existing detailed page, style, behavior, documentation, and public-asset sources reused by `apps/website` during migration. They are no longer deployment targets. |
+| Workspace                            | Kind                            | Purpose                                                                                                                                                                                                      |
+| ------------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/santi020k-theme`           | Published VS Code extension     | Owns VS Code `package.json`, marketplace metadata, theme JSON files, validation scripts, VSIX packaging, and Visual Studio Marketplace/Open VSX publishing.                                                  |
+| `packages/santi020k-chrome-theme`    | Chrome Web Store theme package  | Owns Chrome manifests, browser-theme generation, Web Store packaging, Chrome-specific validation, store copy, and store media.                                                                               |
+| `packages/santi020k-zed-theme`       | Generated Zed themes            | Owns dark/light editor mappings, generated theme JSON, and native token validation.                                                                                                                          |
+| `packages/santi020k-codex-theme`     | Codex custom theme presets      | Owns copy-ready dark/light presets derived from the VS Code palette and validates their schema values.                                                                                                       |
+| `packages/santi020k-terminal-theme`  | Generated terminal presets      | Owns the dark and light palette source, `.itermcolors` and Starship TOML generation, and preset validation.                                                                                                  |
+| `packages/santi020k-raycast-theme`   | Raycast custom themes           | Owns Theme Studio-compatible JSON, one-click import URLs, generation, and contrast validation.                                                                                                               |
+| `packages/santi020k-slack-theme`     | Slack custom themes             | Owns legacy import strings, semantic color maps, generation, and contrast validation.                                                                                                                        |
+| `packages/santi020k-jetbrains-theme` | IntelliJ Platform theme plugin  | Owns dark/light UI themes, editor schemes, plugin metadata, JAR packaging, and Android Studio compatibility.                                                                                                 |
+| `packages/santi020k-xcode-theme`     | Xcode editor themes             | Owns generated `.xccolortheme` files and native property-list validation.                                                                                                                                    |
+| `packages/theme`                     | Public shared package           | Public entry point for reusable Santi020k tokens, website CSS variables, typography variables, assets, project metadata, and Chrome color mapping helpers. Most consumers should use this package.           |
+| `packages/theme-core`                | Public low-level helper package | Package-neutral types, token CSS generation helpers, asset manifest helpers, and shared browser behavior used by `@santi020k/theme`. Use directly only when building shared packages or lower-level tooling. |
+| `apps/website`                       | Static Astro app                | The only deployed website. Owns the hub, all product routes, shared product navigation, consolidated SEO, and the Cloudflare Pages output for `theme.santi020k.com`.                                         |
+| `apps/*-website`                     | Product source modules          | Existing detailed page, style, behavior, documentation, and public-asset sources reused by `apps/website` during migration. They are no longer deployment targets.                                           |
 
 ## Dependency Flow
 
@@ -120,17 +120,17 @@ Most app and package code should not import this package directly. Prefer the pu
 
 Use these files as the primary ownership locations:
 
-| Concern | Source of truth |
-| --- | --- |
-| Brand names, voice, palette rules, asset rules | `docs/brand-guidelines.md` |
-| VS Code workbench and syntax colors | `packages/santi020k-theme/themes/` and theme generation scripts |
-| Shared website-ready variables | `packages/theme/site.css` |
-| Shared raw token data | `packages/theme/tokens/tokens.json` and generated token CSS |
-| Chrome color mappings | `packages/theme` Chrome helper exports plus Chrome package manifests |
-| Chrome store copy and publishing notes | `packages/santi020k-chrome-theme/store/` |
-| Raycast, Slack, JetBrains, and Xcode mappings | Their respective `packages/santi020k-*-theme/` workspaces |
-| Website copy, SEO, and website-only public assets | Owning `apps/*` workspace |
-| Root orchestration scripts | Root `package.json` |
+| Concern                                           | Source of truth                                                      |
+| ------------------------------------------------- | -------------------------------------------------------------------- |
+| Brand names, voice, palette rules, asset rules    | `docs/brand-guidelines.md`                                           |
+| VS Code workbench and syntax colors               | `packages/santi020k-theme/themes/` and theme generation scripts      |
+| Shared website-ready variables                    | `packages/theme/site.css`                                            |
+| Shared raw token data                             | `packages/theme/tokens/tokens.json` and generated token CSS          |
+| Chrome color mappings                             | `packages/theme` Chrome helper exports plus Chrome package manifests |
+| Chrome store copy and publishing notes            | `packages/santi020k-chrome-theme/store/`                             |
+| Raycast, Slack, JetBrains, and Xcode mappings     | Their respective `packages/santi020k-*-theme/` workspaces            |
+| Website copy, SEO, and website-only public assets | Owning `apps/*` workspace                                            |
+| Root orchestration scripts                        | Root `package.json`                                                  |
 
 ## Why One Root Turbo
 
@@ -270,14 +270,14 @@ When adding a new public theme surface:
 
 Run the narrowest useful check first, then broaden when the change crosses workspace boundaries:
 
-| Change type | Preferred check |
-| --- | --- |
-| Shared package exports or token CSS | `pnpm --filter @santi020k/theme run build` plus affected app builds |
-| VS Code theme JSON or extension metadata | `pnpm run validate:themes` and `pnpm run validate:marketplace` |
-| Chrome manifests, Chrome mappings, or store package changes | `pnpm run validate:chrome` |
-| Raycast, Slack, JetBrains, or Xcode theme changes | The matching `pnpm run validate:<surface>` command |
-| Website-only changes | `pnpm run site:build` |
-| Cross-surface or release-ready changes | `pnpm run validate` |
+| Change type                                                 | Preferred check                                                     |
+| ----------------------------------------------------------- | ------------------------------------------------------------------- |
+| Shared package exports or token CSS                         | `pnpm --filter @santi020k/theme run build` plus affected app builds |
+| VS Code theme JSON or extension metadata                    | `pnpm run validate:themes` and `pnpm run validate:marketplace`      |
+| Chrome manifests, Chrome mappings, or store package changes | `pnpm run validate:chrome`                                          |
+| Raycast, Slack, JetBrains, or Xcode theme changes           | The matching `pnpm run validate:<surface>` command                  |
+| Website-only changes                                        | `pnpm run site:build`                                               |
+| Cross-surface or release-ready changes                      | `pnpm run validate`                                                 |
 
 ### Checking selections in VS Code
 

@@ -4,12 +4,27 @@ import { Code } from '@santi020k/lumen-astro'
 import SimpleProductPage from '../../components/SimpleProductPage.astro'
 
 const steps = [
-  { title: 'Build the plugin', detail: 'Run the build command from the repository root. Find the JAR in packages/santi020k-jetbrains-theme/dist/.' },
-  { title: 'Install from disk', detail: 'Open Settings → Plugins, use the gear menu, choose Install Plugin from Disk… and select the JAR.' },
-  { title: 'Choose a theme', detail: 'Restart the IDE, then select Santi020k Dark or Santi020k Light in Settings → Appearance & Behavior → Appearance.' }
+  {
+    title: 'Build the plugin',
+    detail: 'Run the build command from the repository root. Find the JAR in packages/santi020k-jetbrains-theme/dist/.'
+  },
+  {
+    title: 'Install from disk',
+    detail: 'Open Settings → Plugins, use the gear menu, choose Install Plugin from Disk… and select the JAR.'
+  },
+  {
+    title: 'Choose a theme',
+    detail:
+      'Restart the IDE, then select Santi020k Dark or Santi020k Light in Settings → Appearance & Behavior → Appearance.'
+  }
 ]
 
-const features = ['Android Studio and IntelliJ Platform 241+', 'IDE interface and editor schemes', 'Diagnostics, popups, controls, and tool windows', 'Dark and light themes in one plugin']
+const features = [
+  'Android Studio and IntelliJ Platform 241+',
+  'IDE interface and editor schemes',
+  'Diagnostics, popups, controls, and tool windows',
+  'Dark and light themes in one plugin'
+]
 ---
 <SimpleProductPage name="JetBrains IDEs" slug="jetbrains" eyebrow="IntelliJ Platform plugin" description="Install one plugin for dark and light editor syntax, tool windows, and controls in Android Studio and JetBrains IDEs." packagePath="santi020k-jetbrains-theme" {steps} {features}>
   <h3>Build from source</h3>

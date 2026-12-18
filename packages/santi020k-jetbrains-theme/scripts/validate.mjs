@@ -12,13 +12,12 @@ const resources = resolve(root, 'src', 'main', 'resources')
 const pluginXml = readFileSync(resolve(resources, 'META-INF', 'plugin.xml'), 'utf8')
 const bundledJar = '/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/jar'
 
-const jarExecutable = process.platform === 'darwin' && existsSync(bundledJar) ?
-  bundledJar :
-  'jar'
+const jarExecutable = process.platform === 'darwin' && existsSync(bundledJar) ? bundledJar : 'jar'
 
 if (!pluginXml.includes('<id>com.santi020k.theme</id>')) throw new Error('JetBrains plugin ID is missing.')
 
-if (!pluginXml.includes(`<version>${pkg.version}</version>`)) throw new Error('JetBrains plugin version must match package.json.')
+if (!pluginXml.includes(`<version>${pkg.version}</version>`))
+  throw new Error('JetBrains plugin version must match package.json.')
 
 for (const appearance of ['dark', 'light']) {
   const suffix = appearance === 'dark' ? 'Dark' : 'Light'
@@ -31,7 +30,18 @@ for (const appearance of ['dark', 'light']) {
 
   const { colors, ui } = theme
 
-  for (const role of ['canvas', 'surface', 'border', 'text', 'brand', 'selection', 'selectionText', 'error', 'warning', 'success']) {
+  for (const role of [
+    'canvas',
+    'surface',
+    'border',
+    'text',
+    'brand',
+    'selection',
+    'selectionText',
+    'error',
+    'warning',
+    'success'
+  ]) {
     if (!/^#[\dA-F]{6}$/i.test(theme.colors[role])) throw new Error(`Invalid JetBrains ${appearance} role: ${role}`)
   }
 
@@ -39,7 +49,9 @@ for (const appearance of ['dark', 'light']) {
     const ratio = contrastRatio(foreground, background)
 
     if (ratio < minimum) {
-      throw new Error(`${theme.name} ${role} (${foreground} on ${background}) is ${ratio.toFixed(2)}:1, expected ${minimum}:1.`)
+      throw new Error(
+        `${theme.name} ${role} (${foreground} on ${background}) is ${ratio.toFixed(2)}:1, expected ${minimum}:1.`
+      )
     }
   }
 
@@ -58,9 +70,17 @@ for (const appearance of ['dark', 'light']) {
 
   check('selected text', resolveColor(defaults.selectionForeground), resolveColor(defaults.selectionBackground))
 
-  check('inactive selection', resolveColor(defaults.selectionInactiveForeground), resolveColor(defaults.selectionInactiveBackground))
+  check(
+    'inactive selection',
+    resolveColor(defaults.selectionInactiveForeground),
+    resolveColor(defaults.selectionInactiveBackground)
+  )
 
-  check('selected tab', uiColor('ToolWindow.HeaderTab.selectedForeground'), uiColor('ToolWindow.HeaderTab.selectedBackground'))
+  check(
+    'selected tab',
+    uiColor('ToolWindow.HeaderTab.selectedForeground'),
+    uiColor('ToolWindow.HeaderTab.selectedBackground')
+  )
 
   check('button', uiColor('Button.foreground'), uiColor('Button.startBackground'))
 
@@ -88,8 +108,15 @@ for (const appearance of ['dark', 'light']) {
     throw new Error(`JetBrains ${appearance} editor scheme is invalid.`)
   }
 
-  for (const attribute of ['DEFAULT_TEXT', 'DEFAULT_KEYWORD', 'DEFAULT_STRING', 'DEFAULT_LINE_COMMENT', 'ERRORS_ATTRIBUTES']) {
-    if (!document.querySelector(`attributes > option[name="${attribute}"]`)) throw new Error(`Missing ${attribute} from JetBrains ${appearance} scheme.`)
+  for (const attribute of [
+    'DEFAULT_TEXT',
+    'DEFAULT_KEYWORD',
+    'DEFAULT_STRING',
+    'DEFAULT_LINE_COMMENT',
+    'ERRORS_ATTRIBUTES'
+  ]) {
+    if (!document.querySelector(`attributes > option[name="${attribute}"]`))
+      throw new Error(`Missing ${attribute} from JetBrains ${appearance} scheme.`)
   }
 
   const option = selector => `#${document.querySelector(selector)?.getAttribute('value')}`
@@ -120,12 +147,22 @@ for (const appearance of ['dark', 'light']) {
 
   check('indent guide on current line', editorColor('INDENT_GUIDE'), line, 1.5)
 
-  for (const key of ['LINE_NUMBERS_COLOR', 'LINE_NUMBER_ON_CARET_ROW_COLOR', 'DIFF_LINE_NUMBERS_COLOR', 'ADDED_LINES_COLOR', 'MODIFIED_LINES_COLOR', 'DELETED_LINES_COLOR']) {
+  for (const key of [
+    'LINE_NUMBERS_COLOR',
+    'LINE_NUMBER_ON_CARET_ROW_COLOR',
+    'DIFF_LINE_NUMBERS_COLOR',
+    'ADDED_LINES_COLOR',
+    'MODIFIED_LINES_COLOR',
+    'DELETED_LINES_COLOR'
+  ]) {
     check(key, editorColor(key), gutter, 3)
   }
 
-  const highlights = ['SEARCH_RESULT_ATTRIBUTES', 'TEXT_SEARCH_RESULT_ATTRIBUTES', 'WRITE_SEARCH_RESULT_ATTRIBUTES']
-    .map(key => option(`option[name="${key}"] option[name="BACKGROUND"]`))
+  const highlights = [
+    'SEARCH_RESULT_ATTRIBUTES',
+    'TEXT_SEARCH_RESULT_ATTRIBUTES',
+    'WRITE_SEARCH_RESULT_ATTRIBUTES'
+  ].map(key => option(`option[name="${key}"] option[name="BACKGROUND"]`))
 
   for (const highlight of highlights) {
     check('selection over search match', selection, highlight, 1.5)
@@ -161,7 +198,13 @@ const listResult = spawnSync(jarExecutable, ['--list', '--file', artifact], { en
 
 if (listResult.status !== 0) throw new Error(listResult.stderr || 'Unable to inspect the JetBrains plugin artifact.')
 
-for (const entry of ['META-INF/plugin.xml', 'themes/santi020k-dark.theme.json', 'themes/santi020k-light.theme.json', 'themes/Santi020kDark.xml', 'themes/Santi020kLight.xml']) {
+for (const entry of [
+  'META-INF/plugin.xml',
+  'themes/santi020k-dark.theme.json',
+  'themes/santi020k-light.theme.json',
+  'themes/Santi020kDark.xml',
+  'themes/Santi020kLight.xml'
+]) {
   if (!listResult.stdout.split('\n').includes(entry)) throw new Error(`JetBrains plugin artifact is missing ${entry}.`)
 }
 

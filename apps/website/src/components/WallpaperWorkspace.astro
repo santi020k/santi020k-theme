@@ -1,7 +1,16 @@
 ---
 import { ButtonLink, CopyButton, Field, Icon, Label, Link, Select } from '@santi020k/lumen-astro'
 
-import { appearances, devices, downloadHref, exportProfiles, previewHref, resolutions, type wallpaperDesigns, wallpaperHref } from '../../../../artwork/wallpaper-catalog.mjs'
+import {
+  appearances,
+  devices,
+  downloadHref,
+  exportProfiles,
+  previewHref,
+  resolutions,
+  type wallpaperDesigns,
+  wallpaperHref
+} from '../../../../artwork/wallpaper-catalog.mjs'
 
 import RollText from './RollText.astro'
 
@@ -15,11 +24,19 @@ const { design, modal = false } = Astro.props
 const exportNote = {
   procedural: 'Rendered at 3840 × 2160 for desktop, with a separate portrait composition for phones.',
   vector: 'Vector artwork exported at the original size or smaller.',
-  imagegen: 'These sizes come from AI-generated raster artwork. A 4K export fits a 4K screen but retains the detail of the original.'
+  imagegen:
+    'These sizes come from AI-generated raster artwork. A 4K export fits a 4K screen but retains the detail of the original.'
 }[design.medium]
 
 const prefix = `wallpaper-${design.slug}`
-const variants = appearances.flatMap(appearance => devices.map(device => ({ appearance, device, src: previewHref(design.slug, appearance, device), alt: `${design.alt}, ${appearance} ${device === 'mobile' ? 'phone' : 'desktop'} composition` })))
+const variants = appearances.flatMap(appearance =>
+  devices.map(device => ({
+    appearance,
+    device,
+    src: previewHref(design.slug, appearance, device),
+    alt: `${design.alt}, ${appearance} ${device === 'mobile' ? 'phone' : 'desktop'} composition`
+  }))
+)
 ---
     <div class="wallpaper-workspace" data-wallpaper-design={design.slug}>
       <div class="wallpaper-artwork">

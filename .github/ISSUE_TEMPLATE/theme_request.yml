@@ -44,4 +44,3 @@ body:
       label: Accessibility
       options:
         - label: This request involves readability, contrast, focus states, or high-contrast behavior.
-

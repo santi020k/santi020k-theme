@@ -17,7 +17,8 @@ import SharedFooter from '../components/SharedFooter.astro'
 import SharedHeader from '../components/SharedHeader.astro'
 
 const repository = 'https://github.com/santi020k/santi020k-theme'
-const description = 'Report theme bugs, request coverage, suggest improvements, and follow published releases for the Santi020k Theme family.'
+const description =
+  'Report theme bugs, request coverage, suggest improvements, and follow published releases for the Santi020k Theme family.'
 
 const site = defineSite({
   locale: 'en_US',
@@ -44,9 +45,27 @@ const structuredData = serializeJsonLd({
 })
 
 const options = [
-  { title: 'Report a bug', icon: 'bug', template: 'bug_report.yml', description: 'Unexpected colors, broken installs, or a website problem? Include the affected tool, package version, theme variant, and steps to reproduce.' },
-  { title: 'Improve theme coverage', icon: 'swatch-book', template: 'theme_request.yml', description: 'Request a missing UI color, language scope, or accessibility improvement. Add the token or a small code sample and compare dark and light modes.' },
-  { title: 'Suggest a feature', icon: 'lightbulb', template: 'feature_request.yml', description: 'Bring an idea for a platform, package, documentation, or workflow. Explain the goal and how the change would help your everyday setup.' }
+  {
+    title: 'Report a bug',
+    icon: 'bug',
+    template: 'bug_report.yml',
+    description:
+      'Unexpected colors, broken installs, or a website problem? Include the affected tool, package version, theme variant, and steps to reproduce.'
+  },
+  {
+    title: 'Improve theme coverage',
+    icon: 'swatch-book',
+    template: 'theme_request.yml',
+    description:
+      'Request a missing UI color, language scope, or accessibility improvement. Add the token or a small code sample and compare dark and light modes.'
+  },
+  {
+    title: 'Suggest a feature',
+    icon: 'lightbulb',
+    template: 'feature_request.yml',
+    description:
+      'Bring an idea for a platform, package, documentation, or workflow. Explain the goal and how the change would help your everyday setup.'
+  }
 ] as const
 ---
 <!doctype html>

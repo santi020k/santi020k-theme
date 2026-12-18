@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test as it } from 'vitest'
 
 const exec = promisify(execFile)
 const hooks = resolve(import.meta.dirname, '../../.husky')
@@ -12,11 +12,15 @@ const hooks = resolve(import.meta.dirname, '../../.husky')
 const cases = [
   { event: 'pre-commit', args: [], expected: ['run', 'pre-commit'] },
   { event: 'pre-push', args: ['origin', 'https://example.invalid/repository'], expected: ['pre-push'] },
-  { event: 'commit-msg', args: ['message with spaces.txt'], expected: ['exec', 'commitprompt', 'validate', '--input', 'message with spaces.txt'] },
+  {
+    event: 'commit-msg',
+    args: ['message with spaces.txt'],
+    expected: ['exec', 'commitprompt', 'validate', '--input', 'message with spaces.txt']
+  }
 ]
 
 describe('Git hook launchers', () => {
-  test.each(cases)('$event preserves its command contract and propagates failures', async ({ event, args, expected }) => {
+  it.each(cases)('$event preserves its command contract and propagates failures', async ({ event, args, expected }) => {
     const directory = await mkdtemp(join(tmpdir(), 'theme-hook-contract-'))
     const capture = join(directory, 'arguments.txt')
     const command = join(directory, 'pnpm')
@@ -26,13 +30,14 @@ describe('Git hook launchers', () => {
 
       await chmod(command, 0o755)
 
-      const run = exitCode => exec('sh', [join(hooks, event), ...args], {
-        env: {
-          PATH: `${directory}:${process.env.PATH}`,
-          THEME_HOOK_CAPTURE: capture,
-          THEME_HOOK_EXIT: String(exitCode),
-        },
-      })
+      const run = exitCode =>
+        exec('sh', [join(hooks, event), ...args], {
+          env: {
+            PATH: `${directory}:${process.env.PATH}`,
+            THEME_HOOK_CAPTURE: capture,
+            THEME_HOOK_EXIT: String(exitCode)
+          }
+        })
 
       await run(0)
 

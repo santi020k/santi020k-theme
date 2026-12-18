@@ -4,14 +4,29 @@ import '../../../styles/banners.css'
 
 import { Breadcrumb, Icon, Link } from '@santi020k/lumen-astro'
 
-import { bannerDesigns, bannerDownloadHref, bannerHref, bannerLayouts, bannerPreviewHref, bannerSocialHref } from '../../../../../../artwork/banner-catalog.mjs'
-import { appearances, artworkCredit, exportProfiles, wallpaperDesigns, wallpaperHref } from '../../../../../../artwork/wallpaper-catalog.mjs'
+import {
+  bannerDesigns,
+  bannerDownloadHref,
+  bannerHref,
+  bannerLayouts,
+  bannerPreviewHref,
+  bannerSocialHref
+} from '../../../../../../artwork/banner-catalog.mjs'
+import {
+  appearances,
+  artworkCredit,
+  exportProfiles,
+  wallpaperDesigns,
+  wallpaperHref
+} from '../../../../../../artwork/wallpaper-catalog.mjs'
 import BannerWorkspace from '../../../components/BannerWorkspace.astro'
 import MonoHeading from '../../../components/MonoHeading.astro'
 import MonoStage from '../../../components/MonoStage.astro'
 import ArtworkLayout from '../../../layouts/ArtworkLayout.astro'
 
-interface Props { design: (typeof bannerDesigns)[number] }
+interface Props {
+  design: (typeof bannerDesigns)[number]
+}
 
 export const getStaticPaths = () => bannerDesigns.map(design => ({ params: { slug: design.slug }, props: { design } }))
 
@@ -19,7 +34,9 @@ const { design } = Astro.props
 const pathname = bannerHref(design.slug)
 const title = `${design.name} Banners & Covers — Light & Dark Downloads | Santi020k`
 const wallpaper = wallpaperDesigns.find(item => item.slug === design.slug)
-const variants = appearances.flatMap(appearance => bannerLayouts.map(layout => ({ appearance, layout, src: bannerPreviewHref(design.slug, appearance, layout.id) })))
+const variants = appearances.flatMap(appearance =>
+  bannerLayouts.map(layout => ({ appearance, layout, src: bannerPreviewHref(design.slug, appearance, layout.id) }))
+)
 
 const structuredData = {
   '@context': 'https://schema.org',

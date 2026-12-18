@@ -54,10 +54,7 @@ const assetGroups = [
   {
     source: mark,
     width: 48,
-    targets: [
-      'packages/theme/assets/chrome/icons/icon48.png',
-      'packages/theme/assets/chrome/icons/icon-light48.png'
-    ]
+    targets: ['packages/theme/assets/chrome/icons/icon48.png', 'packages/theme/assets/chrome/icons/icon-light48.png']
   },
   {
     source: mark,
@@ -81,10 +78,7 @@ const assetGroups = [
   {
     source: mark,
     width: 192,
-    targets: [
-      'packages/theme/assets/favicons/icon-192.png',
-      'packages/theme/assets/favicons/icon-192.webp'
-    ]
+    targets: ['packages/theme/assets/favicons/icon-192.png', 'packages/theme/assets/favicons/icon-192.webp']
   },
   {
     source: mark,
@@ -133,7 +127,7 @@ for (const { source, width, targets } of assetGroups) {
   if (width) {
     // Render at high resolution before shrinking. At tab sizes preserve the two solid cursor rows.
     const { width: intrinsicWidth } = await sharp(source).metadata()
-    const density = Math.ceil(72 * width * (source === favicon ? 30 : 4) / intrinsicWidth)
+    const density = Math.ceil((72 * width * (source === favicon ? 30 : 4)) / intrinsicWidth)
 
     png = await sharp(source, { density })
       .resize({ width, kernel: source === favicon ? 'linear' : undefined })
@@ -141,9 +135,9 @@ for (const { source, width, targets } of assetGroups) {
       .toBuffer()
   }
 
-  const webp = targets.some(target => target.endsWith('.webp')) ?
-    await sharp(png).webp({ lossless: true }).toBuffer() :
-    undefined
+  const webp = targets.some(target => target.endsWith('.webp'))
+    ? await sharp(png).webp({ lossless: true }).toBuffer()
+    : undefined
 
   for (const target of targets) {
     const contents = target.endsWith('.webp') ? webp : png

@@ -15,12 +15,12 @@ v4 neutrals (`#f5f5f5`/`#0a0a0a` stage, `#ffffff`/`#141414` sheet, `#161616`/`#d
 the violet stop (`#6319be`/`#b48df7`). The `>_` tile stays `#5a0fdb` in both appearances. The
 Mark, Lockup, and Column marks components are shared by every frame.
 
-| Master | Size |
-| --- | --- |
+| Master                                         | Size        |
+| ---------------------------------------------- | ----------- |
 | `arc-*-desktop.png`, `crosshair-*-desktop.png` | 3840 × 2160 |
-| `arc-*-mobile.png`, `crosshair-*-mobile.png` | 1179 × 2556 |
-| `crest-*-wide.png` | 2160 × 720 |
-| `crest-*-square.png` | 1200 × 1200 |
+| `arc-*-mobile.png`, `crosshair-*-mobile.png`   | 1179 × 2556 |
+| `crest-*-wide.png`                             | 2160 × 720  |
+| `crest-*-square.png`                           | 1200 × 1200 |
 
 `pnpm run generate:wallpapers` writes the PNG/WEBP display exports to
 `packages/theme/assets/wallpapers/monochrome-v1/` and the eight-file WEBP pack (Arc and Crosshair)

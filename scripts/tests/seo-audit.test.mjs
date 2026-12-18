@@ -33,8 +33,19 @@ describe('page SEO contracts', () => {
   })
 
   it('checks dynamic wallpaper titles, images, and image schema', () => {
-    expect(audit({ route: '/gallery/halo/', title: 'Halo Wallpaper', image: `https://theme.santi020k.com${socialPreviewHref('halo')}`, schemaTypes: ['WebPage', 'ImageObject'] })).toEqual([])
+    expect(
+      audit({
+        route: '/gallery/halo/',
+        title: 'Halo Wallpaper',
+        image: `https://theme.santi020k.com${socialPreviewHref('halo')}`,
+        schemaTypes: ['WebPage', 'ImageObject']
+      })
+    ).toEqual([])
 
-    expect(audit({ route: '/gallery/halo/' }).map(issue => issue.code)).toEqual(['missing-product-keyword', 'missing-product-schema', 'unexpected-product-image'])
+    expect(audit({ route: '/gallery/halo/' }).map(issue => issue.code)).toEqual([
+      'missing-product-keyword',
+      'missing-product-schema',
+      'unexpected-product-image'
+    ])
   })
 })

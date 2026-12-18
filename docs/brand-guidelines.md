@@ -150,45 +150,45 @@ these tables document the reusable core colors exposed by `packages/theme/site.c
 
 #### Dark palette
 
-| Role and default usage             | Shared CSS token        | HEX       | RGB                 | HSL                  |
-| ---------------------------------- | ----------------------- | --------- | ------------------- | -------------------- |
-| Canvas — page or editor base       | `--theme-bg`            | `#141414` | `rgb(20 20 20)`     | `hsl(0 0% 8%)`       |
-| Surface — cards and primary panels | `--site-surface`        | `#1e1e1e` | `rgb(30 30 30)`     | `hsl(0 0% 12%)`      |
-| Surface muted — quiet regions      | `--site-surface-muted`  | `#242424` | `rgb(36 36 36)`     | `hsl(0 0% 14%)`      |
-| Surface strong — raised regions    | `--site-surface-strong` | `#2c2c2c` | `rgb(44 44 44)`     | `hsl(0 0% 17%)`      |
-| Line — borders and dividers        | `--site-line`           | `#383838` | `rgb(56 56 56)`     | `hsl(0 0% 22%)`      |
-| Heading — titles and headings      | `--site-heading`        | `#e4e4e4` | `rgb(228 228 228)`  | `hsl(0 0% 89%)`      |
-| Ink — primary text                 | `--site-ink`            | `#c8c8c8` | `rgb(200 200 200)`  | `hsl(0 0% 78%)`      |
-| Ink soft — supporting text         | `--site-ink-soft`       | `#afafaf` | `rgb(175 175 175)`  | `hsl(0 0% 69%)`      |
-| Ink muted — metadata               | `--site-ink-muted`      | `#999999` | `rgb(153 153 153)`  | `hsl(0 0% 60%)`      |
-| Brand — links and focus            | `--site-brand`          | `#b39ae6` | `rgb(179 154 230)`  | `hsl(260 60% 75%)`   |
-| Brand solid — primary controls     | `--site-brand-solid`    | `#69479f` | `rgb(105 71 159)`   | `hsl(263 38% 45%)`   |
-| Brand hover — active controls      | `--site-brand-hover`    | `#7555ab` | `rgb(117 85 171)`   | `hsl(262 34% 50%)`   |
-| Accent — secondary highlights      | `--site-accent`         | `#bda2f3` | `rgb(189 162 243)`  | `hsl(260 77% 79%)`   |
-| Success — positive status          | `--site-success`        | `#88b69d` | `rgb(136 182 157)`  | `hsl(147 24% 62%)`   |
-| Warning — caution status           | `--site-warning`        | `#d3ad73` | `rgb(211 173 115)`  | `hsl(36 52% 64%)`    |
-| Danger — error status              | `--site-danger`         | `#de8985` | `rgb(222 137 133)`  | `hsl(3 57% 70%)`     |
+| Role and default usage             | Shared CSS token        | HEX       | RGB                | HSL                |
+| ---------------------------------- | ----------------------- | --------- | ------------------ | ------------------ |
+| Canvas — page or editor base       | `--theme-bg`            | `#141414` | `rgb(20 20 20)`    | `hsl(0 0% 8%)`     |
+| Surface — cards and primary panels | `--site-surface`        | `#1e1e1e` | `rgb(30 30 30)`    | `hsl(0 0% 12%)`    |
+| Surface muted — quiet regions      | `--site-surface-muted`  | `#242424` | `rgb(36 36 36)`    | `hsl(0 0% 14%)`    |
+| Surface strong — raised regions    | `--site-surface-strong` | `#2c2c2c` | `rgb(44 44 44)`    | `hsl(0 0% 17%)`    |
+| Line — borders and dividers        | `--site-line`           | `#383838` | `rgb(56 56 56)`    | `hsl(0 0% 22%)`    |
+| Heading — titles and headings      | `--site-heading`        | `#e4e4e4` | `rgb(228 228 228)` | `hsl(0 0% 89%)`    |
+| Ink — primary text                 | `--site-ink`            | `#c8c8c8` | `rgb(200 200 200)` | `hsl(0 0% 78%)`    |
+| Ink soft — supporting text         | `--site-ink-soft`       | `#afafaf` | `rgb(175 175 175)` | `hsl(0 0% 69%)`    |
+| Ink muted — metadata               | `--site-ink-muted`      | `#999999` | `rgb(153 153 153)` | `hsl(0 0% 60%)`    |
+| Brand — links and focus            | `--site-brand`          | `#b39ae6` | `rgb(179 154 230)` | `hsl(260 60% 75%)` |
+| Brand solid — primary controls     | `--site-brand-solid`    | `#69479f` | `rgb(105 71 159)`  | `hsl(263 38% 45%)` |
+| Brand hover — active controls      | `--site-brand-hover`    | `#7555ab` | `rgb(117 85 171)`  | `hsl(262 34% 50%)` |
+| Accent — secondary highlights      | `--site-accent`         | `#bda2f3` | `rgb(189 162 243)` | `hsl(260 77% 79%)` |
+| Success — positive status          | `--site-success`        | `#88b69d` | `rgb(136 182 157)` | `hsl(147 24% 62%)` |
+| Warning — caution status           | `--site-warning`        | `#d3ad73` | `rgb(211 173 115)` | `hsl(36 52% 64%)`  |
+| Danger — error status              | `--site-danger`         | `#de8985` | `rgb(222 137 133)` | `hsl(3 57% 70%)`   |
 
 #### Light palette
 
-| Role and default usage             | Shared CSS token        | HEX       | RGB                 | HSL                  |
-| ---------------------------------- | ----------------------- | --------- | ------------------- | -------------------- |
-| Canvas — page or editor base       | `--theme-bg`            | `#fafafa` | `rgb(250 250 250)`  | `hsl(0 0% 98%)`      |
-| Surface — cards and primary panels | `--site-surface`        | `#f1f1f1` | `rgb(241 241 241)`  | `hsl(0 0% 95%)`      |
-| Surface muted — quiet regions      | `--site-surface-muted`  | `#ebebeb` | `rgb(235 235 235)`  | `hsl(0 0% 92%)`      |
-| Surface strong — raised regions    | `--site-surface-strong` | `#e7e7e7` | `rgb(231 231 231)`  | `hsl(0 0% 91%)`      |
-| Line — borders and dividers        | `--site-line`           | `#dedede` | `rgb(222 222 222)`  | `hsl(0 0% 87%)`      |
-| Heading — titles and headings      | `--site-heading`        | `#242424` | `rgb(36 36 36)`     | `hsl(0 0% 14%)`      |
-| Ink — primary text                 | `--site-ink`            | `#373737` | `rgb(55 55 55)`     | `hsl(0 0% 22%)`      |
-| Ink soft — supporting text         | `--site-ink-soft`       | `#515151` | `rgb(81 81 81)`     | `hsl(0 0% 32%)`      |
-| Ink muted — metadata               | `--site-ink-muted`      | `#626262` | `rgb(98 98 98)`     | `hsl(0 0% 38%)`      |
-| Brand — links and focus            | `--site-brand`          | `#6b469e` | `rgb(107 70 158)`   | `hsl(265 39% 45%)`   |
-| Brand solid — primary controls     | `--site-brand-solid`    | `#5d398e` | `rgb(93 57 142)`    | `hsl(265 43% 39%)`   |
-| Brand hover — active controls      | `--site-brand-hover`    | `#69479f` | `rgb(105 71 159)`   | `hsl(263 38% 45%)`   |
-| Accent — secondary highlights      | `--site-accent`         | `#66429a` | `rgb(102 66 154)`   | `hsl(265 40% 43%)`   |
-| Success — positive status          | `--site-success`        | `#306848` | `rgb(48 104 72)`    | `hsl(146 37% 30%)`   |
-| Warning — caution status           | `--site-warning`        | `#83561d` | `rgb(131 86 29)`    | `hsl(34 64% 31%)`    |
-| Danger — error status              | `--site-danger`         | `#a14140` | `rgb(161 65 64)`    | `hsl(1 43% 44%)`     |
+| Role and default usage             | Shared CSS token        | HEX       | RGB                | HSL                |
+| ---------------------------------- | ----------------------- | --------- | ------------------ | ------------------ |
+| Canvas — page or editor base       | `--theme-bg`            | `#fafafa` | `rgb(250 250 250)` | `hsl(0 0% 98%)`    |
+| Surface — cards and primary panels | `--site-surface`        | `#f1f1f1` | `rgb(241 241 241)` | `hsl(0 0% 95%)`    |
+| Surface muted — quiet regions      | `--site-surface-muted`  | `#ebebeb` | `rgb(235 235 235)` | `hsl(0 0% 92%)`    |
+| Surface strong — raised regions    | `--site-surface-strong` | `#e7e7e7` | `rgb(231 231 231)` | `hsl(0 0% 91%)`    |
+| Line — borders and dividers        | `--site-line`           | `#dedede` | `rgb(222 222 222)` | `hsl(0 0% 87%)`    |
+| Heading — titles and headings      | `--site-heading`        | `#242424` | `rgb(36 36 36)`    | `hsl(0 0% 14%)`    |
+| Ink — primary text                 | `--site-ink`            | `#373737` | `rgb(55 55 55)`    | `hsl(0 0% 22%)`    |
+| Ink soft — supporting text         | `--site-ink-soft`       | `#515151` | `rgb(81 81 81)`    | `hsl(0 0% 32%)`    |
+| Ink muted — metadata               | `--site-ink-muted`      | `#626262` | `rgb(98 98 98)`    | `hsl(0 0% 38%)`    |
+| Brand — links and focus            | `--site-brand`          | `#6b469e` | `rgb(107 70 158)`  | `hsl(265 39% 45%)` |
+| Brand solid — primary controls     | `--site-brand-solid`    | `#5d398e` | `rgb(93 57 142)`   | `hsl(265 43% 39%)` |
+| Brand hover — active controls      | `--site-brand-hover`    | `#69479f` | `rgb(105 71 159)`  | `hsl(263 38% 45%)` |
+| Accent — secondary highlights      | `--site-accent`         | `#66429a` | `rgb(102 66 154)`  | `hsl(265 40% 43%)` |
+| Success — positive status          | `--site-success`        | `#306848` | `rgb(48 104 72)`   | `hsl(146 37% 30%)` |
+| Warning — caution status           | `--site-warning`        | `#83561d` | `rgb(131 86 29)`   | `hsl(34 64% 31%)`  |
+| Danger — error status              | `--site-danger`         | `#a14140` | `rgb(161 65 64)`   | `hsl(1 43% 44%)`   |
 
 Format guidance:
 
@@ -337,14 +337,14 @@ Serve Inter Variable (SIL OFL 1.1) locally through `@fontsource-variable/inter`,
 same stacks. Keep technical commands in the existing monospace face; never substitute display
 typography inside terminal or editor previews. Sentence case and complete titles still apply.
 
-| Role | Size | Weight | Leading and tracking |
-| --- | --- | --- | --- |
-| Poster title | Container-sized, up to about 7.5rem | 600 | 0.92; −0.05em, violet period |
-| Section heading | 2.25–3.75rem | 600 | 1.0; −0.04em, superscript count |
-| Statement | 1.75–3.25rem | 500 | −0.035em |
-| Label | 0.8125rem | 500 | Parenthetical, `(Themes)` |
-| Reading body | 0.875–0.9375rem | 400 | −0.006em; 1.7–1.85 |
-| Metadata | 0.75rem | 400–500 | `--site-ink-muted`, AA on its surface |
+| Role            | Size                                | Weight  | Leading and tracking                  |
+| --------------- | ----------------------------------- | ------- | ------------------------------------- |
+| Poster title    | Container-sized, up to about 7.5rem | 600     | 0.92; −0.05em, violet period          |
+| Section heading | 2.25–3.75rem                        | 600     | 1.0; −0.04em, superscript count       |
+| Statement       | 1.75–3.25rem                        | 500     | −0.035em                              |
+| Label           | 0.8125rem                           | 500     | Parenthetical, `(Themes)`             |
+| Reading body    | 0.875–0.9375rem                     | 400     | −0.006em; 1.7–1.85                    |
+| Metadata        | 0.75rem                             | 400–500 | `--site-ink-muted`, AA on its surface |
 
 Display sizes use container units so enlarged text and narrow screens never clip a word.
 Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in

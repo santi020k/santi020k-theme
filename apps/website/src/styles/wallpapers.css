@@ -84,9 +84,12 @@
   color: var(--site-ink);
   cursor: pointer;
   height: auto;
-  font: 500 0.8125rem/1.2 var(--santi020k-font-sans);
+  font: 500 0.8125rem / 1.2 var(--santi020k-font-sans);
   letter-spacing: -0.01em;
-  transition: background-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
 }
 
 .filter-group .filter-button .ui-button__content {
@@ -251,7 +254,11 @@
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px var(--site-line);
   color: var(--site-ink);
-  transition: background-color 320ms ease, color 320ms ease, box-shadow 320ms ease, rotate 460ms var(--mono-ease);
+  transition:
+    background-color 320ms ease,
+    color 320ms ease,
+    box-shadow 320ms ease,
+    rotate 460ms var(--mono-ease);
 }
 
 .wallpaper-card-arrow svg {
@@ -370,7 +377,10 @@
   opacity: 0;
   pointer-events: none;
   transform: translateY(0.5rem);
-  transition: opacity 200ms ease, transform 200ms ease, background-color 240ms ease;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    background-color 240ms ease;
 }
 
 .back-to-top.is-visible {
@@ -455,7 +465,10 @@ html:has(:is(.wallpaper-dialog, .asset-dialog)[open]) {
   box-shadow: inset 0 0 0 1px var(--site-line);
   color: var(--site-ink);
   cursor: pointer;
-  transition: background-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
 }
 
 /* Leave the close button and title separate when text is enlarged on a phone. */
@@ -693,7 +706,8 @@ html:has(:is(.wallpaper-dialog, .asset-dialog)[open]) {
   min-width: 0;
 }
 
-:is(.wallpaper-download-panel, [data-banner-design]) :is([data-ui-select-trigger], select:not([data-ui-enhanced="true"])) {
+:is(.wallpaper-download-panel, [data-banner-design])
+  :is([data-ui-select-trigger], select:not([data-ui-enhanced="true"])) {
   width: 100%;
   min-width: 0;
   min-height: 3rem;
@@ -736,7 +750,8 @@ html:has(:is(.wallpaper-dialog, .asset-dialog)[open]) {
   color: var(--site-ink-soft);
 }
 
-:is(.wallpaper-download-panel, [data-banner-design]) [data-ui-select-option]:is(:hover, :focus-visible, [aria-selected="true"]) {
+:is(.wallpaper-download-panel, [data-banner-design])
+  [data-ui-select-option]:is(:hover, :focus-visible, [aria-selected="true"]) {
   background: var(--site-surface);
   color: var(--site-ink);
 }
@@ -746,7 +761,8 @@ html:has(:is(.wallpaper-dialog, .asset-dialog)[open]) {
   box-shadow: inset 3px 0 var(--mono-stop);
 }
 
-:is(.wallpaper-download-panel, [data-banner-design]) :is([data-ui-select-option], [data-ui-select-trigger], select):focus-visible {
+:is(.wallpaper-download-panel, [data-banner-design])
+  :is([data-ui-select-option], [data-ui-select-trigger], select):focus-visible {
   outline: 2px solid var(--site-brand);
   outline-offset: 2px;
 }

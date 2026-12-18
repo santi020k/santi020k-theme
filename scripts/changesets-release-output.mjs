@@ -10,19 +10,10 @@ for (const name of ['GIT_COMMON_DIR', 'GIT_DIR', 'GIT_INDEX_FILE', 'GIT_PREFIX',
 
 export const changesetsReleaseTag = (name, version) => `${name}@${version}`
 
-export const shouldReportChangesetsRelease = ({ currentVersion, previousVersion, releaseExists }) => (
-  previousVersion !== undefined
-  && previousVersion !== currentVersion
-  && !releaseExists
-)
+export const shouldReportChangesetsRelease = ({ currentVersion, previousVersion, releaseExists }) =>
+  previousVersion !== undefined && previousVersion !== currentVersion && !releaseExists
 
-export const writeChangesetsRelease = ({
-  name,
-  outputPath,
-  version,
-  tag = changesetsReleaseTag(name, version),
-}) => {
-
+export const writeChangesetsRelease = ({ name, outputPath, version, tag = changesetsReleaseTag(name, version) }) => {
   mkdirSync(dirname(outputPath), { recursive: true })
 
   appendFileSync(outputPath, `${JSON.stringify({ type: 'git-tag', tag, packageName: name })}\n`)
@@ -35,7 +26,7 @@ const assertReleaseTagCommit = ({ root, tag }) => {
     cwd: root,
     encoding: 'utf8',
     env: gitEnvironment,
-    stdio: ['ignore', 'pipe', 'pipe'],
+    stdio: ['ignore', 'pipe', 'pipe']
   })
 
   if (revisions.error) {
@@ -53,7 +44,7 @@ export const ensureLocalReleaseTag = ({ root, tag }) => {
   const existingTag = spawnSync('git', ['show-ref', '--verify', '--quiet', `refs/tags/${tag}`], {
     cwd: root,
     env: gitEnvironment,
-    stdio: 'ignore',
+    stdio: 'ignore'
   })
 
   if (existingTag.error) {
@@ -74,7 +65,7 @@ export const ensureLocalReleaseTag = ({ root, tag }) => {
     cwd: root,
     encoding: 'utf8',
     env: gitEnvironment,
-    stdio: ['ignore', 'pipe', 'pipe'],
+    stdio: ['ignore', 'pipe', 'pipe']
   })
 
   if (createdTag.error) {
@@ -95,7 +86,7 @@ const readPreviousPackageVersion = ({ directory, root }) => {
     cwd: root,
     encoding: 'utf8',
     env: gitEnvironment,
-    stdio: ['ignore', 'pipe', 'pipe'],
+    stdio: ['ignore', 'pipe', 'pipe']
   })
 
   if (result.error) {
@@ -109,7 +100,7 @@ const readPreviousPackageVersion = ({ directory, root }) => {
   return JSON.parse(result.stdout).version
 }
 
-const githubReleaseExists = async (tag) => {
+const githubReleaseExists = async tag => {
   const repository = process.env.GITHUB_REPOSITORY
   const token = process.env.GITHUB_TOKEN
 
@@ -123,8 +114,8 @@ const githubReleaseExists = async (tag) => {
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${token}`,
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
+      'X-GitHub-Api-Version': '2022-11-28'
+    }
   })
 
   if (response.status === 404) {
@@ -144,7 +135,7 @@ export const reportChangesetsRelease = async ({
   outputPath = process.env.CHANGESETS_OUTPUT,
   root,
   version,
-  tag = changesetsReleaseTag(name, version),
+  tag = changesetsReleaseTag(name, version)
 }) => {
   if (!outputPath) {
     return false

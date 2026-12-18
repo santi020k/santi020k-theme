@@ -13,7 +13,16 @@ const validateStyleColors = entry => {
 }
 
 const validateSyntax = entry => {
-  for (const key of ['comment', 'comment.doc', 'function', 'keyword', 'punctuation.bracket', 'string', 'type', 'variable']) {
+  for (const key of [
+    'comment',
+    'comment.doc',
+    'function',
+    'keyword',
+    'punctuation.bracket',
+    'string',
+    'type',
+    'variable'
+  ]) {
     if (!(key in entry.style.syntax)) throw new Error(`Missing required syntax key for ${entry.name}: ${key}`)
   }
 
@@ -70,7 +79,17 @@ const validateContrast = ({ name, style }) => {
   for (const key of ['element.selected', 'ghost_element.selected']) {
     check(key, style[key], style['surface.background'], 1.8)
 
-    for (const role of ['text', 'text.accent', 'text.muted', 'error', 'warning', 'success', 'info', 'modified', 'renamed']) {
+    for (const role of [
+      'text',
+      'text.accent',
+      'text.muted',
+      'error',
+      'warning',
+      'success',
+      'info',
+      'modified',
+      'renamed'
+    ]) {
       check(`${role} on ${key}`, style[role], style[key])
     }
   }

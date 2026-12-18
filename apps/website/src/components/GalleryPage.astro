@@ -22,14 +22,18 @@ import SharedFooter from './SharedFooter.astro'
 import SharedHeader from './SharedHeader.astro'
 import WallpaperWorkspace from './WallpaperWorkspace.astro'
 
-interface Props { archive?: boolean }
+interface Props {
+  archive?: boolean
+}
 
 const { archive = false } = Astro.props
 const canonical = `https://theme.santi020k.com/gallery/${archive ? 'archive/' : ''}`
 const title = archive ? 'Classic Archive — Santi020k Theme' : 'Wallpaper, Banner & Cover Gallery — Santi020k Theme'
-const description = archive ? 'Browse earlier Santi020k wallpapers, banners, and logos. Previous artwork and download links remain available in the Classic archive.' : 'Explore Santi020k wallpapers, wide banners and square covers. Choose light or dark artwork and download PNG, JPG, or WEBP files for your screen or profile.'
+const description = archive
+  ? 'Browse earlier Santi020k wallpapers, banners, and logos. Previous artwork and download links remain available in the Classic archive.'
+  : 'Explore Santi020k wallpapers, wide banners and square covers. Choose light or dark artwork and download PNG, JPG, or WEBP files for your screen or profile.'
 const assets = getGalleryAssets(archive)
-const designs = assets.flatMap(asset => asset.design ? [asset.design] : [])
+const designs = assets.flatMap(asset => (asset.design ? [asset.design] : []))
 const socialImage = `https://theme.santi020k.com/og-${archive ? 'archive' : 'gallery'}.png`
 const imageAlt = archive ? 'Santi020k Classic archive' : 'Santi020k wallpapers, banners and square covers'
 const banners = archive ? [] : bannerDesigns
@@ -37,28 +41,36 @@ const assetCount = assets.length + banners.length
 const categories = archive ? ['wallpapers', 'banners', 'logos'] : ['wallpapers', 'banners', 'covers']
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
-const filterCount = (filter: string) => filter === 'all' ? assetCount : assets.filter(asset => asset.category === filter).length + (['banners', 'covers'].includes(filter) ? banners.length : 0)
+const filterCount = (filter: string) =>
+  filter === 'all'
+    ? assetCount
+    : assets.filter(asset => asset.category === filter).length +
+      (['banners', 'covers'].includes(filter) ? banners.length : 0)
 
-const packs = archive ?
-[
-  { name: 'Classic wallpapers', detail: 'Desktop and phone', href: '/downloads/santi020k-wallpapers.zip' },
-  { name: 'Classic banners', detail: 'Five wide banners', href: '/downloads/santi020k-banners.zip' }
-] :
-[
-  { name: 'Monochrome', href: '/downloads/santi020k-monochrome-wallpapers-v2.zip' },
-  { name: 'Minimal', href: '/downloads/santi020k-minimal-wallpapers-v2.zip' },
-  { name: 'Signature', href: '/downloads/santi020k-signature-wallpapers-v2.zip' },
-  { name: 'Sculpted', href: '/downloads/santi020k-sculpted-wallpapers-v2.zip' }
-].map(pack => ({
-  ...pack,
-  detail: designs.filter(design => design.collection === pack.name.toLowerCase()).map(design => design.name).join(' · ')
-}))
+const packs = archive
+  ? [
+      { name: 'Classic wallpapers', detail: 'Desktop and phone', href: '/downloads/santi020k-wallpapers.zip' },
+      { name: 'Classic banners', detail: 'Five wide banners', href: '/downloads/santi020k-banners.zip' }
+    ]
+  : [
+      { name: 'Monochrome', href: '/downloads/santi020k-monochrome-wallpapers-v2.zip' },
+      { name: 'Minimal', href: '/downloads/santi020k-minimal-wallpapers-v2.zip' },
+      { name: 'Signature', href: '/downloads/santi020k-signature-wallpapers-v2.zip' },
+      { name: 'Sculpted', href: '/downloads/santi020k-sculpted-wallpapers-v2.zip' }
+    ].map(pack => ({
+      ...pack,
+      detail: designs
+        .filter(design => design.collection === pack.name.toLowerCase())
+        .map(design => design.name)
+        .join(' · ')
+    }))
 
-if (!archive) packs.push({
-  name: 'Banners & covers',
-  detail: banners.map(design => design.name).join(' · '),
-  href: bannerPackHref
-})
+if (!archive)
+  packs.push({
+    name: 'Banners & covers',
+    detail: banners.map(design => design.name).join(' · '),
+    href: bannerPackHref
+  })
 
 const structuredData = {
   '@context': 'https://schema.org',

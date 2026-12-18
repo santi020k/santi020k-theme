@@ -7,13 +7,15 @@ const setup = (reduced = false) => {
 
   const animations = []
 
-  const surface = { animate: vi.fn(() => {
-    const animation = { cancel: vi.fn(), onfinish: undefined }
+  const surface = {
+    animate: vi.fn(() => {
+      const animation = { cancel: vi.fn(), onfinish: undefined }
 
-    animations.push(animation)
+      animations.push(animation)
 
-    return animation
-  }) }
+      return animation
+    })
+  }
 
   return { surface, animations, motion: createMenuMotion(surface, 20) }
 }

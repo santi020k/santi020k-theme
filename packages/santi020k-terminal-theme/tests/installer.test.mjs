@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it as test } from 'vitest'
 
 const root = resolve(import.meta.dirname, '..')
 
@@ -17,12 +17,13 @@ let zsh
 const output = result => `${result.stdout ?? ''}${result.stderr ?? ''}`
 const invocations = log => readFileSync(log, 'utf8').split('\0').slice(0, -1)
 
-const run = (installer, args, env) => spawnSync(zsh, ['-f', installer, ...args], {
-  encoding: 'utf8',
-  env,
-  input: '',
-  timeout: 5000
-})
+const run = (installer, args, env) =>
+  spawnSync(zsh, ['-f', installer, ...args], {
+    encoding: 'utf8',
+    env,
+    input: '',
+    timeout: 5000
+  })
 
 const createSandbox = () => {
   const home = realpathSync(mkdtempSync(resolve(tmpdir(), 'santi020k-installer-test-')))
@@ -40,23 +41,24 @@ const createSandbox = () => {
 
   writeFileSync(log, '')
 
-  writeFileSync(resolve(bin, 'brew'), [
-    '#!/bin/sh',
-    'printf "%s\\0" brew "$@" >> "$SANTI020K_TEST_LOG"',
-    'case "$1" in',
-    '  install) exit "$SANTI020K_TEST_BREW_STATUS" ;;',
-    '  --prefix) printf "%s\\n" "$SANTI020K_TEST_PREFIX" ;;',
-    '  *) exit 64 ;;',
-    'esac',
-    ''
-  ].join('\n'), { mode: 0o755 })
+  writeFileSync(
+    resolve(bin, 'brew'),
+    [
+      '#!/bin/sh',
+      'printf "%s\\0" brew "$@" >> "$SANTI020K_TEST_LOG"',
+      'case "$1" in',
+      '  install) exit "$SANTI020K_TEST_BREW_STATUS" ;;',
+      '  --prefix) printf "%s\\n" "$SANTI020K_TEST_PREFIX" ;;',
+      '  *) exit 64 ;;',
+      'esac',
+      ''
+    ].join('\n'),
+    { mode: 0o755 }
+  )
 
-  writeFileSync(cli, [
-    '#!/bin/sh',
-    'printf "%s\\0" cli "$@" >> "$SANTI020K_TEST_LOG"',
-    'exit 0',
-    ''
-  ].join('\n'), { mode: 0o755 })
+  writeFileSync(cli, ['#!/bin/sh', 'printf "%s\\0" cli "$@" >> "$SANTI020K_TEST_LOG"', 'exit 0', ''].join('\n'), {
+    mode: 0o755
+  })
 
   return {
     cli,
@@ -86,7 +88,7 @@ afterEach(() => {
 })
 
 describe.each(installers)('$name installer', ({ installer }) => {
-  it('installs the formula before invoking the installed CLI with the default install argument', () => {
+  test('installs the formula before invoking the installed CLI with the default install argument', () => {
     const { env, log } = createSandbox()
     const result = run(installer, [], env)
 
@@ -105,9 +107,16 @@ describe.each(installers)('$name installer', ({ installer }) => {
     ])
   })
 
-  it('forwards explicit arguments unchanged through paths containing spaces', () => {
+  test('forwards explicit arguments unchanged through paths containing spaces', () => {
     const { env, log } = createSandbox()
-    const args = ['config', 'import', '/path with spaces/settings.json', 'argument with spaces', '', 'literal * [value] $HOME']
+    const args = [
+      'config',
+      'import',
+      '/path with spaces/settings.json',
+      'argument with spaces',
+      '',
+      'literal * [value] $HOME'
+    ]
     const result = run(installer, args, env)
 
     expect(result.error).toBeUndefined()
@@ -125,7 +134,7 @@ describe.each(installers)('$name installer', ({ installer }) => {
     ])
   })
 
-  it('stops before prefix lookup or CLI execution when brew install fails', () => {
+  test('stops before prefix lookup or CLI execution when brew install fails', () => {
     const { env, log } = createSandbox()
     const result = run(installer, ['doctor', '--fix', '--yes'], { ...env, SANTI020K_TEST_BREW_STATUS: '42' })
 
@@ -136,7 +145,7 @@ describe.each(installers)('$name installer', ({ installer }) => {
     expect(invocations(log)).toEqual(['brew', 'install', 'santi020k/tap/santi020k-terminal'])
   })
 
-  it.each(['missing', 'not executable'])('reports an actionable error when the installed CLI is %s', state => {
+  test.each(['missing', 'not executable'])('reports an actionable error when the installed CLI is %s', state => {
     const { env, cli, log } = createSandbox()
 
     if (state === 'missing') rmSync(cli)
@@ -154,12 +163,6 @@ describe.each(installers)('$name installer', ({ installer }) => {
 
     expect(result.stderr).toContain('brew doctor')
 
-    expect(invocations(log)).toEqual([
-      'brew',
-      'install',
-      'santi020k/tap/santi020k-terminal',
-      'brew',
-      '--prefix'
-    ])
+    expect(invocations(log)).toEqual(['brew', 'install', 'santi020k/tap/santi020k-terminal', 'brew', '--prefix'])
   })
 })

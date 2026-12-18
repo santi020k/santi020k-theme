@@ -12,8 +12,14 @@ const expectations = new Map([
   ['/design/', { image: '/og-design.png', keyword: 'Visual guide', schema: 'WebPage' }],
   ['/gallery/appearance/', { image: '/og-appearance.png', keyword: 'wallpapers', schema: 'WebPage' }],
   ['/gallery/archive/', { image: '/og-archive.png', keyword: 'Archive', schema: 'CollectionPage' }],
-  ...wallpaperDesigns.map(design => [`/gallery/${design.slug}/`, { image: socialPreviewHref(design.slug), keyword: design.name, schema: 'ImageObject' }]),
-  ...bannerDesigns.map(design => [bannerHref(design.slug), { image: bannerSocialHref(design.slug), keyword: design.name, schema: 'ImageObject' }]),
+  ...wallpaperDesigns.map(design => [
+    `/gallery/${design.slug}/`,
+    { image: socialPreviewHref(design.slug), keyword: design.name, schema: 'ImageObject' }
+  ]),
+  ...bannerDesigns.map(design => [
+    bannerHref(design.slug),
+    { image: bannerSocialHref(design.slug), keyword: design.name, schema: 'ImageObject' }
+  ]),
   ['/gallery/', { image: '/og-gallery.png', keyword: 'Gallery', schema: 'CollectionPage' }],
   ['/vscode/', { image: '/vscode/og-image.png', keyword: 'VS Code', schema: 'SoftwareApplication' }],
   ['/chrome/', { image: '/chrome/og-image.png', keyword: 'Chrome', schema: 'SoftwareApplication' }],
@@ -32,24 +38,37 @@ const expectations = new Map([
   ['/terminal/docs/zsh/', { image: '/terminal/og-zsh.png', keyword: 'Zsh', schema: 'TechArticle' }],
   ['/terminal/docs/shells/', { image: '/terminal/og-image.png', keyword: 'Bash and Fish', schema: 'TechArticle' }],
   ['/terminal/docs/starship/', { image: '/terminal/og-starship.png', keyword: 'Starship', schema: 'TechArticle' }],
-  ['/terminal/docs/terminal-colors/', { image: '/terminal/og-ports.png', keyword: 'Terminal colors', schema: 'TechArticle' }],
+  [
+    '/terminal/docs/terminal-colors/',
+    { image: '/terminal/og-ports.png', keyword: 'Terminal colors', schema: 'TechArticle' }
+  ],
   ['/terminal/docs/cli/', { image: '/terminal/og-image.png', keyword: 'CLI', schema: 'TechArticle' }]
 ])
 
 const productContracts = ({ page }) => {
   const expected = expectations.get(page.route)
 
-  if (!expected) return [{ code: 'missing-route-contract', file: page.file, message: 'Add a title, image, and schema contract for this route.', route: page.route, severity: 'error' }]
+  if (!expected)
+    return [
+      {
+        code: 'missing-route-contract',
+        file: page.file,
+        message: 'Add a title, image, and schema contract for this route.',
+        route: page.route,
+        severity: 'error'
+      }
+    ]
 
   const issues = []
 
-  const add = (code, message) => issues.push({
-    code,
-    file: page.file,
-    message,
-    route: page.route,
-    severity: 'error'
-  })
+  const add = (code, message) =>
+    issues.push({
+      code,
+      file: page.file,
+      message,
+      route: page.route,
+      severity: 'error'
+    })
 
   if (!page.title?.toLowerCase().includes(expected.keyword.toLowerCase())) {
     add('missing-product-keyword', `Title must include ${expected.keyword}.`)

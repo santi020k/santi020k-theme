@@ -43,40 +43,68 @@ const palettes = [
   ['light', lightTheme, raycastLight.colors, slackLight.roles, jetbrainsLight.colors]
 ] as const
 
-const paletteStyle = palettes.flatMap(([variant, { colors }, raycast, slack, jetbrains]) => {
-  const selected = {
-    jetbrains: [jetbrains.selection, jetbrains.selectionText],
-    raycast: [raycast.selection, raycast.text],
-    slack: [slack.activeItem, slack.activeItemText],
-    terminal: [colors['terminal.selectionBackground'], colors['terminal.selectionForeground']]
+const paletteStyle = palettes
+  .flatMap(([variant, { colors }, raycast, slack, jetbrains]) => {
+    const selected = {
+      jetbrains: [jetbrains.selection, jetbrains.selectionText],
+      raycast: [raycast.selection, raycast.text],
+      slack: [slack.activeItem, slack.activeItemText],
+      terminal: [colors['terminal.selectionBackground'], colors['terminal.selectionForeground']]
+    }
+
+    const [selection, selectedInk] =
+      slug === 'slack' || slug === 'raycast' || slug === 'terminal' || slug === 'jetbrains'
+        ? selected[slug]
+        : [colors['list.activeSelectionBackground'], colors['list.activeSelectionForeground']]
+
+    return [
+      `--preview-${variant}-bg:${colors['editor.background']}`,
+      `--preview-${variant}-surface:${slug === 'raycast' ? raycast.backgroundSecondary : colors['sideBar.background']}`,
+      `--preview-${variant}-ink:${slug === 'raycast' ? raycast.text : colors['editor.foreground']}`,
+      `--preview-${variant}-accent:${slug === 'codex' || slug === 'terminal' ? colors.focusBorder : colors['textLink.foreground']}`,
+      `--preview-${variant}-line:${colors['panel.border']}`,
+      `--preview-${variant}-selection:${selection}`,
+      `--preview-${variant}-selected-ink:${selectedInk}`,
+      `--preview-${variant}-success:${colors['terminal.ansiGreen']}`
+    ]
+  })
+  .join(';')
+
+const editorSamples: Record<string, { filename: string; declaration: string; body: string }> = {
+  neovim: {
+    filename: 'init.lua',
+    declaration: 'local workspace = {',
+    body: '  theme = "santi020k",\n  mode = "focus"\n}'
+  },
+  zed: {
+    filename: 'theme.ts',
+    declaration: 'const workspace = {',
+    body: '  theme: "santi020k",\n  mode: "focus",\n  accent: "violet"\n}'
+  },
+  jetbrains: {
+    filename: 'Workspace.kt',
+    declaration: 'data class Workspace(',
+    body: '  val theme: String = "santi020k",\n  val mode: String = "focus"\n)'
+  },
+  xcode: {
+    filename: 'Workspace.swift',
+    declaration: 'struct Workspace {',
+    body: '  let theme = "santi020k"\n  let mode = "focus"\n}'
   }
-
-  const [selection, selectedInk] = slug === 'slack' || slug === 'raycast' || slug === 'terminal' || slug === 'jetbrains' ?
-    selected[slug] :
-    [colors['list.activeSelectionBackground'], colors['list.activeSelectionForeground']]
-
-  return [
-    `--preview-${variant}-bg:${colors['editor.background']}`,
-    `--preview-${variant}-surface:${slug === 'raycast' ? raycast.backgroundSecondary : colors['sideBar.background']}`,
-    `--preview-${variant}-ink:${slug === 'raycast' ? raycast.text : colors['editor.foreground']}`,
-    `--preview-${variant}-accent:${slug === 'codex' || slug === 'terminal' ? colors.focusBorder : colors['textLink.foreground']}`,
-    `--preview-${variant}-line:${colors['panel.border']}`,
-    `--preview-${variant}-selection:${selection}`,
-    `--preview-${variant}-selected-ink:${selectedInk}`,
-    `--preview-${variant}-success:${colors['terminal.ansiGreen']}`
-  ]
-}).join(';')
-
-const editorSamples: Record<string, { filename: string, declaration: string, body: string }> = {
-  neovim: { filename: 'init.lua', declaration: 'local workspace = {', body: '  theme = "santi020k",\n  mode = "focus"\n}' },
-  zed: { filename: 'theme.ts', declaration: 'const workspace = {', body: '  theme: "santi020k",\n  mode: "focus",\n  accent: "violet"\n}' },
-  jetbrains: { filename: 'Workspace.kt', declaration: 'data class Workspace(', body: '  val theme: String = "santi020k",\n  val mode: String = "focus"\n)' },
-  xcode: { filename: 'Workspace.swift', declaration: 'struct Workspace {', body: '  let theme = "santi020k"\n  let mode = "focus"\n}' }
 }
 
-const sample = editorSamples[slug] ?? { filename: 'theme.ts', declaration: 'const workspace = {', body: '  theme: "santi020k"\n}' }
+const sample = editorSamples[slug] ?? {
+  filename: 'theme.ts',
+  declaration: 'const workspace = {',
+  body: '  theme: "santi020k"\n}'
+}
 const statusCaption = slug === 'xcode' ? 'Editor color theme' : 'Santi020k Theme'
-const captions: Record<string, string> = { chrome: 'Chrome screenshot', iphone: 'Phone wallpaper artwork', vscode: 'Theme screenshot', obsidian: 'Obsidian screenshot' }
+const captions: Record<string, string> = {
+  chrome: 'Chrome screenshot',
+  iphone: 'Phone wallpaper artwork',
+  vscode: 'Theme screenshot',
+  obsidian: 'Obsidian screenshot'
+}
 const previewCaption = captions[slug] ?? 'Illustrative preview'
 ---
 <div class:list={['family-preview', `family-preview-${slug}`, hero && 'family-preview-hero']} style={paletteStyle}>

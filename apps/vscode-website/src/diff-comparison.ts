@@ -10,8 +10,20 @@ export const diffSelections = [
 ] as const
 
 const changes = [
-  { label: 'Removed', marker: '−', text: '"muted"', line: 'diffEditor.removedLineBackground', characters: 'diffEditor.removedTextBackground' },
-  { label: 'Added', marker: '+', text: '"neutral"', line: 'diffEditor.insertedLineBackground', characters: 'diffEditor.insertedTextBackground' }
+  {
+    label: 'Removed',
+    marker: '−',
+    text: '"muted"',
+    line: 'diffEditor.removedLineBackground',
+    characters: 'diffEditor.removedTextBackground'
+  },
+  {
+    label: 'Added',
+    marker: '+',
+    text: '"neutral"',
+    line: 'diffEditor.insertedLineBackground',
+    characters: 'diffEditor.insertedTextBackground'
+  }
 ] as const
 
 export const diffSample = (

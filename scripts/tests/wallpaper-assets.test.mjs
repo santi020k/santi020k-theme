@@ -30,9 +30,11 @@ describe('Branded wallpaper downloads', () => {
             const path = `${family}-${variant}-${device}.${format}`
             const image = await sharp(fileURLToPath(new URL(path, source))).metadata()
 
-            expect(image).toMatchObject(device === 'desktop'
-              ? { format, width: 3840, height: 2160, hasAlpha: false }
-              : { format, width: 1170, height: 2532, hasAlpha: false })
+            expect(image).toMatchObject(
+              device === 'desktop'
+                ? { format, width: 3840, height: 2160, hasAlpha: false }
+                : { format, width: 1170, height: 2532, hasAlpha: false }
+            )
           }
         }
       }
@@ -60,9 +62,11 @@ describe('Sculpted wallpaper downloads', () => {
             const path = `${family}-${variant}-${device}.${format}`
             const image = await sharp(fileURLToPath(new URL(path, source))).metadata()
 
-            expect(image).toMatchObject(device === 'desktop'
-              ? { format, width: 3840, height: 2160, hasAlpha: false }
-              : { format, width: 1170, height: 2532, hasAlpha: false })
+            expect(image).toMatchObject(
+              device === 'desktop'
+                ? { format, width: 3840, height: 2160, hasAlpha: false }
+                : { format, width: 1170, height: 2532, hasAlpha: false }
+            )
           }
         }
       }
@@ -80,7 +84,11 @@ describe('Sculpted wallpaper downloads', () => {
       expect((await stat(new URL(path, wallpapersRoot))).size).toBeGreaterThan(0)
     }
 
-    for (const name of ['santi020k-wallpapers.zip', 'santi020k-sculpted-wallpapers.zip', 'santi020k-sculpted-wallpapers-v2.zip']) {
+    for (const name of [
+      'santi020k-wallpapers.zip',
+      'santi020k-sculpted-wallpapers.zip',
+      'santi020k-sculpted-wallpapers-v2.zip'
+    ]) {
       const file = new URL(`../../apps/website/public/downloads/${name}`, import.meta.url)
       const { size } = await stat(file)
 
@@ -110,17 +118,31 @@ describe('Gallery packs', () => {
   it('includes both generations of Monochrome desktop and phone wallpapers', async () => {
     const designs = wallpaperDesigns.filter(design => design.collection === 'monochrome')
 
-    await checkPack('/downloads/santi020k-monochrome-wallpapers-v2.zip', designs.flatMap(design => appearances.flatMap(mode => devices.map(device => {
-      const name = `${design.family}-${mode}-${device}.webp`
+    await checkPack(
+      '/downloads/santi020k-monochrome-wallpapers-v2.zip',
+      designs.flatMap(design =>
+        appearances.flatMap(mode =>
+          devices.map(device => {
+            const name = `${design.family}-${mode}-${device}.webp`
 
-      return { name, source: new URL(`${design.directory}/${name}`, wallpapersRoot) }
-    }))))
+            return { name, source: new URL(`${design.directory}/${name}`, wallpapersRoot) }
+          })
+        )
+      )
+    )
   })
 
   it('matches each banner and square cover to its high-quality WEBP download', async () => {
-    await checkPack(bannerPackHref, bannerDesigns.flatMap(({ slug }) => appearances.flatMap(mode => bannerLayouts.map(({ id }) => ({
-      name: `${slug}-${mode}-${id}.webp`,
-      source: new URL(`.${bannerDownloadHref(slug, mode, id, 'webp-high')}`, publicRoot)
-    })))))
+    await checkPack(
+      bannerPackHref,
+      bannerDesigns.flatMap(({ slug }) =>
+        appearances.flatMap(mode =>
+          bannerLayouts.map(({ id }) => ({
+            name: `${slug}-${mode}-${id}.webp`,
+            source: new URL(`.${bannerDownloadHref(slug, mode, id, 'webp-high')}`, publicRoot)
+          }))
+        )
+      )
+    )
   })
 })

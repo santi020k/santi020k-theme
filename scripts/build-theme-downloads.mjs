@@ -28,7 +28,8 @@ const archive = async (name, entries) => {
 
   zip.pipe(destination)
 
-  for (const entry of entries) zip.append(await readFile(entry.source), { name: entry.name, date: timestamp, mode: 0o644 })
+  for (const entry of entries)
+    zip.append(await readFile(entry.source), { name: entry.name, date: timestamp, mode: 0o644 })
 
   await zip.finalize()
 
@@ -38,18 +39,37 @@ const archive = async (name, entries) => {
 const obsidian = new URL('packages/santi020k-obsidian-theme/', root)
 const neovim = new URL('packages/santi020k-neovim-theme/', root)
 
-await archive('santi020k-obsidian.zip', ['theme.css', 'manifest.json', 'README.md', 'LICENSE'].map(name => ({ source: new URL(name, obsidian), name: `Santi020k/${name}` })))
+await archive(
+  'santi020k-obsidian.zip',
+  ['theme.css', 'manifest.json', 'README.md', 'LICENSE'].map(name => ({
+    source: new URL(name, obsidian),
+    name: `Santi020k/${name}`
+  }))
+)
 
-await archive('santi020k-neovim.zip', ['colors/santi020k.lua', 'README.md', 'LICENSE'].map(name => ({ source: new URL(name, neovim), name })))
+await archive(
+  'santi020k-neovim.zip',
+  ['colors/santi020k.lua', 'README.md', 'LICENSE'].map(name => ({ source: new URL(name, neovim), name }))
+)
 
-for (const [source, name] of [[new URL('theme.css', obsidian), 'obsidian-theme.css'], [new URL('manifest.json', obsidian), 'obsidian-manifest.json'], [new URL('colors/santi020k.lua', neovim), 'santi020k.lua']]) {
+for (const [source, name] of [
+  [new URL('theme.css', obsidian), 'obsidian-theme.css'],
+  [new URL('manifest.json', obsidian), 'obsidian-manifest.json'],
+  [new URL('colors/santi020k.lua', neovim), 'santi020k.lua']
+]) {
   await cp(source, new URL(name, output))
 }
 
-const phoneEntries = [{ source: new URL('docs/iphone-setup.md', root), name: 'SETUP.md' }, { source: new URL('LICENSE', root), name: 'LICENSE' }]
+const phoneEntries = [
+  { source: new URL('docs/iphone-setup.md', root), name: 'SETUP.md' },
+  { source: new URL('LICENSE', root), name: 'LICENSE' }
+]
 
 for (const appearance of ['dark', 'light']) {
-  for (const [directory, design, screen] of [['minimal-v2', 'halo', 'lock'], ['minimal-v1', 'contour', 'home']]) {
+  for (const [directory, design, screen] of [
+    ['minimal-v2', 'halo', 'lock'],
+    ['minimal-v1', 'contour', 'home']
+  ]) {
     const source = new URL(`packages/theme/assets/wallpapers/${directory}/${design}-${appearance}-mobile.png`, root)
     const name = `santi020k-${appearance}-${screen}.png`
 
@@ -61,6 +81,9 @@ for (const appearance of ['dark', 'light']) {
 
 await archive('santi020k-iphone.zip', phoneEntries)
 
-await writeFile(new URL('README.txt', output), 'Santi020k Theme downloads. Installation: https://theme.santi020k.com/iphone/ https://theme.santi020k.com/obsidian/ https://theme.santi020k.com/neovim/\n')
+await writeFile(
+  new URL('README.txt', output),
+  'Santi020k Theme downloads. Installation: https://theme.santi020k.com/iphone/ https://theme.santi020k.com/obsidian/ https://theme.santi020k.com/neovim/\n'
+)
 
 console.log('Built iPhone, Obsidian and Neovim download bundles.')

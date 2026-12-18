@@ -4,18 +4,18 @@ Assets in this package are organized by how the VS Code Marketplace consumes the
 
 ## Packaged Assets
 
-| Path | Purpose | Notes |
-| --- | --- | --- |
-| `../icon.png` | Marketplace extension icon | Must stay at the package root and remain a 128x128 PNG because `package.json` points to it directly. |
-| `previews/preview-dark.png` | Dark theme README preview | Real VS Code screenshot, 3024x1898 PNG. |
-| `previews/preview-light.png` | Light theme README preview | Real VS Code screenshot, 3024x1898 PNG. |
-| `previews/preview-hc-dark.png` | High contrast dark README preview | Real VS Code screenshot, 3024x1898 PNG. |
-| `previews/preview-hc-light.png` | High contrast light README preview | Real VS Code screenshot, 3024x1898 PNG. |
+| Path                            | Purpose                            | Notes                                                                                                |
+| ------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `../icon.png`                   | Marketplace extension icon         | Must stay at the package root and remain a 128x128 PNG because `package.json` points to it directly. |
+| `previews/preview-dark.png`     | Dark theme README preview          | Real VS Code screenshot, 3024x1898 PNG.                                                              |
+| `previews/preview-light.png`    | Light theme README preview         | Real VS Code screenshot, 3024x1898 PNG.                                                              |
+| `previews/preview-hc-dark.png`  | High contrast dark README preview  | Real VS Code screenshot, 3024x1898 PNG.                                                              |
+| `previews/preview-hc-light.png` | High contrast light README preview | Real VS Code screenshot, 3024x1898 PNG.                                                              |
 
 ## Source Assets
 
-| Path | Purpose | Notes |
-| --- | --- | --- |
+| Path          | Purpose     | Notes                                         |
+| ------------- | ----------- | --------------------------------------------- |
 | `../icon.svg` | Icon source | Source-only. Excluded from the packaged VSIX. |
 
 The canonical captures are `source/previews/preview-{dark,light,hc-dark,hc-light}.png`.

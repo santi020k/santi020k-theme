@@ -7,7 +7,14 @@ import { finished } from 'node:stream/promises'
 import { ZipArchive } from 'archiver'
 import sharp from 'sharp'
 
-import { bannerDesigns, bannerDownloadHref, bannerLayouts, bannerPackHref, bannerPreviewHref, bannerSocialHref } from '../artwork/banner-catalog.mjs'
+import {
+  bannerDesigns,
+  bannerDownloadHref,
+  bannerLayouts,
+  bannerPackHref,
+  bannerPreviewHref,
+  bannerSocialHref
+} from '../artwork/banner-catalog.mjs'
 import { appearances, exportProfiles } from '../artwork/wallpaper-catalog.mjs'
 
 const root = resolve(import.meta.dirname, '..')
@@ -20,7 +27,7 @@ const destination = href => resolve(publicDirectory, `.${href}`)
 /** @param {string} path @param {string} fingerprint @param {string[]} outputs */
 const cached = async (path, fingerprint, outputs) => {
   try {
-    if (await readFile(path, 'utf8') !== fingerprint) return false
+    if ((await readFile(path, 'utf8')) !== fingerprint) return false
 
     await Promise.all(outputs.map(output => access(output)))
 
@@ -39,11 +46,21 @@ for (const design of bannerDesigns) {
   await mkdir(destination(`/downloads/banners-v1/${design.slug}/`), { recursive: true })
 
   for (const { appearance, layout } of variants) {
-    const source = await readFile(resolve(root, 'artwork', design.directory, `${design.slug}-${appearance}-${layout.id}.png`))
+    const source = await readFile(
+      resolve(root, 'artwork', design.directory, `${design.slug}-${appearance}-${layout.id}.png`)
+    )
     const metadata = await sharp(source).metadata()
 
-    if (!metadata.width || !metadata.height || metadata.width < layout.width || metadata.height < layout.height || Math.abs(metadata.width / metadata.height - layout.width / layout.height) > 0.01) {
-      throw new Error(`Banner master has insufficient dimensions or an unexpected ratio: ${design.slug}-${appearance}-${layout.id}`)
+    if (
+      !metadata.width ||
+      !metadata.height ||
+      metadata.width < layout.width ||
+      metadata.height < layout.height ||
+      Math.abs(metadata.width / metadata.height - layout.width / layout.height) > 0.01
+    ) {
+      throw new Error(
+        `Banner master has insufficient dimensions or an unexpected ratio: ${design.slug}-${appearance}-${layout.id}`
+      )
     }
 
     const outputs = exportProfiles.map(profile => {
@@ -55,7 +72,11 @@ for (const design of bannerDesigns) {
     })
 
     const preview = destination(bannerPreviewHref(design.slug, appearance, layout.id))
-    const fingerprint = createHash('sha256').update(source).update(generator).update(JSON.stringify({ layout, exportProfiles, sharp: sharp.versions })).digest('hex')
+    const fingerprint = createHash('sha256')
+      .update(source)
+      .update(generator)
+      .update(JSON.stringify({ layout, exportProfiles, sharp: sharp.versions }))
+      .digest('hex')
     const cachePath = resolve(cacheDirectory, `${design.slug}-${appearance}-${layout.id}`)
 
     if (await cached(cachePath, fingerprint, [...outputs.map(output => output.path), preview])) continue
@@ -70,13 +91,19 @@ for (const design of bannerDesigns) {
       created += 1
     }
 
-    await sharp(source).resize(layout.width / 2, layout.height / 2).webp({ quality: 90 }).toFile(preview)
+    await sharp(source)
+      .resize(layout.width / 2, layout.height / 2)
+      .webp({ quality: 90 })
+      .toFile(preview)
 
     await writeFile(cachePath, fingerprint)
   }
 
   // A dedicated landscape social crop leaves the downloadable compositions intact.
-  await sharp(resolve(root, 'artwork', design.directory, `${design.slug}-light-square.png`)).resize(1200, 630).webp({ quality: 90 }).toFile(destination(bannerSocialHref(design.slug)))
+  await sharp(resolve(root, 'artwork', design.directory, `${design.slug}-light-square.png`))
+    .resize(1200, 630)
+    .webp({ quality: 90 })
+    .toFile(destination(bannerSocialHref(design.slug)))
 }
 
 // Keep the Classic archive intact. This pack contains the same high-quality WEBPs
@@ -98,10 +125,16 @@ for (const { slug } of bannerDesigns) {
 
     if (!href) throw new Error(`Missing pack image for ${slug}`)
 
-    archive.append(await readFile(destination(href)), { date, name: `${slug}-${appearance}-${layout.id}.webp`, mode: 0o644 })
+    archive.append(await readFile(destination(href)), {
+      date,
+      name: `${slug}-${appearance}-${layout.id}.webp`,
+      mode: 0o644
+    })
   }
 }
 
 await Promise.all([archive.finalize(), completion])
 
-console.log(`Generated ${created} banner downloads and ${bannerDesigns.length} social previews; unchanged downloads reused.`)
+console.log(
+  `Generated ${created} banner downloads and ${bannerDesigns.length} social previews; unchanged downloads reused.`
+)

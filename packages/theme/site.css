@@ -1,4 +1,4 @@
-@import './typography.css';
+@import "./typography.css";
 
 :root,
 :root[data-theme="dark"] {
@@ -132,8 +132,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;

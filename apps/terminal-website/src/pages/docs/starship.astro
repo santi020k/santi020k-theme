@@ -15,8 +15,16 @@ const paletteCommands = ['dark', 'light'].map(palette => ({
   code: `mkdir -p ~/.config\ncurl --proto '=https' --tlsv1.2 -fsSL ${base}/santi020k-${palette}.toml -o ~/.config/starship.toml`
 }))
 
-const headings = [{ id: 'presets', label: 'Prompt presets' }, { id: 'prompt-only', label: 'Prompt-only install' }, { id: 'font', label: 'Font requirement' }]
-const variants = Object.entries(promptVariants).map(([key, variant]) => ({ ...variant, dark: `/terminal/starship/${starshipFilename('dark', key)}`, light: `/terminal/starship/${starshipFilename('light', key)}` }))
+const headings = [
+  { id: 'presets', label: 'Prompt presets' },
+  { id: 'prompt-only', label: 'Prompt-only install' },
+  { id: 'font', label: 'Font requirement' }
+]
+const variants = Object.entries(promptVariants).map(([key, variant]) => ({
+  ...variant,
+  dark: `/terminal/starship/${starshipFilename('dark', key)}`,
+  light: `/terminal/starship/${starshipFilename('light', key)}`
+}))
 ---
 <DocsLayout title="Starship prompt" description="Use a quiet Powerline prompt with coordinated dark and light violet palettes." path="/terminal/docs/starship/" {headings}>
   <section id="presets"><h2>Three prompts, one palette</h2><p>Rich is the full prompt. Portable replaces application icons with labels. Minimal removes runtime modules for a quieter prompt.</p><div class="docs-card-grid" data-mono-reveal="stagger">{variants.map(variant => <article><h3>{variant.name}</h3><p>{variant.description}</p><div class="docs-downloads"><Link href={variant.dark} download>Dark</Link><Link href={variant.light} download>Light</Link></div></article>)}</div></section>

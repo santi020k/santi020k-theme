@@ -10,7 +10,10 @@ import satin from '../../../../packages/theme/assets/wallpapers/signature-v2/sat
 
 // Shiki uses TextMate rules. The extension's additional semantic tokens need a language server.
 const syntaxTheme = ({ name, colors, tokenColors }: typeof dark | typeof light, type: 'dark' | 'light') => ({
-  name, colors, tokenColors, type
+  name,
+  colors,
+  tokenColors,
+  type
 })
 
 const modes = [

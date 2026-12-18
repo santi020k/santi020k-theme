@@ -13,8 +13,5 @@ export function generateHighContrastProperties(tokens: ColorToken[], mode: Token
 export function generateTokensCSS(config: BrandConfig): string
 export function generateTailwindTheme(config: BrandConfig): string
 export function getAssetByPath(manifest: AssetManifest, path: string): BrandAsset | undefined
-export function getAssetsByCategory(
-  manifest: AssetManifest,
-  category: BrandAssetCategory
-): BrandAsset[]
+export function getAssetsByCategory(manifest: AssetManifest, category: BrandAssetCategory): BrandAsset[]
 export function getAssetsBySurface(manifest: AssetManifest, surface: BrandSurface): BrandAsset[]

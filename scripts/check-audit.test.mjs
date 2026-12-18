@@ -3,15 +3,40 @@ import { test } from 'node:test'
 
 import { classifyAdvisories, runAudit } from './check-audit.mjs'
 
-const advisory = { ['module_name']: '@azure/msal-node', severity: 'high', url: 'https://github.com/advisories/GHSA-xcx6-jx8p-x3h5', findings: [{ version: '6.0.1' }] }
-const report = value => ({ metadata: { vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0, [value?.severity ?? 'high']: value?.findings?.length ?? 1 } }, advisories: { entry: value } })
+const advisory = {
+  ['module_name']: '@azure/msal-node',
+  severity: 'high',
+  url: 'https://github.com/advisories/GHSA-xcx6-jx8p-x3h5',
+  findings: [{ version: '6.0.1' }]
+}
+const report = value => ({
+  metadata: {
+    vulnerabilities: {
+      info: 0,
+      low: 0,
+      moderate: 0,
+      high: 0,
+      critical: 0,
+      [value?.severity ?? 'high']: value?.findings?.length ?? 1
+    }
+  },
+  advisories: { entry: value }
+})
 
 test('a return of the former MSAL advisory blocks publication', () => {
   assert.equal(classifyAdvisories(report(advisory))[0].blocking, true)
 })
 
 test('malformed reports cannot pass the audit', () => {
-  for (const value of [null, {}, { advisories: [] }, report(null), report({ ...advisory, findings: [] }), report({ ...advisory, severity: 'unknown' }), { ...report(advisory), advisories: {} }]) {
+  for (const value of [
+    null,
+    {},
+    { advisories: [] },
+    report(null),
+    report({ ...advisory, findings: [] }),
+    report({ ...advisory, severity: 'unknown' }),
+    { ...report(advisory), advisories: {} }
+  ]) {
     assert.throws(() => classifyAdvisories(value))
   }
 })
@@ -60,10 +85,17 @@ test('missing, invalid, and mismatched severity totals still fail closed', () =>
 
 test('all advisories at low severity or above block publication', () => {
   for (const severity of ['low', 'moderate', 'high', 'critical']) {
-    assert.equal(classifyAdvisories(report({ ...advisory, severity, url: 'https://github.com/advisories/another' }))[0].blocking, true)
+    assert.equal(
+      classifyAdvisories(report({ ...advisory, severity, url: 'https://github.com/advisories/another' }))[0].blocking,
+      true
+    )
   }
 
-  assert.equal(classifyAdvisories(report({ ...advisory, severity: 'info', url: 'https://github.com/advisories/another' }))[0].blocking, false)
+  assert.equal(
+    classifyAdvisories(report({ ...advisory, severity: 'info', url: 'https://github.com/advisories/another' }))[0]
+      .blocking,
+    false
+  )
 })
 
 test('the audit invokes standalone pnpm directly and JavaScript entry points through Node', () => {
@@ -87,9 +119,15 @@ test('the audit invokes standalone pnpm directly and JavaScript entry points thr
 })
 
 test('an empty audit with zero findings passes', () => {
-  const clean = { advisories: {}, metadata: { vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0 } } }
+  const clean = {
+    advisories: {},
+    metadata: { vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0 } }
+  }
 
-  assert.deepEqual(runAudit('/tools/pnpm', () => ({ status: 0, stdout: JSON.stringify(clean) })), [])
+  assert.deepEqual(
+    runAudit('/tools/pnpm', () => ({ status: 0, stdout: JSON.stringify(clean) })),
+    []
+  )
 })
 
 test('an audit failure or an inconsistent exit status cannot pass', () => {

@@ -15,25 +15,25 @@
 
 Log in at <https://chrome.google.com/webstore/devconsole> and fill in:
 
-| Field | Value |
-|-------|-------|
-| **Name** | Santi020k Theme |
-| **Summary** | Monochrome browser theme matching the Santi020k VS Code color scheme — neutral surfaces with violet accents. |
-| **Category** | Themes |
-| **Language** | English (United States) |
-| **Homepage URL** | https://chrome.santi020k.com |
-| **Description** | Paste from `store/listing-en.md` "Long description" section |
-| **Privacy policy URL** | https://chrome.santi020k.com/privacy **or** raw GitHub URL pointing to `PRIVACY.md` |
+| Field                  | Value                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Name**               | Santi020k Theme                                                                                              |
+| **Summary**            | Monochrome browser theme matching the Santi020k VS Code color scheme — neutral surfaces with violet accents. |
+| **Category**           | Themes                                                                                                       |
+| **Language**           | English (United States)                                                                                      |
+| **Homepage URL**       | https://chrome.santi020k.com                                                                                 |
+| **Description**        | Paste from `store/listing-en.md` "Long description" section                                                  |
+| **Privacy policy URL** | https://chrome.santi020k.com/privacy **or** raw GitHub URL pointing to `PRIVACY.md`                          |
 
 ### Privacy questionnaire answers
 
 These answers must stay aligned with `PRIVACY.md`:
 
-| Question | Answer |
-|----------|--------|
-| Does your item collect or use user data? | **No** |
-| What data do your item collect? | *(leave all unchecked)* |
-| Are you using remote code? | **No** |
+| Question                                 | Answer                                                               |
+| ---------------------------------------- | -------------------------------------------------------------------- |
+| Does your item collect or use user data? | **No**                                                               |
+| What data do your item collect?          | _(leave all unchecked)_                                              |
+| Are you using remote code?               | **No**                                                               |
 | What is the single purpose of your item? | Change browser appearance to match the Santi020k VS Code color theme |
 
 ## Upload
@@ -53,16 +53,16 @@ dark and light listings exist, GitHub Actions can upload and submit versioned pa
 
 Required GitHub repository secrets:
 
-| Secret | Purpose |
-|--------|---------|
-| `CHROME_WEBSTORE_PUBLISHER_ID` | Publisher ID from Chrome Web Store Developer Dashboard settings |
+| Secret                                 | Purpose                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `CHROME_WEBSTORE_PUBLISHER_ID`         | Publisher ID from Chrome Web Store Developer Dashboard settings                                        |
 | `CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON` | Google Cloud service account JSON key for the service account linked to the Chrome Web Store publisher |
 
 Optional GitHub repository variables:
 
-| Variable | Default |
-|----------|---------|
-| `CHROME_WEBSTORE_DARK_ITEM_ID` | `cljcifjjgolaplmemjcnjhkjfoneadgj` |
+| Variable                        | Default                            |
+| ------------------------------- | ---------------------------------- |
+| `CHROME_WEBSTORE_DARK_ITEM_ID`  | `cljcifjjgolaplmemjcnjhkjfoneadgj` |
 | `CHROME_WEBSTORE_LIGHT_ITEM_ID` | `ekehaoadgcihpkajlnbpkankaginojci` |
 
 ### Service account authentication

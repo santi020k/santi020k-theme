@@ -2,6 +2,5 @@
  * Text extraction for the Node link checker only; never use as HTML sanitization.
  * @param {string} html
  */
-export const websiteLinkText = html => html
-  .replaceAll(/<\/?(?:span|b|i|em|strong|mark)\b[^>]*>/giu, '')
-  .replaceAll(/<[^>]*>/gu, ' ')
+export const websiteLinkText = html =>
+  html.replaceAll(/<\/?(?:span|b|i|em|strong|mark)\b[^>]*>/giu, '').replaceAll(/<[^>]*>/gu, ' ')

@@ -4,7 +4,16 @@ import './release-changed.test.mjs'
 
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
@@ -22,7 +31,14 @@ test('Quality v2 plans transitive consumers and conservative fallbacks', () => {
     writeFileSync(join(cwd, path), 'fixture\n')
   }
 
-  const plan = base => JSON.parse(execFileSync(process.env.QUALITY_BINARY || 'quality', ['impact', 'plan', '--base', base, '--head', 'HEAD', '--format', 'json'], { cwd, env, encoding: 'utf8' }))
+  const plan = base =>
+    JSON.parse(
+      execFileSync(
+        process.env.QUALITY_BINARY || 'quality',
+        ['impact', 'plan', '--base', base, '--head', 'HEAD', '--format', 'json'],
+        { cwd, env, encoding: 'utf8' }
+      )
+    )
 
   try {
     git('init', '-q')
@@ -44,7 +60,7 @@ test('Quality v2 plans transitive consumers and conservative fallbacks', () => {
       ['packages/santi020k-theme/src/palette.json', all],
       ['packages/theme/index.js', all],
       ['pnpm-lock.yaml', all],
-      ['unknown.txt', all],
+      ['unknown.txt', all]
     ]) {
       const base = git('rev-parse', 'HEAD')
 
@@ -54,7 +70,13 @@ test('Quality v2 plans transitive consumers and conservative fallbacks', () => {
 
       git('commit', '-qm', 'change fixture')
 
-      assert.deepEqual(plan(base).selected.map(node => node.id).sort(), expected, path)
+      assert.deepEqual(
+        plan(base)
+          .selected.map(node => node.id)
+          .sort(),
+        expected,
+        path
+      )
     }
 
     assert.equal(plan('missing-ref').selected.length, all.length)
@@ -71,26 +93,28 @@ test('Quality v2 plans transitive consumers and conservative fallbacks', () => {
   }
 })
 
-
 test('parallel redirect deployment awaits all jobs and preserves failures', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'theme-redirects-'))
 
   try {
     const binary = join(cwd, 'pnpm')
 
-    writeFileSync(binary, `#!/usr/bin/env bash
+    writeFileSync(
+      binary,
+      `#!/usr/bin/env bash
 set -eu
 project="$6"
 touch "$MOCK_DIRECTORY/$project"
 if [[ "$project" == "$FAIL_PROJECT" ]]; then exit 7; fi
-`)
+`
+    )
 
     chmodSync(binary, 0o755)
 
     for (const fail of ['', '--project-name=santi020k-chrome-theme']) {
       const result = spawnSync('bash', ['scripts/deploy-legacy-pages.sh', '--all'], {
         encoding: 'utf8',
-        env: { ...process.env, PATH: `${cwd}:${process.env.PATH}`, MOCK_DIRECTORY: cwd, FAIL_PROJECT: fail },
+        env: { ...process.env, PATH: `${cwd}:${process.env.PATH}`, MOCK_DIRECTORY: cwd, FAIL_PROJECT: fail }
       })
 
       assert.equal(result.status, fail ? 1 : 0, result.stderr)
@@ -102,7 +126,6 @@ if [[ "$project" == "$FAIL_PROJECT" ]]; then exit 7; fi
   }
 })
 
-
 test('required gate rejects every unsuccessful boundary and unplanned skips', () => {
   const workflow = readFileSync(new URL('../.github/workflows/validate.yml', import.meta.url), 'utf8')
   const script = workflow.split('      - name: Require every validation boundary')[1].split('        run: |\n')[1]
@@ -112,7 +135,15 @@ test('required gate rejects every unsuccessful boundary and unplanned skips', ()
 
   assert.doesNotMatch(workflow, /continue-on-error: true/u)
 
-  const success = { METADATA: 'success', AUDIT: 'success', AUDIT_REQUIRED: 'true', VALIDATION: 'success', IMPACT: 'success', APPEARANCE: 'success', APPEARANCE_REQUIRED: 'true' }
+  const success = {
+    METADATA: 'success',
+    AUDIT: 'success',
+    AUDIT_REQUIRED: 'true',
+    VALIDATION: 'success',
+    IMPACT: 'success',
+    APPEARANCE: 'success',
+    APPEARANCE_REQUIRED: 'true'
+  }
 
   assert.equal(run(success), 0)
 
@@ -143,7 +174,10 @@ test('required gate rejects every unsuccessful boundary and unplanned skips', ()
     }
   }
 
-  assert.equal(run({ ...success, AUDIT: 'skipped', AUDIT_REQUIRED: 'false', APPEARANCE: 'skipped', APPEARANCE_REQUIRED: 'false' }), 0)
+  assert.equal(
+    run({ ...success, AUDIT: 'skipped', AUDIT_REQUIRED: 'false', APPEARANCE: 'skipped', APPEARANCE_REQUIRED: 'false' }),
+    0
+  )
 
   assert.match(workflow, /needs: impact\n {4}# [^\n]+\n {4}if: needs\.impact\.outputs\.appearance != 'false'\n/u)
 

@@ -50,10 +50,14 @@ export function palette(theme: Theme) {
 }
 `
 
-const setTheme = (profile, label) => writeFile(join(profile, 'User/settings.json'), JSON.stringify({
-  ...settings,
-  'workbench.colorTheme': label
-}))
+const setTheme = (profile, label) =>
+  writeFile(
+    join(profile, 'User/settings.json'),
+    JSON.stringify({
+      ...settings,
+      'workbench.colorTheme': label
+    })
+  )
 
 const prepare = async directory => {
   const profile = join(directory, 'profile')
@@ -120,7 +124,12 @@ const checkWord = async (editor, colors, change, selected) => {
   const word = editor.locator(change === 'inserted' ? '.char-insert' : '.char-delete').first()
   const comment = editor.locator('.view-line').first().locator('span[class*="mtk"]').first()
   const rgb = await comment.evaluate(node => getComputedStyle(node).color)
-  const ink = '#' + rgb.match(/\d+/g).map(value => Number(value).toString(16).padStart(2, '0')).join('')
+  const ink =
+    '#' +
+    rgb
+      .match(/\d+/g)
+      .map(value => Number(value).toString(16).padStart(2, '0'))
+      .join('')
   const actual = await renderedFill(await word.screenshot())
   const selection = selected ? 'editor.selectionBackground' : 'editor.inactiveSelectionBackground'
   const layers = [selection, 'diffEditor.' + change + 'LineBackground', 'diffEditor.' + change + 'TextBackground']
@@ -129,7 +138,10 @@ const checkWord = async (editor, colors, change, selected) => {
   const reference = Buffer.from(expected.slice(1), 'hex')
 
   // Chromium quantizes translucent layers. Allow a few integer steps per channel.
-  assert.ok(bytes.every((value, i) => Math.abs(value - reference.at(i)) <= 3), `${layers.join(' + ')} rendered ${actual}, expected ${expected}`)
+  assert.ok(
+    bytes.every((value, i) => Math.abs(value - reference.at(i)) <= 3),
+    `${layers.join(' + ')} rendered ${actual}, expected ${expected}`
+  )
 
   assert.ok(contrastRatio(ink, actual) >= 4.5, `${ink} on ${actual} in ${change} text`)
 }
@@ -140,7 +152,9 @@ const capture = async (page, profile, { mode, label, path }) => {
 
   await setTheme(profile, label)
 
-  await page.locator('.monaco-workbench.santi020k-santi020k-theme-themes-santi020k-' + mode + '-color-theme-json').waitFor()
+  await page
+    .locator('.monaco-workbench.santi020k-santi020k-theme-themes-santi020k-' + mode + '-color-theme-json')
+    .waitFor()
 
   const original = page.locator('.original-in-monaco-diff-editor')
   const modified = page.locator('.modified-in-monaco-diff-editor')
@@ -175,30 +189,39 @@ const capture = async (page, profile, { mode, label, path }) => {
 const directory = await mkdtemp(join(tmpdir(), 'santi020k-render-'))
 const { profile, extensions, original, modified } = await prepare(directory)
 
-const host = spawn(executable, [
-  '--user-data-dir=' + profile,
-  '--extensions-dir=' + extensions,
-  '--remote-debugging-port=0',
-  '--force-color-profile=srgb',
-  '--disable-telemetry',
-  '--disable-updates',
-  '--skip-welcome',
-  '--skip-release-notes',
-  '--new-window',
-  '--diff',
-  original,
-  modified
-], { stdio: 'ignore' })
+const host = spawn(
+  executable,
+  [
+    '--user-data-dir=' + profile,
+    '--extensions-dir=' + extensions,
+    '--remote-debugging-port=0',
+    '--force-color-profile=srgb',
+    '--disable-telemetry',
+    '--disable-updates',
+    '--skip-welcome',
+    '--skip-release-notes',
+    '--new-window',
+    '--diff',
+    original,
+    modified
+  ],
+  { stdio: 'ignore' }
+)
 
 try {
   await once(host, 'spawn')
 
   const browser = await connect(host, profile)
   const context = browser.contexts().at(0)
-  const page = context.pages().at(0) ?? await context.waitForEvent('page')
+  const page = context.pages().at(0) ?? (await context.waitForEvent('page'))
   const session = await context.newCDPSession(page)
 
-  await session.send('Emulation.setDeviceMetricsOverride', { width: 1520, height: 590, deviceScaleFactor: 1, mobile: false })
+  await session.send('Emulation.setDeviceMetricsOverride', {
+    width: 1520,
+    height: 590,
+    deviceScaleFactor: 1,
+    mobile: false
+  })
 
   await page.locator('.char-insert').first().waitFor()
 

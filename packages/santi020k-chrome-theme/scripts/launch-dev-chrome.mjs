@@ -38,9 +38,9 @@ if (!chromeBin) {
   process.exit(1)
 }
 
-const prepareResult = spawnSync(
-  process.execPath, [join(__dir, 'prepare-dev-extension.mjs'), `--variant=${variant}`], { stdio: 'inherit' }
-)
+const prepareResult = spawnSync(process.execPath, [join(__dir, 'prepare-dev-extension.mjs'), `--variant=${variant}`], {
+  stdio: 'inherit'
+})
 
 if (prepareResult.status !== 0) {
   process.exit(prepareResult.status ?? 1)
@@ -51,14 +51,16 @@ mkdirSync(profileDir, { recursive: true })
 rmSync(devtoolsPortFile, { force: true })
 
 const chrome = spawn(
-  chromeBin, [
+  chromeBin,
+  [
     `--user-data-dir=${profileDir}`,
     '--remote-debugging-port=0',
     '--enable-unsafe-extension-debugging',
     '--no-first-run',
     '--no-default-browser-check',
     'chrome://newtab'
-  ], { detached: true, stdio: 'inherit' }
+  ],
+  { detached: true, stdio: 'inherit' }
 )
 
 let chromeExited = false
@@ -73,7 +75,7 @@ chrome.on('exit', (code, signal) => {
   }
 
   if (extensionLoaded) {
-    process.exit(signal ? 0 : code ?? 0)
+    process.exit(signal ? 0 : (code ?? 0))
   }
 })
 
@@ -122,7 +124,9 @@ const waitForBrowserWebSocketUrl = async portFile => {
 
   while (Date.now() < deadline) {
     if (chromeExited) {
-      throw new Error('Chrome exited before DevTools became available. Close any existing runner Chrome window for this variant and try again.')
+      throw new Error(
+        'Chrome exited before DevTools became available. Close any existing runner Chrome window for this variant and try again.'
+      )
     }
 
     if (existsSync(portFile)) {
@@ -153,9 +157,11 @@ const sendBrowserCommand = async (websocketUrl, method, params) => {
       const id = 1
 
       websocket.addEventListener(
-        'message', event => {
+        'message',
+        event => {
           resolve(JSON.parse(event.data))
-        }, { once: true }
+        },
+        { once: true }
       )
 
       websocket.addEventListener('error', reject, { once: true })

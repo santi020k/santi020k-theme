@@ -22,7 +22,10 @@ try {
 
   const packagedPaths = new Set(JSON.parse(report).files.map(({ path }) => path))
 
-  assert.ok(![...packagedPaths].some(path => path.startsWith('assets/wallpapers/')), 'Gallery wallpapers must stay out of the npm tarball')
+  assert.ok(
+    ![...packagedPaths].some(path => path.startsWith('assets/wallpapers/')),
+    'Gallery wallpapers must stay out of the npm tarball'
+  )
 
   const missingAssets = assets.map(({ path }) => path).filter(path => !packagedPaths.has(path))
 

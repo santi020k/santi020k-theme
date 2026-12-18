@@ -3,15 +3,23 @@ import { Callout, Code, CodeTabs, Link } from '@santi020k/lumen-astro'
 
 import DocsLayout from '../../layouts/DocsLayout.astro'
 
-const brewInstall = 'brew install santi020k/tap/santi020k-terminal && brew install --cask font-caskaydia-cove-nerd-font && santi020k-terminal configure'
-const scriptInstall = 'curl --proto \'=https\' --tlsv1.2 -fsSL https://theme.santi020k.com/terminal/zsh/install.zsh | zsh'
+const brewInstall =
+  'brew install santi020k/tap/santi020k-terminal && brew install --cask font-caskaydia-cove-nerd-font && santi020k-terminal configure'
+const scriptInstall = "curl --proto '=https' --tlsv1.2 -fsSL https://theme.santi020k.com/terminal/zsh/install.zsh | zsh"
 
 const installOptions = [
   { value: 'homebrew', label: 'Homebrew (recommended)', code: brewInstall, language: 'sh' },
   { value: 'script', label: 'Hosted installer', code: scriptInstall, language: 'sh' }
 ]
 
-const headings = [{ id: 'choose-setup', label: 'Choose your setup' }, { id: 'requirements', label: 'Requirements' }, { id: 'install', label: 'Install' }, { id: 'verify', label: 'Verify setup' }, { id: 'script', label: 'Inspect the installer' }, { id: 'next-steps', label: 'Next steps' }]
+const headings = [
+  { id: 'choose-setup', label: 'Choose your setup' },
+  { id: 'requirements', label: 'Requirements' },
+  { id: 'install', label: 'Install' },
+  { id: 'verify', label: 'Verify setup' },
+  { id: 'script', label: 'Inspect the installer' },
+  { id: 'next-steps', label: 'Next steps' }
+]
 ---
 <DocsLayout title="Getting started" description="Set up your shell and prompt on macOS, or download just the colors for your terminal." path="/terminal/docs/" {headings}>
   <section id="choose-setup">

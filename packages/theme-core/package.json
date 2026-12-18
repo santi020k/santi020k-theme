@@ -2,10 +2,21 @@
   "name": "@santi020k/theme-core",
   "version": "5.0.1",
   "description": "Shared token and asset manifest helpers for Santi020k theme packages.",
+  "homepage": "https://theme.santi020k.com",
+  "bugs": {
+    "url": "https://github.com/santi020k/santi020k-theme/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/santi020k/santi020k-theme",
+    "directory": "packages/theme-core"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Santiago Molina",
+    "url": "https://santi020k.com"
+  },
   "type": "module",
-  "main": "./index.js",
-  "module": "./index.js",
-  "types": "./index.d.ts",
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -25,6 +36,9 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
   "files": [
     "index.d.ts",
     "index.js",
@@ -40,25 +54,11 @@
     "build": "node --check index.js && node --check site.js && node --check types.js && node --check utils.js",
     "validate": "pnpm run build"
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "packageManager": "pnpm@10.34.6",
   "engines": {
     "node": ">=22.18.0"
   },
-  "packageManager": "pnpm@10.34.6",
-  "license": "MIT",
-  "author": {
-    "name": "Santiago Molina",
-    "url": "https://santi020k.com"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/santi020k/santi020k-theme",
-    "directory": "packages/theme-core"
-  },
-  "bugs": {
-    "url": "https://github.com/santi020k/santi020k-theme/issues"
-  },
-  "homepage": "https://theme.santi020k.com"
+  "publishConfig": {
+    "access": "public"
+  }
 }

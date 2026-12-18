@@ -27,27 +27,26 @@ export const bindContextNavigation = (signal: AbortSignal): (() => void) => {
   const navigation = document.querySelector('.family-context-navigation nav')
   const header = document.querySelector('.family-header-stack')
 
-  const entries = Array.from(navigation?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? [])
-    .flatMap(link => {
-      const url = new URL(link.href, window.location.href)
-      const current = window.location
+  const entries = Array.from(navigation?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? []).flatMap(link => {
+    const url = new URL(link.href, window.location.href)
+    const current = window.location
 
-      if (url.origin !== current.origin || url.pathname !== current.pathname || url.search !== current.search) return []
+    if (url.origin !== current.origin || url.pathname !== current.pathname || url.search !== current.search) return []
 
-      let section: HTMLElement | null = null
+    let section: HTMLElement | null = null
 
-      if (url.hash) {
-        try {
-          section = document.getElementById(decodeURIComponent(url.hash.slice(1)))
-        } catch {
-          return []
-        }
-
-        if (!section) return []
+    if (url.hash) {
+      try {
+        section = document.getElementById(decodeURIComponent(url.hash.slice(1)))
+      } catch {
+        return []
       }
 
-      return [{ link, hash: url.hash, section }]
-    })
+      if (!section) return []
+    }
+
+    return [{ link, hash: url.hash, section }]
+  })
 
   const overview = entries.find(entry => !entry.hash)
   let frame = 0
@@ -97,13 +96,17 @@ export const bindContextNavigation = (signal: AbortSignal): (() => void) => {
   }
 
   for (const entry of entries) {
-    entry.link.addEventListener('click', event => {
-      const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+    entry.link.addEventListener(
+      'click',
+      event => {
+        const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
 
-      if (event.defaultPrevented || event.button !== 0 || modified) return
+        if (event.defaultPrevented || event.button !== 0 || modified) return
 
-      select(entry)
-    }, { signal })
+        select(entry)
+      },
+      { signal }
+    )
   }
 
   window.addEventListener('scroll', schedulePosition, { passive: true, signal })

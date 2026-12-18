@@ -26,7 +26,15 @@ for (const [, appearance, block] of modes) {
 
   assert.ok(contrastRatio(selection, field('CursorLine', 'bg')) >= 1.8, `${appearance}: selection on current line`)
 
-  for (const group of ['Search', 'IncSearch', 'MatchParen', 'DiffChange', 'DiffText', 'LspReferenceText', 'LspReferenceWrite']) {
+  for (const group of [
+    'Search',
+    'IncSearch',
+    'MatchParen',
+    'DiffChange',
+    'DiffText',
+    'LspReferenceText',
+    'LspReferenceWrite'
+  ]) {
     assert.notEqual(selection, field(group, 'bg'), `${appearance}: ${group} looks like a selection`)
   }
 
@@ -36,13 +44,42 @@ for (const [, appearance, block] of modes) {
 
   assert.ok(contrastRatio(field('PmenuSel', 'bg'), field('Pmenu', 'bg')) >= 3, `${appearance}: completion focus`)
 
-  for (const group of ['Normal', 'Comment', 'String', 'Function', 'Statement', 'Type', 'Constant', 'Operator', 'Special', 'Delimiter', 'Underlined', 'DiagnosticError', 'DiagnosticWarn', 'DiagnosticInfo', 'DiagnosticHint', 'DiagnosticOk']) {
+  for (const group of [
+    'Normal',
+    'Comment',
+    'String',
+    'Function',
+    'Statement',
+    'Type',
+    'Constant',
+    'Operator',
+    'Special',
+    'Delimiter',
+    'Underlined',
+    'DiagnosticError',
+    'DiagnosticWarn',
+    'DiagnosticInfo',
+    'DiagnosticHint',
+    'DiagnosticOk'
+  ]) {
     for (const background of ['Normal', 'NormalFloat', 'CursorLine', 'LspReferenceText', 'Visual']) {
-      assert.ok(contrastRatio(field(group, 'fg'), field(background, 'bg')) >= 4.5, `${appearance}: ${group} on ${background}`)
+      assert.ok(
+        contrastRatio(field(group, 'fg'), field(background, 'bg')) >= 4.5,
+        `${appearance}: ${group} on ${background}`
+      )
     }
   }
 
-  for (const group of ['@variable', '@function', '@keyword', '@lsp.type.class', '@lsp.mod.deprecated', 'PmenuSel', 'LspInlayHint', 'DiffText']) {
+  for (const group of [
+    '@variable',
+    '@function',
+    '@keyword',
+    '@lsp.type.class',
+    '@lsp.mod.deprecated',
+    'PmenuSel',
+    'LspInlayHint',
+    'DiffText'
+  ]) {
     assert.ok(styles.has(group), `Missing ${group}`)
   }
 }

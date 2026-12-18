@@ -31,13 +31,44 @@ import ThemeCardPreview from '../components/ThemeCardPreview.astro'
 import { productCountLabel, products } from '../data/products.js'
 
 const { colors } = santi020kDarkShikiTheme
-const swatches = [colors['editor.background'], colors['panel.border'], colors['editorLineNumber.foreground'], colors['textLink.activeForeground'], colors['textLink.foreground'], colors['badge.background']]
+const swatches = [
+  colors['editor.background'],
+  colors['panel.border'],
+  colors['editorLineNumber.foreground'],
+  colors['textLink.activeForeground'],
+  colors['textLink.foreground'],
+  colors['badge.background']
+]
 const backdrops = [tideLight, duneWallpaper, veilLight, duneDark, veilDark, tideDark]
 
 const featuredWallpapers = [
-  { image: pleatWallpaper, name: 'Pleat', collection: 'Monochrome', edition: 'Light', filename: 'santi020k-monochrome-pleat-light-desktop.webp', download: pleatDownload, description: 'One violet seam in a fan of white paper folds' },
-  { image: echoWallpaper, name: 'Echo', collection: 'Monochrome', edition: 'Dark', filename: 'santi020k-monochrome-echo-dark-desktop.webp', download: echoDownload, description: 'A violet sun setting over a dark mountain lake' },
-  { image: duneWallpaper, name: 'Dune', collection: 'Sculpted', edition: 'Light', filename: 'santi020k-sculpted-dune-light-desktop.webp', download: duneDownload, description: 'Soft lavender dunes beneath a warm pastel sky' }
+  {
+    image: pleatWallpaper,
+    name: 'Pleat',
+    collection: 'Monochrome',
+    edition: 'Light',
+    filename: 'santi020k-monochrome-pleat-light-desktop.webp',
+    download: pleatDownload,
+    description: 'One violet seam in a fan of white paper folds'
+  },
+  {
+    image: echoWallpaper,
+    name: 'Echo',
+    collection: 'Monochrome',
+    edition: 'Dark',
+    filename: 'santi020k-monochrome-echo-dark-desktop.webp',
+    download: echoDownload,
+    description: 'A violet sun setting over a dark mountain lake'
+  },
+  {
+    image: duneWallpaper,
+    name: 'Dune',
+    collection: 'Sculpted',
+    edition: 'Light',
+    filename: 'santi020k-sculpted-dune-light-desktop.webp',
+    download: duneDownload,
+    description: 'Soft lavender dunes beneath a warm pastel sky'
+  }
 ]
 
 const structuredData = {
@@ -45,7 +76,8 @@ const structuredData = {
   '@type': 'CollectionPage',
   name: 'Santi020k Themes',
   url: 'https://theme.santi020k.com/',
-  description: 'The hub for Santi020k visual themes across editors, terminals, browsers, launchers, and collaboration tools.',
+  description:
+    'The hub for Santi020k visual themes across editors, terminals, browsers, launchers, and collaboration tools.',
   author: {
     '@type': 'Person',
     name: 'Santiago Molina',
@@ -87,7 +119,9 @@ const structuredData = {
       '@type': product.slug === 'iphone' ? 'WebPage' : 'SoftwareApplication',
       name: `Santi020k Theme for ${product.name}`,
       url: `https://theme.santi020k.com/${product.slug}/`,
-      ...(product.slug === 'iphone' ? {} : { applicationCategory: product.slug === 'obsidian' ? 'ProductivityApplication' : 'DeveloperApplication' })
+      ...(product.slug === 'iphone'
+        ? {}
+        : { applicationCategory: product.slug === 'obsidian' ? 'ProductivityApplication' : 'DeveloperApplication' })
     })),
     {
       '@type': 'SoftwareSourceCode',

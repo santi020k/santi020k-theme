@@ -8,9 +8,9 @@ import {
 import { bindPageLifecycle } from '../../website/src/utils/page-lifecycle'
 
 bindPageLifecycle('zed', () => {
-// The theme toggle is Lumen's <ThemeToggle>, which already animates the
-// switch with its own circular reveal effect (see UIPrimitives). We only
-// need to keep the button's aria state in sync with the current theme.
+  // The theme toggle is Lumen's <ThemeToggle>, which already animates the
+  // switch with its own circular reveal effect (see UIPrimitives). We only
+  // need to keep the button's aria state in sync with the current theme.
   const toggle = document.querySelector('.theme-toggle')
   const header = document.querySelector('.site-header')
   const navToggle = document.querySelector('.nav-toggle')

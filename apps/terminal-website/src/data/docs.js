@@ -1,9 +1,7 @@
 export const docsSections = [
   {
     label: 'Start here',
-    items: [
-      { href: '/terminal/docs/', label: 'Getting started' }
-    ]
+    items: [{ href: '/terminal/docs/', label: 'Getting started' }]
   },
   {
     label: 'Components',
@@ -16,9 +14,7 @@ export const docsSections = [
   },
   {
     label: 'Reference',
-    items: [
-      { href: '/terminal/docs/cli/', label: 'CLI reference' }
-    ]
+    items: [{ href: '/terminal/docs/cli/', label: 'CLI reference' }]
   }
 ]
 

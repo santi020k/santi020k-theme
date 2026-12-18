@@ -26,10 +26,7 @@ for (const { appearance, name, roles } of slackThemes) {
     `${JSON.stringify({ appearance, name, legacy, roles }, null, 2)}\n`
   )
 
-  writeFileSync(
-    resolve(outputDirectory, `${slug}.legacy.txt`),
-    `${legacy.join(',')}\n`
-  )
+  writeFileSync(resolve(outputDirectory, `${slug}.legacy.txt`), `${legacy.join(',')}\n`)
 }
 
 console.log('✓ Slack themes generated.')

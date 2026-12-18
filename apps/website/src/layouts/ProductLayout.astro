@@ -21,7 +21,14 @@ interface Props {
   title: string
 }
 
-const { description, name, slug, title, pageKind = 'product', applicationCategory = 'DeveloperApplication' } = Astro.props
+const {
+  description,
+  name,
+  slug,
+  title,
+  pageKind = 'product',
+  applicationCategory = 'DeveloperApplication'
+} = Astro.props
 const canonical = `https://theme.santi020k.com/${slug}/`
 const socialImage = `https://theme.santi020k.com/og-${slug === 'gallery/appearance' ? 'appearance' : slug}.png`
 
@@ -40,22 +47,24 @@ const page = site.page({
   title
 })
 
-const structuredData = serializeJsonLd(pageKind === 'guide' ?
-{
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: title,
-  description,
-  url: canonical
-} :
-softwareApplicationSchema({
-  name: `Santi020k Theme for ${name}`,
-  url: canonical,
-  description,
-  applicationCategory,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  author: personSchema({ name: 'Santiago Molina', url: 'https://santi020k.com/' })
-}))
+const structuredData = serializeJsonLd(
+  pageKind === 'guide'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: canonical
+      }
+    : softwareApplicationSchema({
+        name: `Santi020k Theme for ${name}`,
+        url: canonical,
+        description,
+        applicationCategory,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        author: personSchema({ name: 'Santiago Molina', url: 'https://santi020k.com/' })
+      })
+)
 ---
 
 <!doctype html>

@@ -77,7 +77,10 @@ const html = ({ width, height, body }) => `<!doctype html>
 <body>${body}</body>
 </html>`
 
-const swatches = (colors, size = 38) => colors.map(color => `<span class="swatch" style="width:${size}px;height:${size}px;background:${color}"></span>`).join('')
+const swatches = (colors, size = 38) =>
+  colors
+    .map(color => `<span class="swatch" style="width:${size}px;height:${size}px;background:${color}"></span>`)
+    .join('')
 
 const tile = index => {
   const colors = ['var(--tab-line)', 'var(--ntp-link)', 'var(--ntp-section-link)']
@@ -176,17 +179,21 @@ for (const page of pages) {
 
   writeFileSync(htmlPath, html(page), 'utf8')
 
-  const result = spawnSync(chromeBin, [
-    '--headless=new',
-    '--disable-gpu',
-    '--disable-dev-shm-usage',
-    '--hide-scrollbars',
-    '--disable-background-networking',
-    '--no-first-run',
-    `--window-size=${page.width},${page.height}`,
-    `--screenshot=${outPath}`,
-    pathToFileURL(htmlPath).href
-  ], { stdio: 'inherit' })
+  const result = spawnSync(
+    chromeBin,
+    [
+      '--headless=new',
+      '--disable-gpu',
+      '--disable-dev-shm-usage',
+      '--hide-scrollbars',
+      '--disable-background-networking',
+      '--no-first-run',
+      `--window-size=${page.width},${page.height}`,
+      `--screenshot=${outPath}`,
+      pathToFileURL(htmlPath).href
+    ],
+    { stdio: 'inherit' }
+  )
 
   if (result.status !== 0) {
     if (result.error) throw result.error

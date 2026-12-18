@@ -1,8 +1,8 @@
 import { bindPageLifecycle } from '../utils/page-lifecycle'
 
 /** Preserve normal new-tab gestures and the native link fallback. */
-const shouldOpenPreviewDialog = (event: MouseEvent): boolean => !event.defaultPrevented && event.button === 0 &&
-  !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+const shouldOpenPreviewDialog = (event: MouseEvent): boolean =>
+  !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
 interface Preview {
   dialog: HTMLDialogElement
@@ -95,32 +95,40 @@ bindPageLifecycle('hub', signal => {
 
     link.setAttribute('aria-haspopup', 'dialog')
 
-    link.addEventListener('click', event => {
-      if (!shouldOpenPreviewDialog(event) || dialog.open) return
+    link.addEventListener(
+      'click',
+      event => {
+        if (!shouldOpenPreviewDialog(event) || dialog.open) return
 
-      event.preventDefault()
+        event.preventDefault()
 
-      dialog.dispatchEvent(new Event('artwork:preview'))
+        dialog.dispatchEvent(new Event('artwork:preview'))
 
-      dialog.showModal()
+        dialog.showModal()
 
-      syncAddress()
-    }, { signal })
+        syncAddress()
+      },
+      { signal }
+    )
 
-    dialog.addEventListener('close', () => {
-      // Native close events are queued: ignore one if this preview already reopened.
-      if (dialog.open || window.location.pathname !== pathname) return
+    dialog.addEventListener(
+      'close',
+      () => {
+        // Native close events are queued: ignore one if this preview already reopened.
+        if (dialog.open || window.location.pathname !== pathname) return
 
-      if (new URL(window.location.href).searchParams.get(kind) === slug) {
-        window.history.replaceState(window.history.state, '', galleryUrl())
-      }
+        if (new URL(window.location.href).searchParams.get(kind) === slug) {
+          window.history.replaceState(window.history.state, '', galleryUrl())
+        }
 
-      const anotherPreviewOpen = [...previews.values()].some(preview => preview.dialog.open)
+        const anotherPreviewOpen = [...previews.values()].some(preview => preview.dialog.open)
 
-      if (!anotherPreviewOpen && link.isConnected && link.getClientRects().length) {
-        link.focus({ preventScroll: true })
-      }
-    }, { signal })
+        if (!anotherPreviewOpen && link.isConnected && link.getClientRects().length) {
+          link.focus({ preventScroll: true })
+        }
+      },
+      { signal }
+    )
   }
 
   if (!previews.size) return

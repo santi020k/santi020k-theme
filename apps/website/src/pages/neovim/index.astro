@@ -6,11 +6,22 @@ import MonoStage from '../../components/MonoStage.astro'
 import ProductAction from '../../components/ProductAction.astro'
 import ProductLayout from '../../layouts/ProductLayout.astro'
 
-const description = 'Dark and light Neovim colors with Tree-sitter, LSP diagnostics, completion menus, diffs, and terminal colors from the Santi020k palette.'
+const description =
+  'Dark and light Neovim colors with Tree-sitter, LSP diagnostics, completion menus, diffs, and terminal colors from the Santi020k palette.'
 
 const configurations = [
-  { value: 'lua', label: 'init.lua', language: 'lua', code: 'vim.opt.termguicolors = true\nvim.opt.background = "dark" -- or "light"\nvim.cmd.colorscheme("santi020k")' },
-  { value: 'vim', label: 'init.vim', language: 'vim', code: 'set termguicolors\nset background=dark\ncolorscheme santi020k' }
+  {
+    value: 'lua',
+    label: 'init.lua',
+    language: 'lua',
+    code: 'vim.opt.termguicolors = true\nvim.opt.background = "dark" -- or "light"\nvim.cmd.colorscheme("santi020k")'
+  },
+  {
+    value: 'vim',
+    label: 'init.vim',
+    language: 'vim',
+    code: 'set termguicolors\nset background=dark\ncolorscheme santi020k'
+  }
 ]
 ---
 <ProductLayout name="Neovim" slug="neovim" title="Santi020k Theme for Neovim — Focus in every buffer" {description}>

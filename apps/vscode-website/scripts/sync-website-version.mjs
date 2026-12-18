@@ -7,10 +7,7 @@ const packageJsonPath = fromExtensionPackage('package.json')
 const websiteIndexPath = fromVscodeWebsite('src/pages/index.astro')
 const softwareVersionPattern = /((?:['"]softwareVersion['"]|softwareVersion)\s*:\s*)(['"])([^'"]+)\2/
 
-export const syncWebsiteVersion = ({
-  packagePath = packageJsonPath,
-  websitePath = websiteIndexPath
-} = {}) => {
+export const syncWebsiteVersion = ({ packagePath = packageJsonPath, websitePath = websiteIndexPath } = {}) => {
   const pkg = JSON.parse(readFileSync(packagePath, 'utf8'))
   const html = readFileSync(websitePath, 'utf8')
 
@@ -19,7 +16,8 @@ export const syncWebsiteVersion = ({
   }
 
   const updatedHtml = html.replace(
-    softwareVersionPattern, (_match, prefix, quote) => `${prefix}${quote}${pkg.version}${quote}`
+    softwareVersionPattern,
+    (_match, prefix, quote) => `${prefix}${quote}${pkg.version}${quote}`
   )
 
   if (updatedHtml !== html) {

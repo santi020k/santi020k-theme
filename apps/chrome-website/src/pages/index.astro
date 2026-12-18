@@ -39,7 +39,9 @@ const previewVariables = (mode: 'dark' | 'light', colors: typeof chromeDark.them
     'incognito-muted': colors.tab_background_text_incognito
   }
 
-  return Object.entries(roles).map(([name, rgb]) => `--chrome-${mode}-${name}:rgb(${rgb.join(' ')})`).join(';')
+  return Object.entries(roles)
+    .map(([name, rgb]) => `--chrome-${mode}-${name}:rgb(${rgb.join(' ')})`)
+    .join(';')
 }
 
 const previewStyle = [
@@ -54,14 +56,29 @@ const storeLinks = {
 
 const principles = [
   { title: 'Shared colors', body: 'The sync script maps VS Code color tokens to Chrome’s theme manifest.' },
-  { title: 'No permissions', body: 'Chrome reads the theme from a JSON manifest. It contains no content scripts, background workers, or host permissions.' },
+  {
+    title: 'No permissions',
+    body: 'Chrome reads the theme from a JSON manifest. It contains no content scripts, background workers, or host permissions.'
+  },
   { title: 'Incognito windows', body: 'A darker window frame sets Incognito windows apart in both themes.' },
   { title: 'Open source', body: 'Edit the VS Code palette and run the sync script to try your own colors.' }
 ]
 
 const installOptions = [
-  { edition: 'Dark', title: 'Charcoal canvas', body: 'Soft gray text on charcoal tabs, with a violet title for the active tab.', href: storeLinks.dark, action: 'Install dark theme' },
-  { edition: 'Light', title: 'Soft white canvas', body: 'Graphite text on soft white, with a violet title for the active tab.', href: storeLinks.light, action: 'Install light theme' }
+  {
+    edition: 'Dark',
+    title: 'Charcoal canvas',
+    body: 'Soft gray text on charcoal tabs, with a violet title for the active tab.',
+    href: storeLinks.dark,
+    action: 'Install dark theme'
+  },
+  {
+    edition: 'Light',
+    title: 'Soft white canvas',
+    body: 'Graphite text on soft white, with a violet title for the active tab.',
+    href: storeLinks.light,
+    action: 'Install light theme'
+  }
 ]
 
 const structuredData = {
@@ -74,7 +91,8 @@ const structuredData = {
   softwareVersion: chromePackage.version,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   url: 'https://theme.santi020k.com/chrome/',
-  description: 'A Chrome browser theme matching the Santi020k VS Code palette — charcoal and soft white surfaces with muted violet accents.',
+  description:
+    'A Chrome browser theme matching the Santi020k VS Code palette — charcoal and soft white surfaces with muted violet accents.',
   screenshot: 'https://theme.santi020k.com/chrome/og-image.png',
   author: {
     '@type': 'Person',

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, expect, it as test, vi } from 'vitest'
 
 afterEach(() => {
   document.dispatchEvent(new Event('astro:before-swap'))
@@ -11,7 +11,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-it('keeps the shell, prompt modules and generated commands in sync across preset changes', async () => {
+test('keeps the shell, prompt modules and generated commands in sync across preset changes', async () => {
   vi.stubGlobal('matchMedia', () => Object.assign(new EventTarget(), { matches: false }))
 
   document.head.innerHTML = '<meta name="theme-page" content="terminal">'
@@ -47,7 +47,9 @@ it('keeps the shell, prompt modules and generated commands in sync across preset
 
   expect(document.querySelector('[data-shell-name]')?.textContent).toBe('fish')
 
-  expect(document.querySelector('[data-config-command]')?.textContent).toBe('santi020k-terminal configure fish rich kitty light')
+  expect(document.querySelector('[data-config-command]')?.textContent).toBe(
+    'santi020k-terminal configure fish rich kitty light'
+  )
 
   expect(document.querySelector('.runtime')?.textContent).toBe('node rust')
 

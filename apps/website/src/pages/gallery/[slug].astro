@@ -4,24 +4,51 @@ import '../../styles/wallpapers.css'
 import { Breadcrumb, Icon, Link } from '@santi020k/lumen-astro'
 
 import { bannerDesigns, bannerHref } from '../../../../../artwork/banner-catalog.mjs'
-import { appearances, artworkCredit, devices, downloadHref, exportProfiles, previewHref, resolutions, socialPreviewHref, thumbnailHref, wallpaperDesigns, wallpaperHref } from '../../../../../artwork/wallpaper-catalog.mjs'
+import {
+  appearances,
+  artworkCredit,
+  devices,
+  downloadHref,
+  exportProfiles,
+  previewHref,
+  resolutions,
+  socialPreviewHref,
+  thumbnailHref,
+  wallpaperDesigns,
+  wallpaperHref
+} from '../../../../../artwork/wallpaper-catalog.mjs'
 import MonoHeading from '../../components/MonoHeading.astro'
 import MonoStage from '../../components/MonoStage.astro'
 import WallpaperWorkspace from '../../components/WallpaperWorkspace.astro'
 import ArtworkLayout from '../../layouts/ArtworkLayout.astro'
 
-interface Props { design: (typeof wallpaperDesigns)[number] }
+interface Props {
+  design: (typeof wallpaperDesigns)[number]
+}
 
-export const getStaticPaths = () => wallpaperDesigns.map(design => ({ params: { slug: design.slug }, props: { design } }))
+export const getStaticPaths = () =>
+  wallpaperDesigns.map(design => ({ params: { slug: design.slug }, props: { design } }))
 
 const { design } = Astro.props
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 const pathname = wallpaperHref(design.slug)
 const canonical = `https://theme.santi020k.com${pathname}`
 const title = `${design.name} Wallpaper — Light & Dark Downloads | Santi020k`
-const variants = appearances.flatMap(appearance => devices.map(device => ({ appearance, device, src: previewHref(design.slug, appearance, device), alt: `${design.alt}, ${appearance} ${device === 'mobile' ? 'phone' : 'desktop'} composition` })))
+const variants = appearances.flatMap(appearance =>
+  devices.map(device => ({
+    appearance,
+    device,
+    src: previewHref(design.slug, appearance, device),
+    alt: `${design.alt}, ${appearance} ${device === 'mobile' ? 'phone' : 'desktop'} composition`
+  }))
+)
 const banner = bannerDesigns.find(item => item.slug === design.slug)
-const related = [...wallpaperDesigns.filter(item => item.collection === design.collection), ...wallpaperDesigns.filter(item => item.collection !== design.collection)].filter(item => item.slug !== design.slug).slice(0, 3)
+const related = [
+  ...wallpaperDesigns.filter(item => item.collection === design.collection),
+  ...wallpaperDesigns.filter(item => item.collection !== design.collection)
+]
+  .filter(item => item.slug !== design.slug)
+  .slice(0, 3)
 
 const imageObjects = variants.map(variant => ({
   '@type': 'ImageObject',

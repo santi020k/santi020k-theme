@@ -36,7 +36,9 @@ for (const variant of variants) {
 
 const lightPreview = resolve(repoRoot, 'packages/santi020k-theme/assets/previews/preview-light.png')
 
-await sharp(lightPreview).webp({ quality: 90 }).toFile(resolve(repoRoot, 'packages/theme/assets/projects/santi020k-theme/preview-light.webp'))
+await sharp(lightPreview)
+  .webp({ quality: 90 })
+  .toFile(resolve(repoRoot, 'packages/theme/assets/projects/santi020k-theme/preview-light.webp'))
 
 // The portrait card uses the same unmodified captures and the shared Parallel wordmark.
 const story = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="941" height="1672">
@@ -49,8 +51,18 @@ const story = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="941" h
   <path d="M852 1563L882 1533M854 1533H882V1561" stroke="#5a0fdb" stroke-width="5" fill="none"/>
 </svg>`)
 
-const wordmark = await sharp(resolve(repoRoot, 'packages/theme/assets/logos/logo-santi020k-dark.png')).resize(332).png().toBuffer()
-const captures = await Promise.all(['dark', 'light'].map(async variant => sharp(resolve(sourceDirectory, `preview-${variant}.png`)).resize(841).png().toBuffer()))
+const wordmark = await sharp(resolve(repoRoot, 'packages/theme/assets/logos/logo-santi020k-dark.png'))
+  .resize(332)
+  .png()
+  .toBuffer()
+const captures = await Promise.all(
+  ['dark', 'light'].map(async variant =>
+    sharp(resolve(sourceDirectory, `preview-${variant}.png`))
+      .resize(841)
+      .png()
+      .toBuffer()
+  )
+)
 
 const portrait = await sharp(story, { density: 144 })
   .resize(941)

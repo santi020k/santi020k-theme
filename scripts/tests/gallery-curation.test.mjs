@@ -8,7 +8,20 @@ describe('Gallery curation', () => {
   it('shows each current wallpaper design once in catalog order', () => {
     const assets = getGalleryAssets()
 
-    expect(assets.map(asset => asset.design?.name)).toEqual(['Echo', 'Pleat', 'Arc', 'Crosshair', 'Halo', 'Contour', 'Glass', 'Satin', 'Ceramic', 'Tide', 'Dune', 'Veil'])
+    expect(assets.map(asset => asset.design?.name)).toEqual([
+      'Echo',
+      'Pleat',
+      'Arc',
+      'Crosshair',
+      'Halo',
+      'Contour',
+      'Glass',
+      'Satin',
+      'Ceramic',
+      'Tide',
+      'Dune',
+      'Veil'
+    ])
 
     expect(assets.every(asset => asset.category === 'wallpapers')).toBe(true)
 
@@ -30,7 +43,9 @@ describe('Gallery curation', () => {
   })
 
   it('omits VS Code screenshot cards from both galleries', () => {
-    expect([...getGalleryAssets(), ...getGalleryAssets(true)].some(asset => asset.title.startsWith('VS Code'))).toBe(false)
+    expect([...getGalleryAssets(), ...getGalleryAssets(true)].some(asset => asset.title.startsWith('VS Code'))).toBe(
+      false
+    )
   })
 
   it.each(['echo', 'pleat', 'dune', 'veil'])('preserves the permanent page and downloadable variants for %s', slug => {
@@ -44,12 +59,18 @@ describe('Gallery curation', () => {
 
 describe('Artwork credits', () => {
   it('credits Monochrome vector artwork truthfully and keeps generated artwork labeled', () => {
-    expect(wallpaperDesigns.filter(design => design.medium === 'vector').map(design => design.slug)).toEqual(['arc', 'crosshair'])
+    expect(wallpaperDesigns.filter(design => design.medium === 'vector').map(design => design.slug)).toEqual([
+      'arc',
+      'crosshair'
+    ])
 
     expect(bannerDesigns.filter(design => design.medium === 'vector').map(design => design.slug)).toEqual(['crest'])
 
     for (const catalog of [wallpaperDesigns, bannerDesigns]) {
-      expect(catalog.filter(design => design.medium === 'procedural').map(design => design.slug)).toEqual(['echo', 'pleat'])
+      expect(catalog.filter(design => design.medium === 'procedural').map(design => design.slug)).toEqual([
+        'echo',
+        'pleat'
+      ])
     }
 
     expect(artworkCredit('procedural')).toMatch(/Procedural/)

@@ -105,7 +105,10 @@ const banner = (preview, index, png, webp) => ({
   dimensions: '1584 × 396',
   preview,
   contain: true,
-  formats: [download('PNG', png, `santi020k-banner-${index}.png`), download('WEBP', webp, `santi020k-banner-${index}.webp`)]
+  formats: [
+    download('PNG', png, `santi020k-banner-${index}.png`),
+    download('WEBP', webp, `santi020k-banner-${index}.webp`)
+  ]
 })
 
 /**
@@ -124,20 +127,109 @@ const logo = (title, variant, image, base, png, svg, webp) => ({
   dimensions: `${image.width} × ${image.height}`,
   preview: image,
   contain: true,
-  formats: [download('SVG', svg, `${base}.svg`), download('PNG', png, `${base}.png`), download('WEBP', webp, `${base}.webp`)]
+  formats: [
+    download('SVG', svg, `${base}.svg`),
+    download('PNG', png, `${base}.png`),
+    download('WEBP', webp, `${base}.webp`)
+  ]
 })
 
 const archiveAssets = [
-  wallpaper('Violet horizon 01', 'Desktop', '3840 × 2160', wallpaperOneDesktop, 'santi020k-wallpaper-1-desktop', wallpaperOneDesktopPng, wallpaperOneDesktopWebp),
-  wallpaper('Violet horizon 01', 'Mobile', '1170 × 2532', wallpaperOneMobile, 'santi020k-wallpaper-1-mobile', wallpaperOneMobilePng, wallpaperOneMobileWebp, true),
-  wallpaper('Violet horizon 02', 'Desktop', '3840 × 2160', wallpaperTwoDesktop, 'santi020k-wallpaper-2-desktop', wallpaperTwoDesktopPng, wallpaperTwoDesktopWebp),
-  wallpaper('Violet horizon 02', 'Mobile', '1170 × 2532', wallpaperTwoMobile, 'santi020k-wallpaper-2-mobile', wallpaperTwoMobilePng, wallpaperTwoMobileWebp, true),
-  wallpaper('Violet horizon 03', 'Desktop', '3840 × 2160', wallpaperThreeDesktop, 'santi020k-wallpaper-3-desktop', wallpaperThreeDesktopPng, wallpaperThreeDesktopWebp),
-  wallpaper('Violet horizon 03', 'Mobile', '1170 × 2532', wallpaperThreeMobile, 'santi020k-wallpaper-3-mobile', wallpaperThreeMobilePng, wallpaperThreeMobileWebp, true),
-  wallpaper('Signal flow · light', 'Desktop', '3840 × 2160', wallpaperFourDesktop, 'santi020k-wallpaper-4-desktop', wallpaperFourDesktopPng, wallpaperFourDesktopWebp),
-  wallpaper('Signal flow · light', 'Mobile', '1170 × 2532', wallpaperFourMobile, 'santi020k-wallpaper-4-mobile', wallpaperFourMobilePng, wallpaperFourMobileWebp, true),
-  wallpaper('Signal flow · dark', 'Desktop', '3840 × 2160', wallpaperFiveDesktop, 'santi020k-wallpaper-5-desktop', wallpaperFiveDesktopPng, wallpaperFiveDesktopWebp),
-  wallpaper('Signal flow · dark', 'Mobile', '1170 × 2532', wallpaperFiveMobile, 'santi020k-wallpaper-5-mobile', wallpaperFiveMobilePng, wallpaperFiveMobileWebp, true),
+  wallpaper(
+    'Violet horizon 01',
+    'Desktop',
+    '3840 × 2160',
+    wallpaperOneDesktop,
+    'santi020k-wallpaper-1-desktop',
+    wallpaperOneDesktopPng,
+    wallpaperOneDesktopWebp
+  ),
+  wallpaper(
+    'Violet horizon 01',
+    'Mobile',
+    '1170 × 2532',
+    wallpaperOneMobile,
+    'santi020k-wallpaper-1-mobile',
+    wallpaperOneMobilePng,
+    wallpaperOneMobileWebp,
+    true
+  ),
+  wallpaper(
+    'Violet horizon 02',
+    'Desktop',
+    '3840 × 2160',
+    wallpaperTwoDesktop,
+    'santi020k-wallpaper-2-desktop',
+    wallpaperTwoDesktopPng,
+    wallpaperTwoDesktopWebp
+  ),
+  wallpaper(
+    'Violet horizon 02',
+    'Mobile',
+    '1170 × 2532',
+    wallpaperTwoMobile,
+    'santi020k-wallpaper-2-mobile',
+    wallpaperTwoMobilePng,
+    wallpaperTwoMobileWebp,
+    true
+  ),
+  wallpaper(
+    'Violet horizon 03',
+    'Desktop',
+    '3840 × 2160',
+    wallpaperThreeDesktop,
+    'santi020k-wallpaper-3-desktop',
+    wallpaperThreeDesktopPng,
+    wallpaperThreeDesktopWebp
+  ),
+  wallpaper(
+    'Violet horizon 03',
+    'Mobile',
+    '1170 × 2532',
+    wallpaperThreeMobile,
+    'santi020k-wallpaper-3-mobile',
+    wallpaperThreeMobilePng,
+    wallpaperThreeMobileWebp,
+    true
+  ),
+  wallpaper(
+    'Signal flow · light',
+    'Desktop',
+    '3840 × 2160',
+    wallpaperFourDesktop,
+    'santi020k-wallpaper-4-desktop',
+    wallpaperFourDesktopPng,
+    wallpaperFourDesktopWebp
+  ),
+  wallpaper(
+    'Signal flow · light',
+    'Mobile',
+    '1170 × 2532',
+    wallpaperFourMobile,
+    'santi020k-wallpaper-4-mobile',
+    wallpaperFourMobilePng,
+    wallpaperFourMobileWebp,
+    true
+  ),
+  wallpaper(
+    'Signal flow · dark',
+    'Desktop',
+    '3840 × 2160',
+    wallpaperFiveDesktop,
+    'santi020k-wallpaper-5-desktop',
+    wallpaperFiveDesktopPng,
+    wallpaperFiveDesktopWebp
+  ),
+  wallpaper(
+    'Signal flow · dark',
+    'Mobile',
+    '1170 × 2532',
+    wallpaperFiveMobile,
+    'santi020k-wallpaper-5-mobile',
+    wallpaperFiveMobilePng,
+    wallpaperFiveMobileWebp,
+    true
+  ),
   {
     title: 'Chrome new tab wallpaper',
     collection: 'classic',
@@ -157,8 +249,24 @@ const archiveAssets = [
   banner(bannerThree, 3, bannerThreePng, bannerThreeWebp),
   banner(bannerFour, 4, bannerFourPng, bannerFourWebp),
   banner(bannerFive, 5, bannerFivePng, bannerFiveWebp),
-  logo('Wordmark for dark surfaces', 'Dark surface', logoDark, 'santi020k-wordmark-dark', logoDarkPng, logoDarkSvg, logoDarkWebp),
-  logo('Wordmark for light surfaces', 'Light surface', logoLight, 'santi020k-wordmark-light', logoLightPng, logoLightSvg, logoLightWebp),
+  logo(
+    'Wordmark for dark surfaces',
+    'Dark surface',
+    logoDark,
+    'santi020k-wordmark-dark',
+    logoDarkPng,
+    logoDarkSvg,
+    logoDarkWebp
+  ),
+  logo(
+    'Wordmark for light surfaces',
+    'Light surface',
+    logoLight,
+    'santi020k-wordmark-light',
+    logoLightPng,
+    logoLightSvg,
+    logoLightWebp
+  ),
   logo('Square logo', 'Square', logoSquare, 'santi020k-logo-square', logoSquarePng, logoSquareSvg, logoSquareWebp)
 ].map(asset => ({ ...asset, design: undefined }))
 
@@ -172,4 +280,4 @@ const currentAssets = wallpaperDesigns.map(design => ({
 }))
 
 /** @param {boolean} [archive] */
-export const getGalleryAssets = (archive = false) => archive ? archiveAssets : currentAssets
+export const getGalleryAssets = (archive = false) => (archive ? archiveAssets : currentAssets)

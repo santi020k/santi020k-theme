@@ -39,7 +39,7 @@ export const SITE_URLS = {
   }
 }
 
-export const getSiteUrls = (development = false) => development ? SITE_URLS.development : SITE_URLS.production
+export const getSiteUrls = (development = false) => (development ? SITE_URLS.development : SITE_URLS.production)
 
 export const isSiteTheme = theme => theme === SITE_THEME_LIGHT || theme === SITE_THEME_DARK
 
@@ -78,16 +78,12 @@ export const getPreferredSiteTheme = ({
   return mediaQueryList?.matches ? SITE_THEME_LIGHT : SITE_THEME_DARK
 }
 
-export const rootInDarkMode = (root = globalThis.document?.documentElement) => (
+export const rootInDarkMode = (root = globalThis.document?.documentElement) =>
   root?.getAttribute(SITE_THEME_ATTRIBUTE) === SITE_THEME_DARK
-)
 
 export const setSiteTheme = (
   theme,
-  {
-    root = globalThis.document?.documentElement,
-    storage = getSiteStorage()
-  } = {}
+  { root = globalThis.document?.documentElement, storage = getSiteStorage() } = {}
 ) => {
   if (!isSiteTheme(theme) || !root) return false
 
@@ -98,10 +94,7 @@ export const setSiteTheme = (
   return true
 }
 
-export const syncSiteThemeToggle = (
-  toggle,
-  root = globalThis.document?.documentElement
-) => {
+export const syncSiteThemeToggle = (toggle, root = globalThis.document?.documentElement) => {
   if (!toggle) return
 
   const isSwitch = toggle.getAttribute('role') === 'switch'

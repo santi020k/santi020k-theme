@@ -46,7 +46,9 @@ bindPageLifecycle('hub', signal => {
       for (const item of filterButtons) item.setAttribute('aria-pressed', String(item === button))
 
       for (const card of assetCards) {
-        const visible = selectedFilter === 'all' || [card.dataset.category, card.dataset.collection, card.dataset.formats].includes(selectedFilter)
+        const visible =
+          selectedFilter === 'all' ||
+          [card.dataset.category, card.dataset.collection, card.dataset.formats].includes(selectedFilter)
 
         card.hidden = !visible
 
@@ -96,7 +98,10 @@ bindPageLifecycle('hub', signal => {
     window.addEventListener('scroll', toggleBackToTop, { passive: true, signal })
 
     backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      })
     })
   }
 

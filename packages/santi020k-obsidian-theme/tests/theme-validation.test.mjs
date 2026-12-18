@@ -15,7 +15,9 @@ describe('Obsidian installation artifacts', () => {
   it('rejects missing modes and unreadable selected text', () => {
     expect(() => validateObsidianTheme(css.replace('.theme-light', '.missing'), manifest)).toThrow()
 
-    expect(() => validateObsidianTheme(css.replace(/--text-selection: #[\da-f]+;/, '--text-selection: #dfdde3;'), manifest)).toThrow()
+    expect(() =>
+      validateObsidianTheme(css.replace(/--text-selection: #[\da-f]+;/, '--text-selection: #dfdde3;'), manifest)
+    ).toThrow()
   })
 
   it('rejects a selection that blends into the page or looks like a marked passage', () => {
@@ -38,6 +40,8 @@ describe('Obsidian installation artifacts', () => {
 
     expect(() => validateObsidianTheme(inactive, manifest)).toThrow(/inactive selection on canvas/)
 
-    expect(() => validateObsidianTheme(css.replace('background-color: transparent', 'background-color: yellow'), manifest)).toThrow(/Search matches/)
+    expect(() =>
+      validateObsidianTheme(css.replace('background-color: transparent', 'background-color: yellow'), manifest)
+    ).toThrow(/Search matches/)
   })
 })

@@ -335,12 +335,24 @@ p {
   }
 }
 
-.terminal .green { color: var(--term-green); }
-.terminal .cyan { color: var(--term-cyan); }
-.terminal .purple { color: var(--term-purple); }
-.terminal .red { color: var(--term-red); }
-.terminal .yellow { color: var(--term-yellow); }
-.terminal .muted { color: var(--term-muted); }
+.terminal .green {
+  color: var(--term-green);
+}
+.terminal .cyan {
+  color: var(--term-cyan);
+}
+.terminal .purple {
+  color: var(--term-purple);
+}
+.terminal .red {
+  color: var(--term-red);
+}
+.terminal .yellow {
+  color: var(--term-yellow);
+}
+.terminal .muted {
+  color: var(--term-muted);
+}
 
 /* Starship uses the terminal cursor color for a successful prompt. */
 .terminal .prompt-symbol {
@@ -435,11 +447,26 @@ p {
   border-radius: 0 999px 999px 0;
 }
 
-.powerline .os { background: var(--term-os); color: var(--term-light-text); }
-.powerline .dir { background: var(--term-dir); color: var(--term-light-text); }
-.powerline .git { background: var(--term-git); color: var(--term-dark-text); }
-.powerline .runtime { background: var(--term-runtime); color: var(--term-dark-text); }
-.powerline .time { background: var(--term-time); color: var(--term-time-text); }
+.powerline .os {
+  background: var(--term-os);
+  color: var(--term-light-text);
+}
+.powerline .dir {
+  background: var(--term-dir);
+  color: var(--term-light-text);
+}
+.powerline .git {
+  background: var(--term-git);
+  color: var(--term-dark-text);
+}
+.powerline .runtime {
+  background: var(--term-runtime);
+  color: var(--term-dark-text);
+}
+.powerline .time {
+  background: var(--term-time);
+  color: var(--term-time-text);
+}
 
 .powerline .os svg {
   display: block;

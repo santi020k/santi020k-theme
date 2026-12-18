@@ -35,7 +35,9 @@ interface PromptPalette {
 // roles from the terminal palette and the Powerline segments from the Starship palette.
 const readPromptPalette = (toml: string): PromptPalette => {
   const block = toml.split('[palettes.santi020k]')[1]?.split(/\n\[/u)[0] ?? ''
-  const values = new Map([...block.matchAll(/^(\w+)\s*=\s*"(#[\da-f]{6})"/gimu)].map(([, key = '', value = '']) => [key, value]))
+  const values = new Map(
+    [...block.matchAll(/^(\w+)\s*=\s*"(#[\da-f]{6})"/gimu)].map(([, key = '', value = '']) => [key, value])
+  )
 
   const role = (name: string): string => {
     const value = values.get(name)

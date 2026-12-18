@@ -30,20 +30,11 @@ for (const theme of raycastThemes) {
     if (key !== 'colors') parameters.set(key, value)
   }
 
-  parameters.set(
-    'colors',
-    colorOrder.map(color => theme.colors[color]).join(',')
-  )
+  parameters.set('colors', colorOrder.map(color => theme.colors[color]).join(','))
 
-  writeFileSync(
-    resolve(outputDirectory, `${slug}.json`),
-    `${JSON.stringify(theme, null, 2)}\n`
-  )
+  writeFileSync(resolve(outputDirectory, `${slug}.json`), `${JSON.stringify(theme, null, 2)}\n`)
 
-  writeFileSync(
-    resolve(outputDirectory, `${slug}.url.txt`),
-    `raycast://theme?${parameters.toString()}\n`
-  )
+  writeFileSync(resolve(outputDirectory, `${slug}.url.txt`), `raycast://theme?${parameters.toString()}\n`)
 }
 
 console.log('✓ Raycast themes generated.')

@@ -6,9 +6,17 @@ import { fromExtensionPackage } from './paths.mjs'
 import { sourceThemeVariants } from './variants.mjs'
 
 const categories = [
-  { name: 'Base Colors', pattern: /^(foreground|descriptionForeground|disabledForeground|errorForeground|icon\.foreground|textLink\.|focusBorder|selection\.background|widget\.shadow|progressBar\.|badge\.)/ },
+  {
+    name: 'Base Colors',
+    pattern:
+      /^(foreground|descriptionForeground|disabledForeground|errorForeground|icon\.foreground|textLink\.|focusBorder|selection\.background|widget\.shadow|progressBar\.|badge\.)/
+  },
   { name: 'Window', pattern: /^window\./ },
-  { name: 'Editor', pattern: /^editor\.(?!(group|suggest|hover|widget|stickyScroll|indent|gutter|bracket|overviewRuler|error|warning|info|hint|unnecessaryCode|fold|cursor|lineNumber|ruler|whitespace|findMatch|wordHighlight|rangeHighlight|selection))/ },
+  {
+    name: 'Editor',
+    pattern:
+      /^editor\.(?!(group|suggest|hover|widget|stickyScroll|indent|gutter|bracket|overviewRuler|error|warning|info|hint|unnecessaryCode|fold|cursor|lineNumber|ruler|whitespace|findMatch|wordHighlight|rangeHighlight|selection))/
+  },
   { name: 'Editor Cursor & Line Numbers', pattern: /^editor(Cursor|LineNumber)\./ },
   { name: 'Editor Indent Guides & Whitespace', pattern: /^editor(IndentGuide|Whitespace|Ruler)\./ },
   { name: 'Editor Brackets', pattern: /^editorBracket/ },
@@ -49,9 +57,7 @@ const categories = [
 ]
 
 export const formatTheme = raw => {
-  const cleanRaw = raw
-    .replaceAll(/\/\*[\s\S]*?\*\//g, '')
-    .replaceAll(/^\s*\/\/.*$/gm, '')
+  const cleanRaw = raw.replaceAll(/\/\*[\s\S]*?\*\//g, '').replaceAll(/^\s*\/\/.*$/gm, '')
 
   const content = JSON.parse(cleanRaw)
   // 1. Sort Colors by Category and then Alphabetically
@@ -110,9 +116,7 @@ export const formatTheme = raw => {
           // Find the exact line in the stringified JSON
           const serializedKey = JSON.stringify(key)
 
-          const lineMatch = colorsBlock
-            .split('\n')
-            .find(line => line.trimStart().startsWith(`${serializedKey}:`))
+          const lineMatch = colorsBlock.split('\n').find(line => line.trimStart().startsWith(`${serializedKey}:`))
 
           // eslint-disable-next-line max-depth -- This guard is scoped to the selected JSON color block and key.
           if (lineMatch) {

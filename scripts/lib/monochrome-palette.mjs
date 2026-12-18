@@ -36,7 +36,7 @@ const hexToOklch = hex => {
   const lightness = 0.210_454_255_3 * l + 0.793_617_785 * m - 0.004_072_046_8 * s
   const a = 1.977_998_495_1 * l - 2.428_592_205 * m + 0.450_593_709_9 * s
   const bb = 0.025_904_037_1 * l + 0.782_771_766_2 * m - 0.808_675_766 * s
-  const hue = (Math.atan2(bb, a) * 180 / Math.PI + 360) % 360
+  const hue = ((Math.atan2(bb, a) * 180) / Math.PI + 360) % 360
 
   return { l: lightness, c: Math.hypot(a, bb), h: hue }
 }
@@ -79,7 +79,7 @@ const remapLightness = (lightness, appearance) => {
     const [x0, y0] = points[index - 1]
     const [x1, y1] = points[index]
 
-    if (lightness <= x1) return x1 === x0 ? y1 : y0 + (lightness - x0) * (y1 - y0) / (x1 - x0)
+    if (lightness <= x1) return x1 === x0 ? y1 : y0 + ((lightness - x0) * (y1 - y0)) / (x1 - x0)
   }
 
   return 1

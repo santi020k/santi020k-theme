@@ -11,13 +11,24 @@ class NavigationLink extends EventTarget {
     this.attributes = new Map()
   }
 
-  setAttribute(name, value) { this.attributes.set(name, value) }
-  removeAttribute(name) { this.attributes.delete(name) }
+  setAttribute(name, value) {
+    this.attributes.set(name, value)
+  }
+  removeAttribute(name) {
+    this.attributes.delete(name)
+  }
 }
 
 const setup = (path = '/vscode/', hash = '') => {
   const links = ['Overview', 'Variants', 'Settings', 'Palette', 'Missing', 'Other'].map((label, index) => {
-    const href = ['/vscode/', '/vscode/#variants', '/vscode/#settings', '/vscode/#palette', '/vscode/#missing', '/terminal/'][index]
+    const href = [
+      '/vscode/',
+      '/vscode/#variants',
+      '/vscode/#settings',
+      '/vscode/#palette',
+      '/vscode/#missing',
+      '/terminal/'
+    ][index]
     const link = new NavigationLink(href)
 
     link.label = label
@@ -25,18 +36,24 @@ const setup = (path = '/vscode/', hash = '') => {
     return link
   })
 
-  const sections = new Map(['variants', 'settings', 'palette'].map((id, index) => [id, {
-    top: 500 + index * 500,
-    margin: 80,
-    getBoundingClientRect() { return { top: this.top } },
-  }]))
+  const sections = new Map(
+    ['variants', 'settings', 'palette'].map((id, index) => [
+      id,
+      {
+        top: 500 + index * 500,
+        margin: 80,
+        getBoundingClientRect() {
+          return { top: this.top }
+        }
+      }
+    ])
+  )
 
   const document = {
     documentElement: { padding: 148 },
-    querySelector: selector => selector.endsWith('nav')
-      ? { querySelectorAll: () => links }
-      : { getBoundingClientRect: () => ({ bottom: 140 }) },
-    getElementById: id => sections.get(id) ?? null,
+    querySelector: selector =>
+      selector.endsWith('nav') ? { querySelectorAll: () => links } : { getBoundingClientRect: () => ({ bottom: 140 }) },
+    getElementById: id => sections.get(id) ?? null
   }
 
   const window = new EventTarget()
@@ -50,13 +67,18 @@ const setup = (path = '/vscode/', hash = '') => {
     return 1
   })
 
-  window.cancelAnimationFrame = vi.fn(() => { pending = undefined })
+  window.cancelAnimationFrame = vi.fn(() => {
+    pending = undefined
+  })
 
   vi.stubGlobal('document', document)
 
   vi.stubGlobal('window', window)
 
-  vi.stubGlobal('getComputedStyle', element => ({ scrollPaddingTop: `${element.padding ?? 0}px`, scrollMarginTop: `${element.margin ?? 0}px` }))
+  vi.stubGlobal('getComputedStyle', element => ({
+    scrollPaddingTop: `${element.padding ?? 0}px`,
+    scrollMarginTop: `${element.margin ?? 0}px`
+  }))
 
   const controller = new AbortController()
   const dispose = bindContextNavigation(controller.signal)
@@ -197,7 +219,7 @@ describe('section anchor offset', () => {
     const style = {
       getPropertyValue: name => properties.get(name) ?? '',
       setProperty: (name, value) => properties.set(name, value),
-      removeProperty: name => properties.delete(name),
+      removeProperty: name => properties.delete(name)
     }
 
     let height = 140
@@ -208,11 +230,16 @@ describe('section anchor offset', () => {
 
     vi.stubGlobal('document', { documentElement: { style }, querySelector: () => header })
 
-    vi.stubGlobal('ResizeObserver', class {
-      constructor(callback) { resize = callback }
-      observe = observe
-      disconnect = disconnect
-    })
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback) {
+          resize = callback
+        }
+        observe = observe
+        disconnect = disconnect
+      }
+    )
 
     const dispose = bindHeaderScrollOffset()
 

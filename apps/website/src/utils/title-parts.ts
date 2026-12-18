@@ -11,7 +11,7 @@ export const titleParts = (title: string): TitleParts => {
   const body = stop ? trimmed.slice(0, -1) : trimmed
   const index = body.lastIndexOf(' ')
 
-  return index === -1 ?
-    { head: '', last: body, stop } :
-    { head: body.slice(0, index + 1), last: body.slice(index + 1), stop }
+  return index === -1
+    ? { head: '', last: body, stop }
+    : { head: body.slice(0, index + 1), last: body.slice(index + 1), stop }
 }

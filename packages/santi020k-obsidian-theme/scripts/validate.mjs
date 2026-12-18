@@ -15,7 +15,11 @@ export const validateObsidianTheme = (css, manifest) => {
 
   assert.doesNotMatch(css, /!important|@import|url\(/i, 'Theme must be self-contained and preserve native overrides')
 
-  assert.match(css, /\.cm-searchMatch\s*\{[^}]*background-color:\s*transparent;[^}]*box-shadow:[^;]*var\(--text-warning\)/, 'Search matches must leave selections visible')
+  assert.match(
+    css,
+    /\.cm-searchMatch\s*\{[^}]*background-color:\s*transparent;[^}]*box-shadow:[^;]*var\(--text-warning\)/,
+    'Search matches must leave selections visible'
+  )
 
   for (const appearance of ['dark', 'light']) {
     const block = css.match(new RegExp(`\\.theme-${appearance} \\{([^}]+)\\}`))?.[1]
@@ -37,9 +41,15 @@ export const validateObsidianTheme = (css, manifest) => {
 
     assert.ok(contrastRatio(selection, color('background-primary')) >= 2, `${appearance}: selection on canvas`)
 
-    assert.ok(contrastRatio(selection, color('background-secondary')) >= 1.8, `${appearance}: selection on secondary surface`)
+    assert.ok(
+      contrastRatio(selection, color('background-secondary')) >= 1.8,
+      `${appearance}: selection on secondary surface`
+    )
 
-    assert.ok(contrastRatio(inactive, color('background-primary')) >= 1.5, `${appearance}: inactive selection on canvas`)
+    assert.ok(
+      contrastRatio(inactive, color('background-primary')) >= 1.5,
+      `${appearance}: inactive selection on canvas`
+    )
 
     assert.ok(contrastRatio(selection, inactive) >= 1.2, `${appearance}: focused and unfocused selection`)
 
@@ -47,9 +57,37 @@ export const validateObsidianTheme = (css, manifest) => {
       assert.notEqual(selection, color(variable), `${appearance}: ${variable} looks like a selection`)
     }
 
-    for (const foreground of ['text-normal', 'text-muted', 'text-faint', 'text-accent', 'text-error', 'text-warning', 'text-success', 'code-comment', 'code-normal', 'code-function', 'code-keyword', 'code-string', 'code-value', 'code-tag', 'code-operator', 'code-property', 'code-punctuation', 'link-color']) {
-      for (const background of ['background-primary', 'background-secondary', 'text-highlight-bg', 'text-selection', 'text-selection-inactive']) {
-        assert.ok(contrastRatio(color(foreground), color(background)) >= 4.5, `${appearance}: ${foreground} on ${background}`)
+    for (const foreground of [
+      'text-normal',
+      'text-muted',
+      'text-faint',
+      'text-accent',
+      'text-error',
+      'text-warning',
+      'text-success',
+      'code-comment',
+      'code-normal',
+      'code-function',
+      'code-keyword',
+      'code-string',
+      'code-value',
+      'code-tag',
+      'code-operator',
+      'code-property',
+      'code-punctuation',
+      'link-color'
+    ]) {
+      for (const background of [
+        'background-primary',
+        'background-secondary',
+        'text-highlight-bg',
+        'text-selection',
+        'text-selection-inactive'
+      ]) {
+        assert.ok(
+          contrastRatio(color(foreground), color(background)) >= 4.5,
+          `${appearance}: ${foreground} on ${background}`
+        )
       }
     }
 
@@ -61,7 +99,10 @@ export const validateObsidianTheme = (css, manifest) => {
       ['tag-color', 'tag-background'],
       ['nav-item-color-active', 'nav-item-background-active']
     ]) {
-      assert.ok(contrastRatio(color(foreground), color(background)) >= 4.5, `${appearance}: ${foreground} on ${background}`)
+      assert.ok(
+        contrastRatio(color(foreground), color(background)) >= 4.5,
+        `${appearance}: ${foreground} on ${background}`
+      )
     }
   }
 }

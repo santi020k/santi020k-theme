@@ -39,11 +39,26 @@ const structuredData = {
   }
 }
 
-const canvasOf = (appearance: string) => zedPalettes.find(palette => palette.appearance === appearance)?.colors.find(color => color.name === 'Canvas')?.value
+const canvasOf = (appearance: string) =>
+  zedPalettes.find(palette => palette.appearance === appearance)?.colors.find(color => color.name === 'Canvas')?.value
 
 const previews = [
-  { name: 'Santi020k Dark', mode: 'Dark', image: '/preview-dark.png', alt: 'VS Code showing the dark source palette for Zed', canvas: canvasOf('dark'), description: 'Soft gray text on charcoal with violet selections and links.' },
-  { name: 'Santi020k Light', mode: 'Light', image: '/preview-light.png', alt: 'VS Code showing the light source palette for Zed', canvas: canvasOf('light'), description: 'Charcoal text on soft white with deeper violet accents.' }
+  {
+    name: 'Santi020k Dark',
+    mode: 'Dark',
+    image: '/preview-dark.png',
+    alt: 'VS Code showing the dark source palette for Zed',
+    canvas: canvasOf('dark'),
+    description: 'Soft gray text on charcoal with violet selections and links.'
+  },
+  {
+    name: 'Santi020k Light',
+    mode: 'Light',
+    image: '/preview-light.png',
+    alt: 'VS Code showing the light source palette for Zed',
+    canvas: canvasOf('light'),
+    description: 'Charcoal text on soft white with deeper violet accents.'
+  }
 ]
 
 const installSteps = [
@@ -53,8 +68,14 @@ const installSteps = [
 ]
 
 const reasons = [
-  { title: 'Shared colors', description: 'The build script reads the VS Code theme files to generate colors for Zed’s interface and syntax.' },
-  { title: 'Local installation', description: 'Zed reads the JSON file from your themes folder. No extension is required.' },
+  {
+    title: 'Shared colors',
+    description: 'The build script reads the VS Code theme files to generate colors for Zed’s interface and syntax.'
+  },
+  {
+    title: 'Local installation',
+    description: 'Zed reads the JSON file from your themes folder. No extension is required.'
+  },
   { title: 'Focus indicators', description: 'Violet selections and focus borders stand out against neutral panels.' }
 ]
 

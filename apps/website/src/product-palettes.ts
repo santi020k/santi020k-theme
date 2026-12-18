@@ -20,7 +20,8 @@ const chromeRoles = [
   ['Muted text', 'tab_background_text', 'Quieter labels on background tabs.']
 ] as const
 
-const rgbHex = (channels: readonly number[]) => `#${channels.map(channel => channel.toString(16).padStart(2, '0')).join('')}`
+const rgbHex = (channels: readonly number[]) =>
+  `#${channels.map(channel => channel.toString(16).padStart(2, '0')).join('')}`
 
 export const chromePalette: PaletteColor[] = chromeRoles.map(([name, role, description]) => ({
   name,
@@ -43,9 +44,19 @@ const vscodeRoles = [
 
 export const vscodePalette: PaletteColor[] = [
   ...vscodeRoles.map(([name, role, description]) => ({
-    name, description, label: role, value: vscodeDark.colors[role], lightValue: vscodeLight.colors[role]
+    name,
+    description,
+    label: role,
+    value: vscodeDark.colors[role],
+    lightValue: vscodeLight.colors[role]
   })),
-  { name: 'String', description: 'A distinct syntax color for text values.', label: 'string', value: vscodeDark.semanticTokenColors.string, lightValue: vscodeLight.semanticTokenColors.string }
+  {
+    name: 'String',
+    description: 'A distinct syntax color for text values.',
+    label: 'string',
+    value: vscodeDark.semanticTokenColors.string,
+    lightValue: vscodeLight.semanticTokenColors.string
+  }
 ]
 
 export const codexPalettes = [codexDark, codexLight].map(preset => ({
@@ -58,7 +69,11 @@ export const codexPalettes = [codexDark, codexLight].map(preset => ({
     { name: 'Ink', value: preset.theme.ink, description: 'The primary reading color.' },
     { name: 'Accent', value: preset.theme.accent, description: 'Violet for interaction and focus.' },
     { name: 'Added', value: preset.theme.semanticColors.diffAdded, description: 'Changes added during a code review.' },
-    { name: 'Removed', value: preset.theme.semanticColors.diffRemoved, description: 'Changes removed during a code review.' },
+    {
+      name: 'Removed',
+      value: preset.theme.semanticColors.diffRemoved,
+      description: 'Changes removed during a code review.'
+    },
     { name: 'Skill', value: preset.theme.semanticColors.skill, description: 'A related violet for skill indicators.' }
   ] satisfies PaletteColor[]
 }))
@@ -67,9 +82,29 @@ export const zedPalettes = zedTheme.themes.map(theme => ({
   name: theme.name,
   appearance: theme.appearance,
   colors: [
-    { name: 'Canvas', value: theme.style['editor.background'], label: 'editor.background', description: 'A quiet base behind every buffer.' },
-    { name: 'Text', value: theme.style['editor.foreground'], label: 'editor.foreground', description: 'Readable code and editor content.' },
-    { name: 'Accent', value: theme.style['border.selected'], label: 'border.selected', description: 'Violet for the selected surface.' },
-    { name: 'Focus', value: theme.style['border.focused'], label: 'border.focused', description: 'Clear focus when navigating by keyboard.' }
+    {
+      name: 'Canvas',
+      value: theme.style['editor.background'],
+      label: 'editor.background',
+      description: 'A quiet base behind every buffer.'
+    },
+    {
+      name: 'Text',
+      value: theme.style['editor.foreground'],
+      label: 'editor.foreground',
+      description: 'Readable code and editor content.'
+    },
+    {
+      name: 'Accent',
+      value: theme.style['border.selected'],
+      label: 'border.selected',
+      description: 'Violet for the selected surface.'
+    },
+    {
+      name: 'Focus',
+      value: theme.style['border.focused'],
+      label: 'border.focused',
+      description: 'Clear focus when navigating by keyboard.'
+    }
   ] satisfies PaletteColor[]
 }))

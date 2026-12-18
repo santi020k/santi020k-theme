@@ -19,14 +19,14 @@
 const MOTION_QUERY = '(prefers-reduced-motion: no-preference) and (forced-colors: none)'
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 const EASE_IN_OUT = 'cubic-bezier(0.785, 0.135, 0.15, 0.86)'
-const motionAllowed = (): boolean => window.matchMedia(MOTION_QUERY).matches && typeof Element.prototype.animate === 'function'
+const motionAllowed = (): boolean =>
+  window.matchMedia(MOTION_QUERY).matches && typeof Element.prototype.animate === 'function'
 
 // Older browsers without Intl.Segmenter split by code point instead of failing the whole engine.
-const splitGraphemes = (text: string): string[] => (
-  typeof Intl.Segmenter === 'function' ?
-    Array.from(new Intl.Segmenter('und', { granularity: 'grapheme' }).segment(text), ({ segment }) => segment) :
-    Array.from(text)
-)
+const splitGraphemes = (text: string): string[] =>
+  typeof Intl.Segmenter === 'function'
+    ? Array.from(new Intl.Segmenter('und', { granularity: 'grapheme' }).segment(text), ({ segment }) => segment)
+    : Array.from(text)
 
 /** Name the heading from its visible words, leaving out decorative counts. */
 const nameHeading = (heading: HTMLElement): void => {
@@ -43,7 +43,8 @@ const nameHeading = (heading: HTMLElement): void => {
 
 const readableTextNodes = (heading: HTMLElement): Text[] => {
   const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
-    acceptNode: node => (node.parentElement?.closest('[aria-hidden="true"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    acceptNode: node =>
+      node.parentElement?.closest('[aria-hidden="true"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
   })
 
   const nodes: Text[] = []
@@ -121,16 +122,28 @@ const track = (animation: Animation): Animation => {
 const riseLetters = (letters: HTMLElement[], delay = 0): Animation[] => {
   const stagger = Math.min(20, 500 / Math.max(letters.length, 1))
 
-  return letters.map((letter, index) => track(letter.animate(
-    [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }],
-    { duration: 900, delay: delay + index * stagger, easing: EASE, fill: 'backwards' }
-  )))
+  return letters.map((letter, index) =>
+    track(
+      letter.animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], {
+        duration: 900,
+        delay: delay + index * stagger,
+        easing: EASE,
+        fill: 'backwards'
+      })
+    )
+  )
 }
 
-const fadeUp = (element: Element, delay = 0, distance = 24): Animation => track(element.animate(
-  [{ opacity: 0, transform: `translateY(${distance}px)` }, { opacity: 1, transform: 'translateY(0)' }],
-  { duration: 760, delay, easing: EASE, fill: 'backwards' }
-))
+const fadeUp = (element: Element, delay = 0, distance = 24): Animation =>
+  track(
+    element.animate(
+      [
+        { opacity: 0, transform: `translateY(${distance}px)` },
+        { opacity: 1, transform: 'translateY(0)' }
+      ],
+      { duration: 760, delay, easing: EASE, fill: 'backwards' }
+    )
+  )
 
 const liftCurtain = (frame: HTMLElement, delay = 0): void => {
   if (frame.querySelector(':scope > [data-mono-curtain]')) return
@@ -143,12 +156,19 @@ const liftCurtain = (frame: HTMLElement, delay = 0): void => {
 
   frame.append(curtain)
 
-  const lift = track(curtain.animate(
-    [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }],
-    { duration: 650, delay, easing: EASE_IN_OUT, fill: 'both' }
-  ))
+  const lift = track(
+    curtain.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], {
+      duration: 650,
+      delay,
+      easing: EASE_IN_OUT,
+      fill: 'both'
+    })
+  )
 
-  const settle = [{ scale: '1.08', filter: 'blur(6px)' }, { scale: '1', filter: 'blur(0)' }]
+  const settle = [
+    { scale: '1.08', filter: 'blur(6px)' },
+    { scale: '1', filter: 'blur(0)' }
+  ]
 
   for (const media of frame.querySelectorAll(':scope img, :scope picture, :scope [data-mono-curtain-media]')) {
     track(media.animate(settle, { duration: 850, delay: delay + 100, easing: EASE, fill: 'backwards' }))
@@ -169,21 +189,24 @@ type Reveal = (target: HTMLElement) => void
 const observeReveals = (signal: AbortSignal): void => {
   const pending = new Map<Element, Reveal>()
 
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue
+  const observer = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue
 
-      observer.unobserve(entry.target)
+        observer.unobserve(entry.target)
 
-      const reveal = pending.get(entry.target)
+        const reveal = pending.get(entry.target)
 
-      pending.delete(entry.target)
+        pending.delete(entry.target)
 
-      entry.target.removeAttribute('data-mono-armed')
+        entry.target.removeAttribute('data-mono-armed')
 
-      reveal?.(entry.target)
-    }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 })
+        reveal?.(entry.target)
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.01 }
+  )
 
   const arm = (target: HTMLElement, reveal: Reveal) => {
     target.setAttribute('data-mono-armed', '')
@@ -214,9 +237,10 @@ const observeReveals = (signal: AbortSignal): void => {
   }
 
   for (const frame of document.querySelectorAll<HTMLElement>('[data-mono-curtain-frame]')) {
-    if (isBelowFold(frame)) arm(frame, target => {
-      liftCurtain(target)
-    })
+    if (isBelowFold(frame))
+      arm(frame, target => {
+        liftCurtain(target)
+      })
   }
 
   // Printing or a closed observer never leaves a block hidden.
@@ -320,7 +344,10 @@ const waitForFonts = (): Promise<void> => {
     window.setTimeout(resolve, 700)
   })
 
-  const ready = document.fonts.ready.then(() => undefined, () => undefined)
+  const ready = document.fonts.ready.then(
+    () => undefined,
+    () => undefined
+  )
 
   return Promise.race([ready, timeout])
 }
@@ -359,11 +386,15 @@ export const startMonoMotion = async (signal: AbortSignal): Promise<void> => {
   bindScroll(signal, true)
 
   // Keyboard focus finishes any entrance still running; pointer clicks leave the motion alone.
-  document.addEventListener('focusin', event => {
-    if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return
+  document.addEventListener(
+    'focusin',
+    event => {
+      if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return
 
-    for (const animation of entrances) animation.finish()
-  }, { signal })
+      for (const animation of entrances) animation.finish()
+    },
+    { signal }
+  )
 
   signal.addEventListener('abort', () => {
     entrances.clear()

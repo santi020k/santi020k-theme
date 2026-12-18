@@ -20,7 +20,9 @@ body:is(:not([data-gallery-filter]), [data-gallery-filter="all"]) [data-featured
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 }
 
-body:is(:not([data-gallery-filter]), [data-gallery-filter="all"]) [data-featured] .banner-card-square:not(.banner-card-light) {
+body:is(:not([data-gallery-filter]), [data-gallery-filter="all"])
+  [data-featured]
+  .banner-card-square:not(.banner-card-light) {
   display: block;
   grid-column: 2;
   grid-row: 1 / span 2;

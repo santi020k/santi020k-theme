@@ -1,4 +1,4 @@
-import { access, readdir,readFile } from 'node:fs/promises'
+import { access, readdir, readFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -61,21 +61,13 @@ const readSiteFiles = async site => {
   const publicFiles = await listPublicFiles(publicDir)
   const sourceRoots = [site.root, ...site.composedApps.map(app => app.root)]
 
-  const sourceFiles = (await Promise.all(
-    sourceRoots.map(root => listPublicFiles(join(root, 'src')))
-  )).flat()
+  const sourceFiles = (await Promise.all(sourceRoots.map(root => listPublicFiles(join(root, 'src'))))).flat()
 
   const builtPages = (await listPublicFiles(join(site.root, 'dist'))).filter(file => file.endsWith('.html'))
 
-  const checkablePublicFiles = publicFiles.filter(file =>
-    /\.(?:html|txt|xml|webmanifest)$/u.test(file)
-  )
+  const checkablePublicFiles = publicFiles.filter(file => /\.(?:html|txt|xml|webmanifest)$/u.test(file))
 
-  return [
-    ...sourceFiles.filter(file => file.endsWith('.astro')),
-    ...checkablePublicFiles,
-    ...builtPages
-  ]
+  return [...sourceFiles.filter(file => file.endsWith('.astro')), ...checkablePublicFiles, ...builtPages]
 }
 
 const getAttributes = tag => {
@@ -92,29 +84,25 @@ const getAttributes = tag => {
   return attrs
 }
 
-const splitSrcset = value => value
-  .split(',')
-  .map(candidate => candidate.trim().split(/\s+/u)[0])
-  .filter(Boolean)
+const splitSrcset = value =>
+  value
+    .split(',')
+    .map(candidate => candidate.trim().split(/\s+/u)[0])
+    .filter(Boolean)
 
 const isDynamicReference = value =>
   value.includes('${') || value.includes('{') || value.includes('}') || value.includes('`')
 
 const isLinkReference = value =>
-  !isDynamicReference(value) && (
-    value.startsWith('#') ||
+  !isDynamicReference(value) &&
+  (value.startsWith('#') ||
     value.startsWith('/') ||
     value.startsWith('http://') ||
     value.startsWith('https://') ||
-    value.startsWith('mailto:')
-  )
+    value.startsWith('mailto:'))
 
 const isMetadataReference = value =>
-  !isDynamicReference(value) && (
-    value.startsWith('/') ||
-    value.startsWith('http://') ||
-    value.startsWith('https://')
-  )
+  !isDynamicReference(value) && (value.startsWith('/') || value.startsWith('http://') || value.startsWith('https://'))
 
 // eslint-disable-next-line complexity -- The extractor keeps each supported HTML reference form explicit and auditable.
 const extractTagReferences = html => {
@@ -131,9 +119,7 @@ const extractTagReferences = html => {
     for (const attrName of ['href', 'src', 'content']) {
       const value = attrs.get(attrName)
 
-      const isReference = attrName === 'content'
-        ? isMetadataReference(value ?? '')
-        : value && isLinkReference(value)
+      const isReference = attrName === 'content' ? isMetadataReference(value ?? '') : value && isLinkReference(value)
 
       if (isReference) {
         references.push({
@@ -217,10 +203,7 @@ const resolveLocalCandidates = (site, value) => {
     ...composedPublicCandidates,
     ...(pathname === 'index.html'
       ? [resolve(site.root, 'src/pages/index.astro')]
-      : [
-          resolve(site.root, 'src/pages', `${route}.astro`),
-          resolve(site.root, 'src/pages', route, 'index.astro')
-        ])
+      : [resolve(site.root, 'src/pages', `${route}.astro`), resolve(site.root, 'src/pages', route, 'index.astro')])
   ]
 }
 
@@ -250,12 +233,13 @@ const checkExternalReference = async url => {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 15000)
 
-  const request = method => fetch(url, {
-    headers: externalRequestHeaders,
-    method,
-    redirect: 'follow',
-    signal: controller.signal
-  })
+  const request = method =>
+    fetch(url, {
+      headers: externalRequestHeaders,
+      method,
+      redirect: 'follow',
+      signal: controller.signal
+    })
 
   try {
     let response = await request('HEAD')
@@ -267,12 +251,8 @@ const checkExternalReference = async url => {
     if (response.status < 200 || response.status >= 400) {
       return `${url} returned HTTP ${response.status}`
     }
-
-
   } catch (error) {
-    const reason = error.cause?.code
-      ? `${error.message} (${error.cause.code})`
-      : error.message
+    const reason = error.cause?.code ? `${error.message} (${error.cause.code})` : error.message
 
     return `${url} could not be reached: ${reason}`
   } finally {
@@ -306,10 +286,7 @@ const checkSite = async site => {
     const relativeFile = filePath.slice(repoRoot.length + 1)
     const ids = extractIds(text)
 
-    const references = uniqueReferences([
-      ...extractTagReferences(text),
-      ...extractInlineUrls(websiteLinkText(text))
-    ])
+    const references = uniqueReferences([...extractTagReferences(text), ...extractInlineUrls(websiteLinkText(text))])
 
     for (const ref of references) {
       if (ref.value.startsWith('http://') || ref.value.startsWith('https://')) {

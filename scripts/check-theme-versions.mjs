@@ -4,7 +4,8 @@ const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
 // Changesets uses the highest version in a linked group as its starting point.
 // This group is only needed to take the original 0.x–4.x packages to 5.0.0.
 const launchGroup = ['santi020k-theme', 'santi020k-*-theme', '@santi020k/theme*']
-const isLaunchGroup = group => group.length === launchGroup.length && launchGroup.every(pattern => group.includes(pattern))
+const isLaunchGroup = group =>
+  group.length === launchGroup.length && launchGroup.every(pattern => group.includes(pattern))
 
 export const checkThemeVersions = (packages, config, releases = []) => {
   const planned = new Map(releases.map(({ name, newVersion }) => [name, newVersion]))
@@ -12,7 +13,10 @@ export const checkThemeVersions = (packages, config, releases = []) => {
   const majors = new Set(versions.map(([, version]) => version.split('.')[0]))
 
   if (majors.size !== 1) {
-    throw new Error('Theme packages must share a major version. Found ' + versions.map(([name, version]) => name + '@' + version).join(', '))
+    throw new Error(
+      'Theme packages must share a major version. Found ' +
+        versions.map(([name, version]) => name + '@' + version).join(', ')
+    )
   }
 
   if (config.linked.some(isLaunchGroup) && versions.some(([, version]) => version !== '5.0.0')) {

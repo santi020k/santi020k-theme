@@ -55,8 +55,8 @@ Open VSX listing: [open-vsx.org/extension/santi020k/santi020k-theme](https://ope
 
 | Variant                     | UI theme            | Notes                                                          |
 | --------------------------- | ------------------- | -------------------------------------------------------------- |
-| `santi020k dark`            | Dark                | Charcoal with soft gray text and muted violet accents                  |
-| `santi020k light`           | Light               | Soft white with graphite text and muted violet accents     |
+| `santi020k dark`            | Dark                | Charcoal with soft gray text and muted violet accents          |
+| `santi020k light`           | Light               | Soft white with graphite text and muted violet accents         |
 | `santi020k hc dark`         | High contrast dark  | Stronger borders and clearer separation on near-black surfaces |
 | `santi020k hc light`        | High contrast light | White canvas with darker text and stronger outlines            |
 | `santi020k dark bold`       | Dark                | Dark palette with bold syntax tokens                           |

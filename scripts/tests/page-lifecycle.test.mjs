@@ -5,7 +5,9 @@ import { bindPageLifecycle } from '../../apps/website/src/utils/page-lifecycle.t
 class PageDocument extends EventTarget {
   body = new EventTarget()
   page = 'hub'
-  querySelector() { return { getAttribute: () => this.page } }
+  querySelector() {
+    return { getAttribute: () => this.page }
+  }
   swap(page) {
     this.dispatchEvent(new Event('astro:before-swap'))
 

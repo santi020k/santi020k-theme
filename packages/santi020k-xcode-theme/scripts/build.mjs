@@ -38,10 +38,7 @@ const syntaxKeys = {
   'xcode.syntax.url': 'url'
 }
 
-const escapeXml = value => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
+const escapeXml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 const xcodeColor = hex => {
   const values = hex.match(/[\dA-F]{2}/gi).map(value => Number.parseInt(value, 16) / 255)
@@ -49,7 +46,8 @@ const xcodeColor = hex => {
   return `${values.map(value => Number(value.toFixed(6))).join(' ')} 1`
 }
 
-const stringEntry = (key, value, indent = '  ') => `${indent}<key>${escapeXml(key)}</key>\n${indent}<string>${escapeXml(value)}</string>`
+const stringEntry = (key, value, indent = '  ') =>
+  `${indent}<key>${escapeXml(key)}</key>\n${indent}<string>${escapeXml(value)}</string>`
 
 const makeTheme = theme => {
   const { colors } = theme

@@ -8,12 +8,12 @@ and dark modes. Each format has its own composition, including a lower focal poi
 It has no fonts or external artwork dependencies. Echo uses a repeatable noise function for the
 ridges and ripples. Pleat renders at twice the output dimensions to smooth the paper edges.
 
-| Master suffix | Width × height | Download |
-| --- | --- | --- |
-| desktop | 3840 × 2160 | 1920 × 1080, 2560 × 1440, 3840 × 2160 and paired Mac HEIC |
-| mobile | 1179 × 2556 | 1080 × 2340 and 1170 × 2532 |
-| wide | 2160 × 720 | Profile banner |
-| square | 1200 × 1200 | Square cover |
+| Master suffix | Width × height | Download                                                  |
+| ------------- | -------------- | --------------------------------------------------------- |
+| desktop       | 3840 × 2160    | 1920 × 1080, 2560 × 1440, 3840 × 2160 and paired Mac HEIC |
+| mobile        | 1179 × 2556    | 1080 × 2340 and 1170 × 2532                               |
+| wide          | 2160 × 720     | Profile banner                                            |
+| square        | 1200 × 1200    | Square cover                                              |
 
 ## Reproduce the collection
 

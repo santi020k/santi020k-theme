@@ -1,8 +1,7 @@
+import { chromeRuntimeAssetEntries } from '@santi020k/theme'
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { dirname, join, resolve } from 'path'
 import { fileURLToPath } from 'url'
-
-import { chromeRuntimeAssetEntries } from '@santi020k/theme'
 
 const __dir = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dir, '..')
@@ -66,9 +65,7 @@ rmSync(outDir, { force: true, recursive: true })
 
 mkdirSync(outDir, { recursive: true })
 
-writeFileSync(
-  join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`
-)
+writeFileSync(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
 
 for (const assetPath of new Set([
   ...Object.values(manifest.icons ?? {}),

@@ -29,7 +29,13 @@ const hslToHex = (h, s, l) => {
   const a = saturation * Math.min(lightness, 1 - lightness)
   const channel = n => lightness - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))
 
-  return `#${[0, 8, 4].map(n => Math.round(channel(n) * 255).toString(16).padStart(2, '0')).join('')}`
+  return `#${[0, 8, 4]
+    .map(n =>
+      Math.round(channel(n) * 255)
+        .toString(16)
+        .padStart(2, '0')
+    )
+    .join('')}`
 }
 
 const hexToHsl = hex => {
@@ -38,7 +44,7 @@ const hexToHsl = hex => {
   const min = Math.min(r, g, b)
 
   // Migrated colors are neutral grays, so only lightness carries information.
-  return `0 0% ${Math.round((max + min) / 2 * 100)}%`
+  return `0 0% ${Math.round(((max + min) / 2) * 100)}%`
 }
 
 let tintedLeft = 0
@@ -92,15 +98,18 @@ const mapChunk = (text, appearance, { hsl = false } = {}) => {
 const mapCss = (text, defaultAppearance) => {
   let appearance = defaultAppearance
 
-  return text.split(/(?<=\n)/).map(line => {
-    if (/\{\s*$/.test(line) || /^[^\s].*,\s*$/.test(line)) {
-      if (/dark/i.test(line)) appearance = 'dark'
-      else if (/light/i.test(line)) appearance = 'light'
-      else if (/^:root\s*[,{]/.test(line)) appearance = defaultAppearance
-    }
+  return text
+    .split(/(?<=\n)/)
+    .map(line => {
+      if (/\{\s*$/.test(line) || /^[^\s].*,\s*$/.test(line)) {
+        if (/dark/i.test(line)) appearance = 'dark'
+        else if (/light/i.test(line)) appearance = 'light'
+        else if (/^:root\s*[,{]/.test(line)) appearance = defaultAppearance
+      }
 
-    return mapChunk(line, appearance, { hsl: true })
-  }).join('')
+      return mapChunk(line, appearance, { hsl: true })
+    })
+    .join('')
 }
 
 /** Palettes listed as dark first, then light, marked by `appearance: 'light'`. */
@@ -115,12 +124,18 @@ const mapAppearanceList = text => {
 }
 
 /** JSON token data keyed by `light`, `dark`, `lightContrast`, and `darkContrast`. */
-const mapKeyedJson = text => text.replace(/("(light|dark)(?:Contrast)?":\s*")([^"]+)(")/g,
-  (_, open, appearance, value, close) => `${open}${mapChunk(value, appearance, { hsl: true })}${close}`)
+const mapKeyedJson = text =>
+  text.replace(
+    /("(light|dark)(?:Contrast)?":\s*")([^"]+)(")/g,
+    (_, open, appearance, value, close) => `${open}${mapChunk(value, appearance, { hsl: true })}${close}`
+  )
 
 /** Map a dark/light pair written as `variant === 'light' ? '<light>' : '<dark>'`. */
-const mapTernary = text => text.replace(/(=== 'light' \? ')(#[\da-f]{6})(' : ')(#[\da-f]{6})/gi,
-  (_, open, light, middle, dark) => `${open}${toMonochrome(light, 'light')}${middle}${toMonochrome(dark, 'dark')}`)
+const mapTernary = text =>
+  text.replace(
+    /(=== 'light' \? ')(#[\da-f]{6})(' : ')(#[\da-f]{6})/gi,
+    (_, open, light, middle, dark) => `${open}${toMonochrome(light, 'light')}${middle}${toMonochrome(dark, 'dark')}`
+  )
 
 /** An object literal with a `dark` entry followed by a `light` entry. */
 const mapDarkThenLight = marker => text => {
@@ -143,19 +158,33 @@ const sources = [
   ['packages/santi020k-xcode-theme/palettes.mjs', mapAppearanceList],
   ['packages/santi020k-codex-theme/themes/santi020k-dark.codex-theme.json', text => mapChunk(text, 'dark')],
   ['packages/santi020k-codex-theme/themes/santi020k-light.codex-theme.json', text => mapChunk(text, 'light')],
-  ['packages/santi020k-jetbrains-theme/src/main/resources/themes/santi020k-dark.theme.json', text => mapChunk(text, 'dark')],
-  ['packages/santi020k-jetbrains-theme/src/main/resources/themes/santi020k-light.theme.json', text => mapChunk(text, 'light')],
+  [
+    'packages/santi020k-jetbrains-theme/src/main/resources/themes/santi020k-dark.theme.json',
+    text => mapChunk(text, 'dark')
+  ],
+  [
+    'packages/santi020k-jetbrains-theme/src/main/resources/themes/santi020k-light.theme.json',
+    text => mapChunk(text, 'light')
+  ],
   ['packages/santi020k-jetbrains-theme/src/main/resources/themes/Santi020kDark.xml', text => mapChunk(text, 'dark')],
   ['packages/santi020k-jetbrains-theme/src/main/resources/themes/Santi020kLight.xml', text => mapChunk(text, 'light')],
   ['packages/theme/site.css', text => mapCss(text, 'dark')],
   ['packages/theme/tokens/tokens.css', text => mapCss(text, 'light')],
   ['packages/theme/tokens/tokens.json', mapKeyedJson],
-  ['packages/theme-core/site.js', text => text
-    .replace(/(DARK_BACKGROUND = ')(#[\da-f]{6})/i, (_, open, hex) => open + toMonochrome(hex, 'dark'))
-    .replace(/(LIGHT_BACKGROUND = ')(#[\da-f]{6})/i, (_, open, hex) => open + toMonochrome(hex, 'light'))],
-  ['packages/theme-core/site.d.ts', text => text
-    .replace(/(DARK_BACKGROUND: ')(#[\da-f]{6})/i, (_, open, hex) => open + toMonochrome(hex, 'dark'))
-    .replace(/(LIGHT_BACKGROUND: ')(#[\da-f]{6})/i, (_, open, hex) => open + toMonochrome(hex, 'light'))],
+  [
+    'packages/theme-core/site.js',
+    text =>
+      text
+        .replace(/(DARK_BACKGROUND = ')(#[\da-f]{6})/i, (_, open, hex) => open + toMonochrome(hex, 'dark'))
+        .replace(/(LIGHT_BACKGROUND = ')(#[\da-f]{6})/i, (_, open, hex) => open + toMonochrome(hex, 'light'))
+  ],
+  [
+    'packages/theme-core/site.d.ts',
+    text =>
+      text
+        .replace(/(DARK_BACKGROUND: ')(#[\da-f]{6})/i, (_, open, hex) => open + toMonochrome(hex, 'dark'))
+        .replace(/(LIGHT_BACKGROUND: ')(#[\da-f]{6})/i, (_, open, hex) => open + toMonochrome(hex, 'light'))
+  ],
   ['packages/theme/index.js', mapTernary],
   ['packages/theme/assets/logos/logo-santi020k-dark.svg', dark],
   ['packages/theme/assets/logos/logo-santi020k.svg', light],

@@ -2,17 +2,28 @@ import { readFileSync } from 'node:fs'
 
 import { compositeHex, contrastRatio } from './color-contrast.mjs'
 
-const mix = (from, to, amount) => '#' + [1, 3, 5].map(offset => {
-  const start = Number.parseInt(from.slice(offset, offset + 2), 16)
-  const end = Number.parseInt(to.slice(offset, offset + 2), 16)
+const mix = (from, to, amount) =>
+  '#' +
+  [1, 3, 5]
+    .map(offset => {
+      const start = Number.parseInt(from.slice(offset, offset + 2), 16)
+      const end = Number.parseInt(to.slice(offset, offset + 2), 16)
 
-  return Math.round(start + (end - start) * amount).toString(16).padStart(2, '0')
-}).join('')
+      return Math.round(start + (end - start) * amount)
+        .toString(16)
+        .padStart(2, '0')
+    })
+    .join('')
 
 export const readBaseTheme = appearance => {
   if (!['dark', 'light'].includes(appearance)) throw new Error('Unsupported appearance')
 
-  return JSON.parse(readFileSync(new URL(`../../packages/santi020k-theme/src/tokens/vscode/base-themes/${appearance}.json`, import.meta.url), 'utf8'))
+  return JSON.parse(
+    readFileSync(
+      new URL(`../../packages/santi020k-theme/src/tokens/vscode/base-themes/${appearance}.json`, import.meta.url),
+      'utf8'
+    )
+  )
 }
 
 /** Keep native ports on the canonical palette, with opaque, readable selections. */
@@ -59,7 +70,13 @@ export const readPortPalette = (appearance, theme = readBaseTheme(appearance)) =
   }
 
   return {
-    background, foreground, surface, currentLine, selection, hover, highlight,
+    background,
+    foreground,
+    surface,
+    currentLine,
+    selection,
+    hover,
+    highlight,
     inactiveSelection: color('editor.inactiveSelectionBackground', background),
     border: color('editorWidget.border'),
     whitespace: ensureContrast(color('editorWhitespace.foreground'), 3),
@@ -82,8 +99,23 @@ export const readPortPalette = (appearance, theme = readBaseTheme(appearance)) =
     warning: readable(color('terminal.ansiYellow')),
     success: readable(color('terminal.ansiGreen')),
     info: readable(color('terminal.ansiCyan')),
-    terminal: ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White',
-      'BrightBlack', 'BrightRed', 'BrightGreen', 'BrightYellow', 'BrightBlue', 'BrightMagenta', 'BrightCyan', 'BrightWhite']
-      .map(name => color(`terminal.ansi${name}`))
+    terminal: [
+      'Black',
+      'Red',
+      'Green',
+      'Yellow',
+      'Blue',
+      'Magenta',
+      'Cyan',
+      'White',
+      'BrightBlack',
+      'BrightRed',
+      'BrightGreen',
+      'BrightYellow',
+      'BrightBlue',
+      'BrightMagenta',
+      'BrightCyan',
+      'BrightWhite'
+    ].map(name => color(`terminal.ansi${name}`))
   }
 }

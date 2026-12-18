@@ -11,12 +11,20 @@ const presets = [
 ]
 
 const steps = [
-  { title: 'Open Appearance', detail: 'In Slack, open your profile menu and choose Preferences → Appearance → Custom theme.' },
+  {
+    title: 'Open Appearance',
+    detail: 'In Slack, open your profile menu and choose Preferences → Appearance → Custom theme.'
+  },
   { title: 'Import the colors', detail: 'Choose Import theme and paste the complete dark or light color string.' },
   { title: 'Apply and share', detail: 'Apply the colors to your account. Use Share to send the theme to a teammate.' }
 ]
 
-const features = ['Eight-color legacy import strings', 'JSON color maps for individual controls', 'Matching dark and light presets', 'Contrast checks for text and controls']
+const features = [
+  'Eight-color legacy import strings',
+  'JSON color maps for individual controls',
+  'Matching dark and light presets',
+  'Contrast checks for text and controls'
+]
 ---
 <SimpleProductPage name="Slack" slug="slack" eyebrow="Workspace colors" description="Paste a dark or light preset into Slack to change the sidebar, selected channel, and notification colors for your account." packagePath="santi020k-slack-theme" {steps} {features}>
   <h3>Copy a preset</h3>

@@ -1,4 +1,4 @@
 /* Imported by each Astro entry point so the browser can cache the shared CSS once. */
-@import '@santi020k/lumen-astro/styles.css';
-@import '@santi020k/theme/site.css';
-@import './styles/mono.css';
+@import "@santi020k/lumen-astro/styles.css";
+@import "@santi020k/theme/site.css";
+@import "./styles/mono.css";

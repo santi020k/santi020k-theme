@@ -1,5 +1,5 @@
 import { parse } from 'smol-toml'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it as test } from 'vitest'
 
 import { contrastRatio } from '../../../scripts/lib/color-contrast.mjs'
 import { palettes } from '../palettes.mjs'
@@ -34,7 +34,7 @@ const ansiNames = [
 ]
 
 describe.each(Object.values(palettes))('$name terminal renderers', palette => {
-  it('maps all ANSI colors to Windows Terminal positions', () => {
+  test('maps all ANSI colors to Windows Terminal positions', () => {
     const rendered = JSON.parse(renderWindowsTerminal(palette))
 
     expect(rendered).toMatchObject({
@@ -48,7 +48,7 @@ describe.each(Object.values(palettes))('$name terminal renderers', palette => {
     expect(ansiNames.map(name => rendered[name])).toEqual(palette.ansi)
   })
 
-  it('keeps selected text readable with the Windows Terminal foreground', () => {
+  test('keeps selected text readable with the Windows Terminal foreground', () => {
     // Windows Terminal chooses its own ink. The brighter violet in the dark
     // scheme gets black text, and the deeper light-mode violet gets white.
     const { selectionBackground } = JSON.parse(renderWindowsTerminal(palette))
@@ -57,7 +57,7 @@ describe.each(Object.values(palettes))('$name terminal renderers', palette => {
     expect(contrastRatio(foreground, selectionBackground)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('produces parseable Alacritty output with canonical colors', () => {
+  test('produces parseable Alacritty output with canonical colors', () => {
     const rendered = parse(renderAlacritty(palette))
 
     expect(rendered.colors.primary).toEqual({
@@ -75,7 +75,7 @@ describe.each(Object.values(palettes))('$name terminal renderers', palette => {
     expect(Object.values(rendered.colors.bright)).toEqual(palette.ansi.slice(8))
   })
 
-  it('separates the current hit, other matches and the selection on colored output', () => {
+  test('separates the current hit, other matches and the selection on colored output', () => {
     const { search, searchText, activeSearch, activeSearchText, selection, background } = palette
 
     expect(contrastRatio(searchText, search)).toBeGreaterThanOrEqual(4.5)
@@ -102,7 +102,9 @@ describe.each(Object.values(palettes))('$name terminal renderers', palette => {
 
     expect(ghostty).toContain(`search-foreground = ${searchText}\nsearch-background = ${search}`)
 
-    expect(ghostty).toContain(`search-selected-foreground = ${activeSearchText}\nsearch-selected-background = ${activeSearch}`)
+    expect(ghostty).toContain(
+      `search-selected-foreground = ${activeSearchText}\nsearch-selected-background = ${activeSearch}`
+    )
 
     expect(wezterm).toContain(`copy_mode_active_highlight_fg = { Color = '${activeSearchText}' }`)
 
@@ -113,10 +115,12 @@ describe.each(Object.values(palettes))('$name terminal renderers', palette => {
     expect(wezterm).toContain(`copy_mode_inactive_highlight_bg = { Color = '${search}' }`)
   })
 
-  it('overrides the original ANSI text color on selection', () => {
+  test('overrides the original ANSI text color on selection', () => {
     const { selection, selectedText } = palette
 
-    expect(renderGhostty(palette)).toContain(`selection-background = ${selection}\nselection-foreground = ${selectedText}`)
+    expect(renderGhostty(palette)).toContain(
+      `selection-background = ${selection}\nselection-foreground = ${selectedText}`
+    )
 
     expect(renderKitty(palette)).toContain(`selection_background ${selection}\nselection_foreground ${selectedText}`)
 
@@ -125,7 +129,7 @@ describe.each(Object.values(palettes))('$name terminal renderers', palette => {
     expect(contrastRatio(selectedText, selection)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('produces a complete iTerm2 property list', () => {
+  test('produces a complete iTerm2 property list', () => {
     const output = renderIterm(palette)
 
     expect(output).toContain('<plist version="1.0">')
@@ -135,12 +139,8 @@ describe.each(Object.values(palettes))('$name terminal renderers', palette => {
     expect(output.match(/<key>Color Space<\/key>/gu)).toHaveLength(25)
   })
 
-  it('includes every canonical color in the hex-based formats', () => {
-    const outputs = [
-      renderGhostty(palette),
-      renderKitty(palette),
-      renderWezterm(palette)
-    ]
+  test('includes every canonical color in the hex-based formats', () => {
+    const outputs = [renderGhostty(palette), renderKitty(palette), renderWezterm(palette)]
 
     for (const output of outputs) {
       for (const color of [palette.background, palette.foreground, ...palette.ansi]) {
@@ -149,7 +149,7 @@ describe.each(Object.values(palettes))('$name terminal renderers', palette => {
     }
   })
 
-  it.each(Object.keys(promptVariants))('renders a valid %s Starship preset', variantKey => {
+  test.each(Object.keys(promptVariants))('renders a valid %s Starship preset', variantKey => {
     const config = parse(renderStarship(palette, variantKey))
     const variant = promptVariants[variantKey]
 

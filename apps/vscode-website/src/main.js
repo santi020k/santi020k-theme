@@ -49,7 +49,8 @@ bindPageLifecycle('vscode', signal => {
     return output
   }
 
-  for (const control of document.querySelectorAll('.settings-builder input, .settings-builder select')) control.addEventListener('change', buildSettingsRecipe)
+  for (const control of document.querySelectorAll('.settings-builder input, .settings-builder select'))
+    control.addEventListener('change', buildSettingsRecipe)
 
   document.querySelector('.settings-copy')?.addEventListener('click', async event => {
     const button = event.currentTarget
@@ -155,8 +156,15 @@ bindPageLifecycle('vscode', signal => {
 &lt;/<span class="keyword">div</span>&gt;`
   }
 
-  const previewData = new Map(Object.entries(PREVIEW_DATA).map(([theme, variants]) => [theme, new Map(Object.entries(variants))]))
-  const previewThemeTypes = new Map([['dark', 'dark'], ['light', 'light'], ['hc', 'hc-dark'], ['hclight', 'hc-light']])
+  const previewData = new Map(
+    Object.entries(PREVIEW_DATA).map(([theme, variants]) => [theme, new Map(Object.entries(variants))])
+  )
+  const previewThemeTypes = new Map([
+    ['dark', 'dark'],
+    ['light', 'light'],
+    ['hc', 'hc-dark'],
+    ['hclight', 'hc-light']
+  ])
   const snippets = new Map(Object.entries(SNIPPETS))
   let currentPreviewLang = 'json'
   let currentPreviewTheme = 'dark'
@@ -286,11 +294,15 @@ bindPageLifecycle('vscode', signal => {
   })
 
   // Lumen bubbles changes from both the desktop and mobile appearance controls.
-  document.addEventListener('ui:theme-change', () => {
-    syncSiteThemeToggle(toggle)
+  document.addEventListener(
+    'ui:theme-change',
+    () => {
+      syncSiteThemeToggle(toggle)
 
-    syncPreviewWithSite()
-  }, { signal })
+      syncPreviewWithSite()
+    },
+    { signal }
+  )
 
   // Clipboard handlers
   const setupClipboard = () => {
@@ -327,7 +339,7 @@ bindPageLifecycle('vscode', signal => {
     if (settingsBtn) {
       settingsBtn.addEventListener('click', async () => {
         const settings = {
-          'editor.fontFamily': '\'Fira Code\', Menlo, monospace',
+          'editor.fontFamily': "'Fira Code', Menlo, monospace",
           'editor.fontLigatures': true,
           'editor.fontWeight': '500',
           'editor.lineHeight': 1.9,

@@ -20,7 +20,15 @@ export const promptVariants = {
     name: 'Portable labels',
     description: 'Readable labels that work without patched application icons.',
     suffix: '-portable',
-    symbols: { macos: 'mac', linux: 'linux', windows: 'win', git: 'git', node: 'node ', duration: '', docker: 'docker ' },
+    symbols: {
+      macos: 'mac',
+      linux: 'linux',
+      windows: 'win',
+      git: 'git',
+      node: 'node ',
+      duration: '',
+      docker: 'docker '
+    },
     substitutions: {},
     padding: '  ',
     runtimes: true
@@ -46,4 +54,5 @@ export const getPromptVariant = variantKey => {
   return variant
 }
 
-export const starshipFilename = (paletteSlug, variantKey = 'rich') => `santi020k-${paletteSlug}${getPromptVariant(variantKey).suffix}.toml`
+export const starshipFilename = (paletteSlug, variantKey = 'rich') =>
+  `santi020k-${paletteSlug}${getPromptVariant(variantKey).suffix}.toml`

@@ -9,12 +9,40 @@ import SiteLayout from '../layouts/SiteLayout.astro'
 
 const canonical = 'https://theme.santi020k.com/terminal/'
 const description = 'One calm violet terminal theme for iTerm2 colors and a Santi020k Powerline prompt for Starship.'
-const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Santi020k Terminal Theme', url: canonical, description, hasPart: [{ '@type': 'SoftwareApplication', name: 'Santi020k Zsh setup', url: `${canonical}docs/zsh/` }, { '@type': 'SoftwareApplication', name: 'Santi020k terminal colors', url: `${canonical}docs/terminal-colors/` }, { '@type': 'SoftwareApplication', name: 'Santi020k for Starship', url: `${canonical}docs/starship/` }] }
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Santi020k Terminal Theme',
+  url: canonical,
+  description,
+  hasPart: [
+    { '@type': 'SoftwareApplication', name: 'Santi020k Zsh setup', url: `${canonical}docs/zsh/` },
+    { '@type': 'SoftwareApplication', name: 'Santi020k terminal colors', url: `${canonical}docs/terminal-colors/` },
+    { '@type': 'SoftwareApplication', name: 'Santi020k for Starship', url: `${canonical}docs/starship/` }
+  ]
+}
 
 const layers = [
-  { href: '/terminal/docs/zsh/', title: 'Complete Zsh setup', description: 'Install the Santi020k CLI, prompt, completions, suggestions, fuzzy search, and modern command-line tools through Homebrew.', action: 'Read the Zsh guide' },
-  { href: '/terminal/docs/terminal-colors/', title: 'Terminal colors', description: 'Install neutral surfaces, readable ANSI roles, selection colors, and a violet cursor across supported terminals.', action: 'Choose your terminal' },
-  { href: '/terminal/docs/starship/', title: 'Starship prompt', description: 'Install the complete setup or add only the focused Powerline prompt to your existing shell.', action: 'Configure the prompt' }
+  {
+    href: '/terminal/docs/zsh/',
+    title: 'Complete Zsh setup',
+    description:
+      'Install the Santi020k CLI, prompt, completions, suggestions, fuzzy search, and modern command-line tools through Homebrew.',
+    action: 'Read the Zsh guide'
+  },
+  {
+    href: '/terminal/docs/terminal-colors/',
+    title: 'Terminal colors',
+    description:
+      'Install neutral surfaces, readable ANSI roles, selection colors, and a violet cursor across supported terminals.',
+    action: 'Choose your terminal'
+  },
+  {
+    href: '/terminal/docs/starship/',
+    title: 'Starship prompt',
+    description: 'Install the complete setup or add only the focused Powerline prompt to your existing shell.',
+    action: 'Configure the prompt'
+  }
 ]
 ---
 <SiteLayout title="Santi020k Terminal Theme — iTerm2 and Starship" {description} {canonical} {schema}>

@@ -3,7 +3,12 @@ import { Callout } from '@santi020k/lumen-astro'
 
 import DocsLayout from '../../layouts/DocsLayout.astro'
 
-const headings = [{ id: 'shell-layer', label: 'Shell layer' }, { id: 'tools', label: 'Included tools' }, { id: 'managed-files', label: 'Managed files' }, { id: 'completion-security', label: 'Completion permissions' }]
+const headings = [
+  { id: 'shell-layer', label: 'Shell layer' },
+  { id: 'tools', label: 'Included tools' },
+  { id: 'managed-files', label: 'Managed files' },
+  { id: 'completion-security', label: 'Completion permissions' }
+]
 ---
 <DocsLayout title="Zsh setup" description="A focused shell layer for completion, command discovery, navigation, search, and Git without a heavy framework." path="/terminal/docs/zsh/" {headings}>
   <section id="shell-layer"><h2>Shell behavior that earns its place</h2><p>Homebrew owns every dependency, so upgrades and removal stay familiar. No plugin manager or shell framework is required.</p><div class="docs-card-grid" data-mono-reveal="stagger"><article><h3>Autosuggestions</h3><p>Reuse commands from history with a subtle inline suggestion.</p></article><article><h3>Syntax highlighting</h3><p>See valid commands and mistakes before pressing Return.</p></article><article><h3>Extra completions</h3><p>Add maintained completions for common developer commands.</p></article><article><h3>Durable history</h3><p>Share useful local history across sessions with duplicate control.</p></article></div></section>

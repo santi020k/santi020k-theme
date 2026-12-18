@@ -86,8 +86,14 @@ const variables = appearance => {
   }
 }
 
-const css = ['/* Generated from the canonical Santi020k palette. Edit scripts/build.mjs. */',
-  ...['dark', 'light'].map(appearance => `.theme-${appearance} {\n${Object.entries(variables(appearance)).map(([key, value]) => `  --${key}: ${value};`).join('\n')}\n}`),
+const css = [
+  '/* Generated from the canonical Santi020k palette. Edit scripts/build.mjs. */',
+  ...['dark', 'light'].map(
+    appearance =>
+      `.theme-${appearance} {\n${Object.entries(variables(appearance))
+        .map(([key, value]) => `  --${key}: ${value};`)
+        .join('\n')}\n}`
+  ),
   `/* Keep native fonts, text sizing, mobile toolbars and keyboard behavior. */
 body {
   --h1-color: var(--text-normal);
@@ -135,7 +141,10 @@ export const buildObsidianTheme = (root = new URL('../', import.meta.url)) => {
   const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'))
   const versions = JSON.parse(readFileSync(new URL('versions.json', root), 'utf8'))
 
-  assert.ok(versions && typeof versions === 'object' && !Array.isArray(versions), 'Expected an Obsidian version mapping')
+  assert.ok(
+    versions && typeof versions === 'object' && !Array.isArray(versions),
+    'Expected an Obsidian version mapping'
+  )
 
   for (const [version, minimum] of Object.entries(versions)) {
     assert.match(version, /^\d+\.\d+\.\d+$/, 'Invalid historical Obsidian version')
@@ -157,7 +166,10 @@ export const buildObsidianTheme = (root = new URL('../', import.meta.url)) => {
 
   writeFileSync(new URL('manifest.json', root), JSON.stringify(manifest, null, 2) + '\n')
 
-  writeFileSync(new URL('versions.json', root), JSON.stringify({ ...versions, [pkg.version]: manifest.minAppVersion }, null, 2) + '\n')
+  writeFileSync(
+    new URL('versions.json', root),
+    JSON.stringify({ ...versions, [pkg.version]: manifest.minAppVersion }, null, 2) + '\n'
+  )
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

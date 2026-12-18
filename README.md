@@ -80,8 +80,8 @@ The high-contrast variants strengthen borders and separation while retaining the
 | `packages/santi020k-raycast-theme`   | Shareable Raycast Theme Studio JSON and one-click dark/light import URLs                                                          |
 | `packages/santi020k-slack-theme`     | Paste-ready Slack custom themes with legacy import strings and semantic role maps                                                 |
 | `packages/santi020k-jetbrains-theme` | Installable dark/light UI and editor theme plugin for JetBrains IDEs and Android Studio                                           |
-| `packages/santi020k-obsidian-theme` | Generated dark/light Obsidian theme for desktop and mobile, distributed as a manual-install ZIP |
-| `packages/santi020k-neovim-theme` | Native Neovim colorscheme with syntax, Tree-sitter, LSP and terminal colors |
+| `packages/santi020k-obsidian-theme`  | Generated dark/light Obsidian theme for desktop and mobile, distributed as a manual-install ZIP                                   |
+| `packages/santi020k-neovim-theme`    | Native Neovim colorscheme with syntax, Tree-sitter, LSP and terminal colors                                                       |
 | `packages/santi020k-xcode-theme`     | Native dark/light Xcode editor and debug-console color themes                                                                     |
 | `packages/theme`                     | Public `@santi020k/theme` package for tokens, website CSS, assets, metadata, and Chrome mapping helpers                           |
 | `packages/theme-core`                | Public `@santi020k/theme-core` helper package for package-neutral token generation, asset lookup, and site behavior primitives    |
@@ -147,7 +147,7 @@ Use the Node minimum declared in [`package.json`](package.json) and pnpm `10.34.
 | -------------------------------------------- | ------------------------------------------------------- |
 | [Brand guidelines](docs/brand-guidelines.md) | Canonical identity and cross-surface conventions.       |
 | [Architecture](docs/architecture.md)         | Package responsibilities and runtime boundaries.        |
-| [Upgrade to v5](docs/upgrade-v5.md)           | Product upgrade steps and release availability.          |
+| [Upgrade to v5](docs/upgrade-v5.md)          | Product upgrade steps and release availability.         |
 | [Contributing](CONTRIBUTING.md)              | Contributor setup and validation workflow.              |
 | [Security policy](SECURITY.md)               | Private vulnerability reporting and support boundaries. |
 

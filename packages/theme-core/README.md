@@ -89,11 +89,7 @@ The website apps use the `site` export for shared browser behavior:
 - reduced-motion and pointer media query constants
 
 ```js
-import {
-  bindPreferredSiteThemeSync,
-  bindSiteNavigation,
-  syncSiteThemeToggle
-} from '@santi020k/theme-core/site'
+import { bindPreferredSiteThemeSync, bindSiteNavigation, syncSiteThemeToggle } from '@santi020k/theme-core/site'
 ```
 
 ## Development

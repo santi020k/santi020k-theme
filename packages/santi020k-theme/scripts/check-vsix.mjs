@@ -15,11 +15,16 @@ export const checkVsix = file => {
   const archive = resolve(file)
   const entries = unzip(['-Z1', archive]).trimEnd().split('\n')
 
-  assert.equal(entries.filter(entry => entry === 'extension/package.json').length, 1, 'VSIX must contain exactly one package.json')
+  assert.equal(
+    entries.filter(entry => entry === 'extension/package.json').length,
+    1,
+    'VSIX must contain exactly one package.json'
+  )
 
   const manifest = JSON.parse(readEntry(archive, 'extension/package.json'))
 
-  const paths = entries.filter(entry => entry.startsWith('extension/themes/') && entry.endsWith('.json'))
+  const paths = entries
+    .filter(entry => entry.startsWith('extension/themes/') && entry.endsWith('.json'))
     .map(entry => './' + entry.slice('extension/'.length))
 
   checkThemeContributions(manifest.contributes?.themes, paths)
@@ -41,5 +46,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = process.argv[2] ?? fromExtensionPackage(`${name}-${version}.vsix`)
   const manifest = checkVsix(file)
 
-  console.log(`Verified ${themeVariants.length} packaged themes in ${manifest.publisher}.${manifest.name}@${manifest.version}`)
+  console.log(
+    `Verified ${themeVariants.length} packaged themes in ${manifest.publisher}.${manifest.name}@${manifest.version}`
+  )
 }

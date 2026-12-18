@@ -16,13 +16,13 @@ const blend = (a, b, amount) => a + (b - a) * clamp(amount)
 const bell = value => Math.exp(-value * value)
 
 // Reproducible value noise. Sample the same terrain on both sides of the shoreline.
-const hash = (n) => {
+const hash = n => {
   const bits = Math.imul(n ^ (n >>> 16), 0x45d9f3b)
 
   return ((bits ^ (bits >>> 16)) >>> 0) / 4294967296 - 0.5
 }
 
-const noise = (x) => {
+const noise = x => {
   const i = Math.floor(x)
   const t = x - i
 
@@ -70,9 +70,9 @@ const echo = ({ sun: [center, horizon, radius] }, dark, width, height) => {
     const mist = bell(y / 0.275)
     let gray = dark ? 9 + 117 * mist : 239 + 15 * mist
     let violet = haze * halo
-    const disc = (1 - distance) * radius / (1 / scale + Math.max(0, water) * 0.36) + 0.5
+    const disc = ((1 - distance) * radius) / (1 / scale + Math.max(0, water) * 0.36) + 0.5
 
-    gray = blend(gray, dark ? 222 - 88 * y / radius : 161 - 69 * y / radius, disc)
+    gray = blend(gray, dark ? 222 - (88 * y) / radius : 161 - (69 * y) / radius, disc)
 
     violet = blend(violet, 1, disc)
 
@@ -120,7 +120,7 @@ const pleat = ({ fan: [cx, cy, size, tilt] }, dark, width, height) => {
     const paper = dark ? 6 + light * (8 + shade * 69) : 227 + shade * 27 - 65 * light * (1 - shade)
     const seam = blade === -2 ? 0.28 + shade * 1.03 : 0
     const violet = (dark ? 0.65 : 0.35) * glow + seam * light
-    const stage = dark ? 10 + 5 * light : 247 - 24 * Math.exp(Math.min(0, edge / scale * 24))
+    const stage = dark ? 10 + 5 * light : 247 - 24 * Math.exp(Math.min(0, (edge / scale) * 24))
     const gray = paper + 38 * bell(edge / 1.7) - (dark ? 0 : 155) * violet
 
     return [61, 8, 165].map(channel => blend(stage, gray + channel * violet, edge + 0.5))
@@ -143,7 +143,10 @@ const render = async (name, shader, format, layout, mode) => {
 
   const base = `${name}-${mode}-${format}.png`
 
-  await sharp(pixels, { raw }).resize(width, height).png({ compressionLevel: 9 }).toFile(resolve(import.meta.dirname, base))
+  await sharp(pixels, { raw })
+    .resize(width, height)
+    .png({ compressionLevel: 9 })
+    .toFile(resolve(import.meta.dirname, base))
 }
 
 for (const [name, shader] of Object.entries({ pleat, echo })) {

@@ -191,7 +191,9 @@ button:focus-visible {
   overflow: visible;
   background: var(--chrome-toolbar);
   color: var(--chrome-title);
-  transition: background-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 .bm-tab--inactive {
@@ -199,7 +201,10 @@ button:focus-visible {
   border-bottom: 0;
   background: var(--chrome-tab-bg);
   color: var(--chrome-muted);
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
 }
 
 .bm-tab-favicon {
@@ -271,7 +276,9 @@ button:focus-visible {
   background: var(--chrome-omnibox);
   color: var(--chrome-soft);
   font-size: 0.82rem;
-  transition: background-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 .bm-omnibox-url {
@@ -305,7 +312,10 @@ button:focus-visible {
   background: var(--chrome-toolbar);
   color: var(--chrome-text);
   font-size: 0.74rem;
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
 }
 
 .bm-bookmark {
@@ -345,7 +355,10 @@ button:focus-visible {
   background: var(--chrome-panel);
   color: var(--chrome-faint);
   font-size: 0.9rem;
-  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
 }
 
 .bm-ntp-shortcuts {
@@ -377,7 +390,10 @@ button:focus-visible {
   color: var(--chrome-link);
   font-size: 1.1rem;
   font-weight: 600;
-  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
 }
 
 /* ─── Principles: ruled index rows ─────────────────────────────────────────── */

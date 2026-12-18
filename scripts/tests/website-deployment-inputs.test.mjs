@@ -1,8 +1,8 @@
-import { readdirSync,readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 
-import { expect, it } from 'vitest'
+import { expect, it as test } from 'vitest'
 
-it('deploys changes to every external consolidated website build input', () => {
+test('deploys changes to every external consolidated website build input', () => {
   const root = new URL('../../', import.meta.url)
   const turbo = JSON.parse(readFileSync(new URL('turbo.json', root), 'utf8'))
   const workflow = readFileSync(new URL('.github/workflows/deploy-websites.yml', root), 'utf8')
@@ -12,11 +12,15 @@ it('deploys changes to every external consolidated website build input', () => {
   const inputs = turbo.tasks['@santi020k/santi020k-theme-website#build'].inputs
     .filter(input => input.startsWith('$TURBO_ROOT$/'))
     .map(input => input.replace('$TURBO_ROOT$/', ''))
-    .flatMap(input => input.startsWith('apps/*-website/')
-      ? websites.map(name => input.replace('apps/*-website/', `apps/${name}/`))
-      : [input])
+    .flatMap(input =>
+      input.startsWith('apps/*-website/')
+        ? websites.map(name => input.replace('apps/*-website/', `apps/${name}/`))
+        : [input]
+    )
 
-  const missing = inputs.filter(input => !paths.some(path => path === input || (path.endsWith('/**') && input.startsWith(path.slice(0, -2)))))
+  const missing = inputs.filter(
+    input => !paths.some(path => path === input || (path.endsWith('/**') && input.startsWith(path.slice(0, -2))))
+  )
 
   expect(missing).toEqual([])
 })

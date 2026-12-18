@@ -1,12 +1,11 @@
 {
   "name": "@santi020k/santi020k-codex-theme-website",
   "version": "0.2.3",
-  "packageManager": "pnpm@10.34.6",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev --host 127.0.0.1 --port 4179",
     "build": "astro build",
+    "dev": "astro dev --host 127.0.0.1 --port 4179",
     "preview": "astro preview --host 127.0.0.1 --port 4179"
   },
   "dependencies": {
@@ -16,6 +15,7 @@
   "devDependencies": {
     "astro": "catalog:"
   },
+  "packageManager": "pnpm@10.34.6",
   "engines": {
     "node": ">=22.18.0"
   }

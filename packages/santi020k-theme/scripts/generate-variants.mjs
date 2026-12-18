@@ -4,7 +4,7 @@ import { writeFileAtomicSync } from './atomic-write.mjs'
 import { fromExtensionPackage } from './paths.mjs'
 import { baseThemeVariants, themeVariants } from './variants.mjs'
 
-const addFontStyle = function (style, newStyle) {
+const addFontStyle = (style, newStyle) => {
   if (!style) return newStyle
 
   if (style.includes(newStyle)) return style
@@ -44,9 +44,7 @@ for (const base of baseThemeVariants) {
     continue
   }
 
-  const cleanRaw = raw
-    .replaceAll(/\/\*[\s\S]*?\*\//g, '')
-    .replaceAll(/^\s*\/\/.*$/gm, '')
+  const cleanRaw = raw.replaceAll(/\/\*[\s\S]*?\*\//g, '').replaceAll(/^\s*\/\/.*$/gm, '')
 
   if (!cleanRaw.trim()) {
     console.warn(`Could not parse empty theme file ${themePath}, skipping.`)

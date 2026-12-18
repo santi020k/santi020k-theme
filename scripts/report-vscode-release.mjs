@@ -13,5 +13,5 @@ await reportChangesetsRelease({
   name: pkg.name,
   root,
   tag: `v${pkg.version}`,
-  version: pkg.version,
+  version: pkg.version
 })

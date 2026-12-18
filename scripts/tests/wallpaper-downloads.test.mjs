@@ -5,7 +5,16 @@ import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
 import { createSitemap } from '../../apps/website/src/utils/sitemap.mjs'
-import { appearances, downloadHref, exportProfiles, previewHref, resolutions, thumbnailHref, wallpaperDesigns, wallpaperHref } from '../../artwork/wallpaper-catalog.mjs'
+import {
+  appearances,
+  downloadHref,
+  exportProfiles,
+  previewHref,
+  resolutions,
+  thumbnailHref,
+  wallpaperDesigns,
+  wallpaperHref
+} from '../../artwork/wallpaper-catalog.mjs'
 
 const publicRoot = new URL('../../apps/website/public/', import.meta.url)
 
@@ -52,7 +61,12 @@ describe('Wallpaper detail and download contracts', () => {
 
           const metadata = await sharp(fileURLToPath(new URL(`.${href}`, publicRoot))).metadata()
 
-          expect(metadata).toMatchObject({ width: size.width, height: size.height, format: profile.extension === 'jpg' ? 'jpeg' : profile.extension, hasAlpha: false })
+          expect(metadata).toMatchObject({
+            width: size.width,
+            height: size.height,
+            format: profile.extension === 'jpg' ? 'jpeg' : profile.extension,
+            hasAlpha: false
+          })
         }
       }
     }
@@ -75,8 +89,12 @@ describe('Wallpaper detail and download contracts', () => {
   })
 
   it('offers a genuinely smaller WEBP option for the same artwork and size', async () => {
-    const small = await readFile(new URL('downloads/wallpapers-v1/halo/halo-dark-desktop-1920x1080-webp-small.webp', publicRoot))
-    const high = await readFile(new URL('downloads/wallpapers-v1/halo/halo-dark-desktop-1920x1080-webp-high.webp', publicRoot))
+    const small = await readFile(
+      new URL('downloads/wallpapers-v1/halo/halo-dark-desktop-1920x1080-webp-small.webp', publicRoot)
+    )
+    const high = await readFile(
+      new URL('downloads/wallpapers-v1/halo/halo-dark-desktop-1920x1080-webp-high.webp', publicRoot)
+    )
 
     expect(small.length).toBeLessThan(high.length)
   })

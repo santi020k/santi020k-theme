@@ -51,7 +51,10 @@ const install = (args, file, extensionVersion) => {
 
   const installed = run(['--list-extensions', '--show-versions']).split(/\r?\n/)
 
-  assert.ok(installed.includes(extensionVersion), `Expected ${extensionVersion}, found ${installed.filter(Boolean).join(', ')}`)
+  assert.ok(
+    installed.includes(extensionVersion),
+    `Expected ${extensionVersion}, found ${installed.filter(Boolean).join(', ')}`
+  )
 }
 
 const connect = async (host, profile) => {
@@ -87,26 +90,30 @@ const waitForTheme = async (page, label) => {
 
   const themeClass = 'santi020k-santi020k-theme-' + variant.path.slice(2).replaceAll(/[/.]/g, '-')
 
-  await page.waitForFunction(
-    selector => document.querySelector(selector) !== null,
-    `.monaco-workbench.${themeClass}`,
-    { timeout: 20000 }
-  ).catch(error => {
-    throw new Error(`The workbench did not apply "${label}"`, { cause: error })
-  })
+  await page
+    .waitForFunction(selector => document.querySelector(selector) !== null, `.monaco-workbench.${themeClass}`, {
+      timeout: 20000
+    })
+    .catch(error => {
+      throw new Error(`The workbench did not apply "${label}"`, { cause: error })
+    })
 }
 
 const checkSettings = async (args, profile, settingsFile, expected) => {
   await rm(join(profile, 'DevToolsActivePort'), { force: true })
 
-  const host = spawn(executable, [
-    ...args,
-    '--remote-debugging-port=0',
-    '--skip-welcome',
-    '--skip-release-notes',
-    '--skip-add-to-recently-opened',
-    '--new-window'
-  ], { stdio: 'ignore' })
+  const host = spawn(
+    executable,
+    [
+      ...args,
+      '--remote-debugging-port=0',
+      '--skip-welcome',
+      '--skip-release-notes',
+      '--skip-add-to-recently-opened',
+      '--new-window'
+    ],
+    { stdio: 'ignore' }
+  )
 
   try {
     await once(host, 'spawn')
@@ -115,7 +122,7 @@ const checkSettings = async (args, profile, settingsFile, expected) => {
 
     try {
       const context = browser.contexts().at(0)
-      const page = context.pages().at(0) ?? await context.waitForEvent('page', { timeout: 20000 })
+      const page = context.pages().at(0) ?? (await context.waitForEvent('page', { timeout: 20000 }))
 
       await waitForTheme(page, expected['workbench.colorTheme'])
 
@@ -152,7 +159,9 @@ try {
   const profile = join(directory, 'profile')
   const args = ['--user-data-dir', profile, '--extensions-dir', join(directory, 'extensions')]
   const settingsFile = join(profile, 'User/settings.json')
-  const editor = execFileSync(cli, [...args, '--version'], { encoding: 'utf8', timeout: 30000 }).trim().split(/\r?\n/)[0]
+  const editor = execFileSync(cli, [...args, '--version'], { encoding: 'utf8', timeout: 30000 })
+    .trim()
+    .split(/\r?\n/)[0]
 
   await mkdir(join(profile, 'User'), { recursive: true })
 
@@ -176,7 +185,9 @@ try {
     await checkSettings(args, profile, settingsFile, preferred)
   }
 
-  console.log(`Editor ${editor} preserved the active theme and four preferred themes on ${previousVersion} → ${candidateVersion}`)
+  console.log(
+    `Editor ${editor} preserved the active theme and four preferred themes on ${previousVersion} → ${candidateVersion}`
+  )
 } finally {
   await rm(directory, { recursive: true, force: true, maxRetries: 3 })
 }

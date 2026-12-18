@@ -205,7 +205,7 @@ body {
   box-shadow: var(--pill-shadow, none);
   color: var(--pill-fg);
   cursor: pointer;
-  font: 500 0.875rem/1.3 var(--santi020k-font-sans);
+  font: 500 0.875rem / 1.3 var(--santi020k-font-sans);
   letter-spacing: -0.01em;
   text-align: center;
   text-decoration: none;
@@ -317,7 +317,9 @@ body {
   text-decoration-color: var(--site-line);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.35em;
-  transition: text-decoration-color 280ms ease, color 280ms ease;
+  transition:
+    text-decoration-color 280ms ease,
+    color 280ms ease;
 }
 
 .mono-text-link:is(:hover, :focus-visible) {
@@ -344,7 +346,9 @@ body {
   max-width: 100%;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (min-width: 40rem) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (
+    min-width: 40rem
+  ) {
   [data-roll] {
     --roll-distance: 1.5em;
     line-height: 1.2;

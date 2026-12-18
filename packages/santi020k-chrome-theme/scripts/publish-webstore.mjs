@@ -26,14 +26,20 @@ const UPLOAD_POLL_ATTEMPTS = 24
 const UPLOAD_POLL_INTERVAL_MS = 5000
 
 const WEBSTORE_ITEMS = new Map([
-  ['dark', {
-    itemId: 'cljcifjjgolaplmemjcnjhkjfoneadgj',
-    itemIdOverride: () => process.env.CHROME_WEBSTORE_DARK_ITEM_ID
-  }],
-  ['light', {
-    itemId: 'ekehaoadgcihpkajlnbpkankaginojci',
-    itemIdOverride: () => process.env.CHROME_WEBSTORE_LIGHT_ITEM_ID
-  }]
+  [
+    'dark',
+    {
+      itemId: 'cljcifjjgolaplmemjcnjhkjfoneadgj',
+      itemIdOverride: () => process.env.CHROME_WEBSTORE_DARK_ITEM_ID
+    }
+  ],
+  [
+    'light',
+    {
+      itemId: 'ekehaoadgcihpkajlnbpkankaginojci',
+      itemIdOverride: () => process.env.CHROME_WEBSTORE_LIGHT_ITEM_ID
+    }
+  ]
 ])
 
 const getWebstoreItem = name => {
@@ -57,9 +63,7 @@ const args = process.argv.slice(2)
 const authCheck = args.includes('--check-auth')
 const dryRun = args.includes('--dry-run')
 
-const variantFilter = args
-  .find(arg => arg.startsWith('--variant='))
-  ?.replace('--variant=', '')
+const variantFilter = args.find(arg => arg.startsWith('--variant='))?.replace('--variant=', '')
 
 const booleanValue = (value, fallback = false) => {
   if (value === undefined || value === '') return fallback
@@ -136,7 +140,8 @@ const formatServiceAccountTokenError = ({ body, response }) => {
 
   if (body?.error === 'invalid_grant') {
     lines.push(
-      'The configured CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON is not usable. Check that the JSON key is active, belongs to the service account added in the Chrome Web Store Developer Dashboard, and has the Chrome Web Store API enabled in its Google Cloud project.', `See ${SERVICE_ACCOUNT_GUIDE}.`
+      'The configured CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON is not usable. Check that the JSON key is active, belongs to the service account added in the Chrome Web Store Developer Dashboard, and has the Chrome Web Store API enabled in its Google Cloud project.',
+      `See ${SERVICE_ACCOUNT_GUIDE}.`
     )
   }
 
@@ -160,13 +165,12 @@ const isChromeWebstoreScope = scope => {
   }
 }
 
-const hasChromeWebstoreScope = scope => (
+const hasChromeWebstoreScope = scope =>
   typeof scope === 'string' &&
   scope
     .trim()
     .split(/\s+/u)
     .some(entry => isChromeWebstoreScope(entry))
-)
 
 const webstoreRequest = async (path, options = {}) => {
   const { accessToken, headers, ...fetchOptions } = options
@@ -184,15 +188,15 @@ const webstoreRequest = async (path, options = {}) => {
   if (!response.ok) {
     const detail = formatApiError(body)
 
-    throw new Error(`${options.method ?? 'GET'} ${path} failed: ${response.status} ${response.statusText}${detail ? ` - ${detail}` : ''}`)
+    throw new Error(
+      `${options.method ?? 'GET'} ${path} failed: ${response.status} ${response.statusText}${detail ? ` - ${detail}` : ''}`
+    )
   }
 
   return body
 }
 
-const base64UrlJson = value => Buffer
-  .from(JSON.stringify(value))
-  .toString('base64url')
+const base64UrlJson = value => Buffer.from(JSON.stringify(value)).toString('base64url')
 
 const createServiceAccountAssertion = ({ clientEmail, privateKey }) => {
   const now = Math.floor(Date.now() / 1000)
@@ -212,11 +216,7 @@ const createServiceAccountAssertion = ({ clientEmail, privateKey }) => {
 
   const unsignedToken = `${base64UrlJson(header)}.${base64UrlJson(claims)}`
 
-  const signature = createSign('RSA-SHA256')
-    .update(unsignedToken)
-    .end()
-    .sign(privateKey)
-    .toString('base64url')
+  const signature = createSign('RSA-SHA256').update(unsignedToken).end().sign(privateKey).toString('base64url')
 
   return `${unsignedToken}.${signature}`
 }
@@ -255,22 +255,18 @@ const getServiceAccountAccessToken = async ({ clientEmail, privateKey }) => {
 const itemPath = (publisherId, itemId) => `/v2/publishers/${publisherId}/items/${itemId}`
 const uploadPath = (publisherId, itemId) => `/upload/v2/publishers/${publisherId}/items/${itemId}:upload`
 
-const getRevisionVersions = revisionStatus => new Set(
-  revisionStatus?.distributionChannels
-    ?.map(channel => channel.crxVersion)
-    .filter(Boolean) ?? []
-)
+const getRevisionVersions = revisionStatus =>
+  new Set(revisionStatus?.distributionChannels?.map(channel => channel.crxVersion).filter(Boolean) ?? [])
 
 const getKnownVersions = status => ({
   published: getRevisionVersions(status.publishedItemRevisionStatus),
   submitted: getRevisionVersions(status.submittedItemRevisionStatus)
 })
 
-const getItemStatus = ({ accessToken, itemId, publisherId }) => (
+const getItemStatus = ({ accessToken, itemId, publisherId }) =>
   webstoreRequest(`${itemPath(publisherId, itemId)}:fetchStatus`, {
     accessToken
   })
-)
 
 const parseServiceAccount = value => {
   let serviceAccount
@@ -278,7 +274,9 @@ const parseServiceAccount = value => {
   try {
     serviceAccount = JSON.parse(value)
   } catch (error) {
-    throw new Error('CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON must be a valid Google service account JSON key.', { cause: error })
+    throw new Error('CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON must be a valid Google service account JSON key.', {
+      cause: error
+    })
   }
 
   const clientEmail = requiredValue('CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON.client_email', serviceAccount.client_email)
@@ -292,7 +290,10 @@ const parseServiceAccount = value => {
 
 const getCredentials = () => {
   const publisherId = requiredValue('CHROME_WEBSTORE_PUBLISHER_ID', process.env.CHROME_WEBSTORE_PUBLISHER_ID)
-  const serviceAccountJson = requiredValue('CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON', process.env.CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON)
+  const serviceAccountJson = requiredValue(
+    'CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON',
+    process.env.CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON
+  )
 
   return {
     publisherId,

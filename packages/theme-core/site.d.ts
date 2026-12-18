@@ -57,23 +57,10 @@ export interface PreferredSiteThemeSyncOptions extends SiteThemeOptions {
 
 export function isSiteTheme(theme: unknown): theme is SiteTheme
 export function readStoredSiteTheme(storage?: Storage): string | undefined
-export function getPreferredSiteTheme(
-  options?: SiteThemePreferenceOptions
-): SiteTheme
+export function getPreferredSiteTheme(options?: SiteThemePreferenceOptions): SiteTheme
 export function rootInDarkMode(root?: HTMLElement): boolean
-export function setSiteTheme(
-  theme: unknown,
-  options?: SiteThemeOptions
-): boolean
-export function syncSiteThemeToggle(
-  toggle?: HTMLElement | null,
-  root?: HTMLElement
-): void
-export function setSiteNavOpen(
-  isOpen: boolean,
-  options?: SiteNavigationOptions
-): void
+export function setSiteTheme(theme: unknown, options?: SiteThemeOptions): boolean
+export function syncSiteThemeToggle(toggle?: HTMLElement | null, root?: HTMLElement): void
+export function setSiteNavOpen(isOpen: boolean, options?: SiteNavigationOptions): void
 export function bindSiteNavigation(options?: SiteNavigationOptions): () => void
-export function bindPreferredSiteThemeSync(
-  options?: PreferredSiteThemeSyncOptions
-): () => void
+export function bindPreferredSiteThemeSync(options?: PreferredSiteThemeSyncOptions): () => void

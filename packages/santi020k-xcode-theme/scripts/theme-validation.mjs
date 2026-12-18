@@ -19,15 +19,15 @@ const readColor = (entries, key) => {
   return channels.slice(0, 3)
 }
 
-const luminance = channels => channels
-  .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
-  .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
+const luminance = channels =>
+  channels
+    .map(value => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
 
 const assertContrast = (entries, foreground, background, minimum) => {
-  const values = [
-    luminance(readColor(entries, foreground)),
-    luminance(readColor(entries, background))
-  ].sort((a, b) => b - a)
+  const values = [luminance(readColor(entries, foreground)), luminance(readColor(entries, background))].sort(
+    (a, b) => b - a
+  )
 
   const ratio = (values[0] + 0.05) / (values[1] + 0.05)
 
@@ -49,7 +49,16 @@ const assertMarkupAndMarkers = (entries, editorBackgrounds) => {
     }
   }
 
-  for (const role of ['Normal', 'Emphasis', 'Strong', 'InlineCode', 'Link', 'PrimaryHeading', 'SecondaryHeading', 'OtherHeading']) {
+  for (const role of [
+    'Normal',
+    'Emphasis',
+    'Strong',
+    'InlineCode',
+    'Link',
+    'PrimaryHeading',
+    'SecondaryHeading',
+    'OtherHeading'
+  ]) {
     assertContrast(entries, `DVTMarkupText${role}Color`, 'DVTMarkupTextBackgroundColor', 4.5)
 
     assertContrast(entries, `DVTMarkupText${role}Color`, 'DVTSourceTextSelectionColor', 4.5)
@@ -60,7 +69,11 @@ export const validateXcodeTheme = contents => {
   assertSyntaxDictionaries(contents)
 
   const entries = colorEntries(contents)
-  const editorBackgrounds = ['DVTSourceTextBackground', 'DVTSourceTextCurrentLineHighlightColor', 'DVTSourceTextSelectionColor']
+  const editorBackgrounds = [
+    'DVTSourceTextBackground',
+    'DVTSourceTextCurrentLineHighlightColor',
+    'DVTSourceTextSelectionColor'
+  ]
   const syntaxDictionary = contents.match(/<key>DVTSourceTextSyntaxColors<\/key>\s*<dict>([\s\S]*?)<\/dict>/)?.[1]
   const syntaxKeys = colorEntries(syntaxDictionary ?? '').map(match => match[1])
 
@@ -85,7 +98,13 @@ export const validateXcodeTheme = contents => {
     assertContrast(entries, 'DVTSourceTextInvisiblesColor', background, 3)
   }
 
-  for (const foreground of ['DVTConsoleDebuggerInputTextColor', 'DVTConsoleDebuggerOutputTextColor', 'DVTConsoleDebuggerPromptTextColor', 'DVTConsoleExectuableInputTextColor', 'DVTConsoleExectuableOutputTextColor']) {
+  for (const foreground of [
+    'DVTConsoleDebuggerInputTextColor',
+    'DVTConsoleDebuggerOutputTextColor',
+    'DVTConsoleDebuggerPromptTextColor',
+    'DVTConsoleExectuableInputTextColor',
+    'DVTConsoleExectuableOutputTextColor'
+  ]) {
     for (const background of ['DVTConsoleTextBackgroundColor', 'DVTConsoleTextSelectionColor']) {
       assertContrast(entries, foreground, background, 4.5)
     }

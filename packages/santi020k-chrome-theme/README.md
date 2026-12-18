@@ -83,15 +83,15 @@ The sync script reads `packages/santi020k-theme/themes/`, applies the Chrome tok
 
 The active tab shares the toolbar surface. Its violet title stands out against the neutral background tabs. Chrome controls text selection in the address bar and on web pages.
 
-| Role                  | Dark source                        | Light source              |
-| --------------------- | ---------------------------------- | ------------------------- |
-| Frame and background tabs | `titleBar.activeBackground`    | `titleBar.activeBackground` |
-| Toolbar and active tab | `tab.activeBackground`            | `tab.activeBackground`    |
-| Active tab title      | `textLink.activeForeground`        | `textLink.foreground`     |
-| Background tab titles | `tab.inactiveForeground`           | `tab.inactiveForeground`  |
-| New Tab               | `editor.background`                | `editor.background`       |
-| Omnibox               | `editor.background`                | `tab.inactiveBackground`  |
-| Primary text          | `editor.foreground`                | `editor.foreground`       |
+| Role                      | Dark source                 | Light source                |
+| ------------------------- | --------------------------- | --------------------------- |
+| Frame and background tabs | `titleBar.activeBackground` | `titleBar.activeBackground` |
+| Toolbar and active tab    | `tab.activeBackground`      | `tab.activeBackground`      |
+| Active tab title          | `textLink.activeForeground` | `textLink.foreground`       |
+| Background tab titles     | `tab.inactiveForeground`    | `tab.inactiveForeground`    |
+| New Tab                   | `editor.background`         | `editor.background`         |
+| Omnibox                   | `editor.background`         | `tab.inactiveBackground`    |
+| Primary text              | `editor.foreground`         | `editor.foreground`         |
 
 ## Store Assets
 

@@ -9,6 +9,7 @@ const destination = resolve(import.meta.dirname, '../assets/previews')
 
 await mkdir(destination, { recursive: true })
 
-for (const palette of Object.values(palettes)) await writeFile(resolve(destination, `starship-${palette.slug}.svg`), renderPreviewSvg(palette))
+for (const palette of Object.values(palettes))
+  await writeFile(resolve(destination, `starship-${palette.slug}.svg`), renderPreviewSvg(palette))
 
 console.log(`Generated ${Object.keys(palettes).length} deterministic Starship preview references.`)

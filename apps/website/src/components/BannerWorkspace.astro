@@ -1,12 +1,21 @@
 ---
 import { ButtonLink, CopyButton, Field, Icon, Label, Link, Select } from '@santi020k/lumen-astro'
 
-import { type bannerDesigns, bannerDownloadHref, bannerHref, bannerLayouts, bannerPreviewHref } from '../../../../artwork/banner-catalog.mjs'
+import {
+  type bannerDesigns,
+  bannerDownloadHref,
+  bannerHref,
+  bannerLayouts,
+  bannerPreviewHref
+} from '../../../../artwork/banner-catalog.mjs'
 import { appearances, exportProfiles } from '../../../../artwork/wallpaper-catalog.mjs'
 
 import RollText from './RollText.astro'
 
-interface Props { design: (typeof bannerDesigns)[number], modal?: boolean }
+interface Props {
+  design: (typeof bannerDesigns)[number]
+  modal?: boolean
+}
 
 const { design, modal = false } = Astro.props
 const defaultDownload = bannerDownloadHref(design.slug, 'dark', 'wide', 'webp-high')
@@ -20,7 +29,9 @@ const exportNote = {
 }[design.medium]
 
 const prefix = `banner-${design.slug}`
-const variants = appearances.flatMap(appearance => bannerLayouts.map(layout => ({ appearance, layout, src: bannerPreviewHref(design.slug, appearance, layout.id) })))
+const variants = appearances.flatMap(appearance =>
+  bannerLayouts.map(layout => ({ appearance, layout, src: bannerPreviewHref(design.slug, appearance, layout.id) }))
+)
 ---
 <div class="wallpaper-workspace" data-banner-design={design.slug}>
   <div>

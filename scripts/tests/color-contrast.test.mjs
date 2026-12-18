@@ -48,7 +48,8 @@ describe('shared color contrast', () => {
   })
 
   it.each(['', '#fff', '#1234567', '#123456789', '#gggggg', '123456', '#123456junk', null, undefined, 123456])(
-    'rejects invalid foreground and background colors: %s', value => {
+    'rejects invalid foreground and background colors: %s',
+    value => {
       expect(() => contrastRatio(value, '#ffffff')).toThrow('Expected a six- or eight-digit hex color')
 
       expect(() => contrastRatio('#000000', value)).toThrow('Expected a six- or eight-digit hex color')

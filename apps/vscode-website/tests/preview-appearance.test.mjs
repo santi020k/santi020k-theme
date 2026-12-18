@@ -28,10 +28,12 @@ const element = selector => {
 const changeAppearance = (control, theme) => {
   document.documentElement.setAttribute('data-theme', theme)
 
-  element(`#${control}-theme`).dispatchEvent(new CustomEvent('ui:theme-change', {
-    bubbles: true,
-    detail: { theme }
-  }))
+  element(`#${control}-theme`).dispatchEvent(
+    new CustomEvent('ui:theme-change', {
+      bubbles: true,
+      detail: { theme }
+    })
+  )
 }
 
 beforeAll(async () => {

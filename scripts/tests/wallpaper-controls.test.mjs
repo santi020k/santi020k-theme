@@ -12,7 +12,8 @@ const initialize = lifecycle.mock.calls[0][1]
 
 const workspace = slug => {
   const controls = {
-    appearance: { value: 'dark' }, device: { value: 'desktop' },
+    appearance: { value: 'dark' },
+    device: { value: 'desktop' },
     'desktop-resolution': { value: '2560x1440' },
     'mobile-resolution': { value: '1170x2532' },
     profile: { value: 'webp-high' }
@@ -21,17 +22,26 @@ const workspace = slug => {
   const download = { href: '', download: '' }
   const caption = { textContent: '' }
   const selection = { textContent: '' }
-  const previews = ['dark', 'light'].flatMap(appearance => ['desktop', 'mobile'].map(device => ({ dataset: { appearance, device }, hidden: false })))
-  const fields = ['desktop', 'mobile'].map(device => ({ dataset: { wallpaperResolution: device }, hidden: device === 'mobile' }))
+  const previews = ['dark', 'light'].flatMap(appearance =>
+    ['desktop', 'mobile'].map(device => ({ dataset: { appearance, device }, hidden: false }))
+  )
+  const fields = ['desktop', 'mobile'].map(device => ({
+    dataset: { wallpaperResolution: device },
+    hidden: device === 'mobile'
+  }))
 
   const form = Object.assign(new EventTarget(), {
-    querySelector: selector => selector === '[data-wallpaper-download]' ? download : controls[selector.match(/name="([\w-]+)"/u)?.[1]],
+    querySelector: selector =>
+      selector === '[data-wallpaper-download]' ? download : controls[selector.match(/name="([\w-]+)"/u)?.[1]],
     querySelectorAll: () => fields
   })
 
   const root = {
     dataset: { wallpaperDesign: slug },
-    querySelector: selector => ({ '[data-wallpaper-form]': form, '[data-wallpaper-caption]': caption, '[data-wallpaper-selection]': selection })[selector],
+    querySelector: selector =>
+      ({ '[data-wallpaper-form]': form, '[data-wallpaper-caption]': caption, '[data-wallpaper-selection]': selection })[
+        selector
+      ],
     querySelectorAll: () => previews
   }
 
@@ -64,9 +74,13 @@ describe('wallpaper download workspaces', () => {
 
     expect(halo.caption.textContent).toBe('Light · Phone')
 
-    expect(halo.previews.filter(preview => !preview.hidden).map(preview => preview.dataset)).toEqual([{ appearance: 'light', device: 'mobile' }])
+    expect(halo.previews.filter(preview => !preview.hidden).map(preview => preview.dataset)).toEqual([
+      { appearance: 'light', device: 'mobile' }
+    ])
 
-    expect(halo.fields.filter(field => !field.hidden).map(field => field.dataset.wallpaperResolution)).toEqual(['mobile'])
+    expect(halo.fields.filter(field => !field.hidden).map(field => field.dataset.wallpaperResolution)).toEqual([
+      'mobile'
+    ])
 
     halo.controls['mobile-resolution'].value = '1080x2340'
 
@@ -82,7 +96,9 @@ describe('wallpaper download workspaces', () => {
 
     expect(halo.controls['desktop-resolution'].value).toBe('2560x1440')
 
-    expect(halo.fields.filter(field => !field.hidden).map(field => field.dataset.wallpaperResolution)).toEqual(['desktop'])
+    expect(halo.fields.filter(field => !field.hidden).map(field => field.dataset.wallpaperResolution)).toEqual([
+      'desktop'
+    ])
 
     halo.controls.device.value = 'mobile'
 

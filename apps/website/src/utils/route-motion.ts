@@ -28,7 +28,8 @@ const normalize = (path: string): string => {
   return pathname.endsWith('/') ? pathname : `${pathname}/`
 }
 
-const productOf = (path: string, products: readonly string[]): string | undefined => products.find(slug => path.startsWith(`/${slug}/`))
+const productOf = (path: string, products: readonly string[]): string | undefined =>
+  products.find(slug => path.startsWith(`/${slug}/`))
 
 const sectionOf = (path: string, products: readonly string[]): number => {
   if (path === '/') return 0
@@ -41,7 +42,13 @@ const sectionOf = (path: string, products: readonly string[]): number => {
   return SECTIONS.findIndex(section => section !== '/' && section !== 'themes' && path.startsWith(section))
 }
 
-const reverse: Record<RouteMotion, RouteMotion> = { next: 'prev', prev: 'next', deeper: 'up', up: 'deeper', fade: 'fade' }
+const reverse: Record<RouteMotion, RouteMotion> = {
+  next: 'prev',
+  prev: 'next',
+  deeper: 'up',
+  up: 'deeper',
+  fade: 'fade'
+}
 
 const sectionMove = (from: string, to: string, products: readonly string[]): RouteMove | undefined => {
   const fromSection = sectionOf(from, products)
@@ -71,9 +78,9 @@ const depthMove = (from: string, to: string): RouteMove => {
   return { glide: false, motion: 'fade' }
 }
 
-const forwardMove = (from: string, to: string, products: readonly string[]): RouteMove => (
-  (from === to ? undefined : sectionMove(from, to, products) ?? productMove(from, to, products)) ?? depthMove(from, to)
-)
+const forwardMove = (from: string, to: string, products: readonly string[]): RouteMove =>
+  (from === to ? undefined : (sectionMove(from, to, products) ?? productMove(from, to, products))) ??
+  depthMove(from, to)
 
 /** A history step back replays the original forward move (to → from) in reverse. */
 export const getRouteMove = ({ direction, from, to, products }: RouteMoveInput): RouteMove => {
