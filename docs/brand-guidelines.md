@@ -1,6 +1,6 @@
 # Santi020k Theme Brand Guidelines
 
-**Canonical source of truth.** Last updated: November 2026 (v4 Monochrome). Owner: Santiago Molina, `@santi020k`.
+**Canonical source of truth.** Last updated: December 2026 (v4 Monochrome). Owner: Santiago Molina, `@santi020k`.
 
 Use this guide for every Santi020k theme-family surface:
 
@@ -89,22 +89,31 @@ Non-negotiables:
 
 ### Brand mark
 
-The current Santi020k brand mark is the white terminal prompt (`>_`) on a solid brand-purple
-rounded square. Its canonical sources are:
+Parallel is the white terminal prompt (`>_`) on a solid violet rounded square. The cursor’s
+inner edge follows the chevron’s lower arm at the same 7 by 6 slope. The full-size drawing
+aligns the start of the cursor’s flat top with the tip of the chevron. The small drawing
+opens the gap so both shapes stay distinct at 16 pixels.
 
-- `packages/theme/assets/logos/logo-square.svg`
-- `packages/theme/assets/logos/logo-square.png`
-- `packages/theme/assets/logos/logo-square.webp`
+Use the SVG sources in `packages/theme/assets/` for every theme-family surface.
 
-Use this same mark for the theme-family favicon, app icon, VS Code Marketplace icon, shared brand
-surfaces, and portfolio project identity. Product-specific artwork may appear in screenshots, Open
-Graph images, and promotional compositions, but it must not replace the canonical mark as the
-product logo. Do not maintain decorative or wallpaper-inspired logo variants as alternate brand
-marks.
+- `logos/logo-square.svg` supplies app icons, Marketplace icons, project marks and sharing cards.
+- `favicons/favicon.svg` supplies browser tabs and the 16 and 32 pixel favicon exports.
+- `logos/logo-santi020k.svg` and `logos/logo-santi020k-dark.svg` pair the full-size mark with
+  outlined lowercase Inter lettering and a violet period. Both use a white prompt on violet.
 
-Run `pnpm run generate:brand-assets` after changing the canonical square logo so the tracked
-theme-family favicon and app-icon copies remain byte-for-byte aligned. The full validation gate
-runs `pnpm run check:brand-assets` to reject drift.
+The website uses system colors when forced colors are active. Product artwork belongs in
+screenshots and promotional compositions. Keep the original compositions in published
+wallpaper editions and use Parallel for new brand work.
+
+After a change to the master artwork, regenerate the derived files in order.
+
+1. Run `pnpm --filter santi020k-chrome-theme run sync:store-assets:dark` and its
+   `sync:store-assets:light` counterpart to refresh Chrome listing graphics.
+2. Run `pnpm run generate:brand-assets` to rebuild PNG and WebP downloads, icons and Chrome previews.
+3. Run `pnpm run generate:vscode-previews` and `pnpm run generate:og:force` for the portrait
+   and sharing cards. Keep the inline mark in `docs/assets/readme/` in sync.
+
+The full validation gate runs `pnpm run check:brand-assets` to reject drift.
 
 ## Color System
 
@@ -118,7 +127,7 @@ Core palette language:
 
 | Role           | Dark direction                                                          | Light direction                                         |
 | -------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
-| Canvas         | night, near-black neutral (`#070707` editor, `#0a0a0a` canvas)          | white paper                                             |
+| Canvas         | charcoal (`#141414` editor, `#0a0a0a` website)                         | soft paper (`#fafafa` editor, `#ffffff` website)          |
 | Surfaces       | layered neutral grays up to 20% lightness for lines                     | whitesmoke stages and neutral 89% lines                 |
 | Brand accent   | violet, only for focus, cursor, selection, active, badges, and links    | rich violet for the same accent roles                   |
 | Syntax support | muted semantic hues for strings, numbers, errors, warnings, and success | stronger semantic hues where light contrast requires it |
@@ -128,9 +137,9 @@ Current known anchor colors from package and website docs:
 
 | Token purpose                    | Example colors                             |
 | -------------------------------- | ------------------------------------------ |
-| Dark canvas                      | `#0a0a0a`, `#070707` editor                |
+| Dark canvas                      | `#0a0a0a`, `#141414` editor                |
 | Dark accent                      | `#752df0`, `#945df4`                       |
-| Light canvas                     | `#ffffff`, `#f5f5f5` stage                 |
+| Light canvas                     | `#ffffff`, `#fafafa` editor                |
 | Light accent                     | `#6319be`, `#5a14b0`, `#7730b8`            |
 | High-contrast dark border/accent | `#602cba`, `#60c8e0`, `#ffc060`, `#ff7070` |
 
@@ -200,12 +209,25 @@ Rules:
   the full validation gate) rejects violet-tinted neutrals in palette sources; the migration
   documents how v3 colors map onto the v4 scale.
 - Validate contrast for any new foreground/background pair.
+- In VS Code and its generated editor ports, use violet `#533888` on dark and `#bda7ef`
+  on light for selections that retain syntax. Keep syntax readable at 4.5:1 on both the canvas and the selected range.
+  Aim for at least 2:1 between that range and the canvas to preserve distinct syntax hues.
+- Where a dedicated selected foreground is available, use a stronger violet fill with
+  at least 3:1 contrast against the canvas and 4.5:1 for the text. Check unfocused
+  selections over the actual surface. Keep hover, repeated occurrences and search
+  matches distinguishable from the selected range.
 
 ## Product Surfaces
 
 ### VS Code
 
 VS Code is the lead product surface. Changes to the core palette start here unless the user explicitly scopes work to another surface.
+
+Standard VS Code and Chrome themes use `#c8c8c8` on `#141414` and `#373737` on `#fafafa`
+for editor text and New Tab pages. Use the same neutral frame and active tab surfaces in
+both apps. Keep violet for keywords and interaction, blue for types, muted teal for functions
+and sand for strings. Keep punctuation neutral. High contrast retains the near-black and
+white canvases.
 
 Maintain:
 
@@ -228,7 +250,17 @@ Maintain:
 - New Tab and store images that show actual browser UI, not abstract art
 - side-by-side alignment with VS Code when screenshots compare surfaces
 
-### Raycast, Slack, JetBrains, and Xcode
+### Editors, terminals and app presets
+
+Carry the editor canvas and ink through to Codex, Slack, JetBrains and the terminal.
+Use the same muted green and red for added and removed lines, sand for warnings,
+and violet for focus. The integrated terminal supplies the ANSI colors for shell
+presets and embedded terminals. Keep prompt segments and their preview in sync.
+
+Raycast uses one text color for ordinary and selected rows. Give that ink a little
+more contrast so it remains readable on both surfaces and the violet selection.
+JetBrains can replace selected text, so keep its selection distinct from the
+current line and check diagnostic marks on top of it.
 
 - Raycast dark and light exports must preserve the official 12-color Theme Studio shape and matching one-click import URLs.
 - Slack presets must keep the supported eight-color legacy import string aligned with the richer semantic role map.
@@ -239,6 +271,12 @@ Maintain:
 ### Websites
 
 The websites are product pages for the theme family, not generic personal portfolio pages.
+
+Lead with the theme itself. Pair the homepage title and install path with an interactive
+syntax sample on existing wallpaper artwork. Render the sample from the shared Shiki themes.
+The preview has its own dark and light control so visitors can compare both in either site
+appearance. Keep the full catalog close to the opening and offer a compact list alongside
+visual previews. Product pages name the tool first and place setup actions alongside it.
 
 Maintain:
 
@@ -330,8 +368,8 @@ Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in
   Workspace groups (`productGroups` in `data/products.js`, also used by the footer). Rows take the
   pill's violet fill rising from below; the current product keeps a violet dot. Escape, an outside
   click, or focus leaving the menu closes it.
-- **Column marks**: a row of `_` marks types in from the left and the last, violet one blinks as a
-  caret no more than four times, then holds still.
+- **Product details**: keep setup requirements together on a ruled line. Use actual syntax
+  and palette samples for visual detail. Keep decorative marks out of the reading order.
 - **Footer**: the night sheet with the wordmark, tagline, dot-led link columns, and the visible
   link to [santi020k.com](https://santi020k.com).
 
@@ -349,8 +387,8 @@ add GSAP, Lenis, or other motion dependencies to the theme sites.
   step back replays the original move in reverse. The header stays still and the current-page
   dot glides to the new link. Rebind page controls on `astro:page-load` and dispose
   document/media listeners before swaps.
-- The home still life opens as an inset card and widens to the full measure as it scrolls
-  (`data-mono-expand`); without the engine it stays at full width.
+- Show first-viewport previews immediately. Reserve animated curtains for artwork farther
+  down the page and keep controls available throughout.
 - Lumen components read `--ui-font`; `mono.css` maps it to the site's Inter so dialogs, selects,
   and tabs never fall back to Lumen's Montserrat default.
 - Everything is fully visible without JavaScript. Reduced motion shows every element at rest and
@@ -454,8 +492,7 @@ compression option as a separate page. Use meaningful image descriptions, artwor
 social previews, canonical URLs, and truthful ImageObject metadata. Download options include
 PNG, JPG, and WEBP at practical desktop and phone sizes; distinguish lossless PNG from smaller
 and higher-quality WEBP compression. Explain that display exports resize generated raster
-masters, so a 3840 × 2160 file does not imply native 4K detail. The Monochrome collection is the
-exception: its vector masters are exported at native size.
+masters, so a 3840 × 2160 file does not imply native 4K detail. The Monochrome collection uses native-size vector exports and procedural renders.
 
 The **Monochrome collection** carries the santi020k.com v6 visual line into artwork. **Arc** raises
 one sheet on a shallow curve, with violet light behind the crest and the prompt tile resting on
@@ -471,13 +508,21 @@ phone masters 1179 × 2556, so these display exports are not upscaled.
 Studio uses ceramic arches, violet glass, and a small terminal tile; Orbit uses a glass
 sphere and thin rings. Keep one card per design and compose each square separately from
 its wide banner. Pair light and dark appearances without changing the arrangement. The
-gallery filters are Wallpapers, Banners, and Covers; all ten current wallpapers remain.
+gallery filters are Wallpapers, Banners, and Covers. Keep earlier downloads available.
 Masters and exact prompts live in `artwork/banners-v1/`. Export 2160 × 720 banners and
 1200 × 1200 covers within the masters' native resolution. Preserve older banners and the
 earlier Sculpted Orbit wallpaper in the Classic archive at their existing URLs.
 **Crest** reshapes Arc as a Monochrome banner and cover, with masters at their exact
 2160 × 720 and 1200 × 1200 sizes in `artwork/monochrome-v1/`. Each banner design names its
 master directory in `artwork/banner-catalog.mjs`.
+
+**Pleat** and **Echo** extend Monochrome with procedural artwork. Pleat folds a fan of paper
+around one violet seam. Echo sets a violet sun above a lake between layers of mist. Keep the
+land and paper neutral and reserve violet for the light and its reflections. Each design has
+its own desktop, phone, wide banner and square cover compositions. Keep the phone clock area
+open and align the light and dark compositions. The renderer and native masters live in
+`artwork/monochrome-v2/`. Include the first edition in the second wallpaper pack and preserve
+the original pack at its published URL.
 
 ## Voice And Copy
 
@@ -564,7 +609,7 @@ Agent rules:
 
 ### Appearance-aware wallpaper downloads
 
-`artwork/appearance/` contains generated two-frame macOS HEIC files for the eight paired designs.
+`artwork/appearance/` contains generated two-frame macOS HEIC files for every current wallpaper design.
 Light is frame 0 and dark is frame 1, identified by the Apple desktop appearance metadata. These
 are paired still images, not solar sequences or video screen savers. Preserve the original raster
 compositions and dimensions; do not paint or bake system UI into them.

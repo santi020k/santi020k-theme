@@ -20,7 +20,7 @@ const letters = [
 ---
 
 <Link class="family-brand-lockup" variant="inherit" href="/" aria-label="Santi020k Themes home" data-brand={variant}>
-  <span class="family-brand-mark"><LogoMark /></span>
+  <span class="family-brand-mark"><LogoMark variant={variant} /></span>
   <span class="family-brand-name" aria-hidden="true">{letters.map(({ letter, tone }, index) => (
     <span data-brand-letter={tone} style={`--letter-index: ${index}`}>{letter === ' ' ? ' ' : letter}</span>
   ))}</span>
@@ -46,7 +46,7 @@ const letters = [
     flex-shrink: 0;
   }
 
-  /* The name's cap height equals the prompt's height, so `>_ santi020k themes.` reads as one line. */
+  /* Keep the established wordmark size beside the larger Parallel prompt. */
   .family-brand-name {
     font: 650 calc(0.55 * var(--logo-size)) / 1.2 var(--santi020k-font-sans);
     letter-spacing: -0.025em;
@@ -88,7 +88,7 @@ const letters = [
 
   @keyframes brand-draw {
     from {
-      stroke-dashoffset: 1.1;
+      stroke-dashoffset: 1.5;
     }
   }
 
