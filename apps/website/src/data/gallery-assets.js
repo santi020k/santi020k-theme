@@ -111,18 +111,17 @@ const banner = (preview, index, png, webp) => ({
 /**
  * @param {string} title
  * @param {string} variant
- * @param {string} dimensions
  * @param {ImageMetadata} image
  * @param {string} base
  * @param {string} png
  * @param {string} svg
  * @param {string} webp
  */
-const logo = (title, variant, dimensions, image, base, png, svg, webp) => ({
+const logo = (title, variant, image, base, png, svg, webp) => ({
   title,
   category: 'logos',
   variant,
-  dimensions,
+  dimensions: `${image.width} × ${image.height}`,
   preview: image,
   contain: true,
   formats: [download('SVG', svg, `${base}.svg`), download('PNG', png, `${base}.png`), download('WEBP', webp, `${base}.webp`)]
@@ -158,9 +157,9 @@ const archiveAssets = [
   banner(bannerThree, 3, bannerThreePng, bannerThreeWebp),
   banner(bannerFour, 4, bannerFourPng, bannerFourWebp),
   banner(bannerFive, 5, bannerFivePng, bannerFiveWebp),
-  logo('Wordmark for dark surfaces', 'Dark surface', '1008 × 160', logoDark, 'santi020k-wordmark-dark', logoDarkPng, logoDarkSvg, logoDarkWebp),
-  logo('Wordmark for light surfaces', 'Light surface', '1008 × 160', logoLight, 'santi020k-wordmark-light', logoLightPng, logoLightSvg, logoLightWebp),
-  logo('Square logo', 'Square', '512 × 512', logoSquare, 'santi020k-logo-square', logoSquarePng, logoSquareSvg, logoSquareWebp)
+  logo('Wordmark for dark surfaces', 'Dark surface', logoDark, 'santi020k-wordmark-dark', logoDarkPng, logoDarkSvg, logoDarkWebp),
+  logo('Wordmark for light surfaces', 'Light surface', logoLight, 'santi020k-wordmark-light', logoLightPng, logoLightSvg, logoLightWebp),
+  logo('Square logo', 'Square', logoSquare, 'santi020k-logo-square', logoSquarePng, logoSquareSvg, logoSquareWebp)
 ].map(asset => ({ ...asset, design: undefined }))
 
 // Current designs have their own download routes. Import only the files that

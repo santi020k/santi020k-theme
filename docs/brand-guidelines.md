@@ -88,25 +88,31 @@ Non-negotiables:
 
 ### Brand mark
 
-The current Santi020k brand mark is the white terminal prompt (`>_`) on a solid brand-purple
-rounded square. Its canonical sources are:
+Parallel is the white terminal prompt (`>_`) on a solid violet rounded square. The cursor’s
+inner edge follows the chevron’s lower arm at the same 7 by 6 slope. The full-size drawing
+aligns the start of the cursor’s flat top with the tip of the chevron. The small drawing
+opens the gap so both shapes stay distinct at 16 pixels.
 
-- `packages/theme/assets/logos/logo-square.svg`
-- `packages/theme/assets/logos/logo-square.png`
-- `packages/theme/assets/logos/logo-square.webp`
+Use the SVG sources in `packages/theme/assets/` for every theme-family surface.
 
-Both versions of the downloadable wordmark keep the white prompt and cursor on violet. Only the lettering
-changes for dark surfaces. The website uses system colors when forced colors are active.
+- `logos/logo-square.svg` supplies app icons, Marketplace icons, project marks and sharing cards.
+- `favicons/favicon.svg` supplies browser tabs and the 16 and 32 pixel favicon exports.
+- `logos/logo-santi020k.svg` and `logos/logo-santi020k-dark.svg` pair the full-size mark with
+  outlined lowercase Inter lettering and a violet period. Both use a white prompt on violet.
 
-Use this same mark for the theme-family favicon, app icon, VS Code Marketplace icon, shared brand
-surfaces, and portfolio project identity. Product-specific artwork may appear in screenshots, Open
-Graph images, and promotional compositions, but it must not replace the canonical mark as the
-product logo. Do not maintain decorative or wallpaper-inspired logo variants as alternate brand
-marks.
+The website uses system colors when forced colors are active. Product artwork belongs in
+screenshots and promotional compositions. Keep the original compositions in published
+wallpaper editions and use Parallel for new brand work.
 
-Run `pnpm run generate:brand-assets` after changing the canonical square logo so the tracked
-theme-family favicon and app-icon copies remain byte-for-byte aligned. The full validation gate
-runs `pnpm run check:brand-assets` to reject drift.
+After a change to the master artwork, regenerate the derived files in order.
+
+1. Run `pnpm --filter santi020k-chrome-theme run sync:store-assets:dark` and its
+   `sync:store-assets:light` counterpart to refresh Chrome listing graphics.
+2. Run `pnpm run generate:brand-assets` to rebuild PNG and WebP downloads, icons and Chrome previews.
+3. Run `pnpm run generate:vscode-previews` and `pnpm run generate:og:force` for the portrait
+   and sharing cards. Keep the inline mark in `docs/assets/readme/` in sync.
+
+The full validation gate runs `pnpm run check:brand-assets` to reject drift.
 
 ## Color System
 

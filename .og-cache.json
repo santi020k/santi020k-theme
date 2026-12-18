@@ -2,222 +2,222 @@
   "cacheKey": "preset-v6",
   "entries": {
     "apps/website/public/og-image.png": {
-      "digest": "1eb18794275616ed437139a6d67d6883ace149ee987545af3ceaa3f873e34e09",
+      "digest": "2ce74d1ef9840bc79d6690950e6a89e18314c31fa7770365003bbb461d091a37",
       "fingerprint": "fcb7509083792da3816c741c05ee19b907cfe16c51b9f7417b90e0daf718bab4",
       "output": "apps/website/public/og-image.png"
     },
     "apps/website/public/og-image.svg": {
-      "digest": "d6fc19ec6c311a42bc0841e66827872a9ddfc2d4d82fda5d638afa915f42247f",
+      "digest": "4759f4fa5dd70f0ddb8769f60cc6c55f82216141b85e5b145f21d76f43818cea",
       "fingerprint": "fcb6beb59633c3b1ab8d8dd592338152d476af74408c6832dc0689e9cde09dd2",
       "output": "apps/website/public/og-image.svg"
     },
     "apps/vscode-website/public/og-image.png": {
-      "digest": "0e53b7fdd0cd8a8e34ab5c1157e3b1bd7d0fa5b4be8a00eb4f4a5962e77720a2",
+      "digest": "19f9e40b06b7206ca5a610b7714e53989aa1dc03ffccd3f0bf7343308920a21e",
       "fingerprint": "f53280767176a0d47ec859b9acce5f0a757b8c1349341b1efb1f11025aabeadb",
       "output": "apps/vscode-website/public/og-image.png"
     },
     "apps/vscode-website/public/og-image.svg": {
-      "digest": "4fa7fc324e87a38b3ac1bb877f747951820cacf0342665862293e699ca4716a2",
+      "digest": "d0ff0f0aaa1380b079e6dc5c00ee7880df8e179ac58a03deebb862d0eb84f9c6",
       "fingerprint": "75114d635f4b3754f5bf5b5d448ab55696645e3ff81eb59a121244ffe700c707",
       "output": "apps/vscode-website/public/og-image.svg"
     },
     "apps/chrome-website/public/og-image.png": {
-      "digest": "01f564aaa3c70d462155f47075c97065f6860076b5fbf149d57832c0260e66fe",
+      "digest": "d6cad96335c56641329c7e67c223bb922fdeff70da50c00949f45fbbabff7a3e",
       "fingerprint": "3cb37780dfcf70308eb9b42d27bfbeee7ff93aa2d54bdf8cb98f278c386fcae4",
       "output": "apps/chrome-website/public/og-image.png"
     },
     "apps/chrome-website/public/og-image.svg": {
-      "digest": "b6f2ebefab0bb85ea1732db9ede94ec3c1ea5d967acaf6a0a0933a1d98600c6e",
+      "digest": "726a882dbd5e19e98f1edba7afc840d20335c502731c03f8d855d1b614d4e6fc",
       "fingerprint": "298708a1d5a6ad588566f499c45c57ec3bbd260b67e2d459974228457bc896f8",
       "output": "apps/chrome-website/public/og-image.svg"
     },
     "apps/zed-website/public/og-image.png": {
-      "digest": "f195ed02780f1da8e5a86411f27556ab69c3f174eaafdabf9cd269f5291e2b77",
+      "digest": "6246e1d1aba6ad9c4057b263857f6969f6865589f5f1dbfa83d33e3f09bc1ff9",
       "fingerprint": "97d499d95f712255abbc20993960326d6427233d9ca84fe634679efcf7705613",
       "output": "apps/zed-website/public/og-image.png"
     },
     "apps/zed-website/public/og-image.svg": {
-      "digest": "ef20817acf9d17a26a5f3c179ad3670a9779bd0bf4a8cdce51eed05762cbf624",
+      "digest": "97f0d0b4907e688ebf5164c4855f337c269fac1da00656cf7c31ea007a2c45b3",
       "fingerprint": "d42944fc89ef3b196ca8fbf4b4597d1a22a2d277d5c9faf98f97399ceebc51ae",
       "output": "apps/zed-website/public/og-image.svg"
     },
     "apps/codex-website/public/og-image.png": {
-      "digest": "96a7b2ee29dcfbbbddbeaee87ca2886893e8cfd968382cd2f230e58c109b54a8",
+      "digest": "32d099e7acc5509179a6f88305529fc025c6783f257d1831ccda9ee5d4f39922",
       "fingerprint": "8370cf58d1a0215ba583776e87a3d64eeb78edca8ec453dcf1cbf57987012ff2",
       "output": "apps/codex-website/public/og-image.png"
     },
     "apps/codex-website/public/og-image.svg": {
-      "digest": "a087d6ca07ac2b519f2c725e212e9ac0a311daadfcc6a4ddba7232d1b2180b78",
+      "digest": "894519ff1c8c3850c2ec90a98fe7a4c60bcb0039baca06479907fa94ff054343",
       "fingerprint": "3fd1351d65f57d9e78f13fb5c2ef9d4c4f354910ee9557f3f24d5e112e56baea",
       "output": "apps/codex-website/public/og-image.svg"
     },
     "apps/website/public/og-raycast.png": {
-      "digest": "9bc1d7cdd9ecebf90ef11d8f0c60730e03e102ca9d918414579f84b7fc920d86",
+      "digest": "0203b68806d07736b5b12f17d89f3cfdbf05f2db7abae18b54e125102f13584b",
       "fingerprint": "24407c66bd45f81a436345b7c5f5178c0688f0e37dfdb716daf845c5cb969d06",
       "output": "apps/website/public/og-raycast.png"
     },
     "apps/website/public/og-raycast.svg": {
-      "digest": "a5ca713c9ba4a49149741c9a9bb69d10a781aa13b2a3e70e74c3242b8cd6ade6",
+      "digest": "66189f70404fbd0469daa3954cbb423e56e34ab2be049e31b8dc141c284d2254",
       "fingerprint": "81881e3b17f6c9dc193bd1fd6839828a4541e24694e60b0dc009cbd146ac7e26",
       "output": "apps/website/public/og-raycast.svg"
     },
     "apps/website/public/og-slack.png": {
-      "digest": "a7209383b0cdf5b0eac42a3b248c66f50ee8c14747aa67c74aedff9e25609bbd",
+      "digest": "46f1682040a172c8cb2f94cab8ccba28ab894f0a6aca949e2748ee8a354fd120",
       "fingerprint": "8fda90f1daf6c763d81d24803096b483cf6873dc81e2bd4c1c09e75e1f44c5c3",
       "output": "apps/website/public/og-slack.png"
     },
     "apps/website/public/og-slack.svg": {
-      "digest": "137595d4289a64dffc76a8d8528adddab60f0e0005f57c0c3e0cef1db7291daf",
+      "digest": "17e05e6950ff07ec13be3e8c62cb6f68238c143fc767c7ced0881852ac46893f",
       "fingerprint": "8b68d32771376e3d10fd01d69577249ec012813a84c4551a7839a9ae14dc1dce",
       "output": "apps/website/public/og-slack.svg"
     },
     "apps/website/public/og-jetbrains.png": {
-      "digest": "9ed060ac20a69dd7b7405878ddbc6afa122118911e6d96340f5a0cba436c196a",
+      "digest": "b7ad4a726e9d20f73701bc0cff9389c76d6584dfeaae046ebde972afc9107fc7",
       "fingerprint": "c816c2b59113542e48069c74c3398ad0f6970ca4fcc513ac451a1517a3e0f428",
       "output": "apps/website/public/og-jetbrains.png"
     },
     "apps/website/public/og-jetbrains.svg": {
-      "digest": "38e77838d4990a4b5eb4351772841fae0d91310a25345ba16d4b8f6ebe8a68aa",
+      "digest": "33cef8cf432c31547f8f6396f622fdc24435cfe54a8ad1287b3abec38f25157e",
       "fingerprint": "4c7832bec56c6109b6dbfe6c0fb6a55d9ac78e0d637f64c1bd88dfa02490d8e0",
       "output": "apps/website/public/og-jetbrains.svg"
     },
     "apps/website/public/og-xcode.png": {
-      "digest": "93c93e9805c9075173608a98b7317d19ea7d54c49ba2c8743302d0e19042612b",
+      "digest": "b791a778103ee9d69680571a93f0fe79f2f87e237a3317f41f2e16fde55aeba2",
       "fingerprint": "e340093d0fc74091a924ddc47cc082479bf3c633b11f4ed80a18257bec8cee75",
       "output": "apps/website/public/og-xcode.png"
     },
     "apps/website/public/og-xcode.svg": {
-      "digest": "75f7cc121bc0ef4f4dee485caefad1ba689afbd047923d46c409fc12b7675043",
+      "digest": "2dfcad1bb140bdbd43bdb5183ffc32c7822a625386815e4e69408c14ce84f621",
       "fingerprint": "4d7eb5531f3b986fcc45b7ade038c68a125ea69392eb6ea5e42c8157e44fa166",
       "output": "apps/website/public/og-xcode.svg"
     },
     "apps/website/public/og-obsidian.png": {
-      "digest": "2f7859c34093073fe3c1aa8eb6c6df033b67b34554a03ab3e60235c4661b10b5",
+      "digest": "aacc302cddfb2c46f843a26149a42f24d25dbcd1db4f00ca7389400e4aced3d5",
       "fingerprint": "0d15dd8628373572f80ee41e4ffcdcde178788b1e77a96eb82ed424c1dc9ce07",
       "output": "apps/website/public/og-obsidian.png"
     },
     "apps/website/public/og-obsidian.svg": {
-      "digest": "44c2e889e13c6e323482fd3d47caeb3c4cfe32971f11cc3d5a9dd15baef879cf",
+      "digest": "33f29a2f895614abac025f5a6696a7eb6e9ef973ab893d691ee69848d0d0306d",
       "fingerprint": "530ab5636427ac81043e3b3dcba925b46720e9e2b90f468d12db4daaa7a4d866",
       "output": "apps/website/public/og-obsidian.svg"
     },
     "apps/website/public/og-neovim.png": {
-      "digest": "c3d63ae564550db7af7f866bf43cf82946b20eef7809f119773bd71335557e6c",
+      "digest": "85c944cf07f81fc690222893d18ac6f6784c72d47b83446e3a7770aa1f21158f",
       "fingerprint": "bf3f3b8c539555e96c2e97c605d97daf81935f6e9bbe45961a8dd2be0498ccb7",
       "output": "apps/website/public/og-neovim.png"
     },
     "apps/website/public/og-neovim.svg": {
-      "digest": "1a52cc1db0b665cd7a5c65f5b7614f7599ba45f5fd0fec4f60eef635dd627d04",
+      "digest": "a67f8ed65ffd30267159b0e950f3b64891c653b2c9a6349fa043c4c08b9a5c95",
       "fingerprint": "bdef460e5a570162d3ffe9feba84f9ffc82d9d2e6eb90c0fd6899b1a349dfa0a",
       "output": "apps/website/public/og-neovim.svg"
     },
     "apps/website/public/og-iphone.png": {
-      "digest": "57d8e73585af2e008d63eaf0176d28070cd54ca9c054c8c401d53c3a17d09491",
+      "digest": "376ae516722b6b613daa61d7f9a7aedc1deeb1e576c6ba26543de87c641fa4a3",
       "fingerprint": "93e1dc081a3246df7c914ce9298c37643e2832a6991e1b6713093f470c11d8e1",
       "output": "apps/website/public/og-iphone.png"
     },
     "apps/website/public/og-iphone.svg": {
-      "digest": "06f5e0b9140352ee5a20ef1b9bea3fbab01baed822251875fc71e62ca57962d1",
+      "digest": "2531549461ca31ce55d869155c238cad63a813a880739a062d4ffb1ff91c230e",
       "fingerprint": "598e0dfd33b49154f1abf646e8b5b63a7b33d14338f04bffa7f28466779dad66",
       "output": "apps/website/public/og-iphone.svg"
     },
     "apps/website/public/og-appearance.png": {
-      "digest": "9c9242f9f3c72885ca24a5cd0ff77aa5600c85dabef5243525a79b56c767b38b",
+      "digest": "9a65206f2572b1e99832494e6abfe37d32f1b435494845411d41e6cd6a33d907",
       "fingerprint": "374cef29bb9e6c44ef84f75189021c8b4dc1906731f760ae4ef1bef02bdd131d",
       "output": "apps/website/public/og-appearance.png"
     },
     "apps/website/public/og-appearance.svg": {
-      "digest": "84535b046e830bafcf8212ab7b29d98d9945099b0687612400c3dab3b3a990a3",
+      "digest": "df563fb830d8ff2cf4fbd501b3fe7a39723ac8d6aa6de2f2ed1104355b1a5994",
       "fingerprint": "58ac0a6cecae468da232b6baf1a7121c3f9746720663b4afa738b72de2c808b1",
       "output": "apps/website/public/og-appearance.svg"
     },
     "apps/website/public/og-design.png": {
-      "digest": "353888114aab07761d48ea34a890ac39f6308b020a3db636f26296a3cebfe66d",
+      "digest": "9cf00b0eea0191a91361b636a2bf23e5c238c510eec1896207e0459324afa561",
       "fingerprint": "a02badec3633622b845e1ec06ec747731b1c3113476954836c8b2d6aa1f6e849",
       "output": "apps/website/public/og-design.png"
     },
     "apps/website/public/og-design.svg": {
-      "digest": "a57e2e12d1bf4b1d3b90cb509706c4ce89a9eef902468bc8313bc30934209d48",
+      "digest": "d356077468ef4659e6f66d4266388481d7b1562a3d55bc3d1e65ebbb6f82eb40",
       "fingerprint": "f604769bff064392ae71e8c6c98ff067852afb208a8c6a4a81212d7c541a2ab5",
       "output": "apps/website/public/og-design.svg"
     },
     "apps/website/public/og-support.png": {
-      "digest": "c3907ff137642474957dbee29b4111354422ef4a7831b9c32489ab221aa227d2",
+      "digest": "cc8d6a0a3eb2d8a538f00edc673641deca4a25027423e2ee26b535eb6370aeb5",
       "fingerprint": "7ec535b1ec7ae29af13869a9fc555679549372821f7e758d9ee73ff6f94834c5",
       "output": "apps/website/public/og-support.png"
     },
     "apps/website/public/og-support.svg": {
-      "digest": "f5a790f32bce379432c8ce17bbcfcc49cbbb12ba3e5299adc1c0098e6c8959cd",
+      "digest": "d2eb5af2ec5677e059d2deeed4f340e0ea02dfa1d2c7e2500ed1f18c4d438577",
       "fingerprint": "0267eac72fb728711d8c6a86208d18c78c417950ed43b26a68e7ecd3ee34754a",
       "output": "apps/website/public/og-support.svg"
     },
     "apps/website/public/og-gallery.png": {
-      "digest": "89fb0501b15cb67373c2c44d256c1b2117cd5837bc4ee4af12448169cfa07f54",
+      "digest": "92ac1322099eca182e4929a16f7189c9de6f6d62ee4b0ed9d37bd5b7257beb68",
       "fingerprint": "32e48504422cebcf11b256c65da87735972e646569887e977b3ac5869ef84d77",
       "output": "apps/website/public/og-gallery.png"
     },
     "apps/website/public/og-gallery.svg": {
-      "digest": "bbf920bf6c2ec0dc6d501f49e879bae376cc605107f0cff4447d774f1d61f4ac",
+      "digest": "f67932b9beca6448612b91c10c95025fc4999c47d94935d0d65da2d33606618a",
       "fingerprint": "b075b59c45d5c23a97af0225b24a686407411bea6f8258fb94e1652b47838441",
       "output": "apps/website/public/og-gallery.svg"
     },
     "apps/website/public/og-archive.png": {
-      "digest": "5d766c935a9d1844cc198af808d9c7b5b5e0ac634bfdb7f421171c9fbf8e7439",
+      "digest": "4584c3f0ee29b540a173fb4212817f8cbf3d274be53269ef18e679ce7515ff06",
       "fingerprint": "8f7bd343f99ff8af65d411a16d68280aeae66c2004e6d9b9d1dc0af347fef36c",
       "output": "apps/website/public/og-archive.png"
     },
     "apps/website/public/og-archive.svg": {
-      "digest": "1b1798759d6dd0385009f0586f9b8e8f6cd09f92ad6d74e45ae31594702f0051",
+      "digest": "d3f90a083013be959cf88ead17248631afb4dc5fad2d12d4f7ce10346cb10a21",
       "fingerprint": "b9a3875a68e7b3f858849cf1b1d700577af8822681657f4bf0033bf18fbda26e",
       "output": "apps/website/public/og-archive.svg"
     },
     "apps/terminal-website/public/og-image.png": {
-      "digest": "2e214986ec0a288bfbda11778b8a4f14d81d75b4b0ad10181390e49bc7046b3f",
+      "digest": "e04b6b8f4881714efca0c31c0746e551d9b1a8d923e916d3255a8d2360460d7b",
       "fingerprint": "43090e03fae6ca95c1e9c7484ab9a5fbc3f1c45bd457aba1e51f73ed08dfed9f",
       "output": "apps/terminal-website/public/og-image.png"
     },
     "apps/terminal-website/public/og-image.svg": {
-      "digest": "25d233ceb86de78a12651730f93eea9ea6abc0c22499a4735c292494933fc351",
+      "digest": "fbd326b98ab20b2be3c007c7a4370c814538c1b56982039c12c97dc9b98df45c",
       "fingerprint": "3efa319e01add05eaa05a0b71abb408749c12b0901d4bc15fa79ec139924d9dd",
       "output": "apps/terminal-website/public/og-image.svg"
     },
     "apps/terminal-website/public/og-zsh.png": {
-      "digest": "adcda22c3ad8cc8b2535d72b3b9386d1e572a0555e9f586b93993d34d42cf7d6",
+      "digest": "03eaac7b17e6f4e603e47f943e119290d2c4c7aeaf0458c237ada3da60816086",
       "fingerprint": "e090f512425a69998eb53cdb3fb3ed0c19dc5bcba5ae4a7f9a85faa3ae9d81f9",
       "output": "apps/terminal-website/public/og-zsh.png"
     },
     "apps/terminal-website/public/og-zsh.svg": {
-      "digest": "51aa7bdce98253d5e3534ebe2e3491b2710027b3648fb0e141b22c9446abc46f",
+      "digest": "3948b419ee48fef92ddd01ffd13d4c14247330aa909eff96e4a2511492be3d7f",
       "fingerprint": "7506053136cd1c37212f8c61daad93475569392b531ff58c82b276fff08b0484",
       "output": "apps/terminal-website/public/og-zsh.svg"
     },
     "apps/terminal-website/public/og-iterm2.png": {
-      "digest": "03a33f1e7a3359b64de2d46610dd54f16d9e9813d10ce88c738919ec08324fa8",
+      "digest": "a09a79b8598d5b75bd47b4854c87c85b9f3f501efe21506f2c97cd4bba3ffe6c",
       "fingerprint": "b3cb95c4d4007a70d93e7c70ca399d7ceb7663f3d9ec6ce34ee5048bdc2a0226",
       "output": "apps/terminal-website/public/og-iterm2.png"
     },
     "apps/terminal-website/public/og-iterm2.svg": {
-      "digest": "9d982e519eaca0579f6f53cbd1568e81bb7260056efd5eb6a55293182885fbd5",
+      "digest": "eec686e1219d1392f850c496b97604e752d51eb82add751d87c316536b93be54",
       "fingerprint": "32d6bfe3632f8ddc222d6876315232d671867211e69f409c5261909ba53f6856",
       "output": "apps/terminal-website/public/og-iterm2.svg"
     },
     "apps/terminal-website/public/og-starship.png": {
-      "digest": "2db2a9363513b43d596ad955525cba9e4b70b8aed1baa06b0b0bcf2ef098937a",
+      "digest": "e020b1857d80074149c03fa051f253b75026cf188d79bd302ce99ae86933c1f2",
       "fingerprint": "bd2b2170e6e18eff5d9d48fbfd075c974392d24e23fce84f4e16079e3f8db81d",
       "output": "apps/terminal-website/public/og-starship.png"
     },
     "apps/terminal-website/public/og-starship.svg": {
-      "digest": "11961640d3de8de43f4686d628b6ead518cd2d856c117e3e5a3b2b8f50456131",
+      "digest": "6b5882c0e55ba59f77dc05bf96bb20e58e388cdba62bcdebe32569ea25a4acb9",
       "fingerprint": "0e3a0782ee3ef73bad905148f971ff252e9ac6d5431a922007c2f01ed9eb54fa",
       "output": "apps/terminal-website/public/og-starship.svg"
     },
     "apps/terminal-website/public/og-ports.png": {
-      "digest": "c08145bb670606fc76869e1c35a0d6341e93c9f823f8e6fa4c679b90cc06f8cc",
+      "digest": "02580027871256beda89cc0022510aa1620c2b2037d578f1a5aecf92c2476365",
       "fingerprint": "3f4b8277ba79afe6a10af1abd24010f487751ccfd4b7bb9f8ccd2624907e31aa",
       "output": "apps/terminal-website/public/og-ports.png"
     },
     "apps/terminal-website/public/og-ports.svg": {
-      "digest": "aab20c7ab3b6ff20f2caa46f24c59f9cdfb0c513fcbed38b97ecbb47fe1a372d",
+      "digest": "49e1c903fc79a456cd6bc8ffa4fa040a5cc5c6ceb530decc18977692f9fcae4a",
       "fingerprint": "bf03e138ad3e2b469af05c92038bea7933c8fee89002a49c281255402966b346",
       "output": "apps/terminal-website/public/og-ports.svg"
     }
