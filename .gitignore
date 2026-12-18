@@ -37,7 +37,6 @@ packages/santi020k-theme/themes/santi020k-hc-light-color-theme.json
 # Local tool caches
 .turbo/
 .eslintcache
-.cspellcache
 apps/*/.astro-doctor/cache
 .vscode/chrome-*-profile/
 

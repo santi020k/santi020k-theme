@@ -11,7 +11,7 @@ tools:
     enabled: true
     check: false
     required: true
-  cspell:
+  tilde:
     enabled: true
     check: false
     required: true

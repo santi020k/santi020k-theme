@@ -10,7 +10,7 @@ import { affectedWorkspaces, classifyPaths, gitEnvironment, planAppearance, plan
 
 const terminal = 'packages/santi020k-terminal-theme'
 const neovim = 'packages/santi020k-neovim-theme'
-const terminalPaths = [`${terminal}/src/cli.mjs`, `${terminal}/package.json`, `${terminal}/CHANGELOG.md`, '.changeset/terminal-fix.md', 'cspell.config.yaml']
+const terminalPaths = [`${terminal}/src/cli.mjs`, `${terminal}/package.json`, `${terminal}/CHANGELOG.md`, '.changeset/terminal-fix.md', 'tilde.toml']
 
 test('Linux validation establishes trusted system Zsh permissions without relaxing the loader', () => {
   for (const workflow of ['validate', 'release']) {
@@ -59,7 +59,7 @@ test('known workspaces have dependency closure; unknown and shared inputs are fu
 
   assert.ok(classifyPaths(['packages/santi020k-theme/src/tokens/vscode/base-themes/dark.json']).workspaces.includes(neovim))
 
-  assert.deepEqual(classifyPaths(['.changeset/release.md', 'cspell.config.yaml']).workspaces, [])
+  assert.deepEqual(classifyPaths(['.changeset/release.md', 'tilde.toml']).workspaces, [])
 })
 
 test('dependency closure is transitive, unions changes and terminates on cycles', () => {
@@ -149,7 +149,7 @@ test('affected ESLint covers exactly selected workspaces after all type generati
 })
 
 test('policy-only scope keeps global contracts without an empty-path ESLint invocation', () => {
-  const plan = classifyPaths(['.changeset/terminal-fix.md', 'cspell.config.yaml'])
+  const plan = classifyPaths(['.changeset/terminal-fix.md', 'tilde.toml'])
 
   assert.deepEqual(plan.workspaces, [])
 
@@ -320,7 +320,7 @@ test('version-only release manifests stay scoped; dependency changes and deleted
 
   write('.changeset/terminal.md', 'release')
 
-  write('cspell.config.yaml', 'words: []')
+  write('tilde.toml', 'words = []')
 
   const release = commit()
 

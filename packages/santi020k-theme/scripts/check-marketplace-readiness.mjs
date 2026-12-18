@@ -63,7 +63,7 @@ export const requiredIgnorePatterns = [
   'tests/**',
   'AGENTS.md',
   'eslint.config.mjs',
-  'cspell.config.yaml',
+  'tilde.toml',
   'knip.json',
   'renovate.json',
   'turbo.json',

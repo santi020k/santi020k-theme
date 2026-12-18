@@ -48,7 +48,7 @@ export const affectedWorkspaces = (changed, graph = workspaceGraph()) => {
 }
 
 const fullPlan = reason => ({ mode: 'full', workspaces: [...workspacePaths], reason, audit: true, neovim: true, appearance: true })
-const policyOnly = path => /^\.changeset\/[^/]+\.md$/u.test(path) || path === 'cspell.config.yaml'
+const policyOnly = path => /^\.changeset\/[^/]+\.md$/u.test(path) || path === 'tilde.toml'
 const dependencyFiles = /(?:^|\/)(?:pnpm-lock\.yaml|pnpm-workspace\.yaml|package-lock\.json|yarn\.lock|npm-shrinkwrap\.json|\.npmrc)$/u
 const appearanceInputs = /^(?:artwork\/|scripts\/wallpapers\/|scripts\/build-appearance-wallpapers\.mjs$|scripts\/ci-scope\.mjs$|\.github\/workflows\/validate\.yml$)/u
 
