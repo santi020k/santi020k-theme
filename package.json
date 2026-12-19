@@ -99,6 +99,7 @@
     "sharp": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:",
+    "typescript-7": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:",
     "wrangler": "catalog:",
