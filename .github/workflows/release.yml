@@ -67,7 +67,7 @@ jobs:
         run: node scripts/release-changed.mjs --plan
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-pnpm@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         with:
           cache-save: default-branch
           pnpm-version: 12.30.1
@@ -100,7 +100,7 @@ jobs:
         run: git update-ref refs/heads/main "$RELEASE_COMMIT"
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
 
       - name: Let release steps push with their own token
         # Git asks gh for credentials from here on, and gh reads the GH_TOKEN of each step that pushes.

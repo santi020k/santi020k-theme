@@ -4,6 +4,8 @@
 # `pnpm run validate:repo` runs the analyzers below that keep `check: false`, so they stay
 # available to `quality format` and `quality fix` without running twice.
 version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor]
 output: pretty
 tools:
   actionlint:
