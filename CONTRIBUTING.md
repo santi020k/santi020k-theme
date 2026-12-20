@@ -8,7 +8,7 @@ pnpm install --frozen-lockfile
 
 ## Quality and Git hooks
 
-Install the Quality CLI release pinned in `.quality-version` (4.1.0), then activate the
+Install the Quality CLI release pinned in `.quality-version` (4.3.0), then activate the
 hooks declared in `quality.yml`:
 
 ```bash
@@ -30,7 +30,7 @@ before installing.
 `pnpm run quality:check` runs every gate in `quality.yml`: Pawl, Astro Doctor for the six
 Astro apps, the social image check, the dependency audit and `pnpm run validate:repo`, then
 audits the built site's metadata. CI installs the same Quality release through
-`.github/actions/setup-quality`.
+`santi020k/quality/actions/setup-quality`.
 
 ## Validate Changes
 

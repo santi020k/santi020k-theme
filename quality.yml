@@ -94,6 +94,11 @@ hooks:
       - name: Check staged files with Pawl
         command: pnpm
         args: [--silent, exec, pawl, check, --changed]
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
   pre-push:
     steps:
       - name: Run repository validation
