@@ -70,6 +70,7 @@ const assetGroups = [
     source: touch,
     width: 180,
     targets: [
+      'apps/website/public/apple-touch-icon.png',
       'apps/terminal-website/public/apple-touch-icon.png',
       'packages/theme/assets/favicons/apple-touch-icon.png',
       'packages/theme/assets/favicons/apple-touch-icon.webp'
