@@ -119,6 +119,8 @@ Before finalizing code changes, run the narrowest useful check first, then the f
 - Package metadata/release changes: `pnpm run validate:marketplace`
 - Release-ready changes: `pnpm run validate`
 
+`tsc` is TypeScript 7 (`typescript-7` in the catalog). It has no JavaScript API, so `typescript` resolves to Microsoft's TypeScript 6 package for `astro check`, `@astrojs/ts-plugin` and knip. Drop the alias once those tools support 7.
+
 If a command cannot be run, state why and what risk remains.
 
 <!-- santi020k-quality-policy:start -->
