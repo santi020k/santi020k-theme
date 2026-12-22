@@ -1,20 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="readme-title readme-description">
-  <title id="readme-title">Santi020k Theme — Calm contrast. A violet thread through your tools.</title>
-  <desc id="readme-description">Editors · Terminals · Shared Tokens. Decorative layers illustration in the project's existing palette.</desc>
-  <!-- README artwork. Palette and naming follow this repository's existing brand sources. -->
-  <rect x="1" y="1" width="1198" height="218" rx="22" fill="#0a0a0a" stroke="#945df4" stroke-opacity=".24"/>
-  <path d="M778 25V195" stroke="#945df4" stroke-opacity=".16"/>
-  <g fill="none" stroke="#945df4" stroke-opacity=".07"><circle cx="1025" cy="110" r="205"/><circle cx="1025" cy="110" r="238"/></g>
-  <svg x="48" y="30" width="38" height="38" viewBox="0 0 80 80" aria-hidden="true">
-<rect width="80" height="80" rx="18" fill="#5A0FDB"/>
-<path fill="#FFFFFF" d="M24.75396 20.20372L42.25396 35.20372A5 5 0 0 1 42.25396 42.79628L24.75396 57.79628A5 5 0 0 1 18.24604 50.20372L30.43125 39.75926A1 1 0 0 0 30.43125 38.24074L18.24604 27.79628A5 5 0 0 1 24.75396 20.20372Z"/>
-<path fill="#FFFFFF" d="M44 49.5H60.5A4.75 4.75 0 0 1 60.5 59H35.25A1 1 0 0 1 34.59921 57.24074L43.34921 49.74074A1 1 0 0 1 44 49.5Z"/>
-</svg>
-  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif"><text x="100" y="59" font-size="13" letter-spacing="1.3" fill="#945df4">EDITORS · TERMINALS · SHARED TOKENS</text><text x="48" y="120" font-size="38" font-weight="700" letter-spacing="-1" fill="#f6f6f6">Santi020k Theme</text><text x="50" y="162" font-size="21" fill="#f6f6f6">Calm contrast. A violet thread through your tools.</text></g>
-  <g transform="translate(903 10) scale(.68)" stroke-linecap="round" stroke-linejoin="round"><rect x="78" y="18" width="212" height="182" rx="22" fill="#0a0a0a" stroke="#945df4" stroke-width="2"/>
-<rect x="49" y="41" width="212" height="182" rx="22" fill="#0a0a0a" stroke="#945df4" stroke-width="2"/>
-<rect x="20" y="64" width="212" height="182" rx="22" fill="#0a0a0a" stroke="#945df4" stroke-width="3"/>
-<rect x="50" y="131" width="37" height="56" rx="12" fill="#945df4"/>
-<rect x="103" y="131" width="37" height="56" rx="12" fill="#60c8e0"/>
-<rect x="156" y="131" width="37" height="56" rx="12" fill="#f6f6f6"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title description" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+  <title id="title">Santi020k Theme — Calm contrast. A violet thread through your tools.</title>
+  <desc id="description">The Parallel prompt in white on a violet square.</desc>
+  <rect width="1200" height="220" fill="#141414"/>
+  <svg x="52" y="35" width="150" height="150" viewBox="0 0 80 80" aria-hidden="true">
+    <rect width="80" height="80" rx="18" fill="#5A0FDB"/>
+  <path fill="#FFFFFF" d="M24.75396 20.20372L42.25396 35.20372A5 5 0 0 1 42.25396 42.79628L24.75396 57.79628A5 5 0 0 1 18.24604 50.20372L30.43125 39.75926A1 1 0 0 0 30.43125 38.24074L18.24604 27.79628A5 5 0 0 1 24.75396 20.20372Z"/>
+  <path fill="#FFFFFF" d="M44 49.5H60.5A4.75 4.75 0 0 1 60.5 59H35.25A1 1 0 0 1 34.59921 57.24074L43.34921 49.74074A1 1 0 0 1 44 49.5Z"/>
+  </svg>
+  <text x="248" y="108" font-size="70" font-weight="700" fill="#e4e4e4" letter-spacing="-3">Santi020k Theme</text>
+  <text x="251" y="163" font-size="28" font-weight="500" fill="#b39ae6" letter-spacing="-.6">Calm contrast. A violet thread through your tools.</text>
 </svg>

@@ -1,15 +1,11 @@
-<p align="center">
-  <a href="README.md">
+<h1 align="center">
+  <a href="https://theme.santi020k.com/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
-      <img src="docs/assets/readme/hero-light.svg" alt="Santi020k Theme — Calm contrast. A violet thread through your tools." width="1200" height="360">
+      <img src="docs/assets/readme/hero-light.svg" alt="Santi020k Theme — Calm contrast. A violet thread through your tools." width="1200">
     </picture>
   </a>
-</p>
-
-<h1 align="center">Santi020k Theme</h1>
-
-<p align="center">Calm contrast and a consistent violet language across your tools.</p>
+</h1>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@santi020k/theme"><img src="https://img.shields.io/npm/v/@santi020k/theme.svg?label=%40santi020k%2Ftheme&amp;style=flat-square&amp;color=6319be" alt="npm tokens"></a>
@@ -20,7 +16,7 @@
   <a href="https://open-vsx.org/extension/santi020k/santi020k-theme"><img src="https://img.shields.io/open-vsx/v/santi020k/santi020k-theme" alt="Open VSX"></a>
 </p>
 
-Monorepo for the Santi020k Theme family: a monochrome theme system with a single violet accent, spanning VS Code, Zed, Chrome, Codex, JetBrains IDEs, Raycast, Slack, Xcode, terminals, shared brand packages, and static product websites.
+Santi020k Theme pairs charcoal and soft white surfaces with a violet accent for focus and selection. The same palette carries across editors, terminals, browsers and desktop tools.
 
 [Theme family](https://theme.santi020k.com) ·
 [VS Code](https://theme.santi020k.com/vscode/) ·
