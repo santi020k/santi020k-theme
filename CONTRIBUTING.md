@@ -8,7 +8,7 @@ pnpm install --frozen-lockfile
 
 ## Quality and Git hooks
 
-Install the Quality CLI release pinned in `.quality-version` (4.5.0), then activate the
+Install the Quality CLI release pinned in `.quality-version` (4.5.1), then activate the
 hooks declared in `quality.yml`:
 
 ```bash
