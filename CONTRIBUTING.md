@@ -21,7 +21,10 @@ The managed launchers run these steps:
 - `pre-commit`: `pawl check --changed` on the files the commit contains.
 - `commit-msg`: `quality commit check`, which reads the rules in `.commitlintrc.json`.
   Commitprompt (`pnpm run commit`) follows the same rules.
-- `pre-push`: the full dependency audit followed by `pnpm run validate`.
+- `pre-push` runs the full dependency audit and validation with native Neovim,
+  checks deployment policy and website links, and packages Chrome and Terminal.
+  On macOS it also checks the wallpaper frames with ImageIO. Use `quality ci local`
+  to run the hook without pushing.
 
 Keep the hooks enabled and correct failures before committing or pushing. If an older
 checkout still sets `core.hooksPath` to `.husky/_`, run `git config --unset core.hooksPath`

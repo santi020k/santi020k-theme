@@ -103,9 +103,42 @@ hooks:
         args: [diff, --check, HEAD, --]
   pre-push:
     steps:
+      - name: Check the tool stack
+        command: quality
+        args: [stack, check]
+      - name: Verify the frozen lockfile
+        command: pnpm
+        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Lint workflows
+        command: quality
+        args: [check, --only, actionlint, --require-checks]
+      - name: Test impact and deployment policy
+        command: node
+        args: [--test, scripts/quality-impact.node-test.mjs]
+      - name: Check native wallpaper appearance on macOS
+        command: sh
+        args:
+          - -ec
+          - |
+            if [ "$(uname -s)" = Darwin ]; then
+              if [ -z "${DEVELOPER_DIR:-}" ] && [ -d /Applications/Xcode.app/Contents/Developer ]; then
+                export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+              fi
+              pnpm run validate:appearance
+            fi
       - name: Run repository validation
         command: pnpm
         args: [run, pre-push]
+        env: { REQUIRE_NATIVE_NEOVIM: "1" }
+      - name: Check links in the production website
+        command: pnpm
+        args: [run, validate:links]
+      - name: Package the Chrome theme
+        command: pnpm
+        args: [run, package:chrome]
+      - name: Package the terminal theme
+        command: pnpm
+        args: [--filter, santi020k-terminal-theme, run, package]
 # .github/workflows/release.yml prepares the release pull request on release/next. After it merges,
 # scripts/release-changed.mjs validates and publishes the npm libraries and the VS Code extension,
 # then Quality tags them and creates their GitHub Releases. The Terminal keeps its own tag and

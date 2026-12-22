@@ -11,14 +11,14 @@ allowBuilds:
 catalog:
   "@astrojs/check": ^0.9.12
   "@astrojs/ts-plugin": ^1.11.1
-  "@biomejs/biome": 2.6.10
+  "@biomejs/biome": 2.6.11
   "@fontsource-variable/inter": ^5.3.2
   "@santi020k/astro-doctor": 2.0.0
   "@santi020k/commitprompt": ^2.1.0
   "@santi020k/lumen-astro": 6.1.0
   "@santi020k/og": 2.0.1
-  "@santi020k/pawl": 1.0.0
-  "@santi020k/pawl-policy": 1.0.0
+  "@santi020k/pawl": 1.1.0
+  "@santi020k/pawl-policy": 1.1.0
   "@santi020k/tilde": 1.1.0
   "@types/node": ^26.6.12
   # Keep the Marketplace OIDC exchange in sync with publish-registries.mjs.
@@ -26,7 +26,7 @@ catalog:
   archiver: ^8.0.0
   astro: ^7.5.2
   jsdom: ^31.3.0
-  knip: ^6.56.2
+  knip: ^6.57.0
   ovsx: ^1.5.0
   playwright-core: 1.66.1
   sharp: ^0.35.6
@@ -47,6 +47,9 @@ ignoredBuiltDependencies:
   - keytar
   - unrs-resolver
 minimumReleaseAgeExclude:
+  - "@santi020k/pawl@1.1.0"
+  - "@santi020k/pawl-policy@1.1.0"
+  - "@santi020k/pawl-eslint@1.1.0"
   - "@santi020k/og"
   - astro@7.3.6
   - js-yaml@4.3.2

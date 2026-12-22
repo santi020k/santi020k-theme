@@ -15,7 +15,6 @@ const cases = [
     args: ['--silent', 'exec', 'pawl', 'check', '--changed'],
     passHookArgs: undefined
   },
-  { event: 'pre-push', command: 'pnpm', args: ['run', 'pre-push'], passHookArgs: undefined },
   { event: 'commit-msg', command: 'quality', args: ['commit', 'check'], passHookArgs: true }
 ]
 
@@ -32,6 +31,23 @@ describe('Git hook steps', () => {
 
   it('pushes only after the full dependency audit and validation', async () => {
     const { scripts } = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'))
+    const { steps } = (await hooks())['pre-push']
+
+    expect(steps.map(({ command, args }) => [command, ...args])).toEqual([
+      ['quality', 'stack', 'check'],
+      ['pnpm', 'install', '--lockfile-only', '--frozen-lockfile', '--ignore-scripts'],
+      ['quality', 'check', '--only', 'actionlint', '--require-checks'],
+      ['node', '--test', 'scripts/quality-impact.node-test.mjs'],
+      ['sh', '-ec', expect.stringContaining('pnpm run validate:appearance')],
+      ['pnpm', 'run', 'pre-push'],
+      ['pnpm', 'run', 'validate:links'],
+      ['pnpm', 'run', 'package:chrome'],
+      ['pnpm', '--filter', 'santi020k-terminal-theme', 'run', 'package']
+    ])
+
+    expect(steps[5].env).toMatchObject({ REQUIRE_NATIVE_NEOVIM: '1' })
+
+    expect(steps.every(step => !step.pass_hook_args)).toBe(true)
 
     expect(scripts['pre-push']).toBe('pnpm run audit:dependencies && pnpm run validate')
 
