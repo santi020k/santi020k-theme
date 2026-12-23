@@ -42,7 +42,7 @@ catalog:
   smol-toml: ^1.9.1
   turbo: ^2.11.7
   typescript: ^5.9.3
-  vite: ^8.3.4
+  vite: ^8.3.7
   vitest: ^5.0.4
   wrangler: ^4.149.0
 ignoredBuiltDependencies:
@@ -105,7 +105,7 @@ overrides:
   'launch-editor@<2.14.2': 2.14.2
   'storybook@>=10 <10.6.3': 10.6.3
   valibot: ^1.4.2
-  vite: ^8.3.4
+  vite: ^8.3.7
   vitest@>=2.1.0 <5.0.2: '>=5.0.2'
 
 peerDependencyRules:
