@@ -7,10 +7,7 @@ const packageJsonPath = resolve(root, 'package.json')
 const pluginXmlPath = resolve(root, 'src', 'main', 'resources', 'META-INF', 'plugin.xml')
 const versionPattern = /<version>[^<]+<\/version>/u
 
-export const syncPluginVersion = ({
-  packagePath = packageJsonPath,
-  pluginPath = pluginXmlPath
-} = {}) => {
+export const syncPluginVersion = ({ packagePath = packageJsonPath, pluginPath = pluginXmlPath } = {}) => {
   const pkg = JSON.parse(readFileSync(packagePath, 'utf8'))
   const pluginXml = readFileSync(pluginPath, 'utf8')
 

@@ -1,8 +1,5 @@
-/* The VS Code page follows the v4 Monochrome studio voice (website/src/styles/mono.css): a
-   whitesmoke stage with the live editor preview, then one white sheet with the variants,
-   captures, principles, editors, coverage, settings recipe, and palette as ruled rows.
-   Only the content that demonstrates the theme (preview syntax, captures, swatches) is
-   colored; its values come from packages/santi020k-theme/themes. */
+/* The VS Code page uses the shared primitives in website/src/styles/mono.css. The preview, the
+   mode panels and the swatches take their values from the published theme files. */
 
 /* ─── Reset & base ────────────────────────────────────────────────────────── */
 * {
@@ -57,14 +54,6 @@ p {
   margin-top: 0;
 }
 
-@media (forced-colors: none) {
-  .preview-body pre::selection,
-  .preview-body pre *::selection {
-    background-color: var(--preview-selection);
-    color: var(--preview-selection-ink);
-  }
-}
-
 /* ─── Stage: install command and the live preview ─────────────────────────── */
 .install-action {
   max-width: 26rem;
@@ -85,10 +74,10 @@ p {
   background: var(--theme-bg);
   box-shadow: inset 0 0 0 1px var(--site-line);
   color: var(--site-ink);
-  font: 400 0.8125rem/1.5 var(--santi020k-font-mono);
+  font: 400 0.8125rem / 1.5 var(--santi020k-font-mono);
   text-align: start;
   cursor: pointer;
-  transition: box-shadow 280ms ease;
+  transition: box-shadow 160ms ease;
 }
 
 .button-copy-install :is(.ui-button__content) {
@@ -114,10 +103,11 @@ p {
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 50%;
   background: var(--site-ink);
   color: var(--theme-bg);
-  transition: background-color 280ms ease, color 280ms ease;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 .button-copy-install:is(:hover, :focus-visible) .copy-icon {
@@ -127,94 +117,15 @@ p {
 
 .vscode-preview-stage {
   min-width: 0;
-}
-
-.editor-preview {
-  min-width: 0;
-  border-radius: var(--mono-radius);
-  background: var(--preview-bg);
-  box-shadow: inset 0 0 0 1px var(--preview-border), 0 0 0 1px var(--site-line);
-}
-
-.editor-preview .preview-release {
-  display: flex;
-  justify-content: center;
-  gap: 1.25rem;
   margin: 0;
-  padding: 0;
-  border: 0;
-  border-top: 1px solid var(--preview-border);
-  border-radius: 0;
-  background: transparent;
-  color: var(--preview-pre-color);
-  font-size: 0.8125rem;
 }
 
-.preview-release label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 44px;
-  cursor: pointer;
-}
-
-.preview-release input {
-  margin: 0;
-  accent-color: var(--preview-accent);
-}
-
-.preview-release input:focus-visible {
-  outline: 2px solid var(--preview-accent);
-  outline-offset: 3px;
-}
-
-.preview-topbar {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0 1rem;
-  padding: 0.75rem 1rem 0;
-  border-bottom: 1px solid var(--preview-border);
-  font-size: 0.8125rem;
-}
-
-.preview-dots {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.preview-dots span {
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--preview-gutter-color);
-}
-
-.preview-filename {
-  overflow: hidden;
-  min-width: 0;
-  color: var(--preview-pre-color);
-  font: 400 0.75rem/1.4 var(--santi020k-font-mono);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
+/* The controls sit on the page canvas, directly above the two editors. */
 .preview-controls {
-  --preview-control-height: 2.25rem;
+  --preview-control-height: 2.75rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  grid-column: 1 / -1;
-  gap: 0 0.25rem;
-  margin-top: 0.5rem;
-}
-
-.preview-appearance {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  max-width: 100%;
-  margin-left: auto;
+  background: var(--theme-bg);
 }
 
 .preview-control {
@@ -222,20 +133,6 @@ p {
   display: flex;
   min-width: 0;
   max-width: 100%;
-  padding-bottom: 0.25rem;
-}
-
-.preview-controls > .preview-control {
-  margin-right: auto;
-}
-
-/* The active editor tab: the theme's own accent underline. */
-.preview-controls > .preview-control::after {
-  position: absolute;
-  inset: auto 0.5rem 0;
-  height: 2px;
-  background: var(--preview-accent);
-  content: "";
 }
 
 .preview-control-label {
@@ -253,30 +150,26 @@ p {
   max-width: 100%;
   height: var(--preview-control-height);
   min-height: var(--preview-control-height);
-  padding: 0 1.75rem 0 0.625rem;
+  padding: 0 2.25rem 0 1rem;
   border: 1px solid transparent;
-  border-radius: 0.375rem;
+  border-radius: 0;
   appearance: none;
   background: transparent;
   box-shadow: none;
-  color: var(--preview-pre-color);
-  font: 500 0.75rem/1 var(--santi020k-font-sans);
+  color: var(--site-heading);
+  font: 500 0.875rem / 1.4 var(--santi020k-font-sans);
   cursor: pointer;
   transition: background-color 200ms ease;
 }
 
-.preview-controls .preview-lang-select .ui-select__trigger {
-  font-family: var(--santi020k-font-mono);
-}
-
 .preview-controls :is(.ui-select__trigger, .ui-select__native:not([data-ui-enhanced])):hover {
-  background: color-mix(in srgb, var(--preview-pre-color) 8%, var(--preview-bg));
+  background: color-mix(in srgb, var(--site-heading) 8%, var(--theme-bg));
 }
 
 .preview-controls :is(.ui-select__trigger, .ui-select__native:not([data-ui-enhanced])):focus-visible {
-  outline: 2px solid var(--preview-accent);
+  outline: 2px solid var(--mono-accent);
   outline-offset: -2px;
-  background: color-mix(in srgb, var(--preview-pre-color) 8%, var(--preview-bg));
+  background: color-mix(in srgb, var(--site-heading) 8%, var(--theme-bg));
 }
 
 .preview-controls .ui-select-field {
@@ -288,22 +181,17 @@ p {
 .preview-controls .ui-select__list {
   width: 12rem;
   max-width: calc(100vw - 3rem);
-  max-height: min(18rem, 50vh);
+  /* Ends halfway through an option, so a longer list shows that it scrolls. */
+  max-height: min(19.5rem, 50vh);
   gap: 2px;
   padding: 0.375rem;
-  border: 1px solid var(--preview-border);
+  border: 1px solid var(--site-line);
   border-radius: var(--mono-radius);
-  background: var(--preview-bg);
+  background: var(--theme-bg);
   box-shadow: none;
-  color: var(--preview-pre-color);
-  font: 0.75rem/1.4 var(--santi020k-font-sans);
+  color: var(--site-heading);
+  font: 0.875rem / 1.4 var(--santi020k-font-sans);
   overscroll-behavior: contain;
-}
-
-.preview-appearance .ui-select__list {
-  right: 0;
-  left: auto;
-  width: 10rem;
 }
 
 .preview-controls .ui-select__list [role="option"] {
@@ -313,20 +201,20 @@ p {
   gap: 1rem;
   min-height: var(--preview-control-height);
   padding: 0.375rem 0.625rem;
-  border-radius: 0.3125rem;
+  border-radius: 0;
   background: transparent;
-  color: var(--preview-pre-color);
+  color: var(--site-heading);
   font-weight: 500;
 }
 
 .preview-controls .ui-select__list [role="option"]:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--preview-pre-color) 8%, var(--preview-bg));
-  color: var(--preview-pre-color);
+  background: color-mix(in srgb, var(--site-heading) 8%, var(--theme-bg));
+  color: var(--site-heading);
 }
 
 .preview-controls .ui-select__list [role="option"][aria-selected="true"] {
-  background: color-mix(in srgb, var(--preview-pre-color) 12%, var(--preview-bg));
-  color: var(--preview-pre-color);
+  background: color-mix(in srgb, var(--site-heading) 12%, var(--theme-bg));
+  color: var(--site-heading);
 }
 
 .preview-controls .ui-select__list [role="option"][aria-selected="true"]::after {
@@ -340,105 +228,43 @@ p {
 }
 
 .preview-controls .ui-select__list [role="option"]:focus-visible {
-  outline: 2px solid var(--preview-accent);
+  outline: 2px solid var(--mono-accent);
   outline-offset: -2px;
 }
 
 .preview-control-chevron {
   position: absolute;
   top: calc((var(--preview-control-height) - 1rem) / 2);
-  right: 0.5rem;
-  color: var(--preview-pre-color);
+  right: 0.875rem;
+  color: var(--site-heading);
   pointer-events: none;
 }
 
-.preview-body {
-  --preview-padding: 1.5rem;
-  --preview-size: 0.9375rem;
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  overflow: hidden;
+.editor-preview[data-preview-variant="bold"] {
+  --code-weight: 700;
 }
 
-.preview-body :is(aside, pre) {
-  padding: var(--preview-padding);
-  font: 500 var(--preview-size)/1.9 "Fira Code", var(--santi020k-font-mono);
+.editor-preview[data-preview-variant="italic"] {
+  --code-style: italic;
 }
 
-.preview-body aside {
-  padding-inline: 0;
-  border-right: 1px solid var(--preview-border);
-  color: var(--preview-gutter-color);
-  text-align: center;
-  white-space: pre;
-  user-select: none;
+/* Every language takes the same height, so choosing one does not move the page. */
+.editor-preview .preview-code pre {
+  min-height: 15.5lh;
 }
 
-.preview-body aside::first-line {
-  color: var(--preview-gutter-active);
-}
-
-.preview-body pre {
-  min-height: 20rem;
-  margin: 0;
-  overflow-x: auto;
-  color: var(--preview-pre-color);
-  font-variant-ligatures: contextual;
-}
-
-.preview-body pre:focus-visible,
 .settings-output pre:focus-visible {
-  outline: 2px solid var(--preview-accent, var(--site-brand));
+  outline: 2px solid var(--site-brand);
   outline-offset: -3px;
-}
-
-.editor-preview[data-preview-variant="bold"] :is(aside, pre) {
-  font-weight: 700;
-}
-
-.editor-preview[data-preview-variant="italic"] pre {
-  font-style: italic;
-}
-
-.preview-code .muted {
-  color: var(--preview-muted);
-  font-style: italic;
-}
-
-.preview-code .keyword {
-  color: var(--preview-keyword);
-  font-style: italic;
-}
-
-.preview-code .string {
-  color: var(--preview-string);
-}
-
-.preview-code .function {
-  color: var(--preview-function);
-}
-
-.preview-code .property {
-  color: var(--preview-property);
-}
-
-.preview-code .number {
-  color: var(--preview-number);
-}
-
-@media (any-pointer: coarse) {
-  .preview-controls {
-    --preview-control-height: var(--site-control-min-height);
-  }
 }
 
 /* ─── Sheet and sections ──────────────────────────────────────────────────── */
 .vscode-sheet {
-  padding-block: clamp(3rem, 6vw, 5rem) calc(var(--mono-arc-flat) + clamp(4rem, 8vw, 7rem));
+  padding-block: clamp(2.5rem, 5vw, 4rem) var(--mono-section);
 }
 
 .vscode-section {
-  padding-top: clamp(5rem, 10vw, 9rem);
+  padding-top: var(--mono-section);
   scroll-margin-top: 6rem;
 }
 
@@ -448,16 +274,17 @@ p {
 
 .vscode-section h3 {
   margin: 0;
-  color: var(--site-ink);
+  color: var(--site-heading);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   font-weight: 600;
-  letter-spacing: -0.035em;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
-/* Variants: four ruled columns, each with the mode's real editor background. */
+/* Color modes: the same lines on each mode's own canvas. */
 .vscode-variant-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 var(--mono-gutter);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -466,54 +293,27 @@ p {
 .vscode-variant {
   display: grid;
   align-content: start;
-  gap: 0.5rem;
+  gap: 0.25rem;
   min-width: 0;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--site-line);
+  padding: 1.25rem;
+  box-shadow: inset 0 0 0 0.5px var(--site-line);
+  forced-color-adjust: none;
 }
 
 .vscode-variant-name {
   margin: 0;
-  color: var(--site-ink-soft);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
-.vscode-variant h3 {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.05;
+.vscode-section .vscode-variant h3 {
+  color: inherit;
 }
 
-.vscode-variant-swatch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  margin-top: 1rem;
-  color: var(--site-ink-soft);
-  font: 400 0.8125rem/1.4 var(--santi020k-font-mono);
-}
-
-.vscode-variant-chip {
-  position: relative;
-  display: inline-block;
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--variant-bg);
-  box-shadow: inset 0 0 0 1px var(--site-line);
-  forced-color-adjust: none;
-}
-
-.vscode-variant-chip::after {
-  position: absolute;
-  inset: 0;
-  width: 0.625rem;
-  height: 0.625rem;
-  margin: auto;
-  border-radius: 50%;
-  background: var(--variant-accent);
-  content: "";
+.vscode-variant-code {
+  margin: 1.5rem 0 0;
+  font: 400 clamp(0.75rem, 0.94vw, 0.875rem) / 1.7 var(--santi020k-font-mono);
+  font-variant-ligatures: none;
 }
 
 /* Captures: one frame per mode on the stage tone, the caption under it. */
@@ -564,11 +364,6 @@ p {
   padding-top: 1.25rem;
 }
 
-.screenshot-card h3 {
-  font-size: 1.5rem;
-  line-height: 1.1;
-}
-
 .screenshot-card figcaption p {
   margin: 0;
   color: var(--site-ink-soft);
@@ -576,35 +371,52 @@ p {
   line-height: 1.6;
 }
 
-/* Principles: numbered ruled rows. */
-.vscode-rows {
+/* Coverage: four short notes, then the two lists. */
+.vscode-principles,
+.vscode-coverage ul {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--site-line);
 }
 
-.vscode-row {
+.vscode-principles {
   display: grid;
-  grid-template-columns: minmax(0, 4rem) minmax(0, 1fr) minmax(0, 1.4fr);
-  align-items: baseline;
-  gap: 0.5rem var(--mono-gutter);
-  padding-block: clamp(1.5rem, 3vw, 2.25rem);
-  border-bottom: 1px solid var(--site-line);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem var(--mono-gutter);
+  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
 }
 
-.vscode-row h3 {
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.vscode-row p {
-  max-width: 48ch;
-  margin: 0;
+.vscode-principles p {
+  margin: 0.5rem 0 0;
   color: var(--site-ink-soft);
   font-size: 0.9375rem;
   line-height: 1.6;
+}
+
+.vscode-coverage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem var(--mono-gutter);
+}
+
+.vscode-coverage h3 {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--site-line);
+  scroll-margin-top: 1rem;
+}
+
+.vscode-coverage ul {
+  columns: 2;
+  column-gap: var(--mono-gutter);
+}
+
+.vscode-coverage li {
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--site-line);
+  break-inside: avoid;
+  color: var(--site-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 /* Editors: link rows with the editor mark and an arrow. */
@@ -628,13 +440,13 @@ p {
   align-items: center;
   gap: min(0.875rem, 3vw);
   overflow-wrap: anywhere;
-  min-height: 4.5rem;
-  color: var(--site-ink);
-  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  min-height: 4rem;
+  color: var(--site-heading);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   text-decoration: none;
-  transition: color 280ms ease;
+  transition: color 160ms ease;
 }
 
 .editor-chip > svg:first-child {
@@ -648,75 +460,13 @@ p {
   max-width: 20px;
   max-height: 20px;
   margin-left: auto;
-  transition: rotate 460ms var(--mono-ease);
 }
 
 .editor-chip:is(:hover, :focus-visible) {
   color: var(--site-brand);
 }
 
-.editor-chip:is(:hover, :focus-visible) .editor-chip-arrow {
-  rotate: 45deg;
-}
-
 :root[data-theme="dark"] .editor-chip:is(:hover, :focus-visible) {
-  color: var(--site-accent);
-}
-
-/* Languages: indexed rows in three columns. */
-.language-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 var(--mono-gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--site-line);
-}
-
-.lang-tag {
-  display: flex;
-  align-items: baseline;
-  gap: min(1rem, 4vw);
-  overflow-wrap: anywhere;
-  min-width: 0;
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--site-line);
-  color: var(--site-ink);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-/* Compatibility: checked rows in four columns. */
-.compatibility-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 var(--mono-gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--site-line);
-}
-
-.compatibility-grid li {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-width: 0;
-  min-height: 3.5rem;
-  padding-block: 0.75rem;
-  border-bottom: 1px solid var(--site-line);
-  color: var(--site-ink);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.compatibility-check {
-  flex-shrink: 0;
-  color: var(--site-brand);
-}
-
-:root[data-theme="dark"] .compatibility-check {
   color: var(--site-accent);
 }
 
@@ -804,7 +554,7 @@ p {
   border-radius: var(--mono-radius);
   background: var(--site-surface);
   color: var(--site-ink);
-  font: 400 0.8125rem/1.8 var(--santi020k-font-mono);
+  font: 400 0.8125rem / 1.8 var(--santi020k-font-mono);
 }
 
 .settings-copy :is(.ui-button__content) {
@@ -818,72 +568,57 @@ p {
 /* ─── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 64rem) {
   .vscode-variant-list,
-  .compatibility-grid {
+  .vscode-principles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .language-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .vscode-variant-code {
+    font-size: 0.8125rem;
   }
 
-  .settings-builder {
+  .settings-builder,
+  .vscode-coverage {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 52rem) {
-  .vscode-row,
   .screenshot-card figcaption {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-preview .preview-code pre {
+    min-height: 0;
   }
 }
 
 @media (max-width: 40rem) {
   .vscode-variant-list,
-  .editor-chips,
-  .language-grid,
-  .compatibility-grid {
+  .vscode-principles,
+  .editor-chips {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .preview-topbar {
-    padding-inline: 0.75rem;
-  }
-
-  .preview-body {
-    --preview-padding: 1.125rem;
-    --preview-size: 0.8125rem;
-    grid-template-columns: 2.625rem minmax(0, 1fr);
-  }
-
-  .preview-body pre {
-    min-height: 16rem;
+@media (max-width: 22rem) {
+  .vscode-coverage ul {
+    columns: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button-copy-install,
   .button-copy-install .copy-icon,
-  .editor-preview,
   .preview-controls :is(.ui-select__trigger, .ui-select__native:not([data-ui-enhanced])),
-  .editor-chip,
-  .editor-chip-arrow {
+  .editor-chip {
     transition: none;
-  }
-
-  .editor-chip:is(:hover, :focus-visible) .editor-chip-arrow {
-    rotate: none;
   }
 }
 
 @media (forced-colors: active) {
-  .editor-preview,
-  .button-copy-install {
+  .button-copy-install,
+  .preview-controls {
     border: 1px solid CanvasText;
-  }
-
-  .preview-controls > .preview-control::after {
-    background: Highlight;
   }
 }
 
@@ -894,7 +629,6 @@ p {
     display: none;
   }
 
-  .editor-preview,
   .settings-output pre {
     break-inside: avoid;
   }

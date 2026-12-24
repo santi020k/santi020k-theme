@@ -7,7 +7,7 @@ import {
 
 import { bindPageLifecycle } from './utils/page-lifecycle'
 
-bindPageLifecycle('hub', signal => {
+bindPageLifecycle('hub', () => {
   const toggle = document.querySelector('.theme-toggle')
   const header = document.querySelector('.site-header')
   const navToggle = document.querySelector('.nav-toggle')
@@ -46,7 +46,9 @@ bindPageLifecycle('hub', signal => {
       for (const item of filterButtons) item.setAttribute('aria-pressed', String(item === button))
 
       for (const card of assetCards) {
-        const visible = selectedFilter === 'all' || [card.dataset.category, card.dataset.collection, card.dataset.formats].includes(selectedFilter)
+        const visible =
+          selectedFilter === 'all' ||
+          [card.dataset.category, card.dataset.collection, card.dataset.formats].includes(selectedFilter)
 
         card.hidden = !visible
 
@@ -85,20 +87,6 @@ bindPageLifecycle('hub', signal => {
   assetDialog?.addEventListener('click', event => {
     if (event.target === assetDialog) assetDialog.close()
   })
-
-  const backToTop = document.querySelector('.back-to-top')
-
-  if (backToTop) {
-    const toggleBackToTop = () => backToTop.classList.toggle('is-visible', window.scrollY > 600)
-
-    toggleBackToTop()
-
-    window.addEventListener('scroll', toggleBackToTop, { passive: true, signal })
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    })
-  }
 
   return () => {
     disposeNavigation()

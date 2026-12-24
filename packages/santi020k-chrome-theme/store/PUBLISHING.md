@@ -15,25 +15,25 @@
 
 Log in at <https://chrome.google.com/webstore/devconsole> and fill in:
 
-| Field | Value |
-|-------|-------|
-| **Name** | Santi020k Theme |
-| **Summary** | Monochrome browser theme matching the Santi020k VS Code color scheme — neutral surfaces with violet accents. |
-| **Category** | Themes |
-| **Language** | English (United States) |
-| **Homepage URL** | https://chrome.santi020k.com |
-| **Description** | Paste from `store/listing-en.md` "Long description" section |
-| **Privacy policy URL** | https://chrome.santi020k.com/privacy **or** raw GitHub URL pointing to `PRIVACY.md` |
+| Field                  | Value                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Name**               | Santi020k Theme                                                                                              |
+| **Summary**            | Monochrome browser theme matching the Santi020k VS Code color scheme — neutral surfaces with violet accents. |
+| **Category**           | Themes                                                                                                       |
+| **Language**           | English (United States)                                                                                      |
+| **Homepage URL**       | https://theme.santi020k.com/chrome/                                                                          |
+| **Description**        | Paste from `store/listing-en.md` "Long description" section                                                  |
+| **Privacy policy URL** | https://theme.santi020k.com/chrome/privacy, which redirects to `PRIVACY.md` on GitHub                        |
 
 ### Privacy questionnaire answers
 
 These answers must stay aligned with `PRIVACY.md`:
 
-| Question | Answer |
-|----------|--------|
-| Does your item collect or use user data? | **No** |
-| What data do your item collect? | *(leave all unchecked)* |
-| Are you using remote code? | **No** |
+| Question                                 | Answer                                                               |
+| ---------------------------------------- | -------------------------------------------------------------------- |
+| Does your item collect or use user data? | **No**                                                               |
+| What data do your item collect?          | _(leave all unchecked)_                                              |
+| Are you using remote code?               | **No**                                                               |
 | What is the single purpose of your item? | Change browser appearance to match the Santi020k VS Code color theme |
 
 ## Upload
@@ -53,16 +53,16 @@ dark and light listings exist, GitHub Actions can upload and submit versioned pa
 
 Required GitHub repository secrets:
 
-| Secret | Purpose |
-|--------|---------|
-| `CHROME_WEBSTORE_PUBLISHER_ID` | Publisher ID from Chrome Web Store Developer Dashboard settings |
+| Secret                                 | Purpose                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `CHROME_WEBSTORE_PUBLISHER_ID`         | Publisher ID from Chrome Web Store Developer Dashboard settings                                        |
 | `CHROME_WEBSTORE_SERVICE_ACCOUNT_JSON` | Google Cloud service account JSON key for the service account linked to the Chrome Web Store publisher |
 
 Optional GitHub repository variables:
 
-| Variable | Default |
-|----------|---------|
-| `CHROME_WEBSTORE_DARK_ITEM_ID` | `cljcifjjgolaplmemjcnjhkjfoneadgj` |
+| Variable                        | Default                            |
+| ------------------------------- | ---------------------------------- |
+| `CHROME_WEBSTORE_DARK_ITEM_ID`  | `cljcifjjgolaplmemjcnjhkjfoneadgj` |
 | `CHROME_WEBSTORE_LIGHT_ITEM_ID` | `ekehaoadgcihpkajlnbpkankaginojci` |
 
 ### Service account authentication
@@ -105,11 +105,10 @@ pnpm run release:chrome
 Use the workflow dispatch `dry_run` input when checking credentials-free package output from GitHub Actions. Use
 `publish_type=STAGED_PUBLISH` when the submitted update should wait for a manual publish after approval.
 
-## Privacy policy hosting options (pick one)
+## Privacy policy
 
-- **First-party (preferred):** Add `/privacy` route to `chrome.santi020k.com` serving the content of `PRIVACY.md`
-- **GitHub raw:** `https://raw.githubusercontent.com/santi020k/santi020k-theme/main/packages/santi020k-chrome-theme/PRIVACY.md` — works but looks unpolished
-- **GitHub Pages:** Enable Pages on the repo and link `PRIVACY.md` directly
+`https://theme.santi020k.com/chrome/privacy` redirects to `PRIVACY.md` on GitHub, so one file stays the source. The
+redirect is in `apps/website/public/_redirects`. Confirm that it opens the policy before you submit a listing change.
 
 ## Post-publish
 
@@ -137,4 +136,4 @@ pnpm run sync:store-assets:dark   # regenerates unsuffixed dark assets
 pnpm run sync:store-assets:light  # regenerates *-light.png assets
 ```
 
-Upload the unsuffixed `store/assets/*.png` files to the dark theme listing and the `store/assets/*-light.png` files to the light theme listing.
+Upload the unsuffixed `packages/theme/assets/chrome/store/*.png` files to the dark theme listing and the `*-light.png` files to the light theme listing.

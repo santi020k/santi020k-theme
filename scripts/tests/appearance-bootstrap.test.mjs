@@ -4,19 +4,28 @@ import { runInNewContext } from 'node:vm'
 import { describe, expect, it } from 'vitest'
 
 import {
-  SITE_THEME_ATTRIBUTE, SITE_THEME_DARK, SITE_THEME_LIGHT,
-  SITE_THEME_PREFERENCE_QUERY, SITE_THEME_STORAGE_KEY
+  SITE_THEME_ATTRIBUTE,
+  SITE_THEME_DARK,
+  SITE_THEME_LIGHT,
+  SITE_THEME_PREFERENCE_QUERY,
+  SITE_THEME_STORAGE_KEY
 } from '../../packages/theme-core/site.js'
 
-const component = readFileSync(new URL('../../apps/website/src/components/PageTransitions.astro', import.meta.url), 'utf8')
+const component = readFileSync(
+  new URL('../../apps/website/src/components/PageTransitions.astro', import.meta.url),
+  'utf8'
+)
 const script = component.match(/<script is:inline define:vars=[\s\S]*?>([\s\S]*?)<\/script>/u)?.[1]
 
 const initialize = (saved, prefersLight, blocked = false) => {
   const attributes = new Map()
 
   const context = {
-    SITE_THEME_ATTRIBUTE, SITE_THEME_DARK, SITE_THEME_LIGHT,
-    SITE_THEME_PREFERENCE_QUERY, SITE_THEME_STORAGE_KEY,
+    SITE_THEME_ATTRIBUTE,
+    SITE_THEME_DARK,
+    SITE_THEME_LIGHT,
+    SITE_THEME_PREFERENCE_QUERY,
+    SITE_THEME_STORAGE_KEY,
     document: { documentElement: { setAttribute: (name, value) => attributes.set(name, value) } },
     window: { matchMedia: () => ({ matches: prefersLight }) }
   }

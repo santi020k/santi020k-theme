@@ -2,13 +2,17 @@
 const SITE_LINKS = [
   { href: '/gallery/', label: 'Gallery', matches: (pathname: string) => pathname.startsWith('/gallery/') },
   { href: '/design/', label: 'Design', matches: (pathname: string) => pathname === '/design/' },
-  { href: '/terminal/docs/', label: 'Terminal docs', matches: (pathname: string) => pathname.startsWith('/terminal/docs/') },
+  {
+    href: '/terminal/docs/',
+    label: 'Terminal docs',
+    matches: (pathname: string) => pathname.startsWith('/terminal/docs/')
+  },
   { href: '/support/', label: 'Support', matches: (pathname: string) => pathname === '/support/' }
 ] as const
 
 interface HeaderCurrent {
   home: boolean
-  links: { href: string, label: string, current: boolean }[]
+  links: { href: string; label: string; current: boolean }[]
   /** The theme menu's dot is current only when no site link is. */
   product: boolean
 }

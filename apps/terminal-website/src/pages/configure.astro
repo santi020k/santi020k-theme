@@ -6,11 +6,19 @@ import TerminalPreview from '../components/TerminalPreview.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 
 const canonical = 'https://theme.santi020k.com/terminal/configure/'
-const description = 'Choose a shell, terminal palette, prompt density, and runtime modules, then copy one setup command.'
-const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Santi020k Terminal configurator', url: canonical, description, applicationCategory: 'DeveloperApplication' }
+const description =
+  'Choose a shell, terminal palette, prompt density, and runtime modules, then copy one setup command.'
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Santi020k Terminal configurator',
+  url: canonical,
+  description,
+  applicationCategory: 'DeveloperApplication'
+}
 ---
 <SiteLayout title="Configure Santi020k Terminal" {description} {canonical} {schema}>
-  <MonoStage label="Live configurator" title="Build your terminal setup." headingId="configure-title">
+  <MonoStage label="Live configurator" title="Build your terminal setup" headingId="configure-title">
     <p>Adjust the managed shell, terminal colors, prompt style, and visible runtime modules.</p>
     <p>The preview and command update together.</p>
   </MonoStage>
@@ -20,11 +28,11 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', na
       <noscript><p>The example shows the default setup. To choose your settings in the terminal, run <code>santi020k-terminal configure</code>.</p></noscript>
       <div class="configurator-layout">
         <form class="configurator-controls" aria-label="Terminal configuration">
-          <RadioGroup><legend><span class="mono-label">Shell</span></legend><label><input type="radio" name="shell" value="zsh" checked /> Zsh</label><label><input type="radio" name="shell" value="bash" /> Bash</label><label><input type="radio" name="shell" value="fish" /> Fish</label><label><input type="radio" name="shell" value="all" /> All</label></RadioGroup>
-          <RadioGroup><legend><span class="mono-label">Prompt</span></legend><label><input type="radio" name="prompt" value="rich" checked /> Rich icons</label><label><input type="radio" name="prompt" value="portable" /> Portable labels</label><label><input type="radio" name="prompt" value="minimal" /> Minimal</label></RadioGroup>
+          <RadioGroup><legend>Shell</legend><label><input type="radio" name="shell" value="zsh" checked /> Zsh</label><label><input type="radio" name="shell" value="bash" /> Bash</label><label><input type="radio" name="shell" value="fish" /> Fish</label><label><input type="radio" name="shell" value="all" /> All</label></RadioGroup>
+          <RadioGroup><legend>Prompt</legend><label><input type="radio" name="prompt" value="rich" checked /> Rich icons</label><label><input type="radio" name="prompt" value="portable" /> Portable labels</label><label><input type="radio" name="prompt" value="minimal" /> Minimal</label></RadioGroup>
           <div class="configurator-row"><Field><Label for="configure-terminal">Terminal</Label><Select id="configure-terminal" name="terminal" value="skip" options={[{ value: 'skip', label: 'Skip colors' }, { value: 'iterm2', label: 'iTerm2' }, { value: 'ghostty', label: 'Ghostty' }, { value: 'kitty', label: 'Kitty' }, { value: 'wezterm', label: 'WezTerm' }, { value: 'alacritty', label: 'Alacritty' }, { value: 'windows-terminal', label: 'Windows Terminal' }]} /></Field><Field><Label for="configure-palette">Palette</Label><Select id="configure-palette" name="palette" value="dark" options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]} /></Field></div>
           <fieldset data-runtime-modules>
-            <legend><span class="mono-label">Runtime modules</span></legend>
+            <legend>Runtime modules</legend>
             <p class="module-hint">Choose Rich icons or Portable labels to preview runtime modules.</p>
             <label><Checkbox name="module" value="nodejs" checked /> Node.js</label>
             <label><Checkbox name="module" value="python" checked /> Python</label>
@@ -34,8 +42,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', na
           </fieldset>
         </form>
         <div class="configurator-result">
-          <div class="mono-frame terminal-stage-frame" data-mono-curtain-frame>
-            <TerminalPreview prompt id="configurator-preview" showPaletteSwitch={false} />
+          <div class="mono-frame terminal-stage-frame">
+            <TerminalPreview prompt id="configurator-preview" />
           </div>
           <h2>Your setup command</h2>
           <p><Link href="/terminal/docs/#install">Install the formula</Link> before running this command.</p>

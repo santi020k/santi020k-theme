@@ -27,9 +27,9 @@ const workspaceThemePackageRoot = resolve(__dir, '..', '..', 'theme')
 const width = 1920
 const height = 1080
 
-const themePackageRoot = existsSync(join(workspaceThemePackageRoot, 'package.json')) ?
-  workspaceThemePackageRoot :
-  dirname(fileURLToPath(import.meta.resolve('@santi020k/theme/package.json')))
+const themePackageRoot = existsSync(join(workspaceThemePackageRoot, 'package.json'))
+  ? workspaceThemePackageRoot
+  : dirname(fileURLToPath(import.meta.resolve('@santi020k/theme/package.json')))
 
 const imagesDir = join(themePackageRoot, 'assets', 'chrome', 'images')
 const src = join(imagesDir, 'theme_ntp_background.svg')

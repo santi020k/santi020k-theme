@@ -5,15 +5,17 @@ import { Link } from '@santi020k/lumen-astro'
 
 import previewDark from '../../../../../packages/santi020k-obsidian-theme/assets/previews/preview-dark.png'
 import previewLight from '../../../../../packages/santi020k-obsidian-theme/assets/previews/preview-light.png'
+import MonoClosing from '../../components/MonoClosing.astro'
 import MonoHeading from '../../components/MonoHeading.astro'
 import MonoStage from '../../components/MonoStage.astro'
 import ProductAction from '../../components/ProductAction.astro'
 import ProductLayout from '../../layouts/ProductLayout.astro'
 
-const description = 'A neutral Obsidian theme for desktop, iPhone, and iPad, with dark and light notes, readable code, and coordinated navigation.'
+const description =
+  'A neutral Obsidian theme for desktop, iPhone, and iPad, with dark and light notes, readable code, and coordinated navigation.'
 ---
 <ProductLayout name="Obsidian" applicationCategory="ProductivityApplication" slug="obsidian" title="Santi020k Theme for Obsidian — A calmer place for your notes" {description}>
-  <MonoStage label="Vault theme" title="Obsidian." headingId="product-title">
+  <MonoStage label="Vault theme" title="Obsidian" headingId="product-title">
     <p>Use the same dark and light colors for links, code blocks, and navigation on desktop, iPhone, and iPad.</p>
     <Fragment slot="actions">
       <ProductAction href="/downloads/ports/santi020k-obsidian.zip" download>Download Obsidian theme</ProductAction>
@@ -24,7 +26,7 @@ const description = 'A neutral Obsidian theme for desktop, iPhone, and iPad, wit
       <li>Obsidian 1.10.6+</li>
     </ul>
     <figure slot="media" class="port-capture">
-      <div class="mono-frame" data-mono-curtain-frame>
+      <div class="mono-frame">
         <Image class="port-preview-dark" src={previewDark} alt="Obsidian in dark appearance, showing a note on charcoal, a violet file selection, code, and a table" widths={[640, 960, 1440]} sizes="(max-width: 767px) 92vw, 84rem" loading="eager" />
         <Image class="port-preview-light" src={previewLight} alt="The same Obsidian note in light appearance with a soft white page and a violet file selection" widths={[640, 960, 1440]} sizes="(max-width: 767px) 92vw, 84rem" loading="eager" />
       </div>
@@ -34,14 +36,14 @@ const description = 'A neutral Obsidian theme for desktop, iPhone, and iPad, wit
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label="Installation" title="Add the theme to a vault." count={3} headingId="install-title" />
+      <MonoHeading title="Add the theme to a vault" headingId="install-title" />
       <div class="port-columns">
-        <ol class="port-rows" data-mono-reveal="stagger">
-          <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Extract the theme</h3><p>Download the ZIP and copy its <code>Santi020k</code> folder into <code>&lt;vault&gt;/.obsidian/themes/</code>. Use your custom configuration folder if you have changed it.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(02)</span><h3>Choose Santi020k</h3><p>In Settings → Appearance, select Santi020k under Themes. Choose Light, Dark, or Adapt to system as your base color scheme. Restart Obsidian if the theme does not appear.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(03)</span><h3>Bring it to your phone</h3><p>With Obsidian Sync, enable Themes and snippets under Vault configuration sync on both devices. After sync finishes, restart the mobile app and select Santi020k under Appearance. Other sync tools must include the configuration folder.</p></li>
+        <ol class="port-rows">
+          <li><span class="mono-index" aria-hidden="true">1</span><h3>Extract the theme</h3><p>Download the ZIP and copy its <code>Santi020k</code> folder into <code>&lt;vault&gt;/.obsidian/themes/</code>. Use your custom configuration folder if you have changed it.</p></li>
+          <li><span class="mono-index" aria-hidden="true">2</span><h3>Choose Santi020k</h3><p>In Settings → Appearance, select Santi020k under Themes. Choose Light, Dark, or Adapt to system as your base color scheme. Restart Obsidian if the theme does not appear.</p></li>
+          <li><span class="mono-index" aria-hidden="true">3</span><h3>Bring it to your phone</h3><p>With Obsidian Sync, enable Themes and snippets under Vault configuration sync on both devices. After sync finishes, restart the mobile app and select Santi020k under Appearance. Other sync tools must include the configuration folder.</p></li>
         </ol>
-        <aside class="port-note" aria-labelledby="local-theme-title" data-mono-reveal>
+        <aside class="port-note" aria-labelledby="local-theme-title">
           <h3 id="local-theme-title">A simple, local theme</h3>
           <p>No plugin is required. Your native fonts, text size, editing controls, and mobile keyboard behavior are preserved.</p>
           <p>This is a manual installation. The theme is not yet listed in Obsidian’s community directory.</p>
@@ -52,13 +54,13 @@ const description = 'A neutral Obsidian theme for desktop, iPhone, and iPad, wit
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Coverage" title="Notes and navigation." headingId="coverage-title" />
+      <MonoHeading title="Notes and navigation" headingId="coverage-title" />
       <div class="port-columns">
-        <ul class="port-rows" data-mono-reveal="stagger">
-          <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Reading and writing</h3><p>Coordinated headings, links, selections, code blocks, tables, and quotations. Syntax stays readable on the canvas and selected text.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(02)</span><h3>The surrounding workspace</h3><p>Navigation, tabs, popovers, graph colors, focus borders, and status colors follow the same palette. Mobile keeps the app’s native layout.</p></li>
+        <ul class="port-rows">
+          <li><h3>Reading and writing</h3><p>Coordinated headings, links, selections, code blocks, tables, and quotations. Syntax stays readable on the canvas and selected text.</p></li>
+          <li><h3>The surrounding workspace</h3><p>Navigation, tabs, popovers, graph colors, focus borders, and status colors follow the same palette. Mobile keeps the app’s native layout.</p></li>
         </ul>
-        <aside class="port-note" aria-labelledby="restore-title" data-mono-reveal>
+        <aside class="port-note" aria-labelledby="restore-title">
           <h3 id="restore-title">Update or restore</h3>
           <p>Replace only the theme’s CSS and manifest to update. Select the default theme before removing the Santi020k folder to restore the original appearance. Your notes are untouched.</p>
           <p>Other themes, CSS snippets, and plugins can override styling. Try a clean vault when checking a visual conflict.</p>
@@ -70,4 +72,11 @@ const description = 'A neutral Obsidian theme for desktop, iPhone, and iPad, wit
       </nav>
     </section>
   </div>
+
+  <MonoClosing title="Set up Obsidian" headingId="closing-title">
+    <Fragment slot="actions">
+      <ProductAction href="/downloads/ports/santi020k-obsidian.zip" download>Download Obsidian theme</ProductAction>
+      <ProductAction href="#install" variant="secondary">Installation guide</ProductAction>
+    </Fragment>
+  </MonoClosing>
 </ProductLayout>

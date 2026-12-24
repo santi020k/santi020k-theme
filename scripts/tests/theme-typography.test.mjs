@@ -43,7 +43,7 @@ describe('public theme typography', () => {
   it('self-hosts the Inter faces instead of loading a font service', () => {
     const css = readThemeFile('typography.css')
 
-    expect(css).toContain("@import '@fontsource-variable/inter/opsz.css';")
+    expect(css).toContain('@import "@fontsource-variable/inter/opsz.css";')
 
     expect(css).not.toMatch(/fonts\.googleapis|montserrat/i)
   })

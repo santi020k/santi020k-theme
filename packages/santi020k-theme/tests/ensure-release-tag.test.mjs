@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { afterEach, describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test as it } from 'vitest'
 
 import { ensureReleaseTag } from '../scripts/ensure-release-tag.mjs'
 
@@ -60,7 +60,7 @@ afterEach(() => {
 })
 
 describe('release tag creation', () => {
-  test('creates and pushes an annotated version tag when it is missing', () => {
+  it('creates and pushes an annotated version tag when it is missing', () => {
     const fixture = createFixture()
     const git = createGitRunner()
 
@@ -74,7 +74,7 @@ describe('release tag creation', () => {
     expect(git.calls).toContainEqual(['git', ['push', 'origin', 'refs/tags/v9.8.7']])
   })
 
-  test('skips when the version tag already exists on the remote', () => {
+  it('skips when the version tag already exists on the remote', () => {
     const fixture = createFixture()
     const git = createGitRunner({ remoteTag: true })
 
@@ -89,7 +89,7 @@ describe('release tag creation', () => {
     expect(git.calls).not.toContainEqual(['git', ['push', 'origin', 'refs/tags/v9.8.7']])
   })
 
-  test('pushes an existing local version tag when the remote is missing it', () => {
+  it('pushes an existing local version tag when the remote is missing it', () => {
     const fixture = createFixture()
     const git = createGitRunner({ localTag: true })
 

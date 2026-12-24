@@ -18,26 +18,18 @@
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/packages/santi020k-chrome-theme/scripts/launch-dev-chrome.mjs",
-      "args": [
-        "--variant=dark"
-      ],
+      "args": ["--variant=dark"],
       "console": "integratedTerminal",
-      "skipFiles": [
-        "<node_internals>/**"
-      ]
+      "skipFiles": ["<node_internals>/**"]
     },
     {
       "name": "Santi020k Theme: Chrome Light",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/packages/santi020k-chrome-theme/scripts/launch-dev-chrome.mjs",
-      "args": [
-        "--variant=light"
-      ],
+      "args": ["--variant=light"],
       "console": "integratedTerminal",
-      "skipFiles": [
-        "<node_internals>/**"
-      ]
+      "skipFiles": ["<node_internals>/**"]
     }
   ]
 }

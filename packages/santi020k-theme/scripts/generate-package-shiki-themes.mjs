@@ -5,9 +5,7 @@ import { writeFileAtomicSync } from './atomic-write.mjs'
 import { fromExtensionPackage, fromRepoRoot } from './paths.mjs'
 import { baseThemeVariants } from './variants.mjs'
 
-const stripJsonComments = raw => raw
-  .replaceAll(/\/\*[\s\S]*?\*\//g, '')
-  .replaceAll(/^\s*\/\/.*$/gm, '')
+const stripJsonComments = raw => raw.replaceAll(/\/\*[\s\S]*?\*\//g, '').replaceAll(/^\s*\/\/.*$/gm, '')
 
 for (const { mode, path } of baseThemeVariants) {
   const source = fromExtensionPackage(path)

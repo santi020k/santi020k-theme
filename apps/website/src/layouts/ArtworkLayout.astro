@@ -20,10 +20,28 @@ interface Props {
   structuredData?: Parameters<typeof serializeJsonLd>[0]
 }
 
-const { title, description, pathname, image = '/og-image.png', imageAlt = 'Santi020k wallpaper gallery', structuredData } = Astro.props
-const site = defineSite({ locale: 'en_US', siteName: 'Santi020k Themes', siteUrl: 'https://theme.santi020k.com', twitter: { creator: '@santi020k', site: '@santi020k' } })
+const {
+  title,
+  description,
+  pathname,
+  image = '/og-image.png',
+  imageAlt = 'Santi020k wallpaper gallery',
+  structuredData
+} = Astro.props
+const site = defineSite({
+  locale: 'en_US',
+  siteName: 'Santi020k Themes',
+  siteUrl: 'https://theme.santi020k.com',
+  twitter: { creator: '@santi020k', site: '@santi020k' }
+})
 const canonical = new URL(pathname, site.options.siteUrl).href
-const page = site.page({ canonical, description, image: { alt: imageAlt, url: new URL(image, canonical).href }, pathname, title })
+const page = site.page({
+  canonical,
+  description,
+  image: { alt: imageAlt, url: new URL(image, canonical).href },
+  pathname,
+  title
+})
 ---
 <!doctype html>
 <html lang="en" data-santi020k-site="hub">
@@ -36,6 +54,7 @@ const page = site.page({ canonical, description, image: { alt: imageAlt, url: ne
     <meta name="color-scheme" content="dark light" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     {structuredData && <script is:inline type="application/ld+json" set:html={serializeJsonLd(structuredData)}></script>}

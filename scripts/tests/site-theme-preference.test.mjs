@@ -21,7 +21,9 @@ const createStorage = (initialTheme = null) => {
 
   return {
     getItem: vi.fn(() => theme),
-    setItem: vi.fn((_key, value) => { theme = value })
+    setItem: vi.fn((_key, value) => {
+      theme = value
+    })
   }
 }
 
@@ -110,8 +112,12 @@ describe('preferred site appearance', () => {
 
   it('handles unavailable storage methods and missing values', () => {
     const storage = {
-      getItem() { throw new Error('Storage denied') },
-      setItem() { throw new Error('Storage denied') }
+      getItem() {
+        throw new Error('Storage denied')
+      },
+      setItem() {
+        throw new Error('Storage denied')
+      }
     }
 
     const root = createRoot()
@@ -130,7 +136,9 @@ describe('preferred site appearance', () => {
 
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
-      get() { throw new Error('Storage denied') }
+      get() {
+        throw new Error('Storage denied')
+      }
     })
 
     const mediaQueryList = new EventTarget()

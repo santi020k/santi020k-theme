@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
@@ -13,12 +23,20 @@ const chrome = 'packages/santi020k-chrome-theme'
 const terminal = 'packages/santi020k-terminal-theme'
 const vscode = 'packages/santi020k-theme'
 const root = fileURLToPath(new URL('../', import.meta.url))
-const manifests = readdirSync(join(root, 'packages')).map(name => `packages/${name}`).filter(directory => existsSync(join(root, directory, 'package.json')))
+const manifests = readdirSync(join(root, 'packages'))
+  .map(name => `packages/${name}`)
+  .filter(directory => existsSync(join(root, directory, 'package.json')))
 
 const fixture = () => {
   const cwd = mkdtempSync(join(tmpdir(), 'theme-release-'))
   const env = { ...gitEnvironment(), GIT_EDITOR: 'true' }
-  const git = (...args) => execFileSync('git', ['--no-pager', ...args], { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  const git = (...args) =>
+    execFileSync('git', ['--no-pager', ...args], {
+      cwd,
+      env,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe']
+    }).trim()
 
   const write = (path, content) => {
     mkdirSync(dirname(join(cwd, path)), { recursive: true })
@@ -78,7 +96,11 @@ test('terminal-only version release does not validate or query other products', 
 
     assert.deepEqual(plan.npm, [])
 
-    await executeRelease(plan, { cwd: repo.cwd, run: (...args) => calls.push(args), publish: (...args) => calls.push(args) })
+    await executeRelease(plan, {
+      cwd: repo.cwd,
+      run: (...args) => calls.push(args),
+      publish: (...args) => calls.push(args)
+    })
 
     assert.deepEqual(calls, [])
 
@@ -89,12 +111,17 @@ test('terminal-only version release does not validate or query other products', 
     const output = join(repo.cwd, 'plan-output')
 
     const result = spawnSync(process.execPath, [join(root, 'scripts/release-changed.mjs'), '--plan'], {
-      cwd: repo.cwd, encoding: 'utf8', env: { ...gitEnvironment(), RELEASE_FULL: 'false', GITHUB_OUTPUT: output },
+      cwd: repo.cwd,
+      encoding: 'utf8',
+      env: { ...gitEnvironment(), RELEASE_FULL: 'false', GITHUB_OUTPUT: output }
     })
 
     assert.equal(result.status, 0, result.stderr)
 
-    assert.equal(readFileSync(output, 'utf8'), 'full=false\nnpm=false\nvscode=false\nchrome=false\nterminal=true\nneovim=false\npending=false\n')
+    assert.equal(
+      readFileSync(output, 'utf8'),
+      'full=false\nnpm=false\nvscode=false\nchrome=false\nterminal=true\nneovim=false\npending=false\n'
+    )
   } finally {
     repo.close()
   }
@@ -144,7 +171,11 @@ test('pending changesets are captured from the checked commit, independently of 
 
     assert.equal(planRelease({ cwd: repo.cwd }).pendingChangesets, false)
 
-    assert.equal(pendingSource.pendingChangesets, true, 'a generated branch consuming the changeset cannot change the original plan')
+    assert.equal(
+      pendingSource.pendingChangesets,
+      true,
+      'a generated branch consuming the changeset cannot change the original plan'
+    )
   } finally {
     repo.close()
   }
@@ -188,25 +219,34 @@ test('Chrome workflow publishes only a committed Chrome version change or a manu
       writeFileSync(resultPath, '')
 
       const result = spawnSync('bash', ['-e', '-c', planScript], {
-        cwd: repo.cwd, encoding: 'utf8',
+        cwd: repo.cwd,
+        encoding: 'utf8',
         env: {
-          ...gitEnvironment(), GITHUB_EVENT_NAME: event, GITHUB_OUTPUT: resultPath, GITHUB_STEP_SUMMARY: summaryPath,
-        },
+          ...gitEnvironment(),
+          GITHUB_EVENT_NAME: event,
+          GITHUB_OUTPUT: resultPath,
+          GITHUB_STEP_SUMMARY: summaryPath
+        }
       })
 
       assert.equal(result.status, 0, result.stderr)
 
-      return readFileSync(resultPath, 'utf8').split('\n').find(line => line.startsWith('chrome='))
+      return readFileSync(resultPath, 'utf8')
+        .split('\n')
+        .find(line => line.startsWith('chrome='))
     }
 
     // The fixture runs the workflow's shell, using the real planner as a CLI.
-    for (const script of ['release-changed.mjs', 'changesets-release-output.mjs', 'ci-scope.mjs']) {
+    for (const script of ['release-changed.mjs', 'ci-scope.mjs']) {
       repo.write(`scripts/${script}`, readFileSync(join(root, 'scripts', script)))
     }
 
     repo.write(`${chrome}/manifest.json`, '{"version":"1.0.0","name":"Changed theme"}')
 
-    repo.write(`${chrome}/package.json`, '{"name":"santi020k-chrome-theme","version":"1.0.0","description":"Changed metadata"}')
+    repo.write(
+      `${chrome}/package.json`,
+      '{"name":"santi020k-chrome-theme","version":"1.0.0","description":"Changed metadata"}'
+    )
 
     repo.commit()
 
@@ -248,13 +288,17 @@ test('first-parent comparison does not re-release a previous main package bump',
 
     assert.deepEqual(planRelease({ cwd: repo.cwd }).changed, [terminal])
 
-    assert.deepEqual(planRelease({ cwd: repo.cwd, head: previousMain }).changed, [vscode], 'manual recovery may target the exact earlier release commit')
+    assert.deepEqual(
+      planRelease({ cwd: repo.cwd, head: previousMain }).changed,
+      [vscode],
+      'manual recovery may target the exact earlier release commit'
+    )
   } finally {
     repo.close()
   }
 })
 
-test('VS Code scoped release validates and packages before publishing and preserves Changesets reporting', async () => {
+test('VS Code scoped release validates and packages before publishing', async () => {
   const repo = fixture()
 
   try {
@@ -264,12 +308,21 @@ test('VS Code scoped release validates and packages before publishing and preser
 
     const calls = []
 
-    await executeRelease(planRelease({ cwd: repo.cwd }), { cwd: repo.cwd, run: (command, args) => calls.push([command, ...args]), publish: () => assert.fail('npm must not be queried') })
+    await executeRelease(planRelease({ cwd: repo.cwd }), {
+      cwd: repo.cwd,
+      run: (command, args) => calls.push([command, ...args]),
+      publish: () => assert.fail('npm must not be queried')
+    })
 
     assert.deepEqual(calls, [
       [process.execPath, 'scripts/publish-registries.mjs', '--check-access'],
-      ...['validate:themes', 'validate:marketplace', 'package', 'check:vsix', 'release:validated'].map(script => ['pnpm', '--filter', script === 'release:validated' ? 'santi020k-theme' : `./${vscode}`, 'run', script]),
-      [process.execPath, 'scripts/report-vscode-release.mjs'],
+      ...['validate:themes', 'validate:marketplace', 'package', 'check:vsix', 'release:validated'].map(script => [
+        'pnpm',
+        '--filter',
+        script === 'release:validated' ? 'santi020k-theme' : `./${vscode}`,
+        'run',
+        script
+      ])
     ])
   } finally {
     repo.close()
@@ -294,17 +347,35 @@ test('npm and other product validators are selected only by version changes', as
 
     assert.equal(plan.neovim, true)
 
-    await executeRelease(plan, { cwd: repo.cwd, run: (command, args) => tasks.push([command, ...args]), publish: async ({ directory }) => { published.push(directory) } })
+    await executeRelease(plan, {
+      cwd: repo.cwd,
+      run: (command, args) => tasks.push([command, ...args]),
+      publish: async ({ directory }) => {
+        published.push(directory)
+      }
+    })
 
     assert.deepEqual(published, ['packages/theme-core'])
 
-    assert.equal(tasks.some(args => args.includes('./packages/santi020k-neovim-theme')), true)
+    assert.equal(
+      tasks.some(args => args.includes('./packages/santi020k-neovim-theme')),
+      true
+    )
 
-    assert.equal(tasks.some(args => args.includes('./packages/theme')), false)
+    assert.equal(
+      tasks.some(args => args.includes('./packages/theme')),
+      false
+    )
 
-    assert.equal(tasks.some(args => args.includes('release:validated')), false)
+    assert.equal(
+      tasks.some(args => args.includes('release:validated')),
+      false
+    )
 
-    assert.equal(tasks.some(args => args.includes('--check-access')), false)
+    assert.equal(
+      tasks.some(args => args.includes('--check-access')),
+      false
+    )
   } finally {
     repo.close()
   }
@@ -336,9 +407,15 @@ test('unavailable history, new package layouts and explicit full recovery use th
 
     const calls = []
 
-    await executeRelease(planRelease({ full: true }), { run: (command, args) => calls.push([command, ...args]), publish: () => assert.fail('full runner already owns npm publication') })
+    await executeRelease(planRelease({ full: true }), {
+      run: (command, args) => calls.push([command, ...args]),
+      publish: () => assert.fail('full runner already owns npm publication')
+    })
 
-    assert.deepEqual(calls, [[process.execPath, 'scripts/publish-registries.mjs', '--check-access'], ['pnpm', 'run', 'release']])
+    assert.deepEqual(calls, [
+      [process.execPath, 'scripts/publish-registries.mjs', '--check-access'],
+      ['pnpm', 'run', 'release']
+    ])
   } finally {
     repo.close()
   }
@@ -353,7 +430,9 @@ test('VSIX access checks exchange GitHub OIDC only for missing Marketplace versi
     const calls = join(repo.cwd, 'calls')
 
     // Check the Marketplace token exchange with local responses and no network or credentials.
-    repo.write('fetch.mjs', `import assert from 'node:assert/strict'
+    repo.write(
+      'fetch.mjs',
+      `import assert from 'node:assert/strict'
 import { appendFileSync } from 'node:fs'
 
 globalThis.fetch = async (url, options) => {
@@ -382,15 +461,19 @@ globalThis.fetch = async (url, options) => {
   if (process.env.DENIED === 'empty-credential') return Response.json({ credential: '' })
   return Response.json({ credential: 'fixture-credential' })
 }
-`)
+`
+    )
 
-    repo.write('pnpm', `#!/bin/sh
+    repo.write(
+      'pnpm',
+      `#!/bin/sh
 case "$*" in
   "exec vsce show santi020k.santi020k-theme --json") echo "$MARKETPLACE" ;;
   "exec ovsx verify-pat santi020k") echo ovsx >> "$CALLS"; test "$DENIED" != ovsx ;;
   *) echo unexpected >> "$CALLS"; exit 2 ;;
 esac
-`)
+`
+    )
 
     chmodSync(join(repo.cwd, 'pnpm'), 0o755)
 
@@ -398,8 +481,15 @@ esac
       writeFileSync(calls, '')
 
       const result = spawnSync(process.execPath, ['--import', join(repo.cwd, 'fetch.mjs'), script, '--check-access'], {
-        cwd, encoding: 'utf8',
-        env: { PATH: repo.cwd, CALLS: calls, MARKETPLACE: JSON.stringify({ versions: [{ version: marketplace }] }), OPEN_VERSION: open, ...credentials },
+        cwd,
+        encoding: 'utf8',
+        env: {
+          PATH: repo.cwd,
+          CALLS: calls,
+          MARKETPLACE: JSON.stringify({ versions: [{ version: marketplace }] }),
+          OPEN_VERSION: open,
+          ...credentials
+        }
       })
 
       assert.doesNotMatch(result.stdout + result.stderr, /fixture-(?:credential|identity|request|legacy)/u)
@@ -414,7 +504,7 @@ esac
     const actions = {
       GITHUB_ACTIONS: 'true',
       ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.actions.githubusercontent.com/token',
-      ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'fixture-request',
+      ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'fixture-request'
     }
 
     const credentials = { ...actions, OVSX_PAT: 'fixture' }
@@ -425,7 +515,7 @@ esac
       [old, old, credentials, ['github', 'exchange', 'ovsx']],
       [old, current, { ...actions, VSCE_PAT: 'fixture-legacy' }, ['github', 'exchange']],
       [current, old, { OVSX_PAT: 'fixture' }, ['ovsx']],
-      [current, current, {}, []],
+      [current, current, {}, []]
     ]) {
       const result = check(marketplace, open, env)
 
@@ -449,7 +539,10 @@ esac
 
       assert.notEqual(denied.status, 0)
 
-      assert.deepEqual(denied.checks, ['github', 'empty-identity'].includes(failure) ? ['github'] : ['github', 'exchange'])
+      assert.deepEqual(
+        denied.checks,
+        ['github', 'empty-identity'].includes(failure) ? ['github'] : ['github', 'exchange']
+      )
     }
 
     assert.notEqual(check(old, old, { ...credentials, DENIED: 'ovsx' }).status, 0)
@@ -460,7 +553,10 @@ esac
 
     assert.deepEqual(redirected.checks, [])
 
-    repo.write(`${vscode}/package.json`, JSON.stringify({ name: 'another-extension', publisher: 'santi020k', version: current }))
+    repo.write(
+      `${vscode}/package.json`,
+      JSON.stringify({ name: 'another-extension', publisher: 'santi020k', version: current })
+    )
 
     const wrongExtension = check(old, current, actions)
 
@@ -485,44 +581,43 @@ test('registry access or validation failure prevents all publication', async () 
     const plan = planRelease({ cwd: repo.cwd })
 
     for (const failAt of ['--check-access', 'validate', 'check:vsix']) {
-      await assert.rejects(executeRelease(plan, {
-        cwd: repo.cwd,
-        run: (command, args, { cwd }) => {
-          if (args.includes('--check-access')) assert.equal(cwd, join(repo.cwd, vscode))
+      await assert.rejects(
+        executeRelease(plan, {
+          cwd: repo.cwd,
+          run: (command, args, { cwd }) => {
+            if (args.includes('--check-access')) assert.equal(cwd, join(repo.cwd, vscode))
 
-          if (args.includes(failAt)) throw new Error('preflight failed')
-        },
-        publish: () => assert.fail('must not publish'),
-      }), /preflight failed/u)
+            if (args.includes(failAt)) throw new Error('preflight failed')
+          },
+          publish: () => assert.fail('must not publish')
+        }),
+        /preflight failed/u
+      )
     }
   } finally {
     repo.close()
   }
 })
 
-test('npm recovery skips an existing version but still reports it to Changesets', async () => {
+test('npm recovery skips an existing version', async () => {
   const repo = fixture()
 
   try {
-    const reports = []
     const requests = []
 
     await publishNpmPackage({
-      directory: 'packages/theme-core', cwd: repo.cwd, env: {},
+      directory: 'packages/theme-core',
+      cwd: repo.cwd,
+      env: {},
       request: async url => {
         requests.push(url.href)
 
         return { ok: true, json: async () => ({ versions: { '1.0.0': {} } }) }
       },
-      run: () => assert.fail('must not republish'),
-      report: async value => { reports.push(value) },
+      run: () => assert.fail('must not republish')
     })
 
     assert.deepEqual(requests, ['https://registry.npmjs.org/%40santi020k%2Ftheme-core'])
-
-    assert.equal(reports.length, 1)
-
-    assert.equal(reports[0].version, '1.0.0')
   } finally {
     repo.close()
   }
@@ -532,11 +627,20 @@ test('npm registry errors fail closed; unpublished versions require OIDC', async
   const repo = fixture()
 
   try {
-    for (const [response, message] of [[{ ok: false, status: 503 }, /Unable to check npm/u], [{ ok: false, status: 404 }, /OIDC/u]]) {
-      await assert.rejects(publishNpmPackage({
-        directory: 'packages/theme', cwd: repo.cwd, env: {}, request: async () => response,
-        run: () => assert.fail('must not publish'), report: () => assert.fail('must not report'),
-      }), message)
+    for (const [response, message] of [
+      [{ ok: false, status: 503 }, /Unable to check npm/u],
+      [{ ok: false, status: 404 }, /OIDC/u]
+    ]) {
+      await assert.rejects(
+        publishNpmPackage({
+          directory: 'packages/theme',
+          cwd: repo.cwd,
+          env: {},
+          request: async () => response,
+          run: () => assert.fail('must not publish')
+        }),
+        message
+      )
     }
   } finally {
     repo.close()
@@ -551,8 +655,16 @@ test('npm publishes only the selected package using token-free OIDC and cleans i
     let archiveDirectory
 
     await publishNpmPackage({
-      directory: 'packages/theme', cwd: repo.cwd,
-      env: { GITHUB_ACTIONS: 'true', ACTIONS_ID_TOKEN_REQUEST_URL: 'url', ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'token', NODE_AUTH_TOKEN: 'secret', NPM_TOKEN: 'secret', NPM_CONFIG_USERCONFIG: 'private' },
+      directory: 'packages/theme',
+      cwd: repo.cwd,
+      env: {
+        GITHUB_ACTIONS: 'true',
+        ACTIONS_ID_TOKEN_REQUEST_URL: 'url',
+        ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'token',
+        NODE_AUTH_TOKEN: 'secret',
+        NPM_TOKEN: 'secret',
+        NPM_CONFIG_USERCONFIG: 'private'
+      },
       request: async () => ({ ok: false, status: 404 }),
       run: (command, args, options) => {
         calls.push([command, args])
@@ -570,8 +682,7 @@ test('npm publishes only the selected package using token-free OIDC and cleans i
 
           writeFileSync(join(archiveDirectory, 'theme.tgz'), 'archive')
         }
-      },
-      report: async ({ name }) => { assert.equal(name, '@santi020k/theme') },
+      }
     })
 
     assert.equal(calls.length, 2)
@@ -584,7 +695,7 @@ test('npm publishes only the selected package using token-free OIDC and cleans i
   }
 })
 
-test('metadata checks ordinary pending-changeset branches and exempts genuine prepared VS Code and terminal releases', () => {
+test('metadata checks ordinary pending-change branches and exempts genuine prepared VS Code and terminal releases', () => {
   const repo = fixture()
 
   try {
@@ -595,25 +706,29 @@ test('metadata checks ordinary pending-changeset branches and exempts genuine pr
 
     symlinkSync(process.execPath, join(bin, 'node'))
 
-    writeFileSync(join(bin, 'gh'), `#!${process.execPath}\nconsole.log(JSON.stringify({title:'fix(terminal): release',labels:[],headRefName:process.env.TEST_BRANCH}))\n`)
+    writeFileSync(
+      join(bin, 'gh'),
+      `#!${process.execPath}\nconsole.log(JSON.stringify({title:'fix(terminal): release',labels:[],headRefName:process.env.TEST_BRANCH}))\n`
+    )
 
-    writeFileSync(join(bin, 'pnpm'), `#!${process.execPath}
+    writeFileSync(
+      join(bin, 'quality'),
+      `#!${process.execPath}
 const fs = require('node:fs')
 fs.appendFileSync(process.env.TEST_CALLS, process.argv.slice(2).join(' ')+'\\n')
-if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSON.stringify({releases: []}))
-`)
+if (process.argv[2] === 'release') console.log(JSON.stringify({releases: []}))
+`
+    )
 
     repo.write('scripts/check-theme-versions.mjs', readFileSync(join(root, 'scripts/check-theme-versions.mjs')))
 
-    repo.write('.changeset/config.json', JSON.stringify({ linked: [] }))
-
     chmodSync(join(bin, 'gh'), 0o755)
 
-    chmodSync(join(bin, 'pnpm'), 0o755)
+    chmodSync(join(bin, 'quality'), 0o755)
 
-    repo.write('.changeset/pending.md', 'pending changeset')
+    repo.write('.changeset/pending.md', 'pending change')
 
-    for (const [branch, vscodeVersion, terminalVersion, changesetRequired] of [
+    for (const [branch, vscodeVersion, terminalVersion, changeRequired] of [
       ['release/v1.1.1', '1.0.0', '1.0.0', true],
       ['release/v1.0.0', '1.0.0', '1.0.0', true],
       ['release/v999.0.0', '1.0.0', '1.0.0', true],
@@ -621,7 +736,7 @@ if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSO
       ['release/v1.1.1', '1.0.0', '1.1.1', false],
       ['release/v1.1.1', '1.0.0', '1.1.2', true],
       ['release/v4.1.0', '1.0.0', '1.1.1', true],
-      ['changeset-release/main', '1.0.0', '1.0.0', false],
+      ['release/next', '1.0.0', '1.0.0', false]
     ]) {
       repo.version(vscode, vscodeVersion)
 
@@ -630,20 +745,32 @@ if (process.argv.includes('--output')) fs.writeFileSync(process.argv.at(-1), JSO
       writeFileSync(calls, '')
 
       const result = spawnSync('bash', [join(root, 'scripts/check-pr-metadata.sh')], {
-        cwd: repo.cwd, encoding: 'utf8',
-        env: { ...gitEnvironment(), PATH: `${bin}:${process.env.PATH}`, TEST_BRANCH: branch, TEST_CALLS: calls, PR_NUMBER: '123', GITHUB_REPOSITORY: 'owner/repo' },
+        cwd: repo.cwd,
+        encoding: 'utf8',
+        env: {
+          ...gitEnvironment(),
+          PATH: `${bin}:${process.env.PATH}`,
+          TEST_BRANCH: branch,
+          TEST_CALLS: calls,
+          PR_NUMBER: '123',
+          GITHUB_REPOSITORY: 'owner/repo'
+        }
       })
 
       assert.equal(result.status, 0, result.stderr)
 
-      assert.equal(readFileSync(calls, 'utf8').includes('changeset status --since=origin/main'), changesetRequired, branch)
+      assert.equal(
+        readFileSync(calls, 'utf8').includes('release status --since origin/main --format json'),
+        changeRequired,
+        branch
+      )
     }
   } finally {
     repo.close()
   }
 })
 
-test('release workflow keeps Changesets, conditional runtimes and exact-commit terminal recovery', () => {
+test('release workflow keeps Quality releases, conditional runtimes and exact-commit terminal recovery', () => {
   const workflow = readFileSync(join(root, '.github/workflows/release.yml'), 'utf8')
 
   assert.match(workflow, /environment:\s+name: release\s/u)
@@ -652,25 +779,46 @@ test('release workflow keeps Changesets, conditional runtimes and exact-commit t
 
   assert.doesNotMatch(workflow, /VSCE_PAT/u)
 
-  assert.match(workflow, /uses: changesets\/action@/u)
+  assert.doesNotMatch(workflow, /changesets\/action/u)
 
-  assert.ok(workflow.includes('github-token: ${{ secrets.CHANGESETS_TOKEN || github.token }}'))
+  assert.match(workflow, /persist-credentials: false/u)
 
-  const changesetsStep = workflow.split('      - name: Create release pull request or publish')[1].split('      - name:')[0]
+  const step = name => workflow.split(`      - name: ${name}\n`)[1].split('      - name:')[0]
 
-  assert.doesNotMatch(changesetsStep, /GITHUB_TOKEN:/u)
+  assert.match(step('Prepare the release pull request'), /if: steps\.scope\.outputs\.pending == 'true'/u)
 
-  assert.match(workflow, /publish-script: node scripts\/release-changed\.mjs/u)
+  assert.match(step('Prepare the release pull request'), /run: quality release pr\n/u)
+
+  assert.match(step('Validate and publish changed packages'), /run: node scripts\/release-changed\.mjs\n/u)
+
+  assert.match(step('Tag and create GitHub Releases'), /run: quality release publish\n/u)
+
+  for (const name of ['Validate and publish changed packages', 'Tag and create GitHub Releases']) {
+    assert.match(step(name), /if: steps\.scope\.outputs\.pending == 'false'/u)
+
+    assert.doesNotMatch(step(name), /GITHUB_TOKEN:/u)
+  }
+
+  assert.equal(
+    workflow.indexOf('run: node scripts/release-changed.mjs\n') < workflow.indexOf('run: quality release publish\n'),
+    true,
+    'versions must be published before Quality tags them'
+  )
 
   assert.match(workflow, /if: steps\.scope\.outputs\.neovim == 'true'/u)
 
   assert.match(workflow, /if: steps\.scope\.outputs\.npm == 'true'/u)
 
-  for (const product of ['vscode', 'terminal']) {
-    assert.equal(workflow.includes(`if: steps.scope.outputs.${product} == 'true' && steps.scope.outputs.pending == 'false'`), true)
-  }
+  assert.equal(
+    workflow.includes("if: steps.scope.outputs.terminal == 'true' && steps.scope.outputs.pending == 'false'"),
+    true
+  )
 
-  assert.equal(workflow.indexOf('id: scope') < workflow.indexOf('id: changesets'), true, 'pending state must be captured before Changesets switches branches')
+  assert.equal(
+    workflow.indexOf('id: scope') < workflow.indexOf('run: quality release pr'),
+    true,
+    'pending state must be captured before Quality switches branches'
+  )
 
   assert.match(workflow, /gh workflow run terminal-release\.yml --ref main -f release_commit="\$RELEASE_COMMIT"/u)
 

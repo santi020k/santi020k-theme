@@ -27,7 +27,19 @@ cli = cli.replace('readonly VERSION=${SANTI020K_VERSION:-0.1.0}', `readonly VERS
 
 writeFileSync(resolve(stage, 'bin', 'santi020k-terminal'), cli, { mode: 0o755 })
 
-for (const directory of ['zsh', 'bash', 'fish', 'starship', 'iterm2', 'ghostty', 'kitty', 'wezterm', 'windows-terminal', 'alacritty', 'completions']) {
+for (const directory of [
+  'zsh',
+  'bash',
+  'fish',
+  'starship',
+  'iterm2',
+  'ghostty',
+  'kitty',
+  'wezterm',
+  'windows-terminal',
+  'alacritty',
+  'completions'
+]) {
   cpSync(resolve(root, directory), resolve(stage, 'share', 'santi020k-terminal', directory), { recursive: true })
 }
 
@@ -36,8 +48,9 @@ const archiveEntries = []
 const normalizeTree = (directory, relative = releaseName) => {
   archiveEntries.push(relative)
 
-  const entries = readdirSync(directory, { withFileTypes: true })
-    .sort((left, right) => left.name.localeCompare(right.name))
+  const entries = readdirSync(directory, { withFileTypes: true }).sort((left, right) =>
+    left.name.localeCompare(right.name)
+  )
 
   for (const entry of entries) {
     const path = resolve(directory, entry.name)
@@ -58,20 +71,24 @@ normalizeTree(stage)
 
 writeFileSync(fileList, `${archiveEntries.join('\n')}\n`)
 
-execFileSync('tar', [
-  '--format=ustar',
-  '--uid=0',
-  '--gid=0',
-  '--uname=root',
-  '--gname=root',
-  '--no-recursion',
-  '-cf',
-  tarArchive,
-  '-C',
-  dist,
-  '-T',
-  fileList
-], { env: { ...process.env, COPYFILE_DISABLE: '1' } })
+execFileSync(
+  'tar',
+  [
+    '--format=ustar',
+    '--uid=0',
+    '--gid=0',
+    '--uname=root',
+    '--gname=root',
+    '--no-recursion',
+    '-cf',
+    tarArchive,
+    '-C',
+    dist,
+    '-T',
+    fileList
+  ],
+  { env: { ...process.env, COPYFILE_DISABLE: '1' } }
+)
 
 writeFileSync(archive, gzipSync(readFileSync(tarArchive), { level: 9, mtime: 0 }))
 
@@ -87,6 +104,9 @@ const formula = readFileSync(resolve(root, 'homebrew', 'santi020k-terminal.rb.te
 
 writeFileSync(resolve(dist, 'santi020k-terminal.rb'), formula)
 
-writeFileSync(resolve(dist, 'release.json'), `${JSON.stringify({ version, archive: `${releaseName}.tar.gz`, sha256 }, null, 2)}\n`)
+writeFileSync(
+  resolve(dist, 'release.json'),
+  `${JSON.stringify({ version, archive: `${releaseName}.tar.gz`, sha256 }, null, 2)}\n`
+)
 
 console.log(`Created ${archive}\nSHA-256: ${sha256}`)

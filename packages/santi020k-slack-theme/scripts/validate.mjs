@@ -6,7 +6,9 @@ import { contrastRatio } from '../../../scripts/lib/color-contrast.mjs'
 for (const appearance of ['dark', 'light']) {
   const root = resolve(import.meta.dirname, '..', 'themes')
   const theme = JSON.parse(readFileSync(resolve(root, `santi020k-${appearance}.json`), 'utf8'))
-  const legacy = readFileSync(resolve(root, `santi020k-${appearance}.legacy.txt`), 'utf8').trim().split(',')
+  const legacy = readFileSync(resolve(root, `santi020k-${appearance}.legacy.txt`), 'utf8')
+    .trim()
+    .split(',')
 
   if (theme.appearance !== appearance || legacy.length !== 8 || theme.legacy.join(',') !== legacy.join(',')) {
     throw new Error(`Slack ${appearance} theme has invalid metadata or legacy color count.`)

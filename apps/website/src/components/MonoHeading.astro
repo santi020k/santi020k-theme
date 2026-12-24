@@ -1,32 +1,22 @@
 ---
-/**
- * A section heading in the studio voice: a parenthetical label, a display title whose last
- * word keeps the violet period, an optional superscript count, and an aside on the baseline
- * (the default slot). The title rises letter by letter as it enters.
- */
-import { titleParts } from '../utils/title-parts'
-
+/** A section title on the character grid, with an optional aside on its baseline (the slot). */
 interface Props {
-  label: string
   title: string
-  count?: number | undefined
   headingId?: string | undefined
   level?: 2 | 3
   class?: string | undefined
 }
 
-const { class: className, count, headingId, label, level = 2, title } = Astro.props
+const { class: className, headingId, level = 2, title } = Astro.props
 const Heading = level === 2 ? 'h2' : 'h3'
-const { head, last, stop } = titleParts(title)
 const hasAside = Astro.slots.has('default')
-// Reserve room for the period and count on the last word, even at large text settings.
-const wordLength = Math.max(4, ...head.split(/\s+/u).map(word => word.length), last.length + (count === undefined ? 1 : 3))
+// Every glyph has the same width, so the longest word sets the size that always fits.
+const wordLength = Math.max(4, ...title.split(/\s+/u).map(word => word.length))
 ---
 
 <div class:list={['mono-section-head', className]}>
   <div style={`--heading-word: ${wordLength}`}>
-    <p class="mono-kicker"><span class="mono-label">{label}</span></p>
-    <Heading id={headingId} class="mono-heading" data-mono-split>{head}<span class="mono-keep">{last}{stop && <span data-mono-stop>.</span>}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}</span></Heading>
+    <Heading id={headingId} class="mono-heading">{title}</Heading>
   </div>
-  {hasAside && <p data-mono-reveal><slot /></p>}
+  {hasAside && <p><slot /></p>}
 </div>

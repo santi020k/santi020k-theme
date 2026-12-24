@@ -3,17 +3,16 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test as it } from 'vitest'
 
 import { extensionPackageDir, fromExtensionPackage } from '../scripts/paths.mjs'
 import { sourceThemeVariants } from '../scripts/variants.mjs'
 
-const readBaseThemes = root => new Map(
-  sourceThemeVariants.map(({ path }) => [path, readFileSync(join(root, path), 'utf8')])
-)
+const readBaseThemes = root =>
+  new Map(sourceThemeVariants.map(({ path }) => [path, readFileSync(join(root, path), 'utf8')]))
 
 describe('generated base themes', () => {
-  test('checked-in base themes match the token source output', () => {
+  it('checked-in base themes match the token source output', () => {
     const fixture = mkdtempSync(join(tmpdir(), 'santi-base-themes-'))
 
     try {

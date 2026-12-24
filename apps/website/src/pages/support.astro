@@ -17,7 +17,8 @@ import SharedFooter from '../components/SharedFooter.astro'
 import SharedHeader from '../components/SharedHeader.astro'
 
 const repository = 'https://github.com/santi020k/santi020k-theme'
-const description = 'Report theme bugs, request coverage, suggest improvements, and follow published releases for the Santi020k Theme family.'
+const description =
+  'Report theme bugs, request coverage, suggest improvements, and follow published releases for the Santi020k Theme family.'
 
 const site = defineSite({
   locale: 'en_US',
@@ -44,9 +45,27 @@ const structuredData = serializeJsonLd({
 })
 
 const options = [
-  { title: 'Report a bug', icon: 'bug', template: 'bug_report.yml', description: 'Unexpected colors, broken installs, or a website problem? Include the affected tool, package version, theme variant, and steps to reproduce.' },
-  { title: 'Improve theme coverage', icon: 'swatch-book', template: 'theme_request.yml', description: 'Request a missing UI color, language scope, or accessibility improvement. Add the token or a small code sample and compare dark and light modes.' },
-  { title: 'Suggest a feature', icon: 'lightbulb', template: 'feature_request.yml', description: 'Bring an idea for a platform, package, documentation, or workflow. Explain the goal and how the change would help your everyday setup.' }
+  {
+    title: 'Report a bug',
+    icon: 'bug',
+    template: 'bug_report.yml',
+    description:
+      'Unexpected colors, broken installs, or a website problem? Include the affected tool, package version, theme variant, and steps to reproduce.'
+  },
+  {
+    title: 'Improve theme coverage',
+    icon: 'swatch-book',
+    template: 'theme_request.yml',
+    description:
+      'Request a missing UI color, language scope, or accessibility improvement. Add the token or a small code sample and compare dark and light modes.'
+  },
+  {
+    title: 'Suggest a feature',
+    icon: 'lightbulb',
+    template: 'feature_request.yml',
+    description:
+      'Bring an idea for a platform, package, documentation, or workflow. Explain the goal and how the change would help your everyday setup.'
+  }
 ] as const
 ---
 <!doctype html>
@@ -59,6 +78,7 @@ const options = [
     <meta name="author" content="Santiago Molina" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <script is:inline type="application/ld+json" set:html={structuredData}></script>
@@ -66,7 +86,7 @@ const options = [
   <body>
     <SharedHeader />
     <main class="support-page documentation-page">
-      <MonoStage label="Issues & requests" title="Support." headingId="support-title">
+      <MonoStage label="Issues & requests" title="Support" headingId="support-title">
         <p>Report a bug, request a theme, or suggest a change.</p>
         <p>Search for an existing report before opening a new one. Sign in to GitHub to post or subscribe.</p>
         <Fragment slot="actions">
@@ -76,11 +96,10 @@ const options = [
 
       <div class="mono-sheet port-sheet">
         <section class="mono-shell port-section" aria-labelledby="options-title">
-          <MonoHeading label="Open an issue" title="Issue templates." count={options.length} headingId="options-title">Each template asks for the details that make a report easy to reproduce and follow.</MonoHeading>
-          <ul class="port-rows support-options" data-mono-reveal="stagger">
-            {options.map((option, position) => (
+          <MonoHeading title="Issue templates" headingId="options-title">Each template asks for the details that make a report easy to reproduce and follow.</MonoHeading>
+          <ul class="port-rows support-options">
+            {options.map(option => (
               <li>
-                <span class="mono-index" aria-hidden="true">({String(position + 1).padStart(2, '0')})</span>
                 <h3 class="support-option-title"><Icon name={option.icon} decorative />{option.title}</h3>
                 <div>
                   <p>{option.description}</p>
@@ -92,8 +111,8 @@ const options = [
         </section>
 
         <section class="mono-shell port-section" aria-labelledby="follow-title">
-          <MonoHeading label="After you post" title="Releases and security." headingId="follow-title" />
-          <div class="support-details" data-mono-reveal="stagger">
+          <MonoHeading title="Releases and security" headingId="follow-title" />
+          <div class="support-details">
             <section class="port-note" aria-labelledby="progress-title">
               <h3 id="progress-title">Follow a change to release</h3>
               <p>Subscribe to an issue for updates and linked pull requests. A closed issue or merged pull request can still be waiting for publication. Check the release notes for the version that includes it.</p>

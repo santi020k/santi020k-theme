@@ -1,9 +1,16 @@
 ---
 import { ButtonLink, CopyButton, Field, Icon, Label, Link, Select } from '@santi020k/lumen-astro'
 
-import { appearances, devices, downloadHref, exportProfiles, previewHref, resolutions, type wallpaperDesigns, wallpaperHref } from '../../../../artwork/wallpaper-catalog.mjs'
-
-import RollText from './RollText.astro'
+import {
+  appearances,
+  devices,
+  downloadHref,
+  exportProfiles,
+  previewHref,
+  resolutions,
+  type wallpaperDesigns,
+  wallpaperHref
+} from '../../../../artwork/wallpaper-catalog.mjs'
 
 interface Props {
   design: (typeof wallpaperDesigns)[number]
@@ -15,15 +22,23 @@ const { design, modal = false } = Astro.props
 const exportNote = {
   procedural: 'Rendered at 3840 × 2160 for desktop, with a separate portrait composition for phones.',
   vector: 'Vector artwork exported at the original size or smaller.',
-  imagegen: 'These sizes come from AI-generated raster artwork. A 4K export fits a 4K screen but retains the detail of the original.'
+  imagegen:
+    'These sizes come from AI-generated raster artwork. A 4K export fits a 4K screen but retains the detail of the original.'
 }[design.medium]
 
 const prefix = `wallpaper-${design.slug}`
-const variants = appearances.flatMap(appearance => devices.map(device => ({ appearance, device, src: previewHref(design.slug, appearance, device), alt: `${design.alt}, ${appearance} ${device === 'mobile' ? 'phone' : 'desktop'} composition` })))
+const variants = appearances.flatMap(appearance =>
+  devices.map(device => ({
+    appearance,
+    device,
+    src: previewHref(design.slug, appearance, device),
+    alt: `${design.alt}, ${appearance} ${device === 'mobile' ? 'phone' : 'desktop'} composition`
+  }))
+)
 ---
     <div class="wallpaper-workspace" data-wallpaper-design={design.slug}>
       <div class="wallpaper-artwork">
-        <div class="wallpaper-stage" data-wallpaper-stage data-mono-curtain-frame={!modal}>
+        <div class="wallpaper-stage" data-wallpaper-stage>
           {variants.map((variant, index) => <img data-wallpaper-preview data-appearance={variant.appearance} data-device={variant.device} src={variant.src} alt={variant.alt} width={variant.device === 'desktop' ? 1920 : 1080} height={variant.device === 'desktop' ? 1080 : 2340} loading={modal || index !== 0 ? 'lazy' : 'eager'} fetchpriority={modal || index !== 0 ? 'auto' : 'high'} hidden={index !== 0} />)}
         </div>
         <div class="wallpaper-caption">
@@ -43,14 +58,14 @@ const variants = appearances.flatMap(appearance => devices.map(device => ({ appe
           </div>
           {devices.map(device => <Field data-wallpaper-resolution={device} hidden={device === 'mobile'}><Label for={`${prefix}-${device}-resolution`}>Resolution</Label><Select id={`${prefix}-${device}-resolution`} name={`${device}-resolution`} value={device === 'mobile' ? '1170x2532' : '2560x1440'} options={resolutions.filter(size => size.device === device).map(size => ({ label: size.label, value: size.id }))} /></Field>)}
           <Field><Label for={`${prefix}-profile`}>Format & quality</Label><Select id={`${prefix}-profile`} name="profile" value="webp-high" options={exportProfiles.map(profile => ({ label: profile.label, value: profile.id }))} /></Field>
-          <ButtonLink class="mono-pill wallpaper-download" variant="unstyled" href={downloadHref(design.slug, 'dark', '2560x1440', 'webp-high') ?? ''} download data-wallpaper-download><RollText>Download wallpaper</RollText><Icon name="download" /></ButtonLink>
+          <ButtonLink class="mono-button wallpaper-download" variant="unstyled" href={downloadHref(design.slug, 'dark', '2560x1440', 'webp-high') ?? ''} download data-wallpaper-download>Download wallpaper<Icon name="download" /></ButtonLink>
           <p class="wallpaper-selection" data-wallpaper-selection aria-live="polite">Dark · Desktop · 2560 × 1440 · WEBP · High quality</p>
         </form>
         <p class="wallpaper-export-note">{exportNote}</p>
         <div class="wallpaper-appearance-links"><h3>Automatic switching on Mac</h3><p>Get both appearances in one paired file.</p><Link class="mono-text-link" variant="inherit" href={`/downloads/appearance/${design.slug}.heic`} download>Mac light + dark HEIC <Icon name="download" /></Link><Link class="mono-text-link" variant="inherit" href="/gallery/appearance/">Automatic switching guide <Icon name="arrow-right" /></Link></div>
         {!modal && <noscript><p>Use the complete download list below to choose another version without JavaScript.</p></noscript>}
       </aside>
-        {!modal && <section class="wallpaper-artwork-story" aria-labelledby={`${prefix}-story-heading`}><p class="mono-kicker"><span class="mono-label">Behind the artwork</span></p><h2 id={`${prefix}-story-heading`}>{design.tagline}</h2><p>{design.story}</p><p>{design.detail}</p></section>}
+        {!modal && <section class="wallpaper-artwork-story" aria-labelledby={`${prefix}-story-heading`}><p class="mono-kicker">Behind the artwork</p><h2 id={`${prefix}-story-heading`}>{design.tagline}</h2><p>{design.story}</p><p>{design.detail}</p></section>}
     </div>
 
 <script>import '../scripts/wallpaper-downloads'

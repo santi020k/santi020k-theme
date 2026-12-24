@@ -1,8 +1,4 @@
-import {
-  getAssetByPath,
-  getAssetsByCategory,
-  getAssetsBySurface
-} from '@santi020k/theme-core'
+import { getAssetByPath, getAssetsByCategory, getAssetsBySurface } from '@santi020k/theme-core'
 
 export const packageName = '@santi020k/theme'
 
@@ -44,7 +40,11 @@ export const chromeThemeSourceTokenRoles = [
   { chrome: 'background_tab', source: 'titleBar.activeBackground' },
   { chrome: 'background_tab_inactive', source: 'tab.unfocusedInactiveBackground' },
   { chrome: 'background_tab_incognito', source: 'titleBar.activeBackground', transform: 'incognitoFrame' },
-  { chrome: 'background_tab_incognito_inactive', source: 'titleBar.activeBackground', transform: 'inactiveIncognitoFrame' },
+  {
+    chrome: 'background_tab_incognito_inactive',
+    source: 'titleBar.activeBackground',
+    transform: 'inactiveIncognitoFrame'
+  },
   { chrome: 'ntp_background', source: 'editor.background' },
   { chrome: 'ntp_header', source: 'sideBar.background' },
   { chrome: 'ntp_link', source: 'textLink.foreground' },
@@ -74,7 +74,11 @@ export const chromeThemeContrastPairs = [
   { fg: 'tab_background_text', bg: 'background_tab', label: 'Inactive Tab Text' },
   { fg: 'tab_background_text_inactive', bg: 'background_tab_inactive', label: 'Unfocused Tab Text' },
   { fg: 'tab_background_text_incognito', bg: 'background_tab_incognito', label: 'Incognito Tab Text' },
-  { fg: 'tab_background_text_incognito_inactive', bg: 'background_tab_incognito_inactive', label: 'Incognito Inactive Tab Text' },
+  {
+    fg: 'tab_background_text_incognito_inactive',
+    bg: 'background_tab_incognito_inactive',
+    label: 'Incognito Inactive Tab Text'
+  },
   { fg: 'bookmark_text', bg: 'toolbar', label: 'Bookmark Text' },
   { fg: 'ntp_text', bg: 'ntp_background', label: 'NTP Text' },
   { fg: 'ntp_link', bg: 'ntp_background', label: 'NTP Link' },
@@ -97,7 +101,7 @@ export const hexToRgb = hex => {
   const normalized = value.replace('#', '')
   const parsed = Number.parseInt(normalized, 16)
 
-  return [parsed >> 16 & 0xff, parsed >> 8 & 0xff, parsed & 0xff]
+  return [(parsed >> 16) & 0xff, (parsed >> 8) & 0xff, parsed & 0xff]
 }
 
 export const darkenRgb = (rgb, factor) => rgb.map(value => Math.round(value * factor))
@@ -204,9 +208,7 @@ export const createChromeThemeFromVSCodeColors = (vscodeColors, variant = 'dark'
   }
 
   return {
-    colors: Object.fromEntries(
-      Object.entries(colors).map(([key, rgb]) => [key, clampRgb(rgb)])
-    ),
+    colors: Object.fromEntries(Object.entries(colors).map(([key, rgb]) => [key, clampRgb(rgb)])),
     properties
   }
 }
@@ -244,23 +246,88 @@ export const createTerminalPaletteFromVSCodeColors = vscodeColors => {
   return {
     background: hex('terminal.background'),
     foreground: hex('terminal.foreground'),
-    cursor: hex(vscodeColorMap.has('terminalCursor.foreground') ? 'terminalCursor.foreground' : 'editorCursor.foreground'),
+    cursor: hex(
+      vscodeColorMap.has('terminalCursor.foreground') ? 'terminalCursor.foreground' : 'editorCursor.foreground'
+    ),
     ansi: terminalAnsiTokenOrder.map(hex)
   }
 }
 
 export const colors = [
-  { name: 'theme-bg', light: '0 0% 98%', dark: '0 0% 8%', lightContrast: '0 0% 100%', darkContrast: '0 0% 4%', description: 'Page background' },
+  {
+    name: 'theme-bg',
+    light: '0 0% 98%',
+    dark: '0 0% 8%',
+    lightContrast: '0 0% 100%',
+    darkContrast: '0 0% 4%',
+    description: 'Page background'
+  },
   { name: 'surface', light: '0 0% 95%', dark: '0 0% 12%', description: 'Card and panel surfaces' },
-  { name: 'surface-muted', light: '0 0% 92%', dark: '0 0% 14%', lightContrast: '0 0% 96%', darkContrast: '0 0% 10%', description: 'Muted surfaces' },
-  { name: 'surface-strong', light: '0 0% 91%', dark: '0 0% 17%', lightContrast: '0 0% 92%', darkContrast: '0 0% 13%', description: 'Strong surfaces' },
-  { name: 'line', light: '0 0% 87%', dark: '0 0% 22%', lightContrast: '0 0% 64%', darkContrast: '0 0% 38%', description: 'Borders and dividers' },
+  {
+    name: 'surface-muted',
+    light: '0 0% 92%',
+    dark: '0 0% 14%',
+    lightContrast: '0 0% 96%',
+    darkContrast: '0 0% 10%',
+    description: 'Muted surfaces'
+  },
+  {
+    name: 'surface-strong',
+    light: '0 0% 91%',
+    dark: '0 0% 17%',
+    lightContrast: '0 0% 92%',
+    darkContrast: '0 0% 13%',
+    description: 'Strong surfaces'
+  },
+  {
+    name: 'line',
+    light: '0 0% 87%',
+    dark: '0 0% 22%',
+    lightContrast: '0 0% 64%',
+    darkContrast: '0 0% 38%',
+    description: 'Borders and dividers'
+  },
   { name: 'ink', light: '0 0% 22%', dark: '0 0% 78%', description: 'Primary text and headings' },
-  { name: 'ink-soft', light: '0 0% 32%', dark: '0 0% 69%', lightContrast: '0 0% 13%', darkContrast: '0 0% 81%', description: 'Body and secondary text' },
-  { name: 'ink-muted', light: '0 0% 38%', dark: '0 0% 60%', lightContrast: '0 0% 8%', darkContrast: '0 0% 72%', description: 'Muted labels and captions' },
-  { name: 'brand', light: '265 39% 45%', dark: '260 60% 75%', lightContrast: '264 92% 40%', darkContrast: '264 90% 62%', description: 'Primary brand purple' },
-  { name: 'brand-solid', light: '265 43% 39%', dark: '263 38% 45%', lightContrast: '264 92% 38%', darkContrast: '264 90% 55%', description: 'Fills for primary controls' },
-  { name: 'brand-soft', light: '0 0% 92%', dark: '0 0% 14%', lightContrast: '0 0% 93%', darkContrast: '0 0% 13%', description: 'Neutral backgrounds for selected controls' },
+  {
+    name: 'ink-soft',
+    light: '0 0% 32%',
+    dark: '0 0% 69%',
+    lightContrast: '0 0% 13%',
+    darkContrast: '0 0% 81%',
+    description: 'Body and secondary text'
+  },
+  {
+    name: 'ink-muted',
+    light: '0 0% 38%',
+    dark: '0 0% 60%',
+    lightContrast: '0 0% 8%',
+    darkContrast: '0 0% 72%',
+    description: 'Muted labels and captions'
+  },
+  {
+    name: 'brand',
+    light: '265 39% 45%',
+    dark: '260 60% 75%',
+    lightContrast: '264 92% 40%',
+    darkContrast: '264 90% 62%',
+    description: 'Primary brand purple'
+  },
+  {
+    name: 'brand-solid',
+    light: '265 43% 39%',
+    dark: '263 38% 45%',
+    lightContrast: '264 92% 38%',
+    darkContrast: '264 90% 55%',
+    description: 'Fills for primary controls'
+  },
+  {
+    name: 'brand-soft',
+    light: '0 0% 92%',
+    dark: '0 0% 14%',
+    lightContrast: '0 0% 93%',
+    darkContrast: '0 0% 13%',
+    description: 'Neutral backgrounds for selected controls'
+  },
   { name: 'accent', light: '265 40% 43%', dark: '260 77% 79%', description: 'Hovers and active states' },
   { name: 'glow', light: '265 39% 45%', dark: '260 60% 75%', description: 'Background gradients and highlights' }
 ]
@@ -473,7 +540,8 @@ export const projects = {
   santi020kTheme: {
     slug: 'santi020k-theme',
     title: 'Santi020k Theme',
-    description: 'Designed and shipped a VS Code theme extension with matched dark and light variants, marketplace publishing, registry automation, and a focused documentation site.',
+    description:
+      'Designed and shipped a VS Code theme extension with matched dark and light variants, marketplace publishing, registry automation, and a focused documentation site.',
     role: 'Creator',
     startingDate: '28 Apr 2026',
     githubUrl: 'https://github.com/santi020k/santi020k-theme',
@@ -525,14 +593,7 @@ export const voice = {
     'resilient',
     'well-crafted'
   ],
-  avoidVocabulary: [
-    'leverage',
-    'synergy',
-    'utilize',
-    'seamless',
-    'robust',
-    'cutting-edge'
-  ],
+  avoidVocabulary: ['leverage', 'synergy', 'utilize', 'seamless', 'robust', 'cutting-edge'],
   toneByContext: {
     homepage: 'Confident, identity-first, one clear call to action',
     docs: 'Minimal and practical',

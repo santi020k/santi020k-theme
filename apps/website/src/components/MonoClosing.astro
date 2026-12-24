@@ -1,0 +1,79 @@
+---
+/**
+ * The end of a tool page: the same field as the opening, with the same next step. Without a tool
+ * color it falls back to the neutral surface.
+ */
+import { roleForPath } from '../data/palette-roles'
+
+interface Props {
+  headingId: string
+  title: string
+}
+
+const { headingId, title } = Astro.props
+const role = roleForPath(Astro.url.pathname)
+const field = role ? `--stage-bg: var(--field-${role}); --stage-ink: var(--on-field-${role})` : undefined
+---
+
+<section class:list={['mono-closing', role && 'mono-field']} aria-labelledby={headingId} style={field}>
+  <div class="mono-closing-grid mono-shell">
+    <div class="mono-closing-copy">
+      <h2 id={headingId} class="mono-heading">{title}</h2>
+      <slot />
+    </div>
+    <div class="mono-closing-actions"><slot name="actions" /></div>
+  </div>
+</section>
+
+<style>
+  .mono-closing {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid var(--site-line);
+    background: var(--stage-bg);
+  }
+
+  .mono-closing-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1.75rem var(--mono-gutter);
+  }
+
+  .mono-closing-copy {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .mono-closing-copy h2 {
+    margin: 0;
+  }
+
+  .mono-closing-copy :global(p) {
+    max-width: 40rem;
+    margin: 0;
+    color: var(--site-ink);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .mono-closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 64rem) {
+    .mono-closing-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media print {
+    .mono-closing {
+      display: none;
+    }
+  }
+</style>

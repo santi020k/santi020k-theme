@@ -21,12 +21,11 @@ for (const variant of ['dark', 'light']) {
   const preset = JSON.parse(readFileSync(themePath, 'utf8'))
   const { theme } = preset
 
-  if (preset.codeThemeId !== 'codex' || preset.variant !== variant) throw new Error(`${file} has an invalid Codex variant.`)
+  if (preset.codeThemeId !== 'codex' || preset.variant !== variant)
+    throw new Error(`${file} has an invalid Codex variant.`)
 
-  const hasStandardSettings = theme.contrast === 45 &&
-    theme.opaqueWindows === false &&
-    theme.fonts?.code === null &&
-    theme.fonts?.ui === null
+  const hasStandardSettings =
+    theme.contrast === 45 && theme.opaqueWindows === false && theme.fonts?.code === null && theme.fonts?.ui === null
 
   if (!hasStandardSettings) {
     throw new Error(`${file} must preserve the standard Codex settings.`)

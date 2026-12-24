@@ -10,19 +10,13 @@ const outputDirectory = resolve(root, 'dist')
 const artifact = resolve(outputDirectory, `santi020k-jetbrains-theme-${pkg.version}.jar`)
 const bundledJar = '/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/jar'
 
-const jarExecutable = process.platform === 'darwin' && existsSync(bundledJar) ?
-  bundledJar :
-  'jar'
+const jarExecutable = process.platform === 'darwin' && existsSync(bundledJar) ? bundledJar : 'jar'
 
 mkdirSync(outputDirectory, { recursive: true })
 
 rmSync(artifact, { force: true })
 
-const result = spawnSync(
-  jarExecutable,
-  ['--create', '--file', artifact, '-C', resources, '.'],
-  { encoding: 'utf8' }
-)
+const result = spawnSync(jarExecutable, ['--create', '--file', artifact, '-C', resources, '.'], { encoding: 'utf8' })
 
 if (result.error) throw result.error
 

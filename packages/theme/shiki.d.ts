@@ -54,4 +54,4 @@ export declare const santi020kShikiThemeVariants: readonly Santi020kShikiThemeVa
 
 export declare function getSanti020kShikiTheme(
   variant: Santi020kShikiThemeVariant
-): typeof santi020kShikiThemes[Santi020kShikiThemeVariant]
+): (typeof santi020kShikiThemes)[Santi020kShikiThemeVariant]

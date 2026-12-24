@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { afterEach, describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test as it } from 'vitest'
 
 import { syncPluginVersion } from '../scripts/sync-plugin-version.mjs'
 
@@ -31,7 +31,7 @@ afterEach(() => {
 })
 
 describe('JetBrains plugin version sync', () => {
-  test('updates plugin.xml from package.json', () => {
+  it('updates plugin.xml from package.json', () => {
     const fixture = createFixture()
 
     expect(syncPluginVersion(fixture)).toBe('9.8.7')
@@ -39,7 +39,7 @@ describe('JetBrains plugin version sync', () => {
     expect(readFileSync(fixture.pluginPath, 'utf8')).toContain('<version>9.8.7</version>')
   })
 
-  test('rejects plugin metadata without a version element', () => {
+  it('rejects plugin metadata without a version element', () => {
     const fixture = createFixture()
 
     writeFileSync(fixture.pluginPath, '<idea-plugin></idea-plugin>')

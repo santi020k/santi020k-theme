@@ -40,17 +40,25 @@ bindPageLifecycle('hub', signal => {
       }
     }
 
-    root.closest('dialog')?.addEventListener('artwork:preview', () => {
-      layout.value = document.body.dataset.galleryFilter === 'covers' ? 'square' : 'wide'
+    root.closest('dialog')?.addEventListener(
+      'artwork:preview',
+      () => {
+        layout.value = document.body.dataset.galleryFilter === 'covers' ? 'square' : 'wide'
 
-      layout.dispatchEvent(new Event('change', { bubbles: true }))
-    }, { signal })
+        layout.dispatchEvent(new Event('change', { bubbles: true }))
+      },
+      { signal }
+    )
 
     form.addEventListener('change', update, { signal })
 
-    form.addEventListener('submit', event => {
-      event.preventDefault()
-    }, { signal })
+    form.addEventListener(
+      'submit',
+      event => {
+        event.preventDefault()
+      },
+      { signal }
+    )
 
     update()
   }

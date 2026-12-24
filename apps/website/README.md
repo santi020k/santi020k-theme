@@ -2,7 +2,7 @@
   <a href="../../README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="../../docs/assets/readme/workspace-dark.svg">
-      <img src="../../docs/assets/readme/workspace-light.svg" alt="Santi020k Theme — Calm contrast. A violet thread through your tools." width="1200" height="220">
+      <img src="../../docs/assets/readme/workspace-light.svg" alt="Santi020k Theme — Calm contrast. A violet thread through your tools." width="1200">
     </picture>
   </a>
 </p>
@@ -50,8 +50,8 @@ Run commands from the repository root.
 
 - `@santi020k/og` generates the branded 1200 × 630 PNG/SVG cards in
   `../../scripts/generate-og-images.mjs`. Run `pnpm run generate:og` after changing the catalog
-  and `pnpm run check:og` to verify committed outputs. Product and guide pages have specific
-  cards; wallpaper detail pages retain artwork-specific previews from the wallpaper generator.
+  and `pnpm run check:og` to verify committed outputs. The home card repeats the headline chart;
+  product and guide pages have specific cards on the palette role of their page; wallpaper detail pages retain artwork-specific previews from the wallpaper generator.
 - `src/pages/sitemap.xml.ts` builds `/sitemap.xml` from Astro page sources and the wallpaper
   catalog. It includes canonical trailing-slash routes and all four wallpaper preview images.
   Do not restore a static `public/sitemap.xml`, add query variants, or invent modification dates.
@@ -66,7 +66,7 @@ Run commands from the repository root.
 
 ## Maintenance Notes
 
-- `/gallery/` features Echo, Pleat, Arc, Crosshair, Halo, Contour, Glass, Satin, Ceramic, Tide, Dune and Veil. Paired desktop/phone
+- `/gallery/` lists wallpapers first, then banners. It features Echo, Pleat, Arc, Crosshair, Halo, Contour, Glass, Satin, Ceramic, Tide, Dune and Veil. Paired desktop/phone
   cards open a Lumen modal with appearance, device, resolution, and format controls. Each modal
   offers an explicit new-tab link; modified clicks and JavaScript-free links retain native page
   navigation. The modal and permanent page share `WallpaperWorkspace.astro`. Each design has
@@ -106,11 +106,13 @@ Run commands from the repository root.
 - Wallpaper details and gallery dialogs share custom download controls in `WallpaperWorkspace.astro`.
   Desktop and phone have independent resolution lists and remember their choices when switching
   screen type. Verify both enhanced lists and download URLs after changes.
-- The `/design/` palette reveals HEX, RGB, and HSL values through each swatch's keyboard-accessible Color codes disclosure. Values read active shared CSS tokens and stay synchronized with appearance changes and page navigation instead of maintaining a second palette.
+- Each `PaletteGrid.astro` swatch shows a HEX value that copies itself, with RGB and HSL in a keyboard-accessible disclosure. Values read active shared CSS tokens and stay synchronized with appearance changes and page navigation instead of maintaining a second palette.
 - Keep preview assets in `public/` aligned with current package screenshots.
-- The homepage uses `HomeEditor.astro` to render a TypeScript sample with the published dark and light Shiki themes. The sample uses the Satin wallpaper as its backdrop. The preview and catalog layout use independent radio groups so both work without JavaScript. The site appearance still controls the catalog previews.
-- The shared opening pairs the product name with its setup actions. Keep previews visible on first paint. Below the fold, motion in `src/utils/mono-motion.ts` and `src/styles/mono.css` has reduced-motion and no-JS fallbacks. The navigation and footer share the same product directory.
-- The home theme cards use `src/components/ThemeCardPreview.astro`: canonical VS Code screenshots, generated Chrome store artwork, and labeled illustrative previews for other tools. Preview colors derive from the paired VS Code theme sources and follow site appearance. Keep illustrative scenes free of private data and do not present them as native captures.
+- The homepage headline (`PaletteHeadline.astro`) charts the twelve roles from `src/data/palette-roles.ts`. `SplitEditor.astro` renders one file with the published dark and light Shiki themes. On the homepage it also tags each token with its role, so picking a color in the headline marks it in both panes. Every role has to appear in the first ten lines of `homeSample` in `src/data/code-samples.ts`. A chosen color clears once the editor scrolls away. The headline works with a pointer, touch and arrow keys. Without JavaScript both panes still show the full sample.
+- The shared opening pairs the product name with its setup actions on the tool's palette role, and `ToolPair.astro` shows the dark and light theme under it. `MonoClosing.astro` ends the page on the same color, and `src/data/product-actions.ts` holds the button in the section bar. Keep previews visible on first paint. The headline's opening print is the only entrance animation; it runs on direct visits and respects reduced motion. The navigation and footer share the same product directory.
+- `ToolDirectory.astro` lists every tool on the home page as a stripe in its palette role. Above 64rem the hovered or focused stripe opens into a large preview; below that the stripes stand alone. Each stripe is a link and works without JavaScript.
+- `PageTransitions.astro` and `src/utils/route-shared.ts` carry a tool's color, its name, or a wallpaper from one page to the next. Other page changes wipe in menu order from `src/utils/route-motion.ts`. A shared part is named only while it is on screen.
+- Previews use `src/components/ThemeCardPreview.astro`: VS Code and Obsidian screenshots, iPhone wallpapers, and flat panels for the other tools. Editor panels take keyword, comment, and italic rules from each port's theme file through `src/utils/port-syntax.ts`. Panel colors come from the published theme files and follow the site appearance. Keep panels free of private data and do not present them as native captures.
 - Read [`../../docs/brand-guidelines.md`](../../docs/brand-guidelines.md) before changing copy, color, imagery, or product naming.
 
 For deeper implementation notes, see [`WEBSITE.md`](WEBSITE.md).

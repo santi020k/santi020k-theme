@@ -8,11 +8,20 @@ const origin = 'https://theme.santi020k.com'
 
 describe('consolidated SEO sitemap', () => {
   it('discovers root, flat, nested, and newly added static pages without indexing parameters', () => {
-    const xml = createSitemap(['/pages/index.astro', '/pages/support.astro', '/pages/terminal/docs/index.astro', '/pages/new/index.astro', '/pages/gallery/[slug].astro'])
+    const xml = createSitemap([
+      '/pages/404.astro',
+      '/pages/index.astro',
+      '/pages/support.astro',
+      '/pages/terminal/docs/index.astro',
+      '/pages/new/index.astro',
+      '/pages/gallery/[slug].astro'
+    ])
 
     for (const path of ['/', '/support/', '/terminal/docs/', '/new/']) {
       expect(xml).toContain(`<loc>${origin}${path}</loc>`)
     }
+
+    expect(xml).not.toContain('404')
 
     expect(xml).not.toContain('[slug]')
 

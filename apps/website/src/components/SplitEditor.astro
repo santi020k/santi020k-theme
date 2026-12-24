@@ -1,0 +1,244 @@
+---
+/**
+ * One file in both themes, side by side. Shiki colors it with the published theme files. On the
+ * home page each token also keeps the name of its palette role, so PaletteHeadline can point at it.
+ */
+import { Code } from 'astro:components'
+
+import { paletteRoles } from '../data/palette-roles'
+import { type SyntaxTheme, syntaxPairs } from '../utils/syntax-theme'
+
+type CodeProps = Parameters<typeof Code>[0]
+type Transformer = NonNullable<CodeProps['transformers']>[number]
+
+interface Props {
+  code: string
+  filename: string
+  lang: NonNullable<CodeProps['lang']>
+  /** Reach both window edges, with the contents on the page column. */
+  bleed?: boolean
+  /** Name the palette role of every token. */
+  inspectable?: boolean
+  /** What an editor would mark: a selection, or a type error. */
+  marks?: ReadonlyArray<{ role: 'error' | 'selection'; text: string }>
+  themes?: readonly SyntaxTheme[]
+}
+
+const {
+  bleed = false,
+  code,
+  filename,
+  inspectable = false,
+  lang,
+  marks = [],
+  themes = syntaxPairs.standard
+} = Astro.props
+
+const rolesFor = (type: 'dark' | 'light'): Transformer => ({
+  name: 'palette-roles',
+  preprocess(source, options) {
+    options.decorations = marks.map(({ role, text }) => {
+      const start = source.indexOf(text)
+
+      return {
+        start,
+        end: start + text.length,
+        alwaysWrap: true,
+        properties: { class: `mark-${role}`, 'data-token-role': role }
+      }
+    })
+  },
+  span(node) {
+    if (!inspectable) return
+
+    const color = /color:\s*(#[\da-f]{6})/iu.exec(String(node.properties.style ?? ''))?.[1]?.toLowerCase()
+    const role = paletteRoles.find(item => item[type].toLowerCase() === color)
+
+    if (role) node.properties['data-token-role'] = role.id
+  }
+})
+---
+
+<div class="split-editor" data-bleed={bleed || undefined}>
+  {themes.map(theme => (
+    <div
+      class="split-pane"
+      data-appearance={theme.type}
+      style={{
+        '--bar': theme.colors['sideBar.background'],
+        '--rule': theme.colors['panel.border'],
+        '--number': theme.colors['editorLineNumber.foreground'],
+        '--cursor': theme.colors['editorCursor.foreground'],
+        '--selection': theme.colors['editor.selectionBackground'],
+        '--error': theme.colors['editorError.foreground'],
+        color: theme.colors['editor.foreground'],
+        background: theme.colors['editor.background']
+      }}
+    >
+      <p class="split-bar" data-token-role={inspectable ? 'sidebar' : undefined}><span>{filename}</span><span data-theme-name={theme.name}>{theme.name}</span></p>
+      <Code {code} {lang} {theme} transformers={[rolesFor(theme.type)]} aria-label={`${filename} in ${theme.name}`} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .split-editor {
+    --code-gutter: clamp(0.875rem, 1.4vw, 1.25rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: start;
+  }
+
+  .split-editor[data-bleed] {
+    --code-gutter: var(--mono-gutter);
+    border-block: 1px solid var(--site-line);
+  }
+
+  .split-pane {
+    position: relative;
+    min-width: 0;
+    color-scheme: dark;
+  }
+
+  .split-pane[data-appearance="light"] {
+    color-scheme: light;
+  }
+
+  .split-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.125rem 1rem;
+    margin: 0;
+    padding: 0.625rem var(--code-gutter);
+    border-bottom: 1px solid var(--rule);
+    background: var(--bar);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .split-pane :global(pre) {
+    margin: 0;
+    padding: 1rem 0 1.375rem;
+    counter-reset: line;
+    font: var(--code-style, normal) var(--code-weight, 400) clamp(0.8125rem, 1.12vw, 1.0625rem) / 1.6 var(--santi020k-font-mono);
+    font-variant-ligatures: none;
+    letter-spacing: 0;
+  }
+
+  .split-pane :global(pre:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  .split-pane :global(code) {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding-right: var(--code-gutter);
+    font: inherit;
+  }
+
+  .split-pane :global(.line)::before {
+    display: inline-block;
+    width: calc(var(--code-gutter) + 2ch);
+    margin-right: 2ch;
+    color: var(--number);
+    content: counter(line) / "";
+    counter-increment: line;
+    text-align: right;
+  }
+
+  .split-pane :global(.line:last-child)::after {
+    border-right: 2px solid var(--cursor);
+    content: "";
+  }
+
+  .split-pane :global(.mark-selection) {
+    background: var(--selection);
+  }
+
+  .split-pane :global(.mark-error) {
+    text-decoration: underline wavy var(--error) 1.5px;
+    text-underline-offset: 0.3em;
+    text-decoration-skip-ink: none;
+  }
+
+  @media (forced-colors: none) {
+    .split-pane :global(pre *)::selection {
+      background-color: var(--selection);
+      color: currentColor;
+    }
+  }
+
+  /* While a color is chosen, everything that does not use it steps back. */
+  .split-pane :global(:is(.line span, .split-bar span)),
+  .split-pane :global(.line)::before {
+    transition: opacity 140ms ease;
+  }
+
+  :global([data-inspecting]) .split-bar:not([data-lit]) > span,
+  :global([data-inspecting]) .split-pane :global(.line span:not([data-lit], [data-lit] *, :has([data-lit]))),
+  :global([data-inspecting]:not([data-inspecting="gutter"])) .split-pane :global(.line)::before {
+    opacity: 0.22;
+  }
+
+  /* Canvas and Line have no token, so the pane itself shows them. */
+  :global([data-inspecting="canvas"]) .split-pane::after,
+  :global([data-inspecting="line"]) .split-pane::after {
+    position: absolute;
+    inset: 0;
+    border: 3px solid currentColor;
+    content: "";
+    pointer-events: none;
+  }
+
+  :global([data-inspecting="line"]) .split-pane::after {
+    border-color: var(--rule);
+    border-width: 8px;
+  }
+
+  /* Past the page column the panes still reach both edges, and their contents line up with the text. */
+  @media (min-width: 90rem) {
+    [data-bleed] .split-pane:first-child .split-bar {
+      padding-left: max(var(--mono-gutter), calc(100% - var(--site-shell-max-width) / 2));
+    }
+
+    [data-bleed] .split-pane:last-child .split-bar {
+      padding-right: max(var(--mono-gutter), calc(100% - var(--site-shell-max-width) / 2));
+    }
+
+    [data-bleed] .split-pane:first-child :global(pre) {
+      padding-left: max(0px, calc(100% - var(--site-shell-max-width) / 2 - var(--mono-gutter)));
+    }
+  }
+
+  @media (max-width: 52rem) {
+    .split-editor {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split-pane :global(pre) {
+      padding-block: 0.875rem 1.25rem;
+    }
+
+    .split-pane :global(.line)::before {
+      width: calc(var(--code-gutter) + 1ch);
+      margin-right: 1.5ch;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .split-pane :global(:is(.line span, .split-bar span)),
+    .split-pane :global(.line)::before {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .split-pane + .split-pane {
+      border-left: 1px solid CanvasText;
+    }
+  }
+</style>

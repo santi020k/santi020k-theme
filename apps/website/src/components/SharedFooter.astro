@@ -1,6 +1,7 @@
 ---
 import { Icon, Link } from '@santi020k/lumen-astro'
 
+import { paletteRoles } from '../data/palette-roles'
 import { footerDirectoryId, productGroups } from '../data/products.js'
 
 const [editorGroup, workspaceGroup] = productGroups
@@ -19,26 +20,31 @@ const exploreLinks = [
 ---
 
 <footer id={footerDirectoryId} class="family-footer" data-site-footer>
-  <div class="family-footer-shell site-shell">
+  <!-- The full palette, like the control strip at the edge of a printed sheet. -->
+  <div class="family-footer-strip" aria-hidden="true">
+    {paletteRoles.map(role => <i style={`background:${role.dark}`}></i>)}
+    {paletteRoles.map(role => <i style={`background:${role.light}`}></i>)}
+  </div>
+  <div class="family-footer-shell mono-shell">
     <div class="family-footer-directory">
       <div class="family-footer-identity">
-        <Link class="family-footer-wordmark" variant="inherit" href="/" aria-label="Santi020k Themes home">santi<span data-footer-suffix>020k</span>&nbsp;themes<span data-footer-stop>.</span></Link>
+        <Link class="family-footer-wordmark" variant="inherit" href="/" aria-label="Santi020k Themes home">santi<span>020k</span> themes</Link>
         <p>Open-source themes for editors, terminals, and the rest of your workspace.</p>
         <Link class="family-footer-author" variant="inherit" href="https://santi020k.com" newTab>Made by Santiago Molina <Icon name="arrow-up-right" /></Link>
       </div>
 
       <nav aria-label="Editor themes">
-        <p class="family-footer-label"><span class="mono-label">Editors &amp; coding</span></p>
+        <p class="family-footer-label">Editors &amp; coding</p>
         <ul>{editorThemes.map(product => <li><Link variant="inherit" href={`/${product.slug}/`} aria-current={current(`/${product.slug}/`)}>{product.name}</Link></li>)}</ul>
       </nav>
 
       <nav aria-label="Workspace themes">
-        <p class="family-footer-label"><span class="mono-label">Workspace</span></p>
+        <p class="family-footer-label">Workspace</p>
         <ul>{workspaceThemes.map(product => <li><Link variant="inherit" href={`/${product.slug}/`} aria-current={current(`/${product.slug}/`)}>{product.name}</Link></li>)}</ul>
       </nav>
 
       <nav aria-label="Project links">
-        <p class="family-footer-label"><span class="mono-label">Explore</span></p>
+        <p class="family-footer-label">Explore</p>
         <ul>
           {exploreLinks.map(link => <li><Link variant="inherit" href={link.href} aria-current={current(link.href)}>{link.label}</Link></li>)}
           <li><Link variant="inherit" href="https://github.com/santi020k/santi020k-theme" newTab>GitHub <Icon name="arrow-up-right" /></Link></li>
@@ -55,90 +61,64 @@ const exploreLinks = [
 </footer>
 
 <style>
-  /* The night sheet on a shallow arc, the last sheet on every route. The motion engine scrubs
-     --footer-rise from 1, as the footer enters, to 0, once it settles: the arc flattens and the
-     content drifts up from under the edge. Without scripts or with reduced motion it rests at 0. */
   .family-footer {
-    --footer-rise: 0;
-    --footer-arc: calc(var(--mono-arc-flat) + (var(--mono-arc-deep) - var(--mono-arc-flat)) * var(--footer-rise));
-    --footer-drift: min(12rem, 22svh);
-    --footer-ink: var(--mono-night-ink);
-    --footer-soft: var(--mono-night-soft);
-    --footer-line: var(--mono-night-line);
     position: relative;
-    z-index: 2;
     display: block;
-    margin-top: calc(-1 * var(--mono-arc-flat));
-    padding: clamp(4rem, 8vw, 6rem) 0 1rem;
-    border-radius: 50% 50% 0 0 / var(--footer-arc) var(--footer-arc) 0 0;
-    background: var(--mono-night);
-    box-shadow: 0 -1px 0 rgb(180 141 247 / 0.18);
-    color: var(--footer-ink);
-    color-scheme: dark;
+    background: var(--theme-bg);
+    color: var(--site-heading);
     letter-spacing: -0.01em;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .family-footer {
-      overflow: clip;
-    }
+  .family-footer-strip {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    border-block: 1px solid var(--site-line);
+  }
 
-    .family-footer-shell {
-      translate: 0 calc(-1 * var(--footer-drift) * var(--footer-rise));
-    }
-
-    /* Keyboard focus settles the content, so a focused link is never clipped. */
-    .family-footer:has(:focus-visible) .family-footer-shell {
-      translate: none;
-    }
+  .family-footer-strip i {
+    height: 0.875rem;
   }
 
   .family-footer-shell {
-    container: footer / inline-size;
+    padding-block: clamp(2.5rem, 5vw, 4rem) 1rem;
   }
 
   .family-footer-directory {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.8fr));
-    gap: 3rem var(--site-shell-gutter);
-    padding-bottom: clamp(3rem, 6vw, 5rem);
+    gap: 2.5rem var(--mono-gutter);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
   }
 
   .family-footer-identity {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.625rem;
+    gap: 0.5rem;
     min-width: 0;
   }
 
   .family-footer-identity p {
-    max-width: 26rem;
+    max-width: 24rem;
     margin: 0;
-    color: var(--footer-soft);
-    font-size: 0.875rem;
-    line-height: 1.7;
+    color: var(--site-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
   .family-footer-wordmark {
-    display: inline-flex;
-    align-items: baseline;
-    min-height: 2.75rem;
-    margin-bottom: 0.5rem;
-    color: var(--footer-ink);
-    font-size: clamp(1.75rem, 4vw, 3rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.045em;
+    display: inline-block;
+    padding-block: 0.375rem;
+    color: var(--site-heading);
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.035em;
     text-decoration: none;
   }
 
-  [data-footer-suffix] {
-    color: var(--footer-soft);
-  }
-
-  [data-footer-stop] {
-    color: var(--mono-violet);
+  .family-footer-wordmark span {
+    color: var(--site-ink-soft);
   }
 
   .family-footer-author {
@@ -146,12 +126,11 @@ const exploreLinks = [
     align-items: center;
     gap: 0.5rem;
     min-height: 44px;
-    margin-top: 0.5rem;
-    color: var(--footer-ink);
-    font-size: 0.875rem;
+    color: var(--site-heading);
+    font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: #555;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
     text-underline-offset: 0.35em;
   }
 
@@ -160,15 +139,12 @@ const exploreLinks = [
   }
 
   .family-footer-label {
-    margin: 0 0 0.75rem;
-    color: var(--footer-soft);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-
-  .family-footer-label :global(.mono-label)::before,
-  .family-footer-label :global(.mono-label)::after {
-    color: var(--mono-violet);
+    margin: 0;
+    padding-block: 0.625rem;
+    color: var(--site-heading);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
   }
 
   .family-footer nav {
@@ -182,42 +158,29 @@ const exploreLinks = [
     list-style: none;
   }
 
-  /* Dot-led links: the dot brightens and grows on hover, focus, and the current page. */
   .family-footer nav a {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.5rem;
     width: fit-content;
     max-width: 100%;
     min-height: 44px;
-    color: var(--footer-soft);
+    color: var(--site-ink-soft);
     font-size: 0.9375rem;
     text-decoration: none;
-    transition: color 320ms ease;
-  }
-
-  .family-footer nav a::before {
-    width: 0.375rem;
-    height: 0.375rem;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #6b6b6b;
-    content: "";
-    transition: background-color 280ms ease, transform 280ms var(--mono-ease);
+    transition: color 160ms ease;
   }
 
   .family-footer nav a:is(:hover, :focus-visible, [aria-current]) {
-    color: var(--footer-ink);
-  }
-
-  .family-footer nav a:is(:hover, :focus-visible, [aria-current])::before {
-    background: var(--mono-violet);
-    transform: scale(1.3);
+    color: var(--site-heading);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
   }
 
   .family-footer nav a[aria-current] {
-    text-decoration: underline;
-    text-underline-offset: 0.4em;
+    text-decoration-color: var(--mono-accent);
+    text-decoration-thickness: 2px;
   }
 
   .family-footer :global(svg) {
@@ -227,32 +190,33 @@ const exploreLinks = [
   }
 
   .family-footer a:focus-visible {
-    outline: 2px solid var(--mono-violet);
-    outline-offset: 4px;
+    outline: 2px solid var(--mono-accent);
+    outline-offset: 2px;
   }
 
   .family-footer-meta {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--footer-line);
-    color: var(--footer-soft);
-    font-size: 0.8125rem;
-    line-height: 1.7;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--site-line);
+    color: var(--site-ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
 
   .family-footer-meta a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--footer-ink);
+    color: var(--site-heading);
     text-decoration: underline;
     text-underline-offset: 0.3em;
   }
 
-  @container footer (width < 60rem) {
+  @media (max-width: 64rem) {
     .family-footer-directory {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -262,39 +226,33 @@ const exploreLinks = [
     }
   }
 
-  @container footer (width < 34rem) {
+  @media (max-width: 36rem) {
     .family-footer-directory {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
       gap: 2rem 1rem;
     }
 
     .family-footer-directory nav:last-child {
       grid-column: 1 / -1;
     }
-  }
 
-  @container footer (width < 17rem) {
-    .family-footer-directory { grid-template-columns: minmax(0, 1fr); }
-    .family-footer-wordmark { font-size: 10cqi; }
-    .family-footer-shell > * { overflow-wrap: anywhere; }
-  }
+    .family-footer-directory nav:last-child ul {
+      grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+      column-gap: 1rem;
+    }
 
-  @media print {
-    .family-footer {
-      --footer-rise: 0 !important;
-      margin-top: 0;
-      border-radius: 0;
-      box-shadow: none;
+    .family-footer-shell > * {
+      overflow-wrap: anywhere;
     }
   }
 
   @media (forced-colors: active) {
-    .family-footer {
-      border-top: 1px solid CanvasText;
+    .family-footer-strip {
+      display: none;
     }
 
-    .family-footer nav a::before {
-      background: CanvasText;
+    .family-footer {
+      border-top: 1px solid CanvasText;
     }
   }
 </style>

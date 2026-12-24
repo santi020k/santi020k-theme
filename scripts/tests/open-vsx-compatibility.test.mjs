@@ -43,9 +43,11 @@ test('Open VSX works with VSCE 4 for packaging, VSIX upload, duplicates, and fai
     uploads.push(Buffer.concat(chunks))
 
     if (duplicate || rejectUpload) {
-      response.writeHead(400).end(JSON.stringify({
-        error: duplicate ? 'fixture.theme v1.0.0 is already published.' : 'Fixture upload rejected',
-      }))
+      response.writeHead(400).end(
+        JSON.stringify({
+          error: duplicate ? 'fixture.theme v1.0.0 is already published.' : 'Fixture upload rejected'
+        })
+      )
 
       return
     }
@@ -55,16 +57,24 @@ test('Open VSX works with VSCE 4 for packaging, VSIX upload, duplicates, and fai
 
   try {
     await Promise.all([
-      writeFile(join(directory, 'package.json'), JSON.stringify({
-        name: 'theme', displayName: 'Fixture Theme', publisher: 'fixture', version: '1.0.0',
-        engines: { vscode: '^1.100.0' }, categories: ['Themes'], license: 'MIT',
-        repository: { type: 'git', url: 'https://github.com/fixture/theme' },
-        contributes: { themes: [{ label: 'Fixture', uiTheme: 'vs-dark', path: './theme.json' }] },
-      })),
+      writeFile(
+        join(directory, 'package.json'),
+        JSON.stringify({
+          name: 'theme',
+          displayName: 'Fixture Theme',
+          publisher: 'fixture',
+          version: '1.0.0',
+          engines: { vscode: '^1.100.0' },
+          categories: ['Themes'],
+          license: 'MIT',
+          repository: { type: 'git', url: 'https://github.com/fixture/theme' },
+          contributes: { themes: [{ label: 'Fixture', uiTheme: 'vs-dark', path: './theme.json' }] }
+        })
+      ),
       writeFile(join(directory, 'theme.json'), JSON.stringify({ colors: {}, tokenColors: [] })),
       writeFile(join(directory, 'README.md'), '# Fixture Theme\n\nLocal packaging fixture.\n'),
       writeFile(join(directory, 'LICENSE'), 'MIT\n'),
-      new Promise(resolve => server.listen(0, '127.0.0.1', resolve)),
+      new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
     ])
 
     const address = server.address()
@@ -88,10 +98,12 @@ test('Open VSX works with VSCE 4 for packaging, VSIX upload, duplicates, and fai
 
     await writeFile(vsix, archive)
 
-    const runPublish = () => exec(process.execPath, [
-      ovsxCli, '--registryUrl', registryUrl, '--pat', fixtureToken,
-      'publish', vsix, '--skip-duplicate',
-    ], { env: { PATH: process.env.PATH }, timeout: 15000 })
+    const runPublish = () =>
+      exec(
+        process.execPath,
+        [ovsxCli, '--registryUrl', registryUrl, '--pat', fixtureToken, 'publish', vsix, '--skip-duplicate'],
+        { env: { PATH: process.env.PATH }, timeout: 15000 }
+      )
 
     const success = await runPublish()
 

@@ -1,86 +1,133 @@
 ---
 import { Image } from 'astro:assets'
+import { Code } from 'astro:components'
 
 import '../../../website/src/base.css'
 import '../styles.css'
 
-import { Button, ButtonLink, Checkbox, Icon, Link, RadioGroup, Select, Tabs, TabsList, TabsPanel, TabsTrigger } from '@santi020k/lumen-astro'
+import {
+  Button,
+  ButtonLink,
+  Checkbox,
+  Icon,
+  Link,
+  Select,
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTrigger
+} from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
-import dark from '@santi020k/theme/shiki/santi020k-dark.json'
-import hcDark from '@santi020k/theme/shiki/santi020k-hc-dark.json'
-import hcLight from '@santi020k/theme/shiki/santi020k-hc-light.json'
-import light from '@santi020k/theme/shiki/santi020k-light.json'
-
 import previewDark from '../../../../packages/theme/assets/vscode/previews/preview-dark.png'
 import previewHcDark from '../../../../packages/theme/assets/vscode/previews/preview-hc-dark.png'
 import previewHcLight from '../../../../packages/theme/assets/vscode/previews/preview-hc-light.png'
 import previewLight from '../../../../packages/theme/assets/vscode/previews/preview-light.png'
+import MonoClosing from '../../../website/src/components/MonoClosing.astro'
 import MonoHeading from '../../../website/src/components/MonoHeading.astro'
 import MonoStage from '../../../website/src/components/MonoStage.astro'
 import PageTransitions from '../../../website/src/components/PageTransitions.astro'
 import PaletteGrid from '../../../website/src/components/PaletteGrid.astro'
-import RollText from '../../../website/src/components/RollText.astro'
 import SharedFooter from '../../../website/src/components/SharedFooter.astro'
 import SharedHeader from '../../../website/src/components/SharedHeader.astro'
+import { marketplaceUrl } from '../../../website/src/data/product-actions'
 import { vscodePalette } from '../../../website/src/product-palettes'
+import { syntaxPairs } from '../../../website/src/utils/syntax-theme'
 import DiffComparison from '../components/DiffComparison.astro'
-import originalPreview from '../data/preview-5.0.0.json'
-import { jsonPreview, lineNumbers, settingsRecipe } from '../preview'
+import EditorPreview from '../components/EditorPreview.astro'
+import ReleasePalette from '../components/ReleasePalette.astro'
+import { settingsRecipe } from '../preview'
 
-const initialPreview = jsonPreview({ themeName: dark.name }, dark.type)
+const openVsxUrl = 'https://open-vsx.org/extension/santi020k/santi020k-theme'
 
 const screenshots = [
-  { image: previewDark, mode: 'dark', name: 'Dark', detail: 'Charcoal with soft gray text and muted violet keywords.', alt: 'santi020k dark theme in VS Code with the Explorer and a TypeScript file' },
-  { image: previewLight, mode: 'light', name: 'Light', detail: 'Graphite text and violet keywords on soft white.', alt: 'santi020k light theme in VS Code with muted syntax colors on soft white' },
-  { image: previewHcDark, mode: 'hc', name: 'High contrast dark', detail: 'Near-black surfaces. Clearly defined edges.', alt: 'santi020k high contrast dark theme in VS Code with strong borders and vivid syntax accents' },
-  { image: previewHcLight, mode: 'hclight', name: 'High contrast light', detail: 'A white canvas. Strong, readable structure.', alt: 'santi020k high contrast light theme in VS Code with clear syntax and dark borders' }
+  {
+    image: previewDark,
+    mode: 'dark',
+    name: 'Dark',
+    detail: 'Charcoal with soft gray text and muted violet keywords.',
+    alt: 'santi020k dark theme in VS Code with the Explorer and a TypeScript file'
+  },
+  {
+    image: previewLight,
+    mode: 'light',
+    name: 'Light',
+    detail: 'Graphite text and violet keywords on soft white.',
+    alt: 'santi020k light theme in VS Code with muted syntax colors on soft white'
+  },
+  {
+    image: previewHcDark,
+    mode: 'hc',
+    name: 'High contrast dark',
+    detail: 'Near-black surfaces. Clearly defined edges.',
+    alt: 'santi020k high contrast dark theme in VS Code with strong borders and vivid syntax accents'
+  },
+  {
+    image: previewHcLight,
+    mode: 'hclight',
+    name: 'High contrast light',
+    detail: 'A white canvas. Strong, readable structure.',
+    alt: 'santi020k high contrast light theme in VS Code with clear syntax and dark borders'
+  }
 ]
 
+const [dark, light] = syntaxPairs.standard
+const [highDark, highLight] = syntaxPairs.high
 const variants = [
-  { mode: 'dark', name: 'Dark', title: 'Charcoal canvas', theme: dark },
-  { mode: 'light', name: 'Light', title: 'Soft white canvas', theme: light },
-  { mode: 'hc', name: 'HC Dark', title: 'Brighter accents', theme: hcDark },
-  { mode: 'hclight', name: 'HC Light', title: 'Darker outlines', theme: hcLight }
-] as const
+  { name: 'Dark', title: 'Charcoal canvas', theme: dark },
+  { name: 'Light', title: 'Soft white canvas', theme: light },
+  { name: 'HC dark', title: 'Brighter accents', theme: highDark },
+  { name: 'HC light', title: 'Darker outlines', theme: highLight }
+]
 
-// Only the published 5.0.0 sample is frozen. The current colors come from the extension.
-const previewStyles = variants.flatMap(({ mode, theme }) => {
-  const palettes = [
-    { palette: theme, selector: '' },
-    { palette: originalPreview[mode], selector: ':has(input[name="preview-release"][value="original"]:checked)' }
-  ]
+/** The same four lines in every mode. */
+const modeSample = `type Mode = 'dark' | 'light'
 
-  return palettes.map(({ palette, selector }) => {
-    const { colors, semanticTokenColors: syntax } = palette
-
-    return `.editor-preview[data-preview-theme="${mode}"]${selector} {
-      --preview-bg: ${colors['editor.background']};
-      --preview-border: ${colors['editorWidget.border']};
-      --preview-gutter-color: ${colors['editorLineNumber.foreground']};
-      --preview-gutter-active: ${colors['editorLineNumber.activeForeground']};
-      --preview-accent: ${colors.focusBorder};
-      --preview-pre-color: ${colors['editor.foreground']};
-      --preview-selection: ${colors['editor.selectionBackground']};
-      --preview-selection-ink: ${theme.type.startsWith('hc-') ? colors['editor.selectionForeground'] : 'currentColor'};
-      --preview-muted: ${syntax.comment.foreground};
-      --preview-keyword: ${syntax.keyword.foreground};
-      --preview-string: ${syntax.string};
-      --preview-function: ${syntax.function};
-      --preview-property: ${syntax.property};
-      --preview-number: ${syntax.number};
-    }`
-  })
-}).join('\n')
+// Readable in all four.
+const ratio = check(mode, 4.5)`
 
 const principles = [
   { title: 'Violet accents', body: 'The cursor, selection, and links use violet against a neutral editor background.' },
-  { title: 'Control flow', body: 'Muted italic keywords help distinguish branches and loops from identifiers and values.' },
-  { title: 'Semantic highlighting', body: 'When your language server supplies semantic tokens, types appear in blue and functions in teal.' },
+  {
+    title: 'Control flow',
+    body: 'Muted italic keywords help distinguish branches and loops from identifiers and values.'
+  },
+  {
+    title: 'Semantic highlighting',
+    body: 'When your language server supplies semantic tokens, types appear in blue and functions in teal.'
+  },
   { title: 'Integrated terminal', body: 'All 16 ANSI colors use the same palette as the editor.' }
 ]
 
-const languages = ['TypeScript', 'JavaScript', 'React / Next.js', 'Tailwind CSS', 'Prisma', 'Elixir', 'Node.js / Vite', 'Python', 'Rust', 'Go', 'SQL / PostgreSQL', 'HTML / CSS', 'Svelte / Vue', 'Shell / Docker']
-const surfaces = ['GitLens', 'Error Lens', 'GitHub Pull Requests', 'Copilot Chat', 'Inline suggestions', 'Testing', 'Debugging', 'Notebooks', 'Remote development', 'Diff editor', 'Terminal', 'Notifications']
+const languages = [
+  'TypeScript',
+  'JavaScript',
+  'React / Next.js',
+  'Tailwind CSS',
+  'Prisma',
+  'Elixir',
+  'Node.js / Vite',
+  'Python',
+  'Rust',
+  'Go',
+  'SQL / PostgreSQL',
+  'HTML / CSS',
+  'Svelte / Vue',
+  'Shell / Docker'
+]
+const surfaces = [
+  'GitLens',
+  'Error Lens',
+  'GitHub Pull Requests',
+  'Copilot Chat',
+  'Inline suggestions',
+  'Testing',
+  'Debugging',
+  'Notebooks',
+  'Remote development',
+  'Diff editor',
+  'Terminal',
+  'Notifications'
+]
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -93,7 +140,8 @@ const structuredData = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   downloadUrl: 'https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme',
   url: 'https://theme.santi020k.com/vscode/',
-  description: 'A monochrome VS Code color theme with dark, light, and high-contrast variants: neutral editor surfaces and a single violet accent.',
+  description:
+    'A monochrome VS Code color theme with dark, light, and high-contrast variants: neutral editor surfaces and a single violet accent.',
   screenshot: 'https://theme.santi020k.com/vscode/og-image.png',
   author: {
     '@type': 'Person',
@@ -112,12 +160,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <PageTransitions page="vscode" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <style is:inline set:html={previewStyles}></style>
     <title>Santi020k Theme — VS Code Color Theme</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
     <!-- Primary meta -->
     <meta name="description" content="A monochrome VS Code color theme with dark, light, and high-contrast variants. Neutral editor surfaces, one violet accent, and syntax colors built for long sessions. Free on the VS Code Marketplace." />
     <meta name="author" content="Santiago Molina" />
@@ -128,6 +171,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <link rel="canonical" href="https://theme.santi020k.com/vscode/" />
     <!-- Icons -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <!-- Theme color — separate media queries so the browser chrome matches -->
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
@@ -155,138 +199,45 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <script is:inline type="application/ld+json" set:html={structuredDataJson}></script>
   </head>
   <body>
-    <SharedHeader currentProduct="vscode" productLinks={[{ href: '/vscode/', label: 'Overview' }, { href: '/vscode/#variants', label: 'Variants' }, { href: '/vscode/#screenshots', label: 'Preview' }, { href: '/vscode/#editors', label: 'Editors' }, { href: '/vscode/#settings', label: 'Settings' }, { href: '/vscode/#palette', label: 'Palette' }]} />
+    <SharedHeader currentProduct="vscode" productLinks={[{ href: '/vscode/', label: 'Overview' }, { href: '/vscode/#screenshots', label: 'Screenshots' }, { href: '/vscode/#variants', label: 'Color modes' }, { href: '/vscode/#settings', label: 'Settings' }, { href: '/vscode/#editors', label: 'Editors' }, { href: '/vscode/#coverage', label: 'Coverage' }, { href: '/vscode/#palette', label: 'Palette' }]} />
 
     <main id="top" class="documentation-page vscode-page">
-      <MonoStage label="Color theme extension" title="VS Code." headingId="vscode-title">
+      <MonoStage label="Color theme extension" title="VS Code" headingId="vscode-title">
         <p>Choose dark or light, with optional high contrast. Each of the four modes comes with regular, bold, and italic syntax.</p>
         <Fragment slot="actions">
-          <ButtonLink class="mono-pill" variant="unstyled" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" newTab><RollText>Install from Marketplace</RollText><Icon name="arrow-up-right" /></ButtonLink>
-          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="https://open-vsx.org/extension/santi020k/santi020k-theme" newTab><RollText>Open VSX</RollText></ButtonLink>
-          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="https://vscode.dev/editor/theme/santi020k.santi020k-theme" newTab><RollText>Try in browser</RollText></ButtonLink>
+          <ButtonLink class="mono-button" variant="unstyled" href={marketplaceUrl} newTab>Install from Marketplace<Icon name="arrow-up-right" /></ButtonLink>
+          <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href={openVsxUrl} newTab>Open VSX</ButtonLink>
+          <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href="https://vscode.dev/editor/theme/santi020k.santi020k-theme" newTab>Try in browser</ButtonLink>
         </Fragment>
         <div slot="aside" class="install-action">
-          <Button class="button-copy-install" variant="ghost" type="button" aria-label="Copy installation command">
+          <Button class="button-copy-install" variant="ghost" type="button" aria-label="Copy ext install santi020k.santi020k-theme">
             <span class="command">ext install santi020k.santi020k-theme</span>
             <span class="copy-icon"><Icon name="copy" size="sm" decorative /></span>
           </Button>
         </div>
-        <div slot="media" class="vscode-preview-stage">
-          <div class="editor-preview" data-preview-theme="dark" aria-label="Preview of the Santi020k Theme">
-            <div class="preview-topbar">
-              <div class="preview-dots" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <strong class="preview-filename">santi020k-dark-color-theme.json</strong>
-              <div class="preview-controls" role="group" aria-label="Preview settings">
-                <div class="preview-control">
-                  <label class="preview-control-label" for="preview-lang">Language</label>
-                  <Select
-                    id="preview-lang"
-                    visualSize="sm"
-                    class="preview-lang-select"
-                    aria-label="Select preview language"
-                    value="json"
-                    options={[
-                      { value: 'json', label: 'JSON' },
-                      { value: 'ts', label: 'TypeScript' },
-                      { value: 'js', label: 'JavaScript' },
-                      { value: 'react', label: 'React' },
-                      { value: 'rust', label: 'Rust' },
-                      { value: 'go', label: 'Go' },
-                      { value: 'prisma', label: 'Prisma' },
-                      { value: 'java', label: 'Java' },
-                      { value: 'cpp', label: 'C++' },
-                      { value: 'elixir', label: 'Elixir' },
-                      { value: 'tailwind', label: 'Tailwind CSS' }
-                    ]}
-                  />
-                  <Icon class="preview-control-chevron" name="chevron-down" size="sm" decorative />
-                </div>
-                <div class="preview-appearance">
-                  <div class="preview-control">
-                    <label class="preview-control-label" for="preview-theme">Theme</label>
-                    <Select
-                      id="preview-theme"
-                      visualSize="sm"
-                      class="preview-theme-select"
-                      aria-label="Select preview theme"
-                      value="dark"
-                      options={[
-                        { value: 'dark', label: 'Dark' },
-                        { value: 'light', label: 'Light' },
-                        { value: 'hc', label: 'HC Dark' },
-                        { value: 'hclight', label: 'HC Light' }
-                      ]}
-                    />
-                    <Icon class="preview-control-chevron" name="chevron-down" size="sm" decorative />
-                  </div>
-                  <div class="preview-control">
-                    <label class="preview-control-label" for="preview-variant">Style</label>
-                    <Select
-                      id="preview-variant"
-                      visualSize="sm"
-                      class="preview-variant-select"
-                      aria-label="Select preview style"
-                      value="normal"
-                      options={[
-                        { value: 'normal', label: 'Normal' },
-                        { value: 'bold', label: 'Bold' },
-                        { value: 'italic', label: 'Italic' }
-                      ]}
-                    />
-                    <Icon class="preview-control-chevron" name="chevron-down" size="sm" decorative />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="preview-body">
-              <aside aria-hidden="true">{lineNumbers(initialPreview)}</aside>
-              <pre tabindex="0" role="region" aria-label="Editor code sample"><code class="preview-code" set:html={initialPreview} /></pre>
-            </div>
-            <RadioGroup class="preview-release">
-              <legend class="preview-control-label">Compare palettes</legend>
-              <label><input type="radio" name="preview-release" value="original" /> 5.0.0</label>
-              <label><input type="radio" name="preview-release" value="current" checked /> Current</label>
-            </RadioGroup>
-          </div>
-        </div>
+        <figure slot="media" class="vscode-preview-stage" aria-label="Live preview of the dark and light themes">
+          <EditorPreview />
+        </figure>
       </MonoStage>
 
       <div class="mono-sheet vscode-sheet">
-        <section id="variants" class="mono-shell vscode-section" aria-labelledby="variants-title">
-          <MonoHeading label="Variants" title="Color modes." count={variants.length} headingId="variants-title" />
-          <ol class="vscode-variant-list" data-mono-reveal="stagger">
-            {variants.map((variant, index) => (
-              <li class="vscode-variant" data-variant={variant.mode}>
-                <span class="mono-index">({String(index + 1).padStart(2, '0')})</span>
-                <p class="vscode-variant-name">{variant.name}</p>
-                <h3>{variant.title}</h3>
-                <span class="vscode-variant-swatch"><span class="vscode-variant-chip" style={`--variant-bg:${variant.theme.colors['editor.background']};--variant-accent:${variant.theme.colors.focusBorder}`} aria-hidden="true"></span><code>{variant.theme.colors['editor.background']}</code></span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <section id="screenshots" class="mono-shell vscode-section screenshots-section" aria-labelledby="screenshots-title">
-          <MonoHeading label="Preview" title="VS Code screenshots." count={screenshots.length} headingId="screenshots-title">Switch modes to compare the same file. Open a screenshot to see it at full resolution.</MonoHeading>
+          <MonoHeading title="VS Code screenshots" headingId="screenshots-title">Switch modes to compare the same file. Open a screenshot to see it at full resolution.</MonoHeading>
           <Tabs class="screenshot-showcase" initialValue="dark">
             <TabsList class="screenshot-modes" aria-label="Screenshot color mode">
               {screenshots.map(screenshot => (
                 <TabsTrigger value={screenshot.mode}>{screenshot.name.replace('High contrast', 'HC')}</TabsTrigger>
               ))}
             </TabsList>
-            {screenshots.map((screenshot, index) => (
+            {screenshots.map(screenshot => (
               <TabsPanel value={screenshot.mode} class="screenshot-panel">
                 <figure class="screenshot-card">
-                  <Link class="mono-frame screenshot-stage" variant="inherit" data-mode={screenshot.mode} href={screenshot.image.src} aria-label={`Open ${screenshot.name.toLowerCase()} VS Code screenshot at full size in a new tab`} newTab data-mono-curtain-frame>
+                  <Link class="mono-frame screenshot-stage" variant="inherit" data-mode={screenshot.mode} href={screenshot.image.src} aria-label={`Open ${screenshot.name.toLowerCase()} VS Code screenshot at full size in a new tab`} newTab>
                     <Image class="screenshot-img" src={screenshot.image} alt={screenshot.alt} format="png" sizes="(min-width: 1200px) 1072px, 100vw" loading="lazy" />
                     <span class="mono-chip screenshot-expand" aria-hidden="true">{screenshot.name}<Icon name="maximize-2" size="sm" decorative /></span>
                   </Link>
                   <figcaption>
-                    <span class="mono-index">({String(index + 1).padStart(2, '0')}) VS Code</span>
+                    <span>VS Code</span>
                     <h3>{screenshot.name}</h3>
                     <p>{screenshot.detail}</p>
                   </figcaption>
@@ -294,80 +245,24 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
               </TabsPanel>
             ))}
           </Tabs>
-          <p class="evidence-links"><Link class="mono-text-link" variant="inherit" href="#compare">Compare diff selections in 4.1 and 5.0</Link></p>
         </section>
 
-        <section id="compare" class="mono-shell vscode-section" aria-labelledby="compare-title">
-          <DiffComparison />
-        </section>
-
-        <section id="why" class="mono-shell vscode-section" aria-labelledby="why-title">
-          <MonoHeading label="Design" title="Syntax and focus." count={principles.length} headingId="why-title" />
-          <ol class="vscode-rows" data-mono-reveal="stagger">
-            {principles.map((principle, index) => (
-              <li class="vscode-row">
-                <span class="mono-index">({String(index + 1).padStart(2, '0')})</span>
-                <h3>{principle.title}</h3>
-                <p>{principle.body}</p>
+        <section id="variants" class="mono-shell vscode-section" aria-labelledby="variants-title">
+          <MonoHeading title="Color modes" headingId="variants-title" />
+          <ol class="vscode-variant-list">
+            {variants.map(({ name, theme, title }) => (
+              <li class="vscode-variant" style={{ background: theme.colors['editor.background'], color: theme.colors['editor.foreground'] }}>
+                <p class="vscode-variant-name">{name}</p>
+                <h3>{title}</h3>
+                <Code class="vscode-variant-code" code={modeSample} lang="ts" {theme} aria-hidden="true" tabindex={-1} />
               </li>
             ))}
           </ol>
         </section>
 
-        <section id="editors" class="mono-shell vscode-section" aria-labelledby="editors-title">
-          <MonoHeading label="Install" title="Compatible editors." count={7} headingId="editors-title">Choose an editor to open the theme on the Visual Studio Marketplace or Open VSX.</MonoHeading>
-          <ul class="editor-chips" data-mono-reveal="stagger">
-            <li><Link class="editor-chip" variant="inherit" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" aria-label="Install in Visual Studio Code" newTab>
-              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>
-              <span>VS Code</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
-            </Link></li>
-            <li><Link class="editor-chip" variant="inherit" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" aria-label="Install in Cursor" newTab>
-              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M4.5 2.5L12 21.5L19.5 2.5H16L12 13.5L8 2.5H4.5Z"/></svg>
-              <span>Cursor</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
-            </Link></li>
-            <li><Link class="editor-chip" variant="inherit" href="https://open-vsx.org/extension/santi020k/santi020k-theme" aria-label="Install in VSCodium" newTab>
-              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M17.061.852a1.495 1.495 0 0 0-1.225.266L6.01 9.272l-4.137-3.13a1.009 1.009 0 0 0-1.278.057L.33 7.387a1.01 1.01 0 0 0 0 1.49L3.906 12 .33 15.123a1.01 1.01 0 0 0 0 1.49l.264.188a1.009 1.009 0 0 0 1.278.057l4.137-3.13 9.826 8.153a1.494 1.494 0 0 0 1.705.29l4.942-2.386A1.507 1.507 0 0 0 23.332 18V6a1.507 1.507 0 0 0-.85-1.355L17.54.975a1.46 1.46 0 0 0-.48-.123zm-1.09 16.32L9.208 12l6.764-5.172z"/></svg>
-              <span>VSCodium</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
-            </Link></li>
-            <li><Link class="editor-chip" variant="inherit" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" aria-label="Install in Windsurf" newTab>
-              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c3-6 7-10 12-10 2 0 4 .8 5 2"/><path d="M3 18c2-3 5-5 9-5 3 0 6 1 8 3"/><circle cx="12" cy="4" r="2"/></svg>
-              <span>Windsurf</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
-            </Link></li>
-            <li><Link class="editor-chip" variant="inherit" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" aria-label="Install in GitHub Codespaces" newTab>
-              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>Codespaces</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
-            </Link></li>
-            <li><Link class="editor-chip" variant="inherit" href="https://open-vsx.org/extension/santi020k/santi020k-theme" aria-label="Install in Gitpod" newTab>
-              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M23.988 11.774A12.148 12.148 0 0 0 12.045 0 12.06 12.06 0 0 0 1.726 6.302L8.89 19.335a3.64 3.64 0 0 0 6.356-.009l1.591-2.882L9.79 5.375a6.522 6.522 0 0 1 6.523.05 6.455 6.455 0 0 1 3.235 5.597 6.455 6.455 0 0 1-6.44 6.47c-.04 0-.084-.002-.126-.004l-1.575 2.854a9.406 9.406 0 0 0 .839.038c5.515 0 9.986-4.472 9.986-9.988 0-.206-.006-.41-.018-.613l-.006-.005Z"/></svg>
-              <span>Gitpod</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
-            </Link></li>
-            <li><Link class="editor-chip" variant="inherit" href="https://marketplace.visualstudio.com/items?itemName=Santi020k.santi020k-theme" aria-label="Install in Positron" newTab>
-              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-              <span>Positron</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
-            </Link></li>
-          </ul>
-        </section>
-
-        <section id="languages" class="mono-shell vscode-section" aria-labelledby="languages-title">
-          <MonoHeading label="Syntax" title="Languages and frameworks." count={languages.length} headingId="languages-title">The theme pairs TextMate scopes with semantic highlighting where available.</MonoHeading>
-          <ul class="language-grid" data-mono-reveal="stagger">
-            {languages.map((language, index) => (
-              <li class="lang-tag"><span class="mono-index">({String(index + 1).padStart(2, '0')})</span><span>{language}</span></li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="compatibility" class="mono-shell vscode-section compatibility-section" aria-labelledby="compatibility-title">
-          <MonoHeading label="Compatibility" title="Tools and extensions." count={surfaces.length} headingId="compatibility-title">The theme includes dedicated colors for these VS Code features and extensions.</MonoHeading>
-          <ul class="compatibility-grid" data-mono-reveal="stagger">
-            {surfaces.map(name => <li><Icon class="compatibility-check" name="check" size="sm" decorative /><span>{name}</span></li>)}
-          </ul>
-          <p class="evidence-links"><Link class="mono-text-link" variant="inherit" href="/vscode/accessibility-report.md">View accessibility evidence</Link><Link class="mono-text-link" variant="inherit" href="/vscode/compatibility.md">View compatibility details</Link></p>
-        </section>
-
         <section id="settings" class="mono-shell vscode-section settings-section" aria-labelledby="settings-title">
-          <MonoHeading label="Configuration" title="Build your settings." headingId="settings-title">Choose a syntax style and copy the resulting entries into your VS Code <code>settings.json</code> file.</MonoHeading>
-          <div class="settings-builder" data-mono-reveal>
+          <MonoHeading title="Build your settings" headingId="settings-title">Choose a syntax style and copy the resulting entries into your VS Code <code>settings.json</code> file.</MonoHeading>
+          <div class="settings-builder">
             <div class="settings-controls">
               <div class="settings-style-field"><label for="settings-style">Syntax style</label><Select id="settings-style" class="settings-style" aria-label="Settings syntax style" value="base" options={[{ value: 'base', label: 'Base' }, { value: 'bold', label: 'Bold' }, { value: 'italic', label: 'Italic' }]} /></div>
               <label><Checkbox class="settings-auto" checked /> Follow system appearance and contrast</label>
@@ -375,18 +270,89 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
             </div>
             <div class="settings-output">
               <pre tabindex="0" role="region" aria-label="Generated VS Code settings"><code class="settings-code">{settingsRecipe()}</code></pre>
-              <Button class="mono-pill settings-copy" variant="ghost" type="button"><RollText><span class="settings-copy-label" aria-live="polite">Copy settings</span></RollText><Icon name="copy" decorative /></Button>
+              <Button class="mono-button settings-copy" variant="ghost" type="button"><span class="settings-copy-label" aria-live="polite">Copy settings</span><Icon name="copy" decorative /></Button>
             </div>
           </div>
         </section>
 
+        <section id="editors" class="mono-shell vscode-section" aria-labelledby="editors-title">
+          <MonoHeading title="Compatible editors" headingId="editors-title">Choose an editor to open the theme on the Visual Studio Marketplace or Open VSX.</MonoHeading>
+          <ul class="editor-chips">
+            <li><Link class="editor-chip" variant="inherit" href={marketplaceUrl} aria-label="Install in VS Code" newTab>
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>
+              <span>VS Code</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
+            </Link></li>
+            <li><Link class="editor-chip" variant="inherit" href={marketplaceUrl} aria-label="Install in Cursor" newTab>
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M4.5 2.5L12 21.5L19.5 2.5H16L12 13.5L8 2.5H4.5Z"/></svg>
+              <span>Cursor</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
+            </Link></li>
+            <li><Link class="editor-chip" variant="inherit" href={openVsxUrl} aria-label="Install in VSCodium" newTab>
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M17.061.852a1.495 1.495 0 0 0-1.225.266L6.01 9.272l-4.137-3.13a1.009 1.009 0 0 0-1.278.057L.33 7.387a1.01 1.01 0 0 0 0 1.49L3.906 12 .33 15.123a1.01 1.01 0 0 0 0 1.49l.264.188a1.009 1.009 0 0 0 1.278.057l4.137-3.13 9.826 8.153a1.494 1.494 0 0 0 1.705.29l4.942-2.386A1.507 1.507 0 0 0 23.332 18V6a1.507 1.507 0 0 0-.85-1.355L17.54.975a1.46 1.46 0 0 0-.48-.123zm-1.09 16.32L9.208 12l6.764-5.172z"/></svg>
+              <span>VSCodium</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
+            </Link></li>
+            <li><Link class="editor-chip" variant="inherit" href={marketplaceUrl} aria-label="Install in Windsurf" newTab>
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c3-6 7-10 12-10 2 0 4 .8 5 2"/><path d="M3 18c2-3 5-5 9-5 3 0 6 1 8 3"/><circle cx="12" cy="4" r="2"/></svg>
+              <span>Windsurf</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
+            </Link></li>
+            <li><Link class="editor-chip" variant="inherit" href={marketplaceUrl} aria-label="Install in GitHub Codespaces" newTab>
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>Codespaces</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
+            </Link></li>
+            <li><Link class="editor-chip" variant="inherit" href={openVsxUrl} aria-label="Install in Gitpod" newTab>
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M23.988 11.774A12.148 12.148 0 0 0 12.045 0 12.06 12.06 0 0 0 1.726 6.302L8.89 19.335a3.64 3.64 0 0 0 6.356-.009l1.591-2.882L9.79 5.375a6.522 6.522 0 0 1 6.523.05 6.455 6.455 0 0 1 3.235 5.597 6.455 6.455 0 0 1-6.44 6.47c-.04 0-.084-.002-.126-.004l-1.575 2.854a9.406 9.406 0 0 0 .839.038c5.515 0 9.986-4.472 9.986-9.988 0-.206-.006-.41-.018-.613l-.006-.005Z"/></svg>
+              <span>Gitpod</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
+            </Link></li>
+            <li><Link class="editor-chip" variant="inherit" href={marketplaceUrl} aria-label="Install in Positron" newTab>
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              <span>Positron</span><Icon class="editor-chip-arrow" name="arrow-up-right" decorative />
+            </Link></li>
+          </ul>
+        </section>
+
+        <section id="coverage" class="mono-shell vscode-section" aria-labelledby="coverage-title">
+          <MonoHeading title="What it covers" headingId="coverage-title">TextMate scopes color every file. Semantic highlighting adds detail when your language server supports it.</MonoHeading>
+          <ul class="vscode-principles">
+            {principles.map(principle => (
+              <li>
+                <h3>{principle.title}</h3>
+                <p>{principle.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div class="vscode-coverage">
+            <div>
+              <h3 id="languages">Languages and frameworks</h3>
+              <ul>{languages.map(language => <li>{language}</li>)}</ul>
+            </div>
+            <div>
+              <h3 id="compatibility">Tools and extensions</h3>
+              <ul>{surfaces.map(surface => <li>{surface}</li>)}</ul>
+            </div>
+          </div>
+          <p class="evidence-links"><Link class="mono-text-link" variant="inherit" href="/vscode/accessibility-report.md">View accessibility evidence</Link><Link class="mono-text-link" variant="inherit" href="/vscode/compatibility.md">View compatibility details</Link></p>
+        </section>
+
         <section id="palette" class="mono-shell vscode-section palette-section" aria-labelledby="palette-title">
-          <MonoHeading label="Palette" title="Editor colors." count={vscodePalette.length} headingId="palette-title">Switch the page appearance to compare dark and light. Open a swatch for its color codes.</MonoHeading>
-          <div data-mono-reveal>
+          <MonoHeading title="Editor colors" headingId="palette-title">The twelve colors behind this website. Switch the page appearance to compare dark and light, and select a value to copy it.</MonoHeading>
+          <div>
             <PaletteGrid colors={vscodePalette} label="VS Code theme palette" />
           </div>
         </section>
+
+        <section id="compare" class="mono-shell vscode-section" aria-labelledby="compare-title">
+          <MonoHeading title="Changes in version 5" headingId="compare-title">Version 5.0.0 made selected text easier to read. Version 5.0.1 softened the canvas and the accents, and set types in blue, functions in teal, and strings in sand.</MonoHeading>
+          <ReleasePalette />
+          <DiffComparison />
+        </section>
       </div>
+
+      <MonoClosing title="Install the theme" headingId="closing-title">
+        <p>Then open the Command Palette and choose Preferences: Color Theme.</p>
+        <Fragment slot="actions">
+          <ButtonLink class="mono-button" variant="unstyled" href={marketplaceUrl} newTab>Install from Marketplace<Icon name="arrow-up-right" /></ButtonLink>
+          <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href={openVsxUrl} newTab>Open VSX</ButtonLink>
+        </Fragment>
+      </MonoClosing>
     </main>
 
     <SharedFooter />

@@ -1,219 +1,594 @@
 ---
 import { Image } from 'astro:assets'
-
+import { Code } from 'astro:components'
 import darkTheme from '@santi020k/theme/shiki/santi020k-dark.json'
 import lightTheme from '@santi020k/theme/shiki/santi020k-light.json'
+/**
+ * A tool's colors on a flat panel. VS Code and Obsidian use screenshots and iPhone uses the artwork.
+ * Editors show a short file colored by the theme they ship. The other apps are drawn from the colors
+ * in their own theme files, at a size you can read.
+ */
+import type { ImageMetadata } from 'astro'
 
-import jetbrainsDark from '../../../../packages/santi020k-jetbrains-theme/src/main/resources/themes/santi020k-dark.theme.json'
-import jetbrainsLight from '../../../../packages/santi020k-jetbrains-theme/src/main/resources/themes/santi020k-light.theme.json'
+import chromeDark from '../../../../packages/santi020k-chrome-theme/manifest.json'
+import chromeLight from '../../../../packages/santi020k-chrome-theme/manifest-light.json'
+import codexDark from '../../../../packages/santi020k-codex-theme/themes/santi020k-dark.codex-theme.json'
+import codexLight from '../../../../packages/santi020k-codex-theme/themes/santi020k-light.codex-theme.json'
 import obsidianDark from '../../../../packages/santi020k-obsidian-theme/assets/previews/preview-dark.png'
 import obsidianLight from '../../../../packages/santi020k-obsidian-theme/assets/previews/preview-light.png'
 import raycastDark from '../../../../packages/santi020k-raycast-theme/themes/santi020k-dark.json'
 import raycastLight from '../../../../packages/santi020k-raycast-theme/themes/santi020k-light.json'
 import slackDark from '../../../../packages/santi020k-slack-theme/themes/santi020k-dark.json'
 import slackLight from '../../../../packages/santi020k-slack-theme/themes/santi020k-light.json'
-import chromeDark from '../../../../packages/theme/assets/chrome/store/screenshot-main.png'
-import chromeLight from '../../../../packages/theme/assets/chrome/store/screenshot-main-light.png'
 import vscodeDark from '../../../../packages/theme/assets/vscode/previews/preview-dark.png'
 import vscodeLight from '../../../../packages/theme/assets/vscode/previews/preview-light.png'
 import phoneDark from '../../../../packages/theme/assets/wallpapers/minimal-v2/halo-dark-mobile.webp'
 import phoneLight from '../../../../packages/theme/assets/wallpapers/minimal-v2/halo-light-mobile.webp'
+import { editorSamples, isEditorSlug } from '../data/code-samples'
+import { rgbHex } from '../product-palettes'
+import { portThemes } from '../utils/port-syntax'
 
 interface Props {
   slug: string
-  name: string
+  /** Hold one appearance instead of following the page. */
+  appearance?: 'dark' | 'light'
+  /** The large preview of the home directory: the whole file, and a wider image. */
   featured?: boolean
-  hero?: boolean
 }
 
-const { slug, name, featured = false, hero = false } = Astro.props
-const screenshots = slug === 'vscode' ? [vscodeDark, vscodeLight] : undefined
-let previewImages = screenshots
+const { appearance, featured = false, slug } = Astro.props
+const captures = new Map<string, readonly [ImageMetadata, ImageMetadata]>([
+  ['vscode', [vscodeDark, vscodeLight]],
+  ['obsidian', [obsidianDark, obsidianLight]],
+  ['iphone', [phoneDark, phoneLight]]
+])
+const [captureDark, captureLight] = captures.get(slug) ?? []
+const sizes = featured ? '64vw' : '(max-width: 767px) 92vw, 432px'
+const sample = isEditorSlug(slug) ? editorSamples[slug] : undefined
+const [darkSyntax, lightSyntax] = isEditorSlug(slug) ? portThemes(slug) : []
+const excerpt = featured ? sample?.code : sample?.code.split('\n').slice(0, 8).join('\n')
 
-if (slug === 'chrome') {
-  previewImages = [chromeDark, chromeLight]
-}
+const colorsFor = (mode: 'dark' | 'light'): Record<string, string | undefined> => {
+  const { colors } = mode === 'dark' ? darkTheme : lightTheme
+  const slack = (mode === 'dark' ? slackDark : slackLight).roles
+  const raycast = (mode === 'dark' ? raycastDark : raycastLight).colors
+  const codex = (mode === 'dark' ? codexDark : codexLight).theme
 
-if (slug === 'obsidian') previewImages = [obsidianDark, obsidianLight]
-
-if (slug === 'iphone') previewImages = [phoneDark, phoneLight]
-
-const palettes = [
-  ['dark', darkTheme, raycastDark.colors, slackDark.roles, jetbrainsDark.colors],
-  ['light', lightTheme, raycastLight.colors, slackLight.roles, jetbrainsLight.colors]
-] as const
-
-const paletteStyle = palettes.flatMap(([variant, { colors }, raycast, slack, jetbrains]) => {
-  const selected = {
-    jetbrains: [jetbrains.selection, jetbrains.selectionText],
-    raycast: [raycast.selection, raycast.text],
-    slack: [slack.activeItem, slack.activeItemText],
-    terminal: [colors['terminal.selectionBackground'], colors['terminal.selectionForeground']]
+  const editor = {
+    bg: colors['editor.background'],
+    surface: colors['sideBar.background'],
+    ink: colors['editor.foreground'],
+    line: colors['panel.border'],
+    accent: colors.focusBorder,
+    added: colors['terminal.ansiGreen'],
+    removed: colors['terminal.ansiRed']
   }
 
-  const [selection, selectedInk] = slug === 'slack' || slug === 'raycast' || slug === 'terminal' || slug === 'jetbrains' ?
-    selected[slug] :
-    [colors['list.activeSelectionBackground'], colors['list.activeSelectionForeground']]
+  if (slug === 'slack') {
+    return {
+      ...editor,
+      bg: slack.canvas,
+      surface: slack.sidebar,
+      ink: slack.primaryText,
+      soft: slack.secondaryText,
+      selection: slack.activeItem,
+      'selection-ink': slack.activeItemText,
+      online: slack.online,
+      mention: slack.mention,
+      accent: slack.link
+    }
+  }
 
-  return [
-    `--preview-${variant}-bg:${colors['editor.background']}`,
-    `--preview-${variant}-surface:${slug === 'raycast' ? raycast.backgroundSecondary : colors['sideBar.background']}`,
-    `--preview-${variant}-ink:${slug === 'raycast' ? raycast.text : colors['editor.foreground']}`,
-    `--preview-${variant}-accent:${slug === 'codex' || slug === 'terminal' ? colors.focusBorder : colors['textLink.foreground']}`,
-    `--preview-${variant}-line:${colors['panel.border']}`,
-    `--preview-${variant}-selection:${selection}`,
-    `--preview-${variant}-selected-ink:${selectedInk}`,
-    `--preview-${variant}-success:${colors['terminal.ansiGreen']}`
-  ]
-}).join(';')
+  if (slug === 'raycast') {
+    return {
+      ...editor,
+      bg: raycast.background,
+      surface: raycast.backgroundSecondary,
+      ink: raycast.text,
+      selection: raycast.selection,
+      'selection-ink': raycast.text,
+      blue: raycast.blue,
+      green: raycast.green,
+      orange: raycast.orange,
+      magenta: raycast.magenta
+    }
+  }
 
-const editorSamples: Record<string, { filename: string, declaration: string, body: string }> = {
-  neovim: { filename: 'init.lua', declaration: 'local workspace = {', body: '  theme = "santi020k",\n  mode = "focus"\n}' },
-  zed: { filename: 'theme.ts', declaration: 'const workspace = {', body: '  theme: "santi020k",\n  mode: "focus",\n  accent: "violet"\n}' },
-  jetbrains: { filename: 'Workspace.kt', declaration: 'data class Workspace(', body: '  val theme: String = "santi020k",\n  val mode: String = "focus"\n)' },
-  xcode: { filename: 'Workspace.swift', declaration: 'struct Workspace {', body: '  let theme = "santi020k"\n  let mode = "focus"\n}' }
+  if (slug === 'chrome') {
+    const chrome = (mode === 'dark' ? chromeDark : chromeLight).theme.colors
+
+    return {
+      ...editor,
+      bg: rgbHex(chrome.ntp_background),
+      surface: rgbHex(chrome.frame),
+      ink: rgbHex(chrome.toolbar_text),
+      soft: rgbHex(chrome.tab_background_text),
+      accent: rgbHex(chrome.ntp_link),
+      selection: rgbHex(chrome.toolbar),
+      'selection-ink': rgbHex(chrome.tab_text),
+      field: rgbHex(chrome.omnibox_background)
+    }
+  }
+
+  if (slug === 'codex') {
+    return {
+      ...editor,
+      bg: codex.surface,
+      ink: codex.ink,
+      accent: codex.accent,
+      added: codex.semanticColors.diffAdded,
+      removed: codex.semanticColors.diffRemoved
+    }
+  }
+
+  return editor
 }
 
-const sample = editorSamples[slug] ?? { filename: 'theme.ts', declaration: 'const workspace = {', body: '  theme: "santi020k"\n}' }
-const statusCaption = slug === 'xcode' ? 'Editor color theme' : 'Santi020k Theme'
-const captions: Record<string, string> = { chrome: 'Chrome screenshot', iphone: 'Phone wallpaper artwork', vscode: 'Theme screenshot', obsidian: 'Obsidian screenshot' }
-const previewCaption = captions[slug] ?? 'Illustrative preview'
+const style = (['dark', 'light'] as const)
+  .flatMap(mode => Object.entries(colorsFor(mode)).map(([name, value]) => `--${mode}-${name}:${value}`))
+  .join(';')
 ---
-<div class:list={['family-preview', `family-preview-${slug}`, hero && 'family-preview-hero']} style={paletteStyle}>
-  <div class="family-preview-stage" aria-hidden="true">
-    {previewImages && (
-      <div class="family-capture">
-        <Image class="capture-dark" src={previewImages[0]} alt="" widths={[480, 800, 1200]} sizes={featured ? '(max-width: 767px) 92vw, 55vw' : '(max-width: 767px) 92vw, 432px'} loading="lazy" />
-        <Image class="capture-light" src={previewImages[1]} alt="" widths={[480, 800, 1200]} sizes={featured ? '(max-width: 767px) 92vw, 55vw' : '(max-width: 767px) 92vw, 432px'} loading="lazy" />
+<div class="tool-preview" data-tool={slug} data-appearance={appearance} style={captureDark ? undefined : style} aria-hidden="true">
+  {captureDark && captureLight && (
+    <div class="tool-capture">
+      {appearance !== 'light' && <Image class="capture-dark" src={captureDark} alt="" widths={[480, 800, 1200, 1800]} {sizes} loading="lazy" />}
+      {appearance !== 'dark' && <Image class="capture-light" src={captureLight} alt="" widths={[480, 800, 1200, 1800]} {sizes} loading="lazy" />}
+    </div>
+  )}
+
+  {sample && excerpt && darkSyntax && lightSyntax && (
+    <div class="tool-panel tool-code">
+      <p class="tool-bar">{sample.filename}</p>
+      <Code code={excerpt} lang={sample.lang} themes={{ dark: darkSyntax, light: lightSyntax }} defaultColor={false} tabindex={-1} />
+    </div>
+  )}
+
+  {slug === 'terminal' && (
+    <div class="tool-panel tool-terminal">
+      <p><b>❯</b> git status --short</p>
+      <p><i data-ink="removed"> M</i> themes/dark.json</p>
+      <p><i data-ink="added">A </i> themes/light.json</p>
+      <p><b>❯</b> git diff --stat</p>
+      <p> dark.json | 4 <i data-ink="added">++</i><i data-ink="removed">--</i></p>
+      <p><b>❯</b> <span class="tool-cursor"></span></p>
+    </div>
+  )}
+
+  {slug === 'chrome' && (
+    <div class="tool-panel tool-browser">
+      <ul>
+        <li data-selected>Santi020k themes</li>
+        <li>Release notes</li>
+      </ul>
+      <p class="tool-address"><span>theme.santi020k.com</span></p>
+      <div>
+        <p class="tool-heading">New Tab</p>
+        <p><u>Wallpapers</u><u>Design guide</u><u>Terminal docs</u></p>
       </div>
-    )}
-    {!previewImages && (
-      <div class:list={['family-window', `family-window-${slug}`]}>
-        <div class="family-title-bar"><span class="family-dots"><i></i><i></i><i></i></span><span>{name}</span><span>◦</span></div>
-        {slug === 'terminal' && (
-          <div class="family-terminal">
-            <div class="family-prompt"><b>~/Projects/theme</b><span>git main</span></div>
-            <p>❯ pnpm run build</p>
-            <p class="family-muted">Building your workspace…</p>
-            <p class="family-success">✓ Ready in 128ms</p>
-            <p>❯ <span class="family-cursor"></span></p>
-          </div>
-        )}
-        {slug === 'codex' && (
-          <div class="family-agent">
-            <span class="family-muted">THEME / NEW TASK</span>
-            <strong>Update theme.css</strong>
-            <p>Use the shared color tokens.</p>
-            <div class="family-diff"><span>theme.css</span><code>+ background: var(--surface);<br />+ color: var(--ink);</code></div>
-            <div class="family-compose">Ask a follow-up <span>↑</span></div>
-          </div>
-        )}
-        {slug === 'raycast' && (
-          <div class="family-launcher">
-            <div class="family-search">⌕ <span>Search commands</span><small>⌘ K</small></div>
-            <p class="family-muted">SUGGESTIONS</p>
-            <div class="family-result is-selected"><b>›_</b><span>Visual Studio Code<small>Application</small></span><small>↵</small></div>
-            <div class="family-result"><b>◇</b><span>Search files<small>Command</small></span></div>
-            <div class="family-result"><b>⊞</b><span>Window management<small>Command</small></span></div>
-          </div>
-        )}
-        {slug === 'slack' && (
-          <div class="family-chat">
-            <aside><strong>Workspace</strong><span># general</span><b># design</b><span># engineering</span></aside>
-            <div class="family-messages"><strong># design</strong><div><b class="family-avatar">S</b><p><strong>Sam <small>10:42</small></strong><br />The new theme is ready.</p></div><div class="family-chat-message">Message #design <span>+</span></div></div>
-          </div>
-        )}
-        {['zed', 'jetbrains', 'xcode', 'neovim'].includes(slug) && (
-          <div class="family-editor">
-            <aside><span>PROJECT</span><b>⌄ workspace</b><span>src</span><span class="family-file">{sample.filename}</span><span>README.md</span></aside>
-            <div class="family-code"><div class="family-tab">{sample.filename}<span>×</span></div><div class="family-source"><code><b>{sample.declaration}</b></code><code>{sample.body}</code><code class="family-muted">{slug === 'neovim' ? '--' : '//'} Workspace settings</code></div></div>
-          </div>
-        )}
-        {['zed', 'jetbrains', 'xcode', 'neovim'].includes(slug) && <div class="family-status">{statusCaption}<span>UTF-8</span></div>}
+    </div>
+  )}
+
+  {slug === 'codex' && (
+    <div class="tool-panel tool-agent">
+      <p class="tool-ask">Use the shared color tokens.</p>
+      <div class="tool-diff">
+        <p>theme.css</p>
+        <code data-ink="removed">- color: #888888;</code>
+        <code data-ink="added">+ color: var(--site-ink);</code>
       </div>
-    )}
-  </div>
-  {hero && <div class="family-preview-caption"><span>{previewCaption}</span><span>Dark / Light</span></div>}
+      <p class="tool-field"><span>Ask for a follow-up</span><i></i></p>
+    </div>
+  )}
+
+  {slug === 'raycast' && (
+    <div class="tool-panel tool-launcher">
+      <p class="tool-search">theme<span class="tool-cursor"></span></p>
+      <ul>
+        <li data-selected><i style="background: var(--magenta)"></i>Santi020k Dark<span>Theme</span></li>
+        <li><i style="background: var(--blue)"></i>Santi020k Light<span>Theme</span></li>
+        <li><i style="background: var(--green)"></i>Theme Studio<span>Command</span></li>
+        <li><i style="background: var(--orange)"></i>Toggle Appearance<span>Command</span></li>
+      </ul>
+    </div>
+  )}
+
+  {slug === 'slack' && (
+    <div class="tool-panel tool-chat">
+      <ul>
+        <li>general</li>
+        <li data-selected>design</li>
+        <li>releases<em>3</em></li>
+        <li class="tool-person"><i></i>Sam</li>
+      </ul>
+      <div>
+        <p class="tool-channel">design</p>
+        <p><strong>Sam</strong> The new colors are in <u>theme.css</u>.</p>
+        <p class="tool-field"><span>Message #design</span></p>
+      </div>
+    </div>
+  )}
 </div>
 
 <style>
-  .family-preview-hero .family-preview-stage { max-width: 60rem; aspect-ratio: auto; margin-inline: auto; }
-  .family-preview:not(.family-preview-hero) { container-type: inline-size; }
-  .family-preview:not(.family-preview-hero) :is(.family-window, .family-capture) {
-    box-shadow: 0 10px 22px -5px rgb(0 0 0 / 25%);
+  .tool-preview {
+    --bg: var(--dark-bg);
+    --surface: var(--dark-surface);
+    --ink: var(--dark-ink);
+    --soft: var(--dark-soft, color-mix(in srgb, var(--dark-ink) 78%, var(--dark-bg)));
+    --line: var(--dark-line);
+    --accent: var(--dark-accent);
+    --added: var(--dark-added);
+    --removed: var(--dark-removed);
+    --selection: var(--dark-selection);
+    --selection-ink: var(--dark-selection-ink);
+    --online: var(--dark-online);
+    --mention: var(--dark-mention);
+    --blue: var(--dark-blue);
+    --green: var(--dark-green);
+    --orange: var(--dark-orange);
+    --magenta: var(--dark-magenta);
+    --field: var(--dark-field);
+    container-type: inline-size;
+    min-width: 0;
+    text-align: start;
   }
-  .family-preview-hero .family-window { font-size: clamp(10px, 1.1vw, 14px); border-radius: var(--site-card-radius); box-shadow: none; }
-  .family-preview-hero .family-title-bar { height: 42px; padding-inline: 18px; }
-  .family-preview-hero .family-launcher { padding: 22px; }
-  .family-preview-hero .family-search { padding-block: 10px 20px; }
-  .family-preview-hero .family-result { min-height: 56px; }
-  .family-preview-hero .family-result small, .family-preview-hero .family-messages small { font-size: .8em; }
-  .family-preview-hero .family-chat { min-height: 280px; }
-  .family-preview-hero .family-editor { min-height: 270px; }
-  .family-preview-hero .family-source { font-size: .9em; padding: 24px 14px; }
-  .family-preview-hero .family-tab { padding: 12px 14px; }
-  .family-preview-hero .family-status { font-size: .75em; padding: 8px 14px; }
-  .family-preview-hero .family-preview-caption { margin-top: 20px; }
 
-  .family-preview-iphone .family-capture { width: auto; height: 64cqi; aspect-ratio: 1170 / 2532; justify-self: center; }
-  .family-preview { font-weight: 400; --preview-bg: var(--preview-dark-bg); --preview-surface: var(--preview-dark-surface); --preview-ink: var(--preview-dark-ink); --preview-accent: var(--preview-dark-accent); --preview-line: var(--preview-dark-line); --preview-selection: var(--preview-dark-selection); --preview-selected-ink: var(--preview-dark-selected-ink); --preview-success: var(--preview-dark-success); }
-  :global([data-theme="light"]) .family-preview { --preview-bg: var(--preview-light-bg); --preview-surface: var(--preview-light-surface); --preview-ink: var(--preview-light-ink); --preview-accent: var(--preview-light-accent); --preview-line: var(--preview-light-line); --preview-selection: var(--preview-light-selection); --preview-selected-ink: var(--preview-light-selected-ink); --preview-success: var(--preview-light-success); }
-  .family-preview-stage { display: grid; align-items: center; width: 100%; min-width: 0; aspect-ratio: 3 / 2; grid-template-columns: minmax(0, 1fr); }
-  .family-window, .family-capture { overflow: hidden; width: 100%; border: 1px solid var(--preview-line); border-radius: 10px; background: var(--preview-bg); color: var(--preview-ink); }
-  .family-capture :global(img) { width: 100%; height: auto; display: block; }
-  .family-capture :global(.capture-light) { display: none; }
-  :global([data-theme="light"]) .family-capture :global(.capture-dark) { display: none; }
-  :global([data-theme="light"]) .family-capture :global(.capture-light) { display: block; }
-  .family-window { font-family: ui-monospace, "SFMono-Regular", Menlo, var(--santi020k-font-mono); font-size: clamp(9px, 3cqi, 14px); line-height: 1.6; }
-  .family-title-bar { display: flex; align-items: center; justify-content: space-between; height: 27px; padding: 0 10px; background: var(--preview-surface); border-bottom: 1px solid var(--preview-line); }
-  .family-dots { display: flex; gap: 4px; }
-  .family-dots i { width: 5px; height: 5px; background: var(--preview-accent); opacity: .6; border-radius: 50%; }
-  .family-preview-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin-top: 12px; color: var(--site-ink-soft); font-size: .75rem; font-weight: 500; }
-  .family-window p { margin: 0; font-size: inherit; line-height: inherit; }
-  .family-muted { opacity: .76; }
-  .family-success, .family-code em { color: var(--preview-success); font-style: normal; }
-  .family-terminal { padding: 20px 16px; line-height: 2; }
-  .family-prompt { display: flex; margin-bottom: 8px; gap: 10px; color: var(--preview-accent); }
-  .family-prompt b { padding: 0 5px; }
-  .family-cursor { display: inline-block; width: 5px; height: 11px; vertical-align: middle; background: var(--preview-accent); }
-  .family-agent { padding: 14px; }
-  .family-agent > strong { display: block; font-size: 13px; margin: 5px 0; }
-  .family-diff { margin: 10px 0; padding: 7px 9px; background: var(--preview-surface); border-left: 2px solid var(--preview-success); }
-  .family-diff code { display: block; color: var(--preview-success); }
-  .family-compose, .family-chat-message { padding: 7px; border: 1px solid var(--preview-line); border-radius: 6px; }
-  .family-compose span, .family-chat-message span { float: right; color: var(--preview-accent); }
-  .family-window-raycast { width: 88%; margin: auto; }
-  .family-launcher { padding: 10px; }
-  .family-search { display: flex; gap: 8px; align-items: center; padding: 4px 0 10px; border-bottom: 1px solid var(--preview-line); font-size: 11px; }
-  .family-search small { margin-left: auto; font-size: 8px; }
-  .family-launcher > p { margin: 7px 0; font-size: 7px; }
-  .family-result { display: flex; align-items: center; gap: 8px; padding: 5px; border-radius: 5px; }
-  .family-result > b { display: grid; place-items: center; width: 22px; height: 22px; background: var(--preview-surface); color: var(--preview-accent); border-radius: 5px; font-size: 13px; }
-  .family-result small { display: block; font-size: 7px; opacity: .75; }
-  .family-result > small { margin-left: auto; }
-  .is-selected small { opacity: 1; }
-  .is-selected, .family-file, .family-chat aside b, .family-avatar, .family-prompt b {
-    color: var(--preview-selected-ink);
-    background: var(--preview-selection);
+  .tool-preview[data-appearance="light"],
+  :global([data-theme="light"]) .tool-preview:not([data-appearance="dark"]) {
+    --bg: var(--light-bg);
+    --surface: var(--light-surface);
+    --ink: var(--light-ink);
+    --soft: var(--light-soft, color-mix(in srgb, var(--light-ink) 78%, var(--light-bg)));
+    --line: var(--light-line);
+    --accent: var(--light-accent);
+    --added: var(--light-added);
+    --removed: var(--light-removed);
+    --selection: var(--light-selection);
+    --selection-ink: var(--light-selection-ink);
+    --online: var(--light-online);
+    --mention: var(--light-mention);
+    --blue: var(--light-blue);
+    --green: var(--light-green);
+    --orange: var(--light-orange);
+    --magenta: var(--light-magenta);
+    --field: var(--light-field);
   }
-  .family-chat, .family-editor { display: grid; grid-template-columns: 30% 1fr; }
-  aside { display: flex; flex-direction: column; gap: 6px; padding: 12px 7px; background: var(--preview-surface); border-right: 1px solid var(--preview-line); font-size: 0.9em; overflow: hidden; }
-  aside b { font-weight: 500; }
-  .family-chat aside b { padding: 3px; }
-  .family-messages { padding: 10px; }
-  .family-messages > div:not(.family-chat-message) { display: flex; gap: 6px; margin: 18px 0; }
-  .family-avatar { display: grid; place-items: center; flex-shrink: 0; width: 23px; height: 23px; border-radius: 5px; }
-  .family-messages small { font-size: 7px; font-weight: 400; }
-  .family-code { min-width: 0; }
-  .family-tab { display: flex; justify-content: space-between; padding: 5px 10px; background: var(--preview-surface); border-bottom: 1px solid var(--preview-line); }
-  .family-source { margin: 0; padding: 12px 8px; font: inherit; font-size: 0.94em; line-height: 1.85; }
-  .family-source code { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .family-source code:last-child { margin-top: 12px; }
-  .family-code b { color: var(--preview-accent); font-weight: 500; }
-  @container (max-width: 19rem) {
-    .family-window .family-editor { grid-template-columns: minmax(0, 1fr); }
-    .family-editor aside { display: none; }
-    .family-agent, .family-terminal { padding: 10px; }
+
+  /* ─── Screenshots and artwork ──────────────────────────────────────────── */
+  .tool-capture :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
-  .family-status { display: flex; justify-content: space-between; padding: 3px 10px; background: var(--preview-surface); border-top: 1px solid var(--preview-line); font-size: 7px; }
+
+  .tool-preview:not([data-appearance]) :global(.capture-light) {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .tool-preview:not([data-appearance]) :global(.capture-dark) {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .tool-preview:not([data-appearance]) :global(.capture-light) {
+    display: block;
+  }
+
+  [data-tool="iphone"] .tool-capture {
+    width: min(100%, 11rem);
+    margin-inline: auto;
+  }
+
+  /* ─── Panels ───────────────────────────────────────────────────────────── */
+  .tool-panel {
+    overflow: hidden;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 clamp(0.8125rem, 3.3cqi, 0.9375rem) / 1.6 var(--santi020k-font-sans);
+  }
+
+  .tool-panel :is(p, ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool-panel i {
+    font-style: normal;
+  }
+
+  .tool-panel [data-ink="added"] { color: var(--added); }
+
+  .tool-panel [data-ink="removed"] { color: var(--removed); }
+
+  .tool-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    margin-left: 1px;
+    background: var(--accent);
+    vertical-align: text-bottom;
+  }
+
+  .tool-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+    padding: 0.625em 0.75em !important;
+    border: 1px solid var(--line);
+    color: var(--soft);
+  }
+
+  /* ─── Editors ──────────────────────────────────────────────────────────── */
+  .tool-code {
+    font-family: var(--santi020k-font-mono);
+    font-variant-ligatures: none;
+  }
+
+  .tool-panel .tool-bar {
+    padding: 0.5em 1em;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    font: 500 0.8125rem / 1.5 var(--santi020k-font-sans);
+  }
+
+  .tool-code :global(pre) {
+    margin: 0;
+    padding: 0.875em 1em 1em;
+    overflow: hidden !important;
+    font: inherit;
+  }
+
+  .tool-code :global(pre code) {
+    font: inherit;
+  }
+
+  .tool-code :global(pre span) {
+    color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style, inherit);
+    font-weight: var(--shiki-dark-font-weight, inherit);
+  }
+
+  [data-appearance="light"] .tool-code :global(pre span),
+  :global([data-theme="light"]) .tool-preview:not([data-appearance="dark"]) .tool-code :global(pre span) {
+    color: var(--shiki-light);
+    font-style: var(--shiki-light-font-style, inherit);
+    font-weight: var(--shiki-light-font-weight, inherit);
+  }
+
+  /* ─── Terminal ─────────────────────────────────────────────────────────── */
+  .tool-terminal {
+    padding: 1em 1.125em 1.25em;
+    font-family: var(--santi020k-font-mono);
+    font-variant-ligatures: none;
+    line-height: 1.75;
+  }
+
+  .tool-terminal p {
+    white-space: pre;
+  }
+
+  .tool-terminal b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .tool-terminal .tool-cursor {
+    width: 0.6em;
+  }
+
+  /* ─── Chrome ───────────────────────────────────────────────────────────── */
+  .tool-panel.tool-browser > ul {
+    display: flex;
+    padding: 0.5em 0.5em 0;
+    background: var(--surface);
+  }
+
+  .tool-browser li {
+    overflow: hidden;
+    min-width: 0;
+    padding: 0.5em 1em;
+    color: var(--soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-browser [data-selected] {
+    flex-shrink: 0;
+    background: var(--selection);
+    color: var(--selection-ink);
+  }
+
+  .tool-panel .tool-address {
+    padding: 0.5em;
+    background: var(--selection);
+  }
+
+  .tool-address span {
+    display: block;
+    padding: 0.375em 0.75em;
+    background: var(--field);
+  }
+
+  .tool-browser > div {
+    display: grid;
+    gap: 0.75em;
+    padding: 1.75em 1.25em;
+  }
+
+  .tool-heading {
+    font-size: 1.375em;
+    font-weight: 600;
+  }
+
+  .tool-browser > div p:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375em 1.5em;
+  }
+
+  .tool-browser u {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  /* ─── Codex ────────────────────────────────────────────────────────────── */
+  .tool-agent {
+    display: grid;
+    align-content: start;
+    gap: 1em;
+    padding: 1.25em;
+  }
+
+  .tool-panel .tool-ask {
+    justify-self: end;
+    max-width: 85%;
+    padding: 0.5em 0.875em;
+    background: color-mix(in srgb, var(--ink) 11%, var(--bg));
+  }
+
+  .tool-diff {
+    min-width: 0;
+    border: 1px solid var(--line);
+    font-family: var(--santi020k-font-mono);
+  }
+
+  .tool-panel .tool-diff p {
+    padding: 0.375em 0.75em;
+    border-bottom: 1px solid var(--line);
+    color: var(--soft);
+  }
+
+  .tool-diff code {
+    display: block;
+    overflow: hidden;
+    padding: 0.25em 0.75em;
+    font-size: 1em;
+    white-space: pre;
+  }
+
+  .tool-diff [data-ink="added"] { background: color-mix(in srgb, var(--added) 13%, var(--bg)); }
+
+  .tool-diff [data-ink="removed"] { background: color-mix(in srgb, var(--removed) 13%, var(--bg)); }
+
+  .tool-field i {
+    width: 0.875em;
+    height: 0.875em;
+    background: var(--accent);
+  }
+
+  /* ─── Raycast ──────────────────────────────────────────────────────────── */
+  .tool-panel .tool-search {
+    padding: 0.875em 1.125em;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.125em;
+  }
+
+  .tool-panel.tool-launcher ul {
+    padding: 0.5em;
+  }
+
+  .tool-launcher li {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    padding: 0.5em 0.625em;
+  }
+
+  .tool-launcher li i {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+  }
+
+  .tool-launcher li span {
+    margin-left: auto;
+    color: var(--soft);
+  }
+
+  .tool-launcher [data-selected],
+  .tool-launcher [data-selected] span,
+  .tool-chat [data-selected] {
+    background: var(--selection);
+    color: var(--selection-ink);
+  }
+
+  /* ─── Slack ────────────────────────────────────────────────────────────── */
+  .tool-chat {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .tool-panel.tool-chat > ul {
+    padding: 0.875em 0.5em;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .tool-chat li {
+    display: flex;
+    white-space: nowrap;
+    align-items: center;
+    gap: 0.5em;
+    min-width: 0;
+    padding: 0.25em 0.625em;
+  }
+
+  .tool-chat li:not(.tool-person)::before {
+    content: "#";
+  }
+
+  .tool-chat em {
+    margin-left: auto;
+    padding-inline: 0.5em;
+    background: var(--mention);
+    color: #fafafa;
+    font-size: 0.875em;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .tool-person i {
+    width: 0.625em;
+    height: 0.625em;
+    border-radius: 50%;
+    background: var(--online);
+  }
+
+  .tool-chat > div {
+    display: grid;
+    align-content: space-between;
+    gap: 1em;
+    padding: 0.875em 1em 1.125em;
+  }
+
+  .tool-channel {
+    font-weight: 600;
+  }
+
+  .tool-channel::before {
+    content: "# ";
+  }
+
+  .tool-chat u {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  @container (width < 19rem) {
+    .tool-chat {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool-chat > div {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tool-panel {
+      border: 1px solid CanvasText;
+    }
+  }
 </style>

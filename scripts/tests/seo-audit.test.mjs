@@ -32,9 +32,28 @@ describe('page SEO contracts', () => {
     expect(audit({ route: '/new/' }).map(issue => issue.code)).toEqual(['missing-route-contract'])
   })
 
-  it('checks dynamic wallpaper titles, images, and image schema', () => {
-    expect(audit({ route: '/gallery/halo/', title: 'Halo Wallpaper', image: `https://theme.santi020k.com${socialPreviewHref('halo')}`, schemaTypes: ['WebPage', 'ImageObject'] })).toEqual([])
+  it('keeps the error page out of search results', () => {
+    const errorPage = { file: '404.html', image: undefined, route: '/404.html', schemaTypes: [] }
 
-    expect(audit({ route: '/gallery/halo/' }).map(issue => issue.code)).toEqual(['missing-product-keyword', 'missing-product-schema', 'unexpected-product-image'])
+    expect(audit({ ...errorPage, indexable: false })).toEqual([])
+
+    expect(audit({ ...errorPage, indexable: true }).map(issue => issue.code)).toEqual(['indexable-error-page'])
+  })
+
+  it('checks dynamic wallpaper titles, images, and image schema', () => {
+    expect(
+      audit({
+        route: '/gallery/halo/',
+        title: 'Halo Wallpaper',
+        image: `https://theme.santi020k.com${socialPreviewHref('halo')}`,
+        schemaTypes: ['WebPage', 'ImageObject']
+      })
+    ).toEqual([])
+
+    expect(audit({ route: '/gallery/halo/' }).map(issue => issue.code)).toEqual([
+      'missing-product-keyword',
+      'missing-product-schema',
+      'unexpected-product-image'
+    ])
   })
 })

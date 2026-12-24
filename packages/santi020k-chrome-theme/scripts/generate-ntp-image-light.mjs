@@ -28,9 +28,9 @@ const workspaceThemePackageRoot = resolve(__dir, '..', '..', 'theme')
 const width = 1920
 const height = 1080
 
-const themePackageRoot = existsSync(join(workspaceThemePackageRoot, 'package.json')) ?
-  workspaceThemePackageRoot :
-  dirname(fileURLToPath(import.meta.resolve('@santi020k/theme/package.json')))
+const themePackageRoot = existsSync(join(workspaceThemePackageRoot, 'package.json'))
+  ? workspaceThemePackageRoot
+  : dirname(fileURLToPath(import.meta.resolve('@santi020k/theme/package.json')))
 
 const imagesDir = join(themePackageRoot, 'assets', 'chrome', 'images')
 const src = join(imagesDir, 'theme_ntp_background_light.svg')
@@ -56,5 +56,5 @@ const info = readPngInfo(out)
 
 console.log(
   'Converted theme_ntp_background_light.svg → theme_ntp_background_light.png ' +
-  `(${info.width}×${info.height}, ${size} bytes)`
+    `(${info.width}×${info.height}, ${size} bytes)`
 )

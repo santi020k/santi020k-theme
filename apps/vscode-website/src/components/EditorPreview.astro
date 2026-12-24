@@ -1,0 +1,63 @@
+---
+/**
+ * The opening preview: one file in the dark and light theme, colored at build time. The other
+ * languages and the high contrast pair wait in templates until someone asks for them.
+ */
+import { Icon, Select } from '@santi020k/lumen-astro'
+
+import SplitEditor from '../../../website/src/components/SplitEditor.astro'
+import { syntaxPairs } from '../../../website/src/utils/syntax-theme'
+import { previewSamples } from '../data/preview-samples'
+
+const [initial] = previewSamples
+const contrasts = ['standard', 'high'] as const
+const waiting = previewSamples.flatMap(sample =>
+  contrasts.map(contrast => ({ contrast, sample })).filter(({ contrast }) => sample !== initial || contrast === 'high')
+)
+
+const controls = [
+  {
+    id: 'preview-lang',
+    label: 'Language',
+    value: initial.value,
+    options: previewSamples.map(({ label, value }) => ({ label, value }))
+  },
+  {
+    id: 'preview-contrast',
+    label: 'Contrast',
+    value: 'standard',
+    options: [
+      { value: 'standard', label: 'Standard' },
+      { value: 'high', label: 'High contrast' }
+    ]
+  },
+  {
+    id: 'preview-variant',
+    label: 'Syntax style',
+    value: 'normal',
+    options: [
+      { value: 'normal', label: 'Regular' },
+      { value: 'bold', label: 'Bold' },
+      { value: 'italic', label: 'Italic' }
+    ]
+  }
+]
+---
+
+<div class="editor-preview" data-preview-variant="normal">
+  <div class="preview-controls" role="group" aria-label="Preview settings">
+    {controls.map(control => (
+      <div class="preview-control">
+        <label class="preview-control-label" for={control.id}>{control.label}</label>
+        <Select id={control.id} visualSize="sm" class={`${control.id}-select`} aria-label={control.label} value={control.value} options={control.options} />
+        <Icon class="preview-control-chevron" name="chevron-down" size="sm" decorative />
+      </div>
+    ))}
+  </div>
+  <div class="preview-code" data-preview-initial={`${initial.value}-standard`}>
+    <SplitEditor code={initial.code} filename={initial.filename} lang={initial.lang} />
+  </div>
+  {waiting.map(({ contrast, sample }) => (
+    <template data-preview-sample={`${sample.value}-${contrast}`}><SplitEditor code={sample.code} filename={sample.filename} lang={sample.lang} themes={syntaxPairs[contrast]} /></template>
+  ))}
+</div>

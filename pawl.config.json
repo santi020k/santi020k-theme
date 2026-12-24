@@ -1,0 +1,57 @@
+{
+  "$schema": "./node_modules/@santi020k/pawl/pawl.config.schema.json",
+  "extends": ["@santi020k/pawl-policy"],
+  "engine": "biome",
+  "formatter": "biome",
+  "style": {
+    "indent": 2,
+    "quotes": "single",
+    "semicolons": false,
+    "trailingCommas": "none",
+    "arrowParens": "as-needed",
+    "lineWidth": 120
+  },
+  "rules": {
+    "biome:style/noRestrictedImports": "error",
+    "biome:correctness/noRestrictedElements": "error"
+  },
+  "biomeOptions": {
+    "biome:style/noRestrictedImports": {
+      "paths": {
+        "@santi020k/lumen-astro": {
+          "importNames": ["NativeSelect"],
+          "message": "Use Lumen Select for the custom option list. NativeSelect is reserved for an explicitly approved native-control requirement."
+        }
+      }
+    },
+    "biome:correctness/noRestrictedElements": {
+      "elements": {
+        "select": "Use Lumen Select instead of a raw select. Its native fallback already covers JavaScript-free usage."
+      }
+    }
+  },
+  "ignore": [
+    "packages/santi020k-theme/themes/*-color-theme.json",
+    "packages/santi020k-theme/src/tokens/vscode/base-themes/*.json",
+    "packages/santi020k-chrome-theme/manifest*.json",
+    "packages/santi020k-slack-theme/themes/*.json",
+    "packages/santi020k-zed-theme/themes/*.json",
+    "packages/theme/shiki/*.json",
+    "docs/accessibility-report.md",
+    "apps/vscode-website/public/accessibility-report.md"
+  ],
+  "overrides": [
+    {
+      "files": ["apps/**/*.astro", "apps/website/src/data/gallery-assets.js"],
+      "rules": {
+        "import/no-unresolved": "off"
+      }
+    },
+    {
+      "files": ["scripts/**", "packages/*/scripts/**", "apps/*/scripts/**", "apps/**/*.astro"],
+      "rules": {
+        "turbo/no-undeclared-env-vars": "off"
+      }
+    }
+  ]
+}

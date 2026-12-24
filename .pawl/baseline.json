@@ -1,0 +1,727 @@
+{
+  "version": 1,
+  "findings": {
+    "apps/chrome-website/public/wallpaper-dark-mobile.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "apps/chrome-website/public/wallpaper-dark.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "apps/chrome-website/public/wallpaper-light-mobile.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "apps/chrome-website/public/wallpaper-light.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "apps/chrome-website/src/styles.css": {
+      "biome:complexity/noImportantStyles": 1,
+      "biome:style/noDescendingSpecificity": 1
+    },
+    "apps/codex-website/src/styles.css": {
+      "biome:style/noDescendingSpecificity": 1
+    },
+    "apps/terminal-website/scripts/sync-themes.mjs": {
+      "no-await-in-loop": 2
+    },
+    "apps/terminal-website/src/styles.css": {
+      "biome:complexity/noImportantStyles": 1,
+      "biome:style/noDescendingSpecificity": 28
+    },
+    "apps/terminal-website/tests/configurator.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "apps/vscode-website/src/styles.css": {
+      "biome:style/noDescendingSpecificity": 4
+    },
+    "apps/vscode-website/tests/diff-comparison.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "apps/vscode-website/tests/preview-appearance.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "apps/vscode-website/tests/settings-recipe.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "apps/vscode-website/tests/site-urls.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "apps/vscode-website/tests/sync-website-version.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "apps/website/src/components/SharedHeader.astro": {
+      "unicorn/no-useless-undefined": 1
+    },
+    "apps/website/src/pages/gallery/[slug].astro": {
+      "no-shadow": 1
+    },
+    "apps/website/src/pages/gallery/banners/[slug].astro": {
+      "no-shadow": 1
+    },
+    "apps/website/src/scripts/banner-downloads.ts": {
+      "unicorn/no-useless-undefined": 1
+    },
+    "apps/website/src/scripts/wallpaper-dialogs.ts": {
+      "no-shadow": 1
+    },
+    "apps/website/src/scripts/wallpaper-downloads.ts": {
+      "unicorn/no-useless-undefined": 2
+    },
+    "apps/website/src/styles/banners.css": {
+      "biome:style/noDescendingSpecificity": 2
+    },
+    "apps/website/src/styles/ports.css": {
+      "biome:style/noDescendingSpecificity": 1
+    },
+    "apps/website/src/styles/wallpapers.css": {
+      "biome:style/noDescendingSpecificity": 10
+    },
+    "apps/zed-website/src/styles.css": {
+      "biome:style/noDescendingSpecificity": 6
+    },
+    "artwork/banner-catalog.mjs": {
+      "unicorn/no-useless-undefined": 1
+    },
+    "artwork/monochrome-v2/render.mjs": {
+      "no-await-in-loop": 3,
+      "no-shadow": 1
+    },
+    "artwork/wallpaper-catalog.mjs": {
+      "unicorn/no-useless-undefined": 1
+    },
+    "packages/santi020k-chrome-theme/incognito-screenshot.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/santi020k-chrome-theme/scratch/generate-webp.html": {
+      "biome:performance/useDomNodeTextContent": 1,
+      "jsx-a11y/html-has-lang": 1,
+      "no-unused-vars": 1
+    },
+    "packages/santi020k-chrome-theme/scripts/launch-dev-chrome.mjs": {
+      "no-await-in-loop": 1,
+      "no-empty": 1,
+      "no-shadow": 3
+    },
+    "packages/santi020k-chrome-theme/scripts/package-extension.mjs": {
+      "@typescript-eslint/no-floating-promises": 1,
+      "no-await-in-loop": 1,
+      "no-shadow": 1
+    },
+    "packages/santi020k-chrome-theme/scripts/publish-webstore.mjs": {
+      "@typescript-eslint/no-unsafe-return": 6,
+      "no-await-in-loop": 4,
+      "require-await": 1
+    },
+    "packages/santi020k-chrome-theme/scripts/store-colors.mjs": {
+      "prefer-template": 2
+    },
+    "packages/santi020k-chrome-theme/scripts/sync-from-vscode-theme.mjs": {
+      "prefer-template": 1
+    },
+    "packages/santi020k-chrome-theme/scripts/validate-theme.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1,
+      "max-depth": 1
+    },
+    "packages/santi020k-jetbrains-theme/scripts/validate.mjs": {
+      "import/no-extraneous-dependencies": 1,
+      "import/no-unresolved": 1
+    },
+    "packages/santi020k-jetbrains-theme/tests/sync-plugin-version.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-neovim-theme/tests/native.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-obsidian-theme/scripts/build.mjs": {
+      "prefer-template": 2
+    },
+    "packages/santi020k-obsidian-theme/tests/theme-validation.test.mjs": {
+      "import/no-extraneous-dependencies": 1,
+      "prefer-template": 1
+    },
+    "packages/santi020k-obsidian-theme/tests/version-history.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-terminal-theme/assets/previews/starship-dark.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/santi020k-terminal-theme/assets/previews/starship-light.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/santi020k-terminal-theme/scripts/build.mjs": {
+      "no-await-in-loop": 1
+    },
+    "packages/santi020k-terminal-theme/scripts/check-generated.mjs": {
+      "no-await-in-loop": 1
+    },
+    "packages/santi020k-terminal-theme/scripts/generate-preview-assets.mjs": {
+      "no-await-in-loop": 1
+    },
+    "packages/santi020k-terminal-theme/scripts/package-release.mjs": {
+      "biome:suspicious/noTemplateCurlyInString": 1
+    },
+    "packages/santi020k-terminal-theme/scripts/validate.mjs": {
+      "no-await-in-loop": 6
+    },
+    "packages/santi020k-terminal-theme/tests/cli.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-terminal-theme/tests/completion-security.test.mjs": {
+      "biome:suspicious/noTemplateCurlyInString": 3,
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-terminal-theme/tests/installer.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-terminal-theme/tests/renderers.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-theme/scripts/check-marketplace-readiness.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1
+    },
+    "packages/santi020k-theme/scripts/check-vscode-rendering.mjs": {
+      "no-await-in-loop": 2,
+      "no-shadow": 5,
+      "prefer-template": 9
+    },
+    "packages/santi020k-theme/scripts/check-vsix-upgrade.mjs": {
+      "no-await-in-loop": 2,
+      "no-shadow": 1,
+      "prefer-template": 2
+    },
+    "packages/santi020k-theme/scripts/check-vsix.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1,
+      "prefer-template": 2
+    },
+    "packages/santi020k-theme/scripts/format-themes.mjs": {
+      "max-depth": 1,
+      "prefer-template": 2
+    },
+    "packages/santi020k-theme/scripts/validate-themes.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1,
+      "no-cond-assign": 1
+    },
+    "packages/santi020k-theme/tests/ensure-release-tag.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-theme/tests/generated-base-themes.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-theme/tests/generated-package-shiki-themes.test.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1,
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-theme/tests/generated-variants.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-theme/tests/marketplace-readiness.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-theme/tests/theme-validation.test.mjs": {
+      "import/no-extraneous-dependencies": 1,
+      "prefer-template": 2
+    },
+    "packages/santi020k-xcode-theme/tests/theme-validation.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/santi020k-zed-theme/scripts/build.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1
+    },
+    "packages/santi020k-zed-theme/tests/theme-validation.test.mjs": {
+      "import/no-extraneous-dependencies": 1
+    },
+    "packages/theme/assets/chrome/images/adaptive_background.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/fold-dark-desktop.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/fold-dark-mobile.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/fold-light-desktop.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/fold-light-mobile.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/monolith-dark-desktop.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/monolith-dark-mobile.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/monolith-light-desktop.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/monolith-light-mobile.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/orbit-dark-desktop.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/orbit-dark-mobile.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/orbit-light-desktop.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/assets/wallpapers/sculpted/orbit-light-mobile.svg": {
+      "biome:a11y/noSvgWithoutTitle": 1
+    },
+    "packages/theme/scripts/check-package-size.mjs": {
+      "prefer-template": 1
+    },
+    "packages/theme/site.css": {
+      "biome:complexity/noImportantStyles": 4
+    },
+    "scripts/build-appearance-wallpapers.mjs": {
+      "no-await-in-loop": 1
+    },
+    "scripts/build-theme-downloads.mjs": {
+      "no-await-in-loop": 4
+    },
+    "scripts/check-msal.mjs": {
+      "no-await-in-loop": 1,
+      "require-await": 2
+    },
+    "scripts/check-theme-versions.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1,
+      "prefer-template": 2
+    },
+    "scripts/check-website-links.mjs": {
+      "max-depth": 1,
+      "no-await-in-loop": 6
+    },
+    "scripts/ci-scope.mjs": {
+      "@typescript-eslint/no-unsafe-return": 2,
+      "prefer-template": 1
+    },
+    "scripts/ci-scope.test.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1,
+      "biome:suspicious/noTemplateCurlyInString": 1
+    },
+    "scripts/export-raster-wallpapers.mjs": {
+      "no-await-in-loop": 2
+    },
+    "scripts/generate-accessibility-report.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1,
+      "no-await-in-loop": 1
+    },
+    "scripts/generate-banner-downloads.mjs": {
+      "no-await-in-loop": 5,
+      "no-shadow": 2
+    },
+    "scripts/generate-vscode-preview-assets.mjs": {
+      "no-await-in-loop": 3,
+      "no-shadow": 1
+    },
+    "scripts/generate-wallpaper-assets.mjs": {
+      "no-await-in-loop": 3
+    },
+    "scripts/generate-wallpaper-downloads.mjs": {
+      "no-await-in-loop": 3
+    },
+    "scripts/lib/color-contrast.mjs": {
+      "prefer-template": 1
+    },
+    "scripts/lib/monochrome-palette.mjs": {
+      "unicorn/no-useless-spread": 1
+    },
+    "scripts/lib/port-palette.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1
+    },
+    "scripts/migrate-monochrome-palette.mjs": {
+      "no-shadow": 2
+    },
+    "scripts/publish-npm-packages.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1,
+      "no-await-in-loop": 1
+    },
+    "scripts/quality-impact.node-test.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1
+    },
+    "scripts/release-changed.mjs": {
+      "no-await-in-loop": 1
+    },
+    "scripts/release-changed.test.mjs": {
+      "biome:correctness/noUnusedFunctionParameters": 1,
+      "no-await-in-loop": 2,
+      "no-shadow": 1,
+      "require-await": 2
+    },
+    "scripts/sync-brand-assets.mjs": {
+      "no-await-in-loop": 4
+    },
+    "scripts/sync-consolidated-site-assets.mjs": {
+      "no-await-in-loop": 2
+    },
+    "scripts/tests/appearance-bootstrap.test.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1
+    },
+    "scripts/tests/appearance-controls.test.mjs": {
+      "no-await-in-loop": 1,
+      "no-empty": 1
+    },
+    "scripts/tests/banner-downloads.test.mjs": {
+      "no-await-in-loop": 3,
+      "require-await": 1
+    },
+    "scripts/tests/context-navigation.test.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1
+    },
+    "scripts/tests/monochrome-palette.test.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1
+    },
+    "scripts/tests/open-vsx-compatibility.test.mjs": {
+      "import/no-unresolved": 1
+    },
+    "scripts/tests/site-theme-preference.test.mjs": {
+      "@typescript-eslint/no-unsafe-return": 1
+    },
+    "scripts/tests/terminal-release-tag.test.mjs": {
+      "@typescript-eslint/no-dynamic-delete": 1
+    },
+    "scripts/tests/theme-assets.test.mjs": {
+      "no-await-in-loop": 1
+    },
+    "scripts/tests/theme-downloads.test.mjs": {
+      "no-await-in-loop": 2
+    },
+    "scripts/tests/vscode-preview-assets.test.mjs": {
+      "no-await-in-loop": 1
+    },
+    "scripts/tests/wallpaper-assets.test.mjs": {
+      "no-await-in-loop": 11,
+      "vitest/expect-expect": 2
+    },
+    "scripts/tests/wallpaper-downloads.test.mjs": {
+      "no-await-in-loop": 5,
+      "require-await": 1
+    }
+  },
+  "suppressions": {
+    "apps/vscode-website/src/main.js": 1,
+    "packages/santi020k-chrome-theme/scripts/package-extension.mjs": 1,
+    "packages/santi020k-chrome-theme/scripts/png-utils.mjs": 1,
+    "packages/santi020k-chrome-theme/scripts/publish-webstore.mjs": 1,
+    "packages/santi020k-chrome-theme/scripts/validate-theme.mjs": 2,
+    "packages/santi020k-theme/scripts/check-marketplace-readiness.mjs": 1,
+    "packages/santi020k-theme/scripts/format-themes.mjs": 1,
+    "packages/santi020k-theme/scripts/validate-themes.mjs": 1,
+    "packages/theme-core/site.js": 1,
+    "packages/theme/index.js": 1,
+    "scripts/check-website-links.mjs": 2
+  },
+  "tests": {
+    "apps/terminal-website/tests/configurator.test.mjs": {
+      "assertions": 10,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/vscode-website/tests/diff-comparison.test.mjs": {
+      "assertions": 4,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/vscode-website/tests/preview-appearance.test.mjs": {
+      "assertions": 11,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/vscode-website/tests/settings-recipe.test.mjs": {
+      "assertions": 6,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/vscode-website/tests/site-urls.test.mjs": {
+      "assertions": 3,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/vscode-website/tests/sync-website-version.test.mjs": {
+      "assertions": 4,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-jetbrains-theme/tests/sync-plugin-version.test.mjs": {
+      "assertions": 3,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-neovim-theme/tests/native.test.mjs": {
+      "assertions": 3,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-obsidian-theme/tests/theme-validation.test.mjs": {
+      "assertions": 9,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-obsidian-theme/tests/version-history.test.mjs": {
+      "assertions": 7,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-terminal-theme/tests/cli.test.mjs": {
+      "assertions": 18,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-terminal-theme/tests/completion-security.test.mjs": {
+      "assertions": 79,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-terminal-theme/tests/installer.test.mjs": {
+      "assertions": 15,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-terminal-theme/tests/renderers.test.mjs": {
+      "assertions": 39,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-theme/tests/ensure-release-tag.test.mjs": {
+      "assertions": 9,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-theme/tests/generated-base-themes.test.mjs": {
+      "assertions": 1,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-theme/tests/generated-package-shiki-themes.test.mjs": {
+      "assertions": 12,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-theme/tests/generated-variants.test.mjs": {
+      "assertions": 1,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-theme/tests/marketplace-readiness.test.mjs": {
+      "assertions": 12,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-theme/tests/theme-validation.test.mjs": {
+      "assertions": 20,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-xcode-theme/tests/theme-validation.test.mjs": {
+      "assertions": 8,
+      "skipped": 0,
+      "masks": 0
+    },
+    "packages/santi020k-zed-theme/tests/theme-validation.test.mjs": {
+      "assertions": 10,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/check-audit.test.mjs": {
+      "assertions": 13,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/check-theme-versions.test.mjs": {
+      "assertions": 6,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/ci-scope.test.mjs": {
+      "assertions": 72,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/release-changed.test.mjs": {
+      "assertions": 101,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/appearance-bootstrap.test.mjs": {
+      "assertions": 5,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/appearance-controls.test.mjs": {
+      "assertions": 7,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/appearance-wallpapers.test.mjs": {
+      "assertions": 8,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/banner-downloads.test.mjs": {
+      "assertions": 11,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/color-contrast.test.mjs": {
+      "assertions": 18,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/context-navigation.test.mjs": {
+      "assertions": 21,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/custom-select-policy.test.mjs": {
+      "assertions": 3,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/gallery-curation.test.mjs": {
+      "assertions": 18,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/git-hooks.test.mjs": {
+      "assertions": 8,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/header-current.test.mjs": {
+      "assertions": 9,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/marketplace-publishing.test.mjs": {
+      "assertions": 1,
+      "skipped": 0,
+      "masks": 1
+    },
+    "scripts/tests/menu-motion.test.mjs": {
+      "assertions": 10,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/monochrome-palette.test.mjs": {
+      "assertions": 15,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/open-vsx-compatibility.test.mjs": {
+      "assertions": 7,
+      "skipped": 0,
+      "masks": 1
+    },
+    "scripts/tests/page-lifecycle.test.mjs": {
+      "assertions": 10,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/palette-colors.test.mjs": {
+      "assertions": 4,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/palette-roles.test.mjs": {
+      "assertions": 9,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/release-workflow-commit.test.mjs": {
+      "assertions": 4,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/route-motion.test.mjs": {
+      "assertions": 16,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/seo-audit.test.mjs": {
+      "assertions": 7,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/seo-sitemap.test.mjs": {
+      "assertions": 13,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/site-colors.test.mjs": {
+      "assertions": 6,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/site-theme-preference.test.mjs": {
+      "assertions": 20,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/site-theme-toggle.test.mjs": {
+      "assertions": 6,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/terminal-release-tag.test.mjs": {
+      "assertions": 24,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/theme-assets.test.mjs": {
+      "assertions": 13,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/theme-core-utils.test.mjs": {
+      "assertions": 5,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/theme-downloads.test.mjs": {
+      "assertions": 8,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/theme-typography.test.mjs": {
+      "assertions": 13,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/vscode-preview-assets.test.mjs": {
+      "assertions": 5,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/wallpaper-assets.test.mjs": {
+      "assertions": 12,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/wallpaper-controls.test.mjs": {
+      "assertions": 14,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/wallpaper-dialogs.test.mjs": {
+      "assertions": 67,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/wallpaper-downloads.test.mjs": {
+      "assertions": 14,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/website-deployment-inputs.test.mjs": {
+      "assertions": 4,
+      "skipped": 0,
+      "masks": 0
+    },
+    "scripts/tests/website-link-text.test.mjs": {
+      "assertions": 2,
+      "skipped": 0,
+      "masks": 0
+    }
+  }
+}

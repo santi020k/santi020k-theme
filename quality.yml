@@ -1,21 +1,17 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 # quality.yml — one code-quality workflow for this repository
 # Tools are auto-detected; entries below make the selected policy explicit.
-# A canonical repository script replaces analyzer checks when one is detected,
-# while the analyzers remain available to `quality format` and `quality fix`.
+# `pnpm run validate:repo` runs the analyzers below that keep `check: false`, so they stay
+# available to `quality format` and `quality fix` without running twice.
 version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor]
 output: pretty
-baseline: .quality-baseline.json
 tools:
-  santi-og:
+  actionlint:
     enabled: true
-    check: false
     required: true
-  cspell:
-    enabled: true
-    check: false
-    required: true
-  eslint:
+  astro-check:
     enabled: true
     check: false
     required: true
@@ -23,7 +19,49 @@ tools:
     enabled: true
     check: false
     required: true
+  santi-og:
+    enabled: true
+    required: true
+    # The card catalog lives with the generator script instead of og.config.mjs. The apps import
+    # OG's metadata helpers but generate no cards, so the check runs once, from the root.
+    working_directory: .
+    check_args: [check, --config, scripts/generate-og-images.mjs, --json]
+  tilde:
+    enabled: true
+    check: false
+    required: true
 tasks:
+  pawl:
+    name: Pawl
+    command: pnpm
+    args: [--silent, exec, pawl, check, --ci, --format, json]
+    required: true
+    parser: pawl-json
+  astro-doctor:
+    name: Astro Doctor
+    command: pnpm
+    # Scans all six Astro apps. The baseline holds the 18 findings that predate it.
+    args:
+      [
+        --silent,
+        exec,
+        astro-doctor,
+        --require-files,
+        --format,
+        github,
+        --no-telemetry,
+        --fail-on,
+        warning,
+        --baseline,
+        .astro-doctor-baseline.json,
+      ]
+    required: true
+    extensions: [astro]
+    config_files:
+      - package.json
+      - .astro-doctor-baseline.json
+      - pnpm-lock.yaml
+    parser: github-annotations
   dependency-audit:
     name: Dependency audit
     command: pnpm
@@ -31,27 +69,230 @@ tasks:
     required: true
     parser: generic
   repository-check:
-    name: Repository check (validate)
+    name: Repository check (validate:repo)
     command: pnpm
-    args:
-    - run
-    - validate
+    # pnpm run validate is Pawl, Astro Doctor and this check, so each runs once here.
+    args: [run, validate:repo]
     required: true
     parser: generic
+  og-audit:
+    name: Social image and metadata audit
+    command: pnpm
+    # Reads apps/website/dist, which the repository check builds.
+    args: [--silent, exec, santi-og, audit, --json]
+    required: true
+    parser: santi-og-json
+    depends_on: [repository-check]
 hooks:
   commit-msg:
     steps:
+      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
       - name: Validate commit message
-        command: pnpm
-        args: [exec, commitprompt, validate, --input]
+        command: quality
+        args: [commit, check]
         pass_hook_args: true
   pre-commit:
     steps:
-      - name: Check staged files
+      - name: Check staged files with Pawl
         command: pnpm
-        args: [run, pre-commit]
+        args: [--silent, exec, pawl, check, --changed]
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
   pre-push:
     steps:
+      - name: Check the tool stack
+        command: quality
+        args: [stack, check]
+      - name: Verify the frozen lockfile
+        command: pnpm
+        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Lint workflows
+        command: quality
+        args: [check, --only, actionlint, --require-checks]
+      - name: Test impact and deployment policy
+        command: node
+        args: [--test, scripts/quality-impact.node-test.mjs]
+      - name: Check native wallpaper appearance on macOS
+        command: sh
+        args:
+          - -ec
+          - |
+            if [ "$(uname -s)" = Darwin ]; then
+              if [ -z "${DEVELOPER_DIR:-}" ] && [ -d /Applications/Xcode.app/Contents/Developer ]; then
+                export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+              fi
+              pnpm run validate:appearance
+            fi
       - name: Run repository validation
         command: pnpm
         args: [run, pre-push]
+        env: { REQUIRE_NATIVE_NEOVIM: "1" }
+      - name: Check links in the production website
+        command: pnpm
+        args: [run, validate:links]
+      - name: Package the Chrome theme
+        command: pnpm
+        args: [run, package:chrome]
+      - name: Package the terminal theme
+        command: pnpm
+        args: [--filter, santi020k-terminal-theme, run, package]
+# .github/workflows/release.yml prepares the release pull request on release/next. After it merges,
+# scripts/release-changed.mjs validates and publishes the npm libraries and the VS Code extension,
+# then Quality tags them and creates their GitHub Releases. The Terminal keeps its own tag and
+# release workflow.
+release:
+  repository: santi020k/santi020k-theme
+  workspace:
+    # Every theme and website keeps a version and a changelog. Private packages get no tag.
+    private: true
+  packages:
+    # scripts/release-changed.mjs publishes both libraries with npm trusted publishing.
+    "@santi020k/theme":
+      npm: []
+    "@santi020k/theme-core":
+      npm: []
+    santi020k-theme:
+      tag: v{version}
+      latest: true
+  after_version:
+    # Checks the shared major, syncs the product manifests and the website version, and refreshes
+    # the lockfile.
+    - command: pnpm
+      args: [run, version:sync]
+  # scripts/release-changed.mjs validates and builds what it publishes, so nothing runs again here.
+  before_publish: []
+# .github/workflows/deploy-websites.yml deploys the targets that changed since their last recorded
+# deployment. Quality builds the consolidated website with Turbo, so its steps only check and upload it.
+deploy:
+  # Tests and test-only files never reach the website.
+  ignore:
+    - "**/tests"
+    - "**/*.test.mjs"
+    - "**/*.test.ts"
+  targets:
+    website:
+      package: "@santi020k/santi020k-theme-website"
+      # The product pages, downloads and artwork that the consolidated build copies in. turbo.json lists
+      # most of them as inputs; these are the packages and sources it reads beyond its own dependencies.
+      inputs:
+        - apps/chrome-website
+        - apps/codex-website
+        - apps/terminal-website
+        - apps/vscode-website
+        - apps/zed-website
+        - artwork
+        - packages/santi020k-chrome-theme
+        - packages/santi020k-codex-theme
+        - packages/santi020k-jetbrains-theme
+        - packages/santi020k-neovim-theme
+        - packages/santi020k-obsidian-theme
+        - packages/santi020k-raycast-theme
+        - packages/santi020k-slack-theme
+        - packages/santi020k-terminal-theme
+        - packages/santi020k-xcode-theme
+        - packages/santi020k-zed-theme
+        - packages/santi020k-theme/src/tokens/vscode/base-themes
+        - packages/santi020k-theme/scripts/validate-themes.mjs
+        - scripts/build-theme-downloads.mjs
+        - scripts/generate-banner-downloads.mjs
+        - scripts/generate-wallpaper-downloads.mjs
+        - scripts/sync-consolidated-site-assets.mjs
+        - scripts/lib/color-contrast.mjs
+        - scripts/lib/port-palette.mjs
+        - docs/iphone-setup.md
+        - LICENSE
+        - og.audit.config.mjs
+        - scripts/check-website-links.mjs
+      steps:
+        - name: Audit social and search metadata
+          command: pnpm
+          args: [run, validate:seo]
+        - name: Check website links
+          command: pnpm
+          args: [run, validate:links]
+        # Written at deploy time, so a restored build cannot serve an older revision.
+        - name: Write the deployed revision
+          command: sh
+          args: [-c, 'printf ''{"revision":"%s"}\n'' "$QUALITY_DEPLOY_REVISION" > apps/website/dist/release.json']
+        - name: Deploy to Cloudflare Pages
+          command: sh
+          args:
+            - -c
+            - pnpm exec wrangler pages deploy apps/website/dist --project-name="$CLOUDFLARE_PAGES_PROJECT_THEME_HUB" --branch=main
+      check:
+        urls:
+          - https://theme.santi020k.com/
+          - https://theme.santi020k.com/vscode/
+          - https://theme.santi020k.com/terminal/
+          - https://theme.santi020k.com/gallery/
+          - https://theme.santi020k.com/sitemap.xml
+        revision_url: https://theme.santi020k.com/release.json
+    # Former product domains keep their redirects in their own Cloudflare Pages projects.
+    legacy-vscode:
+      inputs: [cloudflare/legacy-pages/santi020k-vscode-theme]
+      build: false
+      steps:
+        - command: wrangler
+          args:
+            [
+              pages,
+              deploy,
+              cloudflare/legacy-pages/santi020k-vscode-theme,
+              --project-name=santi020k-vscode-theme,
+              --branch=main,
+            ]
+    legacy-chrome:
+      inputs: [cloudflare/legacy-pages/santi020k-chrome-theme]
+      build: false
+      steps:
+        - command: wrangler
+          args:
+            [
+              pages,
+              deploy,
+              cloudflare/legacy-pages/santi020k-chrome-theme,
+              --project-name=santi020k-chrome-theme,
+              --branch=main,
+            ]
+    legacy-terminal:
+      inputs: [cloudflare/legacy-pages/santi020k-terminal-theme]
+      build: false
+      steps:
+        - command: wrangler
+          args:
+            [
+              pages,
+              deploy,
+              cloudflare/legacy-pages/santi020k-terminal-theme,
+              --project-name=santi020k-terminal-theme,
+              --branch=main,
+            ]
+    legacy-zed:
+      inputs: [cloudflare/legacy-pages/santi020k-zed-theme]
+      build: false
+      steps:
+        - command: wrangler
+          args:
+            [
+              pages,
+              deploy,
+              cloudflare/legacy-pages/santi020k-zed-theme,
+              --project-name=santi020k-zed-theme,
+              --branch=main,
+            ]
+    legacy-codex:
+      inputs: [cloudflare/legacy-pages/santi020k-codex-theme]
+      build: false
+      steps:
+        - command: wrangler
+          args:
+            [
+              pages,
+              deploy,
+              cloudflare/legacy-pages/santi020k-codex-theme,
+              --project-name=santi020k-codex-theme,
+              --branch=main,
+            ]

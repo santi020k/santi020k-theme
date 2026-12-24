@@ -1,0 +1,45 @@
+# Santi020k Theme
+
+> Free, open source themes that share one palette: charcoal or soft white surfaces with a single violet accent. Versions for editors, terminals, browsers and desktop tools, each in dark and light.
+
+Created and maintained by Santiago Molina (https://santi020k.com). MIT license. Source: https://github.com/santi020k/santi020k-theme
+
+## Editors and coding tools
+
+- [VS Code](https://theme.santi020k.com/vscode/): Dark, light and high contrast, each with bold and italic variants. Extension ID `santi020k.santi020k-theme` on the Visual Studio Marketplace and Open VSX.
+- [Zed](https://theme.santi020k.com/zed/): Dark and light themes in one JSON file, with a local installation guide.
+- [JetBrains](https://theme.santi020k.com/jetbrains/): Interface and editor plugin for JetBrains IDEs and Android Studio.
+- [Xcode](https://theme.santi020k.com/xcode/): Editor and debug console color themes.
+- [Neovim](https://theme.santi020k.com/neovim/): Colorscheme for Neovim 0.10 or later, with Tree-sitter, LSP and terminal colors.
+- [Codex](https://theme.santi020k.com/codex/): Dark and light presets to paste into the Codex app.
+- [Terminal](https://theme.santi020k.com/terminal/): Palettes for iTerm2, Ghostty, Kitty, WezTerm, Alacritty and Windows Terminal, with Starship prompts and shell setup.
+
+## Browser, desktop and phone
+
+- [Chrome](https://theme.santi020k.com/chrome/): Dark and light themes from the Chrome Web Store.
+- [Raycast](https://theme.santi020k.com/raycast/): Theme imports for Raycast Pro.
+- [Slack](https://theme.santi020k.com/slack/): Custom theme strings for the sidebar and status colors.
+- [Obsidian](https://theme.santi020k.com/obsidian/): Theme for desktop and mobile, installed from a ZIP file.
+- [iPhone](https://theme.santi020k.com/iphone/): Paired light and dark wallpapers with an icon tint guide.
+
+## Terminal guides
+
+- [Getting started](https://theme.santi020k.com/terminal/docs/)
+- [Configurator](https://theme.santi020k.com/terminal/configure/)
+- [Terminal colors](https://theme.santi020k.com/terminal/docs/terminal-colors/)
+- [Zsh](https://theme.santi020k.com/terminal/docs/zsh/)
+- [Bash and Fish](https://theme.santi020k.com/terminal/docs/shells/)
+- [Starship](https://theme.santi020k.com/terminal/docs/starship/)
+- [Command line tool](https://theme.santi020k.com/terminal/docs/cli/)
+
+## Use the palette in your own work
+
+- [Visual guide](https://theme.santi020k.com/design/): Colors, typography and controls.
+- [@santi020k/theme](https://github.com/santi020k/santi020k-theme/tree/main/packages/theme): Design tokens, CSS, Tailwind preset and Shiki themes.
+- [@santi020k/theme-core](https://github.com/santi020k/santi020k-theme/tree/main/packages/theme-core): Token and palette helpers.
+
+## Artwork and help
+
+- [Gallery](https://theme.santi020k.com/gallery/): Wallpapers, banners and square covers in PNG, JPG and WEBP.
+- [Automatic wallpapers](https://theme.santi020k.com/gallery/appearance/): Wallpapers that follow light and dark mode.
+- [Support](https://theme.santi020k.com/support/): Report a bug or suggest a theme.

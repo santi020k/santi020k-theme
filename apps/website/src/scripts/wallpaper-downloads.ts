@@ -62,9 +62,13 @@ const bindWallpaper = (root: HTMLElement, signal: AbortSignal) => {
 
   form.addEventListener('change', update, { signal })
 
-  form.addEventListener('submit', event => {
-    event.preventDefault()
-  }, { signal })
+  form.addEventListener(
+    'submit',
+    event => {
+      event.preventDefault()
+    },
+    { signal }
+  )
 
   update()
 

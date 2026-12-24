@@ -1,7 +1,6 @@
-/* Terminal follows the v4 Monochrome studio voice (website/src/styles/mono.css): a whitesmoke
-   stage, then one white sheet. The overview and configurator open with MonoStage; the docs pages
-   use a quieter shape with a display heading, ruled rows, and a sticky side index. The terminal
-   mock is content: its ANSI and Powerline colors come from the generated presets (see
+/* Terminal uses the shared primitives in website/src/styles/mono.css. The overview and
+   configurator open with MonoStage; the docs pages add a sticky side index and ruled rows. The
+   terminal mock is content: its ANSI and Powerline colors come from the generated presets (see
    components/TerminalPreview.astro), and its window chrome is mixed from those neutrals. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
@@ -83,20 +82,28 @@ p {
 /* ─── Overview ──────────────────────────────────────────────────────────────── */
 .terminal-sheet,
 .configurator-sheet {
-  padding-block: clamp(3rem, 6vw, 5rem) calc(var(--mono-arc-flat) + clamp(4rem, 8vw, 7rem));
+  padding-block: clamp(2.5rem, 5vw, 4rem) var(--mono-section);
 }
 
 .terminal-hero {
-  margin-block: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
 }
 
-/* The mock sits on the stage tone inside a frame, like a screenshot. */
-.terminal-stage-frame {
-  padding: clamp(1rem, 4vw, 4rem);
+/* The pair fits its prompt; the configurator keeps room for every variant. */
+.terminal-hero .terminal-body {
+  min-height: 18rem;
+}
+
+@media (max-width: 52rem) {
+  .terminal-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .terminal-section {
-  padding-top: clamp(5rem, 10vw, 9rem);
+  padding-top: var(--mono-section);
   scroll-margin-top: 6rem;
 }
 
@@ -114,20 +121,22 @@ p {
 
 .terminal-index-link {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 13rem;
   align-items: baseline;
   gap: 0.5rem var(--mono-gutter);
-  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
   color: var(--site-ink);
   text-decoration: none;
 }
 
 .terminal-index-link h3 {
   margin: 0;
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  color: var(--site-heading);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  transition: color 160ms ease;
 }
 
 .terminal-index-link p {
@@ -141,61 +150,25 @@ p {
 .terminal-index-action {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
-  color: var(--site-ink-soft);
-  font-size: 0.8125rem;
+  color: var(--site-heading);
+  font-size: 0.9375rem;
   font-weight: 500;
-  white-space: nowrap;
 }
 
-/* The round arrow fills violet and turns on hover or focus, as on the hub index. */
-.terminal-arrow {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--site-line);
-  color: var(--site-ink);
-  transition:
-    background-color 320ms ease,
-    color 320ms ease,
-    box-shadow 320ms ease,
-    rotate 460ms var(--mono-ease);
-}
-
-.terminal-arrow svg {
+.terminal-index-action svg {
   width: 1rem;
   height: 1rem;
+  flex-shrink: 0;
 }
 
-.terminal-index-link:is(:hover, :focus-visible) h3 {
-  color: var(--site-brand);
-}
-
-.terminal-index-link:is(:hover, :focus-visible) .terminal-arrow {
-  background: var(--site-brand-solid);
-  box-shadow: none;
-  color: #fff;
-  rotate: 45deg;
+.terminal-index-link:is(:hover, :focus-visible) :is(h3, .terminal-index-action) {
+  color: var(--mono-accent);
 }
 
 .terminal-index-link:focus-visible {
   outline-offset: 2px;
-}
-
-.terminal-closing .mono-section-head {
-  margin-bottom: 2rem;
-}
-
-.terminal-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--site-line);
 }
 
 /* ─── Terminal mock ─────────────────────────────────────────────────────────── */
@@ -265,10 +238,9 @@ p {
 }
 
 .terminal-bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  height: 3rem;
+  height: 2.5rem;
   padding: 0 1rem;
   overflow: hidden;
   border-bottom: 1px solid var(--term-line);
@@ -277,31 +249,11 @@ p {
   font-size: 0.75rem;
 }
 
-.terminal-bar > span:nth-child(2) {
+.terminal-bar > span {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.dots {
-  display: flex;
-  gap: 0.4375rem;
-}
-
-.dots i {
-  width: 0.6875rem;
-  height: 0.6875rem;
-  border-radius: 50%;
-  background: var(--term-red);
-}
-
-.dots i:nth-child(2) {
-  background: var(--term-yellow);
-}
-
-.dots i:nth-child(3) {
-  background: var(--term-green);
 }
 
 .terminal-body {
@@ -335,12 +287,24 @@ p {
   }
 }
 
-.terminal .green { color: var(--term-green); }
-.terminal .cyan { color: var(--term-cyan); }
-.terminal .purple { color: var(--term-purple); }
-.terminal .red { color: var(--term-red); }
-.terminal .yellow { color: var(--term-yellow); }
-.terminal .muted { color: var(--term-muted); }
+.terminal .green {
+  color: var(--term-green);
+}
+.terminal .cyan {
+  color: var(--term-cyan);
+}
+.terminal .purple {
+  color: var(--term-purple);
+}
+.terminal .red {
+  color: var(--term-red);
+}
+.terminal .yellow {
+  color: var(--term-yellow);
+}
+.terminal .muted {
+  color: var(--term-muted);
+}
 
 /* Starship uses the terminal cursor color for a successful prompt. */
 .terminal .prompt-symbol {
@@ -360,42 +324,9 @@ p {
   }
 }
 
-.terminal-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3125rem;
-  padding: 0.625rem;
-  border-top: 1px solid var(--term-line);
-  background: var(--term-chrome);
-}
-
-.terminal-switch button {
-  flex: 1;
-  min-height: var(--site-control-min-height);
-  padding: 0.5rem;
-  border: 0;
-  border-radius: 0.4375rem;
-  background: transparent;
-  color: var(--term-muted);
-  cursor: pointer;
-}
-
-.terminal-switch button:not(.is-active):hover {
-  color: var(--term-fg);
-}
-
-.terminal-switch button.is-active {
-  background: var(--term-selection);
-  color: var(--term-selected-text);
-}
-
-.terminal-switch button:focus-visible {
-  outline: 2px solid var(--term-cursor);
-  outline-offset: 2px;
-}
-
-/* Each segment owns its arrow so the prompt can break between segments in a
-   narrow terminal, including the configurator beside the form. */
+/* Each segment owns its arrow, so the prompt can break between segments in the configurator,
+   which has to show every module you choose. The opening keeps one line and leaves out the last
+   segments in a narrow terminal. */
 .powerline-preview {
   display: flex;
   flex-direction: column;
@@ -435,16 +366,43 @@ p {
   border-radius: 0 999px 999px 0;
 }
 
-.powerline .os { background: var(--term-os); color: var(--term-light-text); }
-.powerline .dir { background: var(--term-dir); color: var(--term-light-text); }
-.powerline .git { background: var(--term-git); color: var(--term-dark-text); }
-.powerline .runtime { background: var(--term-runtime); color: var(--term-dark-text); }
-.powerline .time { background: var(--term-time); color: var(--term-time-text); }
+.powerline .os {
+  background: var(--term-os);
+  color: var(--term-light-text);
+}
+.powerline .dir {
+  background: var(--term-dir);
+  color: var(--term-light-text);
+}
+.powerline .git {
+  background: var(--term-git);
+  color: var(--term-dark-text);
+}
+.powerline .runtime {
+  background: var(--term-runtime);
+  color: var(--term-dark-text);
+}
+.powerline .time {
+  background: var(--term-time);
+  color: var(--term-time-text);
+}
 
 .powerline .os svg {
   display: block;
   width: 1em;
   height: 1em;
+}
+
+@container (max-width: 36em) {
+  .terminal-hero .powerline .time {
+    display: none;
+  }
+}
+
+@container (max-width: 29em) {
+  .terminal-hero .powerline .runtime {
+    display: none;
+  }
 }
 
 /* Prompt variants driven by the configurator. */
@@ -561,11 +519,14 @@ p {
 
 .configurator-result h2 {
   margin: 2.5rem 0 0.5rem;
-  color: var(--site-ink);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--site-heading);
+  font-family: var(--santi020k-font-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-variant-ligatures: none;
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  word-spacing: -0.2em;
 }
 
 .configurator-result h3 {
@@ -588,7 +549,7 @@ p {
 }
 
 .configurator-result p a:is(:hover, :focus-visible) {
-  color: var(--site-accent);
+  color: var(--mono-accent);
 }
 
 .configurator-result [hidden] {
@@ -709,7 +670,7 @@ p {
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
-  transition: color 280ms ease;
+  transition: color 160ms ease;
 }
 
 .docs-nav-group a:hover,
@@ -718,37 +679,11 @@ p {
   color: var(--site-ink);
 }
 
-/* The hover dot from the shared header: it grows in on hover and stays violet on the
-   current guide. */
-.docs-dot {
-  width: 0;
-  height: 0.4375rem;
-  flex-shrink: 0;
-  margin-right: -0.5rem;
-  border-radius: 50%;
-  background: var(--site-ink);
-  opacity: 0;
-  translate: -150% 0;
-  transition:
-    width 460ms var(--mono-ease),
-    margin 460ms var(--mono-ease),
-    translate 460ms var(--mono-ease),
-    opacity 300ms ease;
-}
-
-:is(.docs-nav-group a, .docs-toc a):is(:hover, :focus-visible, [aria-current="page"]) .docs-dot {
-  width: 0.4375rem;
-  margin-right: 0;
-  opacity: 1;
-  translate: 0 0;
-}
-
-.docs-nav-group a[aria-current="page"] .docs-dot {
-  background: var(--site-brand);
-}
-
-:root[data-theme="dark"] .docs-nav-group a[aria-current="page"] .docs-dot {
-  background: var(--site-accent);
+/* The current guide takes the header's accent mark, turned on its side. */
+.docs-nav-group a[aria-current="page"] {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--mono-accent);
+  font-weight: 600;
 }
 
 .docs-toc {
@@ -780,14 +715,9 @@ p {
 }
 
 .docs-title {
-  max-width: 14ch;
-  margin: 0;
-  color: var(--site-ink);
-  font-size: min(18cqi, clamp(2.75rem, 6vw, 5rem));
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.05em;
-  text-wrap: balance;
+  max-width: 16ch;
+  font-size: min(calc(100cqi / (var(--title-word) * 0.56)), clamp(2.25rem, 5vw, 4rem));
+  line-height: 1.05;
 }
 
 .docs-heading > p:last-child {
@@ -798,36 +728,22 @@ p {
   line-height: 1.55;
 }
 
-/* Sections are numbered "(01)" in the studio voice. */
-.docs-content {
-  counter-reset: docs-section;
-}
-
 .docs-content > section {
   padding-block: clamp(2.5rem, 5vw, 3.5rem);
   border-bottom: 1px solid var(--site-line);
-  counter-increment: docs-section;
   scroll-margin-top: calc(var(--family-header-height, 8.75rem) + 1rem);
 }
 
 .docs-content h2 {
   margin-bottom: 1.25rem;
-  color: var(--site-ink);
-  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  color: var(--site-heading);
+  font-family: var(--santi020k-font-display);
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  font-variant-ligatures: none;
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.docs-content > section > h2::before {
-  display: block;
-  margin-bottom: 0.875rem;
-  color: var(--site-ink-soft);
-  content: "(" counter(docs-section, decimal-leading-zero) ")";
-  content: "(" counter(docs-section, decimal-leading-zero) ")" / "";
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  word-spacing: -0.2em;
 }
 
 .docs-content h3 {
@@ -924,6 +840,11 @@ p {
   color: var(--site-ink-soft);
 }
 
+/* Lumen adds an info icon; these bands stay text-only. */
+.docs-content .docs-callout::before {
+  content: none;
+}
+
 .docs-content .docs-callout b {
   color: var(--site-ink);
 }
@@ -949,7 +870,7 @@ p {
 .docs-link-list b {
   font-weight: 600;
   letter-spacing: -0.015em;
-  transition: color 280ms ease;
+  transition: color 160ms ease;
 }
 
 .docs-link-list span {
@@ -1058,11 +979,11 @@ p {
 }
 
 .docs-pagination b {
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  transition: color 280ms ease;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  transition: color 160ms ease;
 }
 
 .docs-pagination.ui-pagination a:is(:hover, :focus-visible) b {
@@ -1125,16 +1046,12 @@ p {
   }
 
   .terminal-index-link {
-    grid-template-columns: 3rem minmax(0, 1fr) auto;
-  }
-
-  .terminal-index-link p {
-    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
 
   .terminal-index-action {
-    grid-column: 3;
-    grid-row: 1;
+    grid-column: 2;
+    justify-content: flex-start;
   }
 }
 
@@ -1192,31 +1109,14 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .terminal-index-link :is(.mono-index, h3, p, .terminal-index-action) {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
   .terminal-index-action {
-    white-space: normal;
+    grid-column: 1;
   }
 }
 
 @media (max-width: 38.75rem) {
-  .terminal-stage-frame {
-    padding: 0.75rem;
-  }
-
   .terminal-wrap {
     overflow: clip;
-  }
-
-  .terminal-bar {
-    grid-template-columns: 1fr auto;
-  }
-
-  .terminal-bar > span:last-child {
-    display: none;
   }
 
   .terminal-body {
@@ -1299,33 +1199,20 @@ p {
   }
 
   .terminal,
-  .terminal-arrow,
-  .docs-dot,
+  .terminal-index-link h3,
   .docs-nav-group a,
-  .docs-toc a {
+  .docs-toc a,
+  .docs-link-list b,
+  .docs-pagination b {
     transition: none;
-  }
-
-  .docs-dot {
-    translate: none;
   }
 }
 
 @media (forced-colors: active) {
-  .terminal-switch button.is-active {
-    text-decoration: underline;
-  }
-
   .terminal,
   .terminal-bar,
-  .terminal-switch,
   .command {
     border: 1px solid CanvasText;
-  }
-
-  .docs-nav-group a[aria-current="page"] .docs-dot,
-  .docs-dot {
-    background: CanvasText;
   }
 }
 
@@ -1334,7 +1221,6 @@ p {
   .docs-toc,
   .docs-mobile-guides,
   .docs-mobile-toc,
-  .terminal-switch,
   .command button {
     display: none;
   }

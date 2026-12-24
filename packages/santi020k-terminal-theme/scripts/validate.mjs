@@ -10,7 +10,14 @@ import { palettes } from '../palettes.mjs'
 import { promptVariants, runtimeModules, starshipFilename } from '../prompt-presets.mjs'
 
 const root = resolve(import.meta.dirname, '..')
-const requiredKeys = ['Background Color', 'Foreground Color', 'Cursor Color', 'Selection Color', 'Selected Text Color', ...Array.from({ length: 16 }, (_, index) => `Ansi ${index} Color`)]
+const requiredKeys = [
+  'Background Color',
+  'Foreground Color',
+  'Cursor Color',
+  'Selection Color',
+  'Selected Text Color',
+  ...Array.from({ length: 16 }, (_, index) => `Ansi ${index} Color`)
+]
 
 for (const palette of Object.values(palettes)) {
   const { name, selection, selectedText, background, cursor, cursorText } = palette
@@ -74,7 +81,8 @@ for (const palette of Object.values(palettes)) {
       throw new Error(`${palette.name} ${variant.name}: invalid TOML`, { cause: error })
     }
 
-    if (config.palette !== 'santi020k' || !config.palettes?.santi020k) throw new Error(`${palette.name} ${variant.name}: missing palette`)
+    if (config.palette !== 'santi020k' || !config.palettes?.santi020k)
+      throw new Error(`${palette.name} ${variant.name}: missing palette`)
 
     if (config.os.symbols.Macos !== variant.symbols.macos || config.git_branch.symbol !== variant.symbols.git) {
       throw new Error(`${palette.name} ${variant.name}: generated symbols do not match shared preset metadata`)
@@ -97,7 +105,8 @@ if (spawnSync(starship, ['--version'], { stdio: 'ignore' }).status === 0) {
     for (const variantKey of Object.keys(promptVariants)) {
       const config = resolve(root, 'starship', starshipFilename(palette.slug, variantKey))
       const env = { ...process.env, TERM: 'xterm-256color', STARSHIP_CONFIG: config }
-      const render = status => execFileSync(starship, ['prompt', '--path', root, '--status', status], { env, encoding: 'utf8' })
+      const render = status =>
+        execFileSync(starship, ['prompt', '--path', root, '--status', status], { env, encoding: 'utf8' })
 
       delete env.SSH_CONNECTION
 
@@ -127,29 +136,64 @@ for (const expected of ['AppleInterfaceStyle', 'STARSHIP_CONFIG', 'preset_file',
 const zshSetup = await readFile(resolve(root, 'zsh', 'santi020k.zsh'), 'utf8')
 const completionSecurity = await readFile(resolve(root, 'zsh', 'completion-security.zsh'), 'utf8')
 
-if (!completionSecurity.includes('compinit -i -D')) throw new Error('Completion security helper must retain file-level audit checks')
+if (!completionSecurity.includes('compinit -i -D'))
+  throw new Error('Completion security helper must retain file-level audit checks')
 
-for (const expected of ['completion-security.zsh', 'santi020k_initialize_completions', 'zoxide init zsh', 'fzf --zsh', 'zsh-autosuggestions', 'zsh-syntax-highlighting', 'starship init zsh']) {
+for (const expected of [
+  'completion-security.zsh',
+  'santi020k_initialize_completions',
+  'zoxide init zsh',
+  'fzf --zsh',
+  'zsh-autosuggestions',
+  'zsh-syntax-highlighting',
+  'starship init zsh'
+]) {
   if (!zshSetup.includes(expected)) throw new Error(`Zsh setup missing ${expected}`)
 }
 
 const bashSetup = await readFile(resolve(root, 'bash', 'santi020k.bash'), 'utf8')
 const fishSetup = await readFile(resolve(root, 'fish', 'santi020k.fish'), 'utf8')
 
-for (const [shell, contents, expected] of [['Bash', bashSetup, ['fzf --bash', 'zoxide init bash', 'starship init bash', 'SANTI020K_THEME']], ['Fish', fishSetup, ['zoxide init fish', 'starship init fish', 'SANTI020K_THEME']]]) {
+for (const [shell, contents, expected] of [
+  ['Bash', bashSetup, ['fzf --bash', 'zoxide init bash', 'starship init bash', 'SANTI020K_THEME']],
+  ['Fish', fishSetup, ['zoxide init fish', 'starship init fish', 'SANTI020K_THEME']]
+]) {
   for (const value of expected) if (!contents.includes(value)) throw new Error(`${shell} setup missing ${value}`)
 }
 
 const installer = await readFile(resolve(root, 'zsh', 'install.zsh'), 'utf8')
 
-for (const expected of ['set -euo pipefail', 'brew install santi020k/tap/santi020k-terminal', 'brew --prefix', 'exec "$cli" "$@"', 'exec "$cli" install']) {
+for (const expected of [
+  'set -euo pipefail',
+  'brew install santi020k/tap/santi020k-terminal',
+  'brew --prefix',
+  'exec "$cli" "$@"',
+  'exec "$cli" install'
+]) {
   if (!installer.includes(expected)) throw new Error(`Zsh installer missing ${expected}`)
 }
 
 const cli = resolve(root, 'bin', 'santi020k-terminal')
 const cliContents = await readFile(cli, 'utf8')
 
-for (const expected of ['install_config', 'configure', 'config_command', 'prompt_command', 'install_windows_terminal', '--dry-run', 'Nerd Font', 'doctor', 'repair', 'preset_command', 'colors_command', 'status', 'preview', 'migrate', 'santi020k/tap/santi020k-terminal', 'refreshing managed configuration only']) {
+for (const expected of [
+  'install_config',
+  'configure',
+  'config_command',
+  'prompt_command',
+  'install_windows_terminal',
+  '--dry-run',
+  'Nerd Font',
+  'doctor',
+  'repair',
+  'preset_command',
+  'colors_command',
+  'status',
+  'preview',
+  'migrate',
+  'santi020k/tap/santi020k-terminal',
+  'refreshing managed configuration only'
+]) {
   if (!cliContents.includes(expected)) throw new Error(`Terminal CLI missing ${expected}`)
 }
 
@@ -158,7 +202,13 @@ const sandbox = await mkdtemp(resolve(tmpdir(), 'santi020k-terminal-'))
 try {
   await chmod(cli, 0o755)
 
-  const env = { ...process.env, HOME: sandbox, XDG_CONFIG_HOME: resolve(sandbox, '.config'), ZDOTDIR: sandbox, SANTI020K_ASSET_DIR: root }
+  const env = {
+    ...process.env,
+    HOME: sandbox,
+    XDG_CONFIG_HOME: resolve(sandbox, '.config'),
+    ZDOTDIR: sandbox,
+    SANTI020K_ASSET_DIR: root
+  }
 
   execFileSync(cli, ['install'], { env, encoding: 'utf8' })
 
@@ -169,7 +219,8 @@ try {
 
   if (managedZsh !== zshSetup) throw new Error('Terminal CLI did not install the packaged Zsh setup')
 
-  if (sandboxZshrc.split('Santi020k Terminal').length !== 2) throw new Error('Terminal CLI installation is not idempotent')
+  if (sandboxZshrc.split('Santi020k Terminal').length !== 2)
+    throw new Error('Terminal CLI installation is not idempotent')
 
   for (const preset of ['dark', 'light', 'dark-portable', 'light-portable', 'dark-minimal', 'light-minimal']) {
     await readFile(resolve(sandbox, '.config', 'starship', `santi020k-${preset}.toml`), 'utf8')
@@ -183,7 +234,8 @@ try {
 
   const status = execFileSync(cli, ['status'], { env, encoding: 'utf8' })
 
-  if (!status.includes('Preset: portable') || !status.includes('Configuration schema: 1')) throw new Error('Terminal CLI status did not report managed state')
+  if (!status.includes('Preset: portable') || !status.includes('Configuration schema: 1'))
+    throw new Error('Terminal CLI status did not report managed state')
 
   execFileSync(cli, ['colors', 'install', 'kitty', 'dark'], { env, encoding: 'utf8' })
 
@@ -195,17 +247,22 @@ try {
 
   const dryRun = execFileSync(cli, ['colors', 'install', 'alacritty', 'dark', '--dry-run'], { env, encoding: 'utf8' })
 
-  if (!dryRun.includes('Would install')) throw new Error('Terminal CLI color dry-run did not describe the planned installation')
+  if (!dryRun.includes('Would install'))
+    throw new Error('Terminal CLI color dry-run did not describe the planned installation')
 
   const windowsSettings = resolve(sandbox, 'windows-settings.json')
 
   await writeFile(windowsSettings, '{"profiles":{"list":[]},"schemes":[]}\n')
 
-  execFileSync(cli, ['colors', 'install', 'windows-terminal', 'dark'], { env: { ...env, WINDOWS_TERMINAL_SETTINGS: windowsSettings }, encoding: 'utf8' })
+  execFileSync(cli, ['colors', 'install', 'windows-terminal', 'dark'], {
+    env: { ...env, WINDOWS_TERMINAL_SETTINGS: windowsSettings },
+    encoding: 'utf8'
+  })
 
   const installedWindows = JSON.parse(await readFile(windowsSettings, 'utf8'))
 
-  if (!installedWindows.schemes.some(scheme => scheme.name === 'Santi020k Dark')) throw new Error('Terminal CLI did not install the Windows Terminal scheme')
+  if (!installedWindows.schemes.some(scheme => scheme.name === 'Santi020k Dark'))
+    throw new Error('Terminal CLI did not install the Windows Terminal scheme')
 
   execFileSync(cli, ['configure', 'all', 'minimal', 'skip', 'light'], { env, encoding: 'utf8' })
 
@@ -217,7 +274,8 @@ try {
 
   const portableConfig = JSON.parse(await readFile(exported, 'utf8'))
 
-  if (portableConfig.shell !== 'all' || portableConfig.preset !== 'minimal') throw new Error('Terminal CLI did not export configured choices')
+  if (portableConfig.shell !== 'all' || portableConfig.preset !== 'minimal')
+    throw new Error('Terminal CLI did not export configured choices')
 
   execFileSync(cli, ['config', 'import', exported], { env, encoding: 'utf8' })
 
@@ -225,7 +283,12 @@ try {
 
   const customPrompt = parse(await readFile(resolve(sandbox, '.config', 'starship', 'work.toml'), 'utf8'))
 
-  if (customPrompt.rust.disabled !== true || customPrompt.nodejs.disabled !== false || customPrompt.docker_context.disabled !== true) throw new Error('Custom prompt module selection was not applied')
+  if (
+    customPrompt.rust.disabled !== true ||
+    customPrompt.nodejs.disabled !== false ||
+    customPrompt.docker_context.disabled !== true
+  )
+    throw new Error('Custom prompt module selection was not applied')
 
   const migration = execFileSync(cli, ['migrate'], { env, encoding: 'utf8' })
 
@@ -235,10 +298,12 @@ try {
 
   const cleanedZshrc = await readFile(resolve(sandbox, '.zshrc'), 'utf8')
 
-  if (cleanedZshrc.includes('santi020k-terminal/santi020k.zsh')) throw new Error('Terminal CLI uninstall left its source line in .zshrc')
+  if (cleanedZshrc.includes('santi020k-terminal/santi020k.zsh'))
+    throw new Error('Terminal CLI uninstall left its source line in .zshrc')
 
   for (const rc of ['.bashrc', '.config/fish/config.fish']) {
-    if ((await readFile(resolve(sandbox, rc), 'utf8')).includes('santi020k-terminal/santi020k')) throw new Error(`Terminal CLI uninstall left its source line in ${rc}`)
+    if ((await readFile(resolve(sandbox, rc), 'utf8')).includes('santi020k-terminal/santi020k'))
+      throw new Error(`Terminal CLI uninstall left its source line in ${rc}`)
   }
 
   try {
@@ -257,5 +322,5 @@ const presetCount = paletteCount * Object.keys(promptVariants).length
 
 console.log(
   `Validated ${paletteCount} palettes across six terminal formats, ${presetCount} parsed Starship presets, ` +
-  'three shell integrations, and the extended terminal CLI lifecycle.'
+    'three shell integrations, and the extended terminal CLI lifecycle.'
 )

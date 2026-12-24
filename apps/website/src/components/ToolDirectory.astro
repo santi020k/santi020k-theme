@@ -1,0 +1,307 @@
+---
+/**
+ * Every tool as one stripe of the color chart. On wide screens the chosen stripe opens into a
+ * large preview; on narrow ones the stripes stand alone. Each stripe is a plain link, so the list
+ * works without a script, and PageTransitions.astro opens its color into the tool's page.
+ */
+import { Icon, Link } from '@santi020k/lumen-astro'
+
+import { productRoles } from '../data/palette-roles'
+import { products } from '../data/products.js'
+
+import ThemeCardPreview from './ThemeCardPreview.astro'
+
+/** These previews are small enough to show the dark and light theme together. */
+const pairedPreviews = new Set<string>(['chrome', 'terminal', 'codex', 'raycast', 'slack', 'iphone'])
+
+const field = (slug: keyof typeof productRoles) =>
+  `--field: var(--field-${productRoles[slug]}); --field-ink: var(--on-field-${productRoles[slug]})`
+---
+
+<div class="tool-directory" data-tool-directory>
+  <ul>
+    {products.map((product, index) => (
+      <li data-tool-row={product.slug} data-active={index === 0 ? '' : undefined} style={field(product.slug)}>
+        <Link class="tool-row" variant="inherit" href={`/${product.slug}/`}>
+          <h3>{product.name}</h3>
+          <p>{product.summary}</p>
+          <Icon name="arrow-right" />
+        </Link>
+      </li>
+    ))}
+  </ul>
+  <!-- A larger picture of the chosen row. The row holds the name, the summary and the link. -->
+  <div class="tool-panels" aria-hidden="true">
+    {products.map((product, index) => (
+      <a
+        class="tool-stage"
+        href={`/${product.slug}/`}
+        tabindex="-1"
+        data-tool-panel={product.slug}
+        data-active={index === 0 ? '' : undefined}
+        style={field(product.slug)}
+      >
+        <p>{product.summary}</p>
+        <div class="tool-stage-preview" data-paired={pairedPreviews.has(product.slug) || undefined}>
+          {pairedPreviews.has(product.slug) ?
+            (
+              <>
+                <ThemeCardPreview slug={product.slug} appearance="dark" />
+                <ThemeCardPreview slug={product.slug} appearance="light" />
+              </>
+            ) :
+            <ThemeCardPreview slug={product.slug} featured />}
+        </div>
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { bindPageLifecycle } from '../utils/page-lifecycle'
+  import { showTool } from '../utils/tool-directory'
+
+  /** Long enough to cross other rows on the way to the preview without changing it. */
+  const HOVER_DELAY = 70
+
+  bindPageLifecycle('hub', signal => {
+    const directory = document.querySelector('[data-tool-directory]')
+    let timer: number | undefined
+
+    if (!directory) return
+
+    // Hidden previews wait for the first sign of interest before they load.
+    directory.addEventListener(
+      'pointerenter',
+      () => {
+        for (const image of directory.querySelectorAll<HTMLImageElement>('.tool-panels img')) image.loading = 'eager'
+      },
+      { once: true, signal }
+    )
+
+    for (const row of directory.querySelectorAll<HTMLElement>('[data-tool-row]')) {
+      const show = () => {
+        showTool(directory, row.dataset.toolRow ?? '')
+      }
+
+      row.addEventListener(
+        'pointerenter',
+        event => {
+          if (event.pointerType !== 'mouse') return
+
+          window.clearTimeout(timer)
+
+          timer = window.setTimeout(show, HOVER_DELAY)
+        },
+        { signal }
+      )
+
+      row.addEventListener('pointerleave', () => { window.clearTimeout(timer) }, { signal })
+
+      row.addEventListener('focusin', show, { signal })
+    }
+
+    directory.addEventListener(
+      'animationend',
+      () => { directory.querySelector('[data-leaving]')?.removeAttribute('data-leaving') },
+      { signal }
+    )
+
+    return () => { window.clearTimeout(timer) }
+  })
+</script>
+
+<style>
+  .tool-directory {
+    border-block: 1px solid var(--site-line);
+  }
+
+  .tool-directory ul {
+    display: grid;
+    grid-auto-rows: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool-directory li {
+    min-width: 0;
+    background: var(--field);
+    color: var(--field-ink);
+  }
+
+  .tool-directory li + li {
+    border-top: 1px solid var(--site-line);
+  }
+
+  .tool-directory :global(.tool-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    height: 100%;
+    padding: 1rem var(--mono-gutter);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tool-directory :global(.tool-row:focus-visible) {
+    outline: 3px solid var(--field-ink);
+    outline-offset: -5px;
+  }
+
+  .tool-directory h3 {
+    justify-self: start;
+    margin: 0;
+    color: inherit;
+    font-family: var(--santi020k-font-display);
+    font-size: clamp(1.625rem, 2.3vw, 2.125rem);
+    font-variant-ligatures: none;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.065em;
+    word-spacing: -0.2em;
+  }
+
+  .tool-directory p {
+    margin: 0;
+    color: inherit;
+    font-size: 0.9375rem;
+    font-weight: 450;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .tool-directory :global(.tool-row > :is(h3, p)) {
+    grid-column: 1;
+  }
+
+  .tool-directory :global(.tool-row > :last-child) {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .tool-directory :global(.tool-row svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .tool-panels {
+    display: none;
+  }
+
+  @media (width > 64rem) {
+    .tool-directory {
+      display: grid;
+      grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
+    }
+
+    .tool-directory :global(.tool-row) {
+      min-height: 3.75rem;
+      padding-block: 0.5rem;
+    }
+
+    /* The preview shows the summary; the row keeps it for assistive technology. */
+    .tool-directory li p {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .tool-directory li:not([data-active]) :global(.tool-row svg) {
+      visibility: hidden;
+    }
+
+    .tool-panels {
+      display: grid;
+      min-width: 0;
+    }
+
+    .tool-stage {
+      display: none;
+      grid-area: 1 / 1;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 1.5rem;
+      min-width: 0;
+      height: 0;
+      min-height: 100%;
+      overflow: hidden;
+      padding: clamp(1.5rem, 2.4vw, 2.25rem) var(--mono-gutter) 0;
+      background: var(--field);
+      color: var(--field-ink);
+      text-decoration: none;
+    }
+
+    .tool-stage:is([data-active], [data-leaving]) {
+      display: grid;
+    }
+
+    .tool-stage[data-active] {
+      z-index: 1;
+    }
+
+    .tool-stage > p {
+      font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+      letter-spacing: -0.02em;
+    }
+
+    .tool-stage-preview {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .tool-stage-preview[data-paired] {
+      display: grid;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .tool-stage-preview :global(.tool-preview) {
+      height: 100%;
+    }
+
+    /* Phones stand side by side and run off the bottom edge. */
+    [data-tool-panel="iphone"] .tool-stage-preview {
+      grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 17rem));
+      gap: var(--mono-gutter);
+      justify-content: center;
+    }
+
+    [data-tool-panel="iphone"] .tool-stage-preview :global(.tool-preview .tool-capture) {
+      width: 100%;
+    }
+
+    .tool-stage-preview :global(.tool-panel) {
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+    }
+
+    .tool-stage-preview :global(.tool-panel.tool-code) {
+      font-size: clamp(1.0625rem, 1.55vw, 1.5rem);
+    }
+  }
+
+  /* The color runs out of the chosen row and over the last preview. */
+  @media (width > 64rem) and (prefers-reduced-motion: no-preference) {
+    .tool-panels:has([data-leaving]) .tool-stage[data-active] {
+      animation: stage-open 320ms var(--mono-ease) both;
+    }
+  }
+
+  @keyframes stage-open {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  /* The chart leaves the screen edges and lines up with the text above and below it. */
+  @media (min-width: 95rem) {
+    .tool-directory {
+      margin-inline: max(var(--mono-gutter), calc(50% - var(--site-shell-max-width) / 2));
+    }
+
+    .tool-directory :global(.tool-row) {
+      padding-inline: clamp(1.125rem, 1.8vw, 1.75rem);
+    }
+  }
+</style>

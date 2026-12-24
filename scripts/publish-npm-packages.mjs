@@ -4,18 +4,14 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import {
-  reportChangesetsRelease,
-} from './changesets-release-output.mjs'
-
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const isCI = process.env.CI === 'true'
 const registry = process.env.NPM_CONFIG_REGISTRY || 'https://registry.npmjs.org/'
 
 const hasGitHubOidc = Boolean(
-  process.env.GITHUB_ACTIONS === 'true'
-  && process.env.ACTIONS_ID_TOKEN_REQUEST_URL
-  && process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN,
+  process.env.GITHUB_ACTIONS === 'true' &&
+    process.env.ACTIONS_ID_TOKEN_REQUEST_URL &&
+    process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN
 )
 
 const {
@@ -27,7 +23,7 @@ const {
 
 const publishPackages = [
   { dir: 'packages/theme-core', name: '@santi020k/theme-core' },
-  { dir: 'packages/theme', name: '@santi020k/theme' },
+  { dir: 'packages/theme', name: '@santi020k/theme' }
 ]
 
 const run = (command, args, options = {}) => {
@@ -37,11 +33,11 @@ const run = (command, args, options = {}) => {
     cwd: root,
     env: {
       ...trustedPublishingEnv,
-      ...env,
+      ...env
     },
     stdio: 'inherit',
     shell: process.platform === 'win32',
-    ...spawnOptions,
+    ...spawnOptions
   })
 
   if (result.error) {
@@ -53,8 +49,8 @@ const run = (command, args, options = {}) => {
   }
 }
 
-const readPackage = (dir) => JSON.parse(readFileSync(resolve(root, dir, 'package.json'), 'utf8'))
-const packageMetadataUrl = (name) => new URL(encodeURIComponent(name), registry)
+const readPackage = dir => JSON.parse(readFileSync(resolve(root, dir, 'package.json'), 'utf8'))
+const packageMetadataUrl = name => new URL(encodeURIComponent(name), registry)
 
 const isPublished = async (name, version) => {
   const response = await fetch(packageMetadataUrl(name))
@@ -86,12 +82,6 @@ for (const { dir, name } of publishPackages) {
 if (unpublished.length === 0) {
   console.log('All npm packages are already published. Skipping npm publish.')
 
-  for (const { dir, name } of publishPackages) {
-    const pkg = readPackage(dir)
-
-    await reportChangesetsRelease({ directory: dir, name, root, version: pkg.version })
-  }
-
   process.exit(0)
 }
 
@@ -115,25 +105,19 @@ for (const { dir, name, pkg } of unpublished) {
 
   try {
     run('pnpm', ['pack', '--pack-destination', packDirectory], {
-      cwd: packageDirectory,
+      cwd: packageDirectory
     })
 
-    const tarballs = readdirSync(packDirectory).filter((filename) => filename.endsWith('.tgz'))
+    const tarballs = readdirSync(packDirectory).filter(filename => filename.endsWith('.tgz'))
 
     if (tarballs.length !== 1) {
       throw new Error(`Expected one packed tarball for ${name}, found ${tarballs.length}.`)
     }
 
     run('npm', ['publish', resolve(packDirectory, tarballs[0]), '--access', 'public'], {
-      cwd: packageDirectory,
+      cwd: packageDirectory
     })
   } finally {
     rmSync(packDirectory, { force: true, recursive: true })
   }
-}
-
-for (const { dir, name } of publishPackages) {
-  const pkg = readPackage(dir)
-
-  await reportChangesetsRelease({ directory: dir, name, root, version: pkg.version })
 }

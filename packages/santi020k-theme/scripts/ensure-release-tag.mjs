@@ -4,11 +4,12 @@ import { fileURLToPath } from 'node:url'
 
 import { fromExtensionPackage } from './paths.mjs'
 
-const defaultRun = (command, args, options = {}) => execFileSync(command, args, {
-  encoding: 'utf8',
-  stdio: ['ignore', 'pipe', 'pipe'],
-  ...options
-})
+const defaultRun = (command, args, options = {}) =>
+  execFileSync(command, args, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    ...options
+  })
 
 const gitConfigExists = (key, run) => {
   try {

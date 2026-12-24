@@ -9,10 +9,18 @@ const terminals = [
   ['Kitty', '/terminal/ports/kitty/santi020k-dark.conf', '/terminal/ports/kitty/santi020k-light.conf'],
   ['WezTerm', '/terminal/ports/wezterm/santi020k-dark.lua', '/terminal/ports/wezterm/santi020k-light.lua'],
   ['Alacritty', '/terminal/ports/alacritty/santi020k-dark.toml', '/terminal/ports/alacritty/santi020k-light.toml'],
-  ['Windows Terminal', '/terminal/ports/windows-terminal/santi020k-dark.json', '/terminal/ports/windows-terminal/santi020k-light.json']
+  [
+    'Windows Terminal',
+    '/terminal/ports/windows-terminal/santi020k-dark.json',
+    '/terminal/ports/windows-terminal/santi020k-light.json'
+  ]
 ]
 
-const headings = [{ id: 'downloads', label: 'Downloads' }, { id: 'iterm2', label: 'Install in iTerm2' }, { id: 'generated-presets', label: 'Generated presets' }]
+const headings = [
+  { id: 'downloads', label: 'Downloads' },
+  { id: 'iterm2', label: 'Install in iTerm2' },
+  { id: 'generated-presets', label: 'Generated presets' }
+]
 ---
 <DocsLayout title="Terminal colors" description="Download coordinated dark and light presets for six terminal applications." path="/terminal/docs/terminal-colors/" {headings}>
   <section id="downloads"><h2>Choose your terminal</h2><div class="docs-download-table">{terminals.map(([name, dark, light]) => <div><b>{name}</b><Link href={dark} download>Dark</Link><Link href={light} download>Light</Link></div>)}</div></section>

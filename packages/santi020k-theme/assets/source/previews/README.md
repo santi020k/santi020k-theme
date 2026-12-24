@@ -19,7 +19,7 @@ interface Theme {
 const palette = {
   violet: '#945df4',
   ink: '#0a0a0a',
-  paper: '#ffffff',
+  paper: '#ffffff'
 } as const
 
 export function createTheme(mode: 'dark' | 'light'): Theme {
@@ -29,8 +29,8 @@ export function createTheme(mode: 'dark' | 'light'): Theme {
     name: `santi020k ${mode}`,
     colors: {
       background: isDark ? palette.ink : palette.paper,
-      accent: palette.violet,
-    },
+      accent: palette.violet
+    }
   }
 }
 ```

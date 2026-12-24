@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 
-import { afterEach, describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test as it } from 'vitest'
 
 import { checkMarketplaceReadiness, requiredIgnorePatterns } from '../scripts/check-marketplace-readiness.mjs'
 import { themeVariants } from '../scripts/variants.mjs'
@@ -84,7 +84,7 @@ const pngHeader = (width = 128, height = 128) => {
 const createFixturePackage = ({
   ignorePatterns = requiredIgnorePatterns,
   icon = pngHeader(),
-  pnpmLock = 'lockfileVersion: \'9.0\'\n\nimporters:\n\n  .: {}\n',
+  pnpmLock = "lockfileVersion: '9.0'\n\nimporters:\n\n  .: {}\n",
   pkg = packageJson
 } = {}) => {
   const root = mkdtempSync(join(tmpdir(), 'santi-marketplace-'))
@@ -110,7 +110,9 @@ const createFixturePackage = ({
   }
 
   writeFile(
-    root, 'website/src/pages/index.astro', `<script>const metadata = { softwareVersion: '${pkg.version}' }</script>`
+    root,
+    'website/src/pages/index.astro',
+    `<script>const metadata = { softwareVersion: '${pkg.version}' }</script>`
   )
 
   writeFile(root, '.vscodeignore', `${ignorePatterns.join('\n')}\n`)
@@ -134,15 +136,15 @@ afterEach(() => {
 })
 
 describe('marketplace readiness', () => {
-  test('accepts the checked-in package metadata and release files', () => {
+  it('accepts the checked-in package metadata and release files', () => {
     expect(checkMarketplaceReadiness()).toBe(true)
   })
 
-  test('accepts a complete fixture package', () => {
+  it('accepts a complete fixture package', () => {
     expect(checkMarketplaceReadiness(createFixturePackage())).toBe(true)
   })
 
-  test('rejects missing VSIX ignore coverage', () => {
+  it('rejects missing VSIX ignore coverage', () => {
     const ignorePatterns = requiredIgnorePatterns.filter(pattern => pattern !== 'tests/**')
 
     expect(() => checkMarketplaceReadiness(createFixturePackage({ ignorePatterns }))).toThrow(
@@ -150,13 +152,13 @@ describe('marketplace readiness', () => {
     )
   })
 
-  test('rejects malformed pnpm locks', () => {
+  it('rejects malformed pnpm locks', () => {
     expect(() => checkMarketplaceReadiness(createFixturePackage({ pnpmLock: 'lockfileVersion: 5.4\n' }))).toThrow(
       /pnpm-lock\.yaml must be a pnpm v9 lockfile/
     )
   })
 
-  test('rejects missing high contrast theme contribution', () => {
+  it('rejects missing high contrast theme contribution', () => {
     const pkg = {
       ...packageJson,
       contributes: {
@@ -169,10 +171,14 @@ describe('marketplace readiness', () => {
     )
   })
 
-  test.each([
+  it.each([
     ['label', 'renamed dark', /unknown or duplicate theme label: renamed dark/],
     ['uiTheme', 'vs', /santi020k dark must use uiTheme "vs-dark"/],
-    ['path', './themes/santi020k-light-color-theme.json', /santi020k dark must contribute .*santi020k-dark-color-theme\.json/]
+    [
+      'path',
+      './themes/santi020k-light-color-theme.json',
+      /santi020k dark must contribute .*santi020k-dark-color-theme\.json/
+    ]
   ])('rejects a changed theme %s (%s)', (field, value, message) => {
     const pkg = structuredClone(packageJson)
 
@@ -181,7 +187,7 @@ describe('marketplace readiness', () => {
     expect(() => checkMarketplaceReadiness(createFixturePackage({ pkg }))).toThrow(message)
   })
 
-  test('rejects a repeated theme label', () => {
+  it('rejects a repeated theme label', () => {
     const pkg = structuredClone(packageJson)
 
     pkg.contributes.themes.push(pkg.contributes.themes[0])
@@ -191,7 +197,7 @@ describe('marketplace readiness', () => {
     )
   })
 
-  test('rejects a missing contributed theme file', () => {
+  it('rejects a missing contributed theme file', () => {
     const root = createFixturePackage()
 
     unlinkSync(join(root, 'themes/santi020k-dark-bold-color-theme.json'))
@@ -201,7 +207,7 @@ describe('marketplace readiness', () => {
     )
   })
 
-  test('rejects packaged theme files that are not contributed', () => {
+  it('rejects packaged theme files that are not contributed', () => {
     const root = createFixturePackage()
 
     writeFile(root, 'themes/extra-theme.json')
@@ -211,11 +217,13 @@ describe('marketplace readiness', () => {
     )
   })
 
-  test('rejects mismatched website structured-data version', () => {
+  it('rejects mismatched website structured-data version', () => {
     const root = createFixturePackage()
 
     writeFile(
-      root, 'website/src/pages/index.astro', '<script type="application/ld+json">{ "softwareVersion": "0.0.0" }</script>'
+      root,
+      'website/src/pages/index.astro',
+      '<script type="application/ld+json">{ "softwareVersion": "0.0.0" }</script>'
     )
 
     expect(() => checkMarketplaceReadiness(root)).toThrow(
@@ -223,13 +231,13 @@ describe('marketplace readiness', () => {
     )
   })
 
-  test('rejects non-128px marketplace icons', () => {
+  it('rejects non-128px marketplace icons', () => {
     expect(() => checkMarketplaceReadiness(createFixturePackage({ icon: pngHeader(512, 512) }))).toThrow(
       /icon\.png must be 128x128; found 512x512/
     )
   })
 
-  test('rejects unsupported virtual workspace metadata', () => {
+  it('rejects unsupported virtual workspace metadata', () => {
     const pkg = {
       ...packageJson,
       capabilities: {

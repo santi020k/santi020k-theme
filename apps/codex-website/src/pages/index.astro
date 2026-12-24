@@ -2,20 +2,21 @@
 import '../../../website/src/base.css'
 import '../styles.css'
 
-import { Badge, ButtonLink, CodeTabs, Icon, Link } from '@santi020k/lumen-astro'
+import { ButtonLink, CodeTabs, Icon, Link } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 import { getSiteUrls } from '@santi020k/theme/site'
 
 import darkPreset from '../../../../packages/santi020k-codex-theme/themes/santi020k-dark.codex-theme.json'
 import lightPreset from '../../../../packages/santi020k-codex-theme/themes/santi020k-light.codex-theme.json'
 import favicon from '../../../../packages/theme/assets/favicons/favicon.svg'
+import MonoClosing from '../../../website/src/components/MonoClosing.astro'
 import MonoHeading from '../../../website/src/components/MonoHeading.astro'
 import MonoStage from '../../../website/src/components/MonoStage.astro'
 import PageTransitions from '../../../website/src/components/PageTransitions.astro'
 import PaletteGrid from '../../../website/src/components/PaletteGrid.astro'
-import RollText from '../../../website/src/components/RollText.astro'
 import SharedFooter from '../../../website/src/components/SharedFooter.astro'
 import SharedHeader from '../../../website/src/components/SharedHeader.astro'
+import ToolPair from '../../../website/src/components/ToolPair.astro'
 import { codexPalettes } from '../../../website/src/product-palettes'
 
 const siteUrls = getSiteUrls(import.meta.env.DEV)
@@ -26,9 +27,6 @@ const themeTabs = [
   { value: 'dark', label: 'Santi020k Dark', code: copyableDarkTheme, language: 'json' },
   { value: 'light', label: 'Santi020k Light', code: copyableLightTheme, language: 'json' }
 ]
-
-const darkStyle = `--preview-surface:${darkPreset.theme.surface};--preview-ink:${darkPreset.theme.ink};--preview-accent:${darkPreset.theme.accent};--preview-added:${darkPreset.theme.semanticColors.diffAdded};--preview-removed:${darkPreset.theme.semanticColors.diffRemoved}`
-const lightStyle = `--preview-surface:${lightPreset.theme.surface};--preview-ink:${lightPreset.theme.ink};--preview-accent:${lightPreset.theme.accent};--preview-added:${lightPreset.theme.semanticColors.diffAdded};--preview-removed:${lightPreset.theme.semanticColors.diffRemoved}`
 
 const importSteps = [
   { title: 'Choose dark or light', body: 'Select a tab below.' },
@@ -64,6 +62,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://theme.santi020k.com/codex/" />
     <link rel="icon" href={favicon.src} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
@@ -90,66 +89,44 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader currentProduct="codex" productLinks={[{ href: '/codex/', label: 'Overview' }, { href: '/codex/#presets', label: 'Presets' }, { href: '/codex/#details', label: 'Details' }]} />
 
     <main id="top" class="codex-page">
-      <MonoStage label="Appearance presets" title="Codex." headingId="codex-title">
+      <MonoStage label="Appearance presets" title="Codex" headingId="codex-title">
         <p>Import a dark or light preset for Codex. Compare the colors for prompts, selections, and code changes before you copy.</p>
         <Fragment slot="actions">
-          <ButtonLink class="mono-pill" variant="unstyled" href="#presets"><RollText>Copy a preset</RollText><Icon name="arrow-down" /></ButtonLink>
+          <ButtonLink class="mono-button" variant="unstyled" href="#presets">Copy a preset<Icon name="arrow-down" /></ButtonLink>
           <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme/tree/main/packages/santi020k-codex-theme" newTab>View source <Icon name="arrow-up-right" /></Link>
         </Fragment>
+        <figure slot="media" class="codex-hero-art">
+          <ToolPair slug="codex" />
+          <figcaption>Drawn from the two presets. Codex adds its own fonts and layout.</figcaption>
+        </figure>
       </MonoStage>
 
       <div class="mono-sheet codex-sheet">
-        <figure class="mono-shell codex-hero-art" aria-label="Illustrative dark and light Codex previews">
-          <div class="mono-frame theme-stage" data-mono-curtain-frame>
-            <article class="theme-window theme-window-dark" style={darkStyle}>
-              <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Codex</b><Badge variant="secondary">Dark</Badge></div>
-              <div class="window-body">
-                <div class="window-heading"><span>New task</span><small>Local</small></div>
-                <div class="conversation-row"><span class="conversation-mark" aria-hidden="true"></span><p>Add a keyboard shortcut for search.</p></div>
-                <div class="prompt"><span>Ask Codex to work</span><span class="prompt-send" aria-hidden="true"><Icon name="arrow-up" /></span></div>
-                <div class="window-status"><span><i class="status-added"></i> Ready</span><span>Contrast 45</span></div>
-              </div>
-            </article>
-
-            <article class="theme-window theme-window-light" style={lightStyle}>
-              <div class="window-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Codex</b><Badge variant="secondary">Light</Badge></div>
-              <div class="window-body">
-                <div class="window-heading"><span>Review changes</span><small>1 file</small></div>
-                <div class="diff-row diff-added"><span>+</span><code>shortcut: "⌘ K"</code></div>
-                <div class="diff-row diff-removed"><span>−</span><code>shortcut: null</code></div>
-                <div class="window-status"><span><i class="status-added"></i> 1 addition, 1 deletion</span><span>System fonts</span></div>
-              </div>
-            </article>
-            <figcaption class="mono-chip"><span>Illustrative preview</span><span>Dark and light presets</span></figcaption>
-          </div>
-        </figure>
-
         <section id="presets" class="mono-shell codex-section" aria-labelledby="presets-title">
-          <MonoHeading label="Setup" title="Import a preset." count={themeTabs.length} headingId="presets-title">Paste the full line, including the <code>codex-theme-v1:</code> prefix. No extension is required.</MonoHeading>
+          <MonoHeading title="Import a preset" headingId="presets-title">Paste the full line, including the <code>codex-theme-v1:</code> prefix. No extension is required.</MonoHeading>
 
-          <ol class="codex-steps" aria-label="Installation steps" data-mono-reveal="stagger">
-            {importSteps.map((step, index) => (
+          <ol class="codex-steps" aria-label="Installation steps">
+            {importSteps.map((step, position) => (
               <li>
-                <span class="mono-index" aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
+                <span class="mono-index" aria-hidden="true">{position + 1}</span>
                 <strong>{step.title}</strong>
                 <span class="codex-step-body">{step.body}</span>
               </li>
             ))}
           </ol>
-          <div data-mono-reveal>
+          <div>
             <CodeTabs class="theme-tabs" ariaLabel="Codex theme preset" items={themeTabs} initialValue="dark" storageKey="santi020k-codex-mode" theme="santi020k" wrap={false} />
           </div>
           <p class="preset-note"><Icon name="shield-check" /> Presets contain only colors, contrast, and font preferences. They include no account or project data.</p>
         </section>
 
         <section id="details" class="mono-shell codex-section" aria-labelledby="details-title">
-          <MonoHeading label="Palette" title="Compare colors." count={codexPalettes.length} headingId="details-title">Compare the accent and diff colors in both presets. Open a swatch for its color codes.</MonoHeading>
+          <MonoHeading title="Compare colors" headingId="details-title">Compare the accent and diff colors in both presets. Select a value to copy it.</MonoHeading>
 
-          <div class="palette-variants" data-mono-reveal="stagger">
-            {codexPalettes.map((palette, index) => (
+          <div class="palette-variants">
+            {codexPalettes.map(palette => (
               <section class="palette-variant" aria-labelledby={`palette-${palette.appearance}-title`}>
                 <div class="palette-variant-head">
-                  <span class="mono-index" aria-hidden="true">({String(index + 1).padStart(2, '0')})</span>
                   <h3 id={`palette-${palette.appearance}-title`}>{palette.name}</h3>
                   <p class="palette-variant-meta">Contrast {palette.contrast} · Code theme: {palette.codeTheme} · System fonts</p>
                 </div>
@@ -158,15 +135,14 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
             ))}
           </div>
         </section>
-
-        <section class="mono-shell codex-section codex-closing" aria-labelledby="closing-title">
-          <MonoHeading label="Next steps" title="Set up Codex." headingId="closing-title" />
-          <div class="codex-closing-actions">
-            <ButtonLink class="mono-pill" variant="unstyled" href="#presets"><RollText>Copy a preset</RollText><Icon name="arrow-up" /></ButtonLink>
-            <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href={siteUrls.hub}><RollText>Explore every theme</RollText><Icon name="arrow-right" /></ButtonLink>
-          </div>
-        </section>
       </div>
+
+      <MonoClosing title="Set up Codex" headingId="closing-title">
+        <Fragment slot="actions">
+          <ButtonLink class="mono-button" variant="unstyled" href="#presets">Copy a preset<Icon name="arrow-up" /></ButtonLink>
+          <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href={siteUrls.hub}>Explore every theme<Icon name="arrow-right" /></ButtonLink>
+        </Fragment>
+      </MonoClosing>
     </main>
 
     <SharedFooter />

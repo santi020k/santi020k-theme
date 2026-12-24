@@ -9,7 +9,8 @@ const extensionId = `${pkg.publisher}.${pkg.name}`
 const vsixPath = `${pkg.name}-${pkg.version}.vsix`
 const isCI = process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true'
 
-const hasGitHubOidc = process.env.GITHUB_ACTIONS === 'true' &&
+const hasGitHubOidc =
+  process.env.GITHUB_ACTIONS === 'true' &&
   Boolean(process.env.ACTIONS_ID_TOKEN_REQUEST_URL && process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN)
 
 const checkAccess = process.argv.includes('--check-access')
@@ -70,9 +71,14 @@ const getOpenVsxVersions = async () => {
 
 // Keep token request URLs and response bodies out of CI logs.
 const requestCredential = async (issuer, url, options, field) => {
-  const response = await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(30_000) }).catch(() => null)
+  const response = await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(30_000) }).catch(
+    () => null
+  )
 
-  if (!response?.ok) throw new Error(`${issuer} OIDC request failed (${response?.status ?? 'network error'}). Check the release workflow and publisher policy.`)
+  if (!response?.ok)
+    throw new Error(
+      `${issuer} OIDC request failed (${response?.status ?? 'network error'}). Check the release workflow and publisher policy.`
+    )
 
   const data = await response.json().catch(() => null)
   const credential = data?.[field]
@@ -83,7 +89,8 @@ const requestCredential = async (issuer, url, options, field) => {
 }
 
 const verifyMarketplaceAccess = async () => {
-  if (!hasGitHubOidc) throw new Error('Marketplace Trusted Publishing requires GitHub Actions OIDC with id-token: write.')
+  if (!hasGitHubOidc)
+    throw new Error('Marketplace Trusted Publishing requires GitHub Actions OIDC with id-token: write.')
 
   // CI runs this check before installing dependencies. Follow VSCE's documented
   // exchange and discard the credential. The upload gets a fresh one.
@@ -94,15 +101,25 @@ const verifyMarketplaceAccess = async () => {
 
   url.searchParams.set('audience', 'marketplace.visualstudio.com')
 
-  const identity = await requestCredential('GitHub', url, {
-    headers: { Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` }
-  }, 'value')
+  const identity = await requestCredential(
+    'GitHub',
+    url,
+    {
+      headers: { Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` }
+    },
+    'value'
+  )
 
-  await requestCredential('Marketplace', 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1', {
-    method: 'POST',
-    headers: { Authorization: `FederatedToken ${identity}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ publisherName: pkg.publisher })
-  }, 'credential')
+  await requestCredential(
+    'Marketplace',
+    'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1',
+    {
+      method: 'POST',
+      headers: { Authorization: `FederatedToken ${identity}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ publisherName: pkg.publisher })
+    },
+    'credential'
+  )
 }
 
 const publishMarketplace = () => {
@@ -146,7 +163,11 @@ const verifyOpenVsxAccess = () => {
 // Marketplace policies cover the publisher's other extensions too.
 if (extensionId !== 'santi020k.santi020k-theme') throw new Error('Unexpected VS Code extension identity.')
 
-if (hasGitHubOidc && process.env.VSCE_MARKETPLACE_URL && process.env.VSCE_MARKETPLACE_URL !== 'https://marketplace.visualstudio.com') {
+if (
+  hasGitHubOidc &&
+  process.env.VSCE_MARKETPLACE_URL &&
+  process.env.VSCE_MARKETPLACE_URL !== 'https://marketplace.visualstudio.com'
+) {
   throw new Error('Marketplace OIDC requires the official Visual Studio Marketplace endpoint.')
 }
 

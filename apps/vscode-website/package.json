@@ -1,12 +1,11 @@
 {
   "name": "@santi020k/santi020k-vscode-theme-website",
-  "version": "1.3.1",
-  "packageManager": "pnpm@10.34.6",
+  "version": "5.3.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev --host 127.0.0.1 --port 4176",
     "build": "astro build",
+    "dev": "astro dev --host 127.0.0.1 --port 4176",
     "preview": "astro preview --host 127.0.0.1 --port 4176",
     "sync:website-version": "node scripts/sync-website-version.mjs"
   },
@@ -17,6 +16,7 @@
   "devDependencies": {
     "astro": "catalog:"
   },
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.18.0"
   }

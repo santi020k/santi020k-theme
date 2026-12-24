@@ -47,7 +47,7 @@ export declare const chromeRuntimeAssetEntries: {
   destination: string
   source: string
 }[]
-export type ChromeThemeVariant = typeof chromeThemeVariants[number]
+export type ChromeThemeVariant = (typeof chromeThemeVariants)[number]
 export type RgbColor = [number, number, number]
 export declare const colors: ColorToken[]
 export declare const typography: TypographyConfig
@@ -102,9 +102,7 @@ export declare function createChromeThemeFromVSCodeColors(
   properties: Record<string, string | number>
 }
 export declare const terminalAnsiTokenOrder: string[]
-export declare function createTerminalPaletteFromVSCodeColors(
-  vscodeColors: Record<string, string>
-): {
+export declare function createTerminalPaletteFromVSCodeColors(vscodeColors: Record<string, string>): {
   background: string
   foreground: string
   cursor: string

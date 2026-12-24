@@ -16,7 +16,8 @@ afterEach(() => {
 })
 
 const setup = () => {
-  document.body.innerHTML = '<button class="family-theme-toggle"></button><button class="family-mobile-appearance" role="switch"></button>'
+  document.body.innerHTML =
+    '<button class="family-theme-toggle"></button><button class="family-mobile-appearance" role="switch"></button>'
 
   document.documentElement.setAttribute('data-theme', 'dark')
 

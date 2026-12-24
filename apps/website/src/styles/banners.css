@@ -16,18 +16,6 @@
   object-fit: contain;
 }
 
-body:is(:not([data-gallery-filter]), [data-gallery-filter="all"]) [data-featured] .banner-card-art {
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-}
-
-body:is(:not([data-gallery-filter]), [data-gallery-filter="all"]) [data-featured] .banner-card-square:not(.banner-card-light) {
-  display: block;
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  height: auto;
-  align-self: center;
-}
-
 [data-gallery-filter="covers"] .banner-card-art {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   aspect-ratio: 2;

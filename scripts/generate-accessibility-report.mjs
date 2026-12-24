@@ -1,7 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { relative, resolve } from 'node:path'
 
-import { measureContrast, measureTokenContrast, themeFiles, validateThemes } from '../packages/santi020k-theme/scripts/validate-themes.mjs'
+import {
+  measureContrast,
+  measureTokenContrast,
+  themeFiles,
+  validateThemes
+} from '../packages/santi020k-theme/scripts/validate-themes.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const parseJsonc = raw => JSON.parse(raw.replaceAll(/\/\*[\s\S]*?\*\//g, '').replaceAll(/^\s*\/\/.*$/gm, ''))
@@ -16,14 +21,15 @@ for (const file of themeFiles.slice(0, 4)) {
   const pairs = measureContrast(file, theme)
   const samples = measureTokenContrast(theme)
 
-  const minimumOn = layer => Math.min(...samples
-    .filter(pair => pair.background.includes(layer))
-    .map(pair => pair.ratio)).toFixed(2)
+  const minimumOn = layer =>
+    Math.min(...samples.filter(pair => pair.background.includes(layer)).map(pair => pair.ratio)).toFixed(2)
 
   const focused = minimumOn('editor.selectionBackground')
   const unfocused = minimumOn('editor.inactiveSelectionBackground')
 
-  selections.push(`| ${theme.name} | ${focused}:1 | ${unfocused}:1 | ${minimumOn('diffEditor.')}:1 | ${minimumOn('StackFrameHighlight')}:1 |`)
+  selections.push(
+    `| ${theme.name} | ${focused}:1 | ${unfocused}:1 | ${minimumOn('diffEditor.')}:1 | ${minimumOn('StackFrameHighlight')}:1 |`
+  )
 
   for (const { foreground, background, minimum, ratio } of pairs) {
     rows.push(`| ${theme.name} | \`${foreground}\` / \`${background}\` | ${ratio.toFixed(2)}:1 | ${minimum}:1 | Pass |`)
@@ -61,11 +67,16 @@ ${rows.join('\n')}
 - Motion is disabled or reduced under \`prefers-reduced-motion: reduce\`.
 - Theme controls have accessible labels and support keyboard navigation.
 
-Source: [theme validator](../packages/santi020k-theme/scripts/validate-themes.mjs).
+Source: [theme validator](https://github.com/santi020k/santi020k-theme/blob/main/packages/santi020k-theme/scripts/validate-themes.mjs).
 `
 
-const reportTargets = [resolve(root, 'docs/accessibility-report.md'), resolve(root, 'apps/vscode-website/public/accessibility-report.md')]
+const reportTargets = [
+  resolve(root, 'docs/accessibility-report.md'),
+  resolve(root, 'apps/vscode-website/public/accessibility-report.md')
+]
 
 await Promise.all(reportTargets.map(target => writeFile(target, report)))
 
-console.log(`Generated ${reportTargets.map(target => relative(root, target)).join(' and ')} with ${rows.length} measured pairs.`)
+console.log(
+  `Generated ${reportTargets.map(target => relative(root, target)).join(' and ')} with ${rows.length} measured pairs.`
+)

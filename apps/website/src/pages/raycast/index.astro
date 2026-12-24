@@ -6,13 +6,21 @@ import SimpleProductPage from '../../components/SimpleProductPage.astro'
 
 const steps = [
   { title: 'Choose an appearance', detail: 'Open the dark or light import link on a device with Raycast installed.' },
-  { title: 'Approve the import', detail: 'Confirm the new custom theme in Raycast Theme Studio. Repeat for the second appearance if you use both.' },
+  {
+    title: 'Approve the import',
+    detail: 'Confirm the new custom theme in Raycast Theme Studio. Repeat for the second appearance if you use both.'
+  },
   { title: 'Match system appearance', detail: 'Assign each variant under Raycast Settings → General → Appearance.' }
 ]
 
-const features = ['12 colors in the Theme Studio format', 'One-click import links for both modes', 'Contrast checks for primary text', 'Custom themes for Raycast Pro']
+const features = [
+  '12 colors in the Theme Studio format',
+  'One-click import links for both modes',
+  'Contrast checks for primary text',
+  'Custom themes for Raycast Pro'
+]
 ---
-<SimpleProductPage name="Raycast" slug="raycast" eyebrow="Launcher theme" description="Import dark and light themes for Raycast Pro, with a violet highlight for the selected result." packagePath="santi020k-raycast-theme" {steps} {features}>
+<SimpleProductPage caption="Drawn from the Raycast theme file." name="Raycast" slug="raycast" eyebrow="Launcher theme" description="Import dark and light themes for Raycast Pro, with a violet highlight for the selected result." packagePath="santi020k-raycast-theme" {steps} {features}>
   <h3>Open in Raycast</h3>
   <p>Custom themes require Raycast Pro.</p>
   <div class="port-downloads">

@@ -4,10 +4,13 @@ import { describe, expect, it } from 'vitest'
 
 import { classify, toMonochrome } from '../lib/monochrome-palette.mjs'
 
-const readBaseTheme = appearance => JSON.parse(readFileSync(
-  new URL(`../../packages/santi020k-theme/src/tokens/vscode/base-themes/${appearance}.json`, import.meta.url),
-  'utf8'
-))
+const readBaseTheme = appearance =>
+  JSON.parse(
+    readFileSync(
+      new URL(`../../packages/santi020k-theme/src/tokens/vscode/base-themes/${appearance}.json`, import.meta.url),
+      'utf8'
+    )
+  )
 
 describe('v4 monochrome palette mapping', () => {
   it('anchors v3 surfaces to the v6 night and paper scale', () => {

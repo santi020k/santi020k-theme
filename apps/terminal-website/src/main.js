@@ -8,31 +8,22 @@ import {
 import { bindPageLifecycle } from '../../website/src/utils/page-lifecycle'
 
 bindPageLifecycle('terminal', () => {
-// The theme toggle is Lumen's <ThemeToggle>, which already animates the
-// switch with its own circular reveal effect (see UIPrimitives). We only
-// need to keep the button's aria state in sync with the current theme.
+  // The theme toggle is Lumen's <ThemeToggle>, which already animates the
+  // switch with its own circular reveal effect (see UIPrimitives). We only
+  // need to keep the button's aria state in sync with the current theme.
   const toggle = document.querySelector('.theme-toggle')
 
   syncSiteThemeToggle(toggle)
 
   toggle?.addEventListener('ui:theme-change', () => syncSiteThemeToggle(toggle))
 
-  const disposeNavigation = bindSiteNavigation({ desktopNavQuery: window.matchMedia(SITE_DESKTOP_NAV_QUERY), header: document.querySelector('.site-header'), navLinks: document.querySelectorAll('#primary-navigation a'), navToggle: document.querySelector('.nav-toggle') })
-  const disposePreference = bindPreferredSiteThemeSync({ onThemeChange: () => syncSiteThemeToggle(toggle) })
-
-  for (const button of document.querySelectorAll('[data-preset]')) button.addEventListener('click', () => {
-    const terminal = button.closest('.terminal')
-
-    terminal.dataset.terminalTheme = button.dataset.preset
-
-    for (const item of terminal.querySelectorAll('[data-preset]')) {
-      const active = item === button
-
-      item.classList.toggle('is-active', active)
-
-      item.setAttribute('aria-pressed', String(active))
-    }
+  const disposeNavigation = bindSiteNavigation({
+    desktopNavQuery: window.matchMedia(SITE_DESKTOP_NAV_QUERY),
+    header: document.querySelector('.site-header'),
+    navLinks: document.querySelectorAll('#primary-navigation a'),
+    navToggle: document.querySelector('.nav-toggle')
   })
+  const disposePreference = bindPreferredSiteThemeSync({ onThemeChange: () => syncSiteThemeToggle(toggle) })
 
   const updateConfigurator = configurator => {
     const form = configurator.querySelector('form')

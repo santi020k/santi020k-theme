@@ -1,44 +1,8 @@
 {
   "name": "santi020k-theme",
   "displayName": "Santi020k Theme",
-  "description": "A coordinated dark, light, and high-contrast VS Code theme with muted violet accents, validated contrast, and semantic highlighting for long sessions.",
   "version": "5.0.1",
-  "packageManager": "pnpm@10.34.6",
-  "publisher": "santi020k",
-  "author": {
-    "name": "Santiago Molina",
-    "url": "https://santi020k.com"
-  },
-  "homepage": "https://theme.santi020k.com/vscode/",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/santi020k/santi020k-theme"
-  },
-  "bugs": {
-    "url": "https://github.com/santi020k/santi020k-theme/issues"
-  },
-  "sponsor": {
-    "url": "https://github.com/sponsors/santi020k"
-  },
-  "license": "MIT",
-  "funding": {
-    "type": "github",
-    "url": "https://github.com/sponsors/santi020k"
-  },
-  "engines": {
-    "vscode": "^1.75.0",
-    "node": ">=22.18.0"
-  },
-  "extensionKind": [
-    "ui",
-    "workspace"
-  ],
-  "capabilities": {
-    "untrustedWorkspaces": {
-      "supported": true
-    },
-    "virtualWorkspaces": true
-  },
+  "description": "A coordinated dark, light, and high-contrast VS Code theme with muted violet accents, validated contrast, and semantic highlighting for long sessions.",
   "categories": [
     "Themes"
   ],
@@ -66,10 +30,39 @@
     "vscodium",
     "santi020k"
   ],
-  "icon": "icon.png",
-  "galleryBanner": {
-    "color": "#0a0a0a",
-    "theme": "dark"
+  "homepage": "https://theme.santi020k.com/vscode/",
+  "bugs": {
+    "url": "https://github.com/santi020k/santi020k-theme/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/santi020k/santi020k-theme"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/santi020k"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Santiago Molina",
+    "url": "https://santi020k.com"
+  },
+  "publisher": "santi020k",
+  "scripts": {
+    "build": "pnpm run build:themes",
+    "build:themes": "node scripts/generate-base-themes.mjs && node scripts/generate-hc-light.mjs && node scripts/generate-variants.mjs && node scripts/generate-package-shiki-themes.mjs",
+    "check:vsix": "node scripts/check-vsix.mjs",
+    "format:themes": "node scripts/format-themes.mjs",
+    "package": "pnpm run build && vsce package --no-dependencies",
+    "publish": "node scripts/publish-registries.mjs",
+    "publish:pre": "pnpm --workspace-root run validate && vsce publish --oidc --pre-release",
+    "release": "node scripts/publish-registries.mjs",
+    "release:tag": "node scripts/ensure-release-tag.mjs",
+    "release:validated": "node scripts/publish-registries.mjs --validated",
+    "test:upgrade": "node scripts/check-vsix-upgrade.mjs",
+    "test:visual": "pnpm run build:themes && node scripts/check-vscode-rendering.mjs",
+    "validate:marketplace": "pnpm run build:themes && node scripts/check-marketplace-readiness.mjs",
+    "validate:themes": "pnpm run build:themes && node scripts/validate-themes.mjs"
   },
   "contributes": {
     "themes": [
@@ -139,20 +132,27 @@
     "playwright-core": "catalog:",
     "sharp": "catalog:"
   },
-  "scripts": {
-    "build": "pnpm run build:themes",
-    "build:themes": "node scripts/generate-base-themes.mjs && node scripts/generate-hc-light.mjs && node scripts/generate-variants.mjs && node scripts/generate-package-shiki-themes.mjs",
-    "format:themes": "node scripts/format-themes.mjs",
-    "validate:themes": "pnpm run build:themes && node scripts/validate-themes.mjs",
-    "test:visual": "pnpm run build:themes && node scripts/check-vscode-rendering.mjs",
-    "test:upgrade": "node scripts/check-vsix-upgrade.mjs",
-    "validate:marketplace": "pnpm run build:themes && node scripts/check-marketplace-readiness.mjs",
-    "check:vsix": "node scripts/check-vsix.mjs",
-    "package": "pnpm run build && vsce package --no-dependencies",
-    "publish": "node scripts/publish-registries.mjs",
-    "publish:pre": "pnpm --workspace-root run validate && vsce publish --oidc --pre-release",
-    "release:tag": "node scripts/ensure-release-tag.mjs",
-    "release": "node scripts/publish-registries.mjs",
-    "release:validated": "node scripts/publish-registries.mjs --validated"
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.18.0",
+    "vscode": "^1.75.0"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0a0a0a",
+    "theme": "dark"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "sponsor": {
+    "url": "https://github.com/sponsors/santi020k"
   }
 }

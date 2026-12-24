@@ -5,7 +5,14 @@ import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
 import { createSitemap } from '../../apps/website/src/utils/sitemap.mjs'
-import { bannerDesigns, bannerDownloadHref, bannerHref, bannerLayouts, bannerPreviewHref, bannerSocialHref } from '../../artwork/banner-catalog.mjs'
+import {
+  bannerDesigns,
+  bannerDownloadHref,
+  bannerHref,
+  bannerLayouts,
+  bannerPreviewHref,
+  bannerSocialHref
+} from '../../artwork/banner-catalog.mjs'
 import { appearances, exportProfiles } from '../../artwork/wallpaper-catalog.mjs'
 
 const publicRoot = new URL('../../apps/website/public/', import.meta.url)
@@ -28,7 +35,11 @@ describe('Banner and cover downloads', () => {
 
     for (const appearance of appearances) {
       for (const layout of bannerLayouts) {
-        const master = await sharp(fileURLToPath(new URL(`../../artwork/${design.directory}/${design.slug}-${appearance}-${layout.id}.png`, import.meta.url))).metadata()
+        const master = await sharp(
+          fileURLToPath(
+            new URL(`../../artwork/${design.directory}/${design.slug}-${appearance}-${layout.id}.png`, import.meta.url)
+          )
+        ).metadata()
 
         expect(master.width).toBeGreaterThanOrEqual(layout.width)
 
@@ -38,7 +49,11 @@ describe('Banner and cover downloads', () => {
 
         expect(sitemap).toContain(`https://theme.santi020k.com${preview}`)
 
-        expect(await sharp(fileURLToPath(new URL(`.${preview}`, publicRoot))).metadata()).toMatchObject({ width: layout.width / 2, height: layout.height / 2, format: 'webp' })
+        expect(await sharp(fileURLToPath(new URL(`.${preview}`, publicRoot))).metadata()).toMatchObject({
+          width: layout.width / 2,
+          height: layout.height / 2,
+          format: 'webp'
+        })
 
         for (const profile of exportProfiles) {
           const href = bannerDownloadHref(design.slug, appearance, layout.id, profile.id)
@@ -47,14 +62,21 @@ describe('Banner and cover downloads', () => {
 
           urls.add(href)
 
-          expect(await sharp(fileURLToPath(new URL(`.${href}`, publicRoot))).metadata()).toMatchObject({ width: layout.width, height: layout.height, format: profile.extension === 'jpg' ? 'jpeg' : profile.extension, hasAlpha: false })
+          expect(await sharp(fileURLToPath(new URL(`.${href}`, publicRoot))).metadata()).toMatchObject({
+            width: layout.width,
+            height: layout.height,
+            format: profile.extension === 'jpg' ? 'jpeg' : profile.extension,
+            hasAlpha: false
+          })
         }
       }
     }
 
     expect(urls.size).toBe(16)
 
-    expect(await sharp(fileURLToPath(new URL(`.${bannerSocialHref(design.slug)}`, publicRoot))).metadata()).toMatchObject({ width: 1200, height: 630, format: 'webp' })
+    expect(
+      await sharp(fileURLToPath(new URL(`.${bannerSocialHref(design.slug)}`, publicRoot))).metadata()
+    ).toMatchObject({ width: 1200, height: 630, format: 'webp' })
   })
 
   it('keeps appearances distinct and offers smaller WEBP downloads', async () => {

@@ -1,22 +1,24 @@
-const getModeValue = (token, mode) => mode === 'light' ? token.light : token.dark
-const getContrastValue = (token, mode) => mode === 'light' ? token.lightContrast : token.darkContrast
+const getModeValue = (token, mode) => (mode === 'light' ? token.light : token.dark)
+const getContrastValue = (token, mode) => (mode === 'light' ? token.lightContrast : token.darkContrast)
 
-export const generateCSSProperties = (tokens, mode) => tokens
-  .map(token => {
-    const value = getModeValue(token, mode)
+export const generateCSSProperties = (tokens, mode) =>
+  tokens
+    .map(token => {
+      const value = getModeValue(token, mode)
 
-    return `  --${token.name}: ${value};`
-  })
-  .join('\n')
+      return `  --${token.name}: ${value};`
+    })
+    .join('\n')
 
-export const generateHighContrastProperties = (tokens, mode) => tokens
-  .filter(token => Boolean(getContrastValue(token, mode)))
-  .map(token => {
-    const value = getContrastValue(token, mode)
+export const generateHighContrastProperties = (tokens, mode) =>
+  tokens
+    .filter(token => Boolean(getContrastValue(token, mode)))
+    .map(token => {
+      const value = getContrastValue(token, mode)
 
-    return `  --${token.name}: ${value};`
-  })
-  .join('\n')
+      return `  --${token.name}: ${value};`
+    })
+    .join('\n')
 
 export const generateTokensCSS = config => {
   const { colors, darkMode, darkModeVariant } = config
@@ -72,9 +74,7 @@ export const generateTailwindTheme = config => {
     `  --font-mono: ${typography.mono};`
   ].join('\n')
 
-  const colorLines = colors
-    .map(token => `  --color-${token.name}: hsl(var(--${token.name}));`)
-    .join('\n')
+  const colorLines = colors.map(token => `  --color-${token.name}: hsl(var(--${token.name}));`).join('\n')
 
   return `@theme {\n${fontLines}\n\n${colorLines}\n}\n`
 }

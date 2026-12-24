@@ -57,7 +57,9 @@ describe('terminal CLI', () => {
 
     expect(contents.match(/santi020k-terminal\/santi020k\.zsh/gu)).toHaveLength(1)
 
-    expect(readFileSync(resolve(home, '.config/santi020k-terminal/installed-version'), 'utf8').trim()).toBe('9.8.7-test')
+    expect(readFileSync(resolve(home, '.config/santi020k-terminal/installed-version'), 'utf8').trim()).toBe(
+      '9.8.7-test'
+    )
   })
 
   it('supports homes and configuration paths containing spaces', () => {
@@ -121,7 +123,9 @@ describe('terminal CLI', () => {
   it('uses title-cased filenames for terminal color presets', () => {
     const { home, env } = createSandbox()
 
-    expect(run(['colors', 'path', 'iterm2', 'light'], env).trim()).toBe(resolve(root, 'iterm2', 'Santi020k Light.itermcolors'))
+    expect(run(['colors', 'path', 'iterm2', 'light'], env).trim()).toBe(
+      resolve(root, 'iterm2', 'Santi020k Light.itermcolors')
+    )
 
     run(['colors', 'install', 'wezterm', 'light'], env)
 

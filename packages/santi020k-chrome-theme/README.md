@@ -2,7 +2,7 @@
   <a href="https://github.com/santi020k/santi020k-theme/blob/main/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/santi020k/santi020k-theme/main/docs/assets/readme/workspace-dark.svg">
-      <img src="https://raw.githubusercontent.com/santi020k/santi020k-theme/main/docs/assets/readme/workspace-light.svg" alt="Santi020k Theme — Calm contrast. A violet thread through your tools." width="1200" height="220">
+      <img src="https://raw.githubusercontent.com/santi020k/santi020k-theme/main/docs/assets/readme/workspace-light.svg" alt="Santi020k Theme — Calm contrast. A violet thread through your tools." width="1200">
     </picture>
   </a>
 </p>
@@ -83,15 +83,15 @@ The sync script reads `packages/santi020k-theme/themes/`, applies the Chrome tok
 
 The active tab shares the toolbar surface. Its violet title stands out against the neutral background tabs. Chrome controls text selection in the address bar and on web pages.
 
-| Role                  | Dark source                        | Light source              |
-| --------------------- | ---------------------------------- | ------------------------- |
-| Frame and background tabs | `titleBar.activeBackground`    | `titleBar.activeBackground` |
-| Toolbar and active tab | `tab.activeBackground`            | `tab.activeBackground`    |
-| Active tab title      | `textLink.activeForeground`        | `textLink.foreground`     |
-| Background tab titles | `tab.inactiveForeground`           | `tab.inactiveForeground`  |
-| New Tab               | `editor.background`                | `editor.background`       |
-| Omnibox               | `editor.background`                | `tab.inactiveBackground`  |
-| Primary text          | `editor.foreground`                | `editor.foreground`       |
+| Role                      | Dark source                 | Light source                |
+| ------------------------- | --------------------------- | --------------------------- |
+| Frame and background tabs | `titleBar.activeBackground` | `titleBar.activeBackground` |
+| Toolbar and active tab    | `tab.activeBackground`      | `tab.activeBackground`      |
+| Active tab title          | `textLink.activeForeground` | `textLink.foreground`       |
+| Background tab titles     | `tab.inactiveForeground`    | `tab.inactiveForeground`    |
+| New Tab                   | `editor.background`         | `editor.background`         |
+| Omnibox                   | `editor.background`         | `tab.inactiveBackground`    |
+| Primary text              | `editor.foreground`         | `editor.foreground`         |
 
 ## Store Assets
 

@@ -2,7 +2,7 @@
   <a href="https://github.com/santi020k/santi020k-theme/blob/main/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/santi020k/santi020k-theme/main/docs/assets/readme/workspace-dark.svg">
-      <img src="https://raw.githubusercontent.com/santi020k/santi020k-theme/main/docs/assets/readme/workspace-light.svg" alt="Santi020k Theme — Calm contrast. A violet thread through your tools." width="1200" height="220">
+      <img src="https://raw.githubusercontent.com/santi020k/santi020k-theme/main/docs/assets/readme/workspace-light.svg" alt="Santi020k Theme — Calm contrast. A violet thread through your tools." width="1200">
     </picture>
   </a>
 </p>
@@ -54,7 +54,7 @@ Then select `Santi020k Dark` or `Santi020k Light` from Zed's theme selector.
 
 ## Publishing
 
-Changesets manages the package version. Release preparation syncs `extension.toml` to that version, then `.github/workflows/zed-release.yml` opens a PR against `zed-industries/extensions`.
+`quality release` manages the package version. Release preparation syncs `extension.toml` to that version, then `.github/workflows/zed-release.yml` opens a PR against `zed-industries/extensions`.
 
 Required GitHub configuration:
 

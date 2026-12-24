@@ -1,6 +1,5 @@
-/* Zed follows the v4 Monochrome studio voice (website/src/styles/mono.css): a whitesmoke stage,
-   then one white sheet with the previews, the palettes, the install rows, and the
-   reasons. Previews and palette swatches keep the theme's own colors. */
+/* Zed uses the shared primitives in website/src/styles/mono.css. Previews and palette swatches
+   keep the theme's own colors. */
 
 * {
   box-sizing: border-box;
@@ -55,79 +54,52 @@ code {
 }
 
 .zed-sheet {
-  padding-block: clamp(3rem, 6vw, 5rem) calc(var(--mono-arc-flat) + clamp(4rem, 8vw, 7rem));
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem);
 }
 
 .zed-section:first-child {
   padding-top: 0;
 }
 
-.zed-preview-frame .mono-chip {
-  font-weight: 500;
-}
-
 .zed-section {
   container: zed-section / inline-size;
   overflow-wrap: anywhere;
-  padding-top: clamp(5rem, 10vw, 9rem);
+  padding-top: var(--mono-section);
   scroll-margin-top: 6rem;
 }
 
 .zed-section h3 {
   margin: 0;
-  color: var(--site-ink);
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  color: var(--site-heading);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
 .zed-section .mono-section-head code {
   color: var(--site-ink);
 }
 
-/* Previews: one frame per variant, the caption under it. */
-.zed-preview-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.5rem, 5vw, 4rem) var(--mono-gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .zed-preview {
-  display: grid;
-  align-content: start;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.zed-preview-frame {
-  aspect-ratio: 16 / 10;
-  margin-bottom: 0.5rem;
-}
-
-.zed-preview > p:last-child {
-  max-width: 44ch;
   margin: 0;
-  color: var(--site-ink-soft);
-  font-size: 0.9375rem;
-  line-height: 1.6;
 }
 
-.zed-row-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
-  color: var(--site-ink-soft);
+.zed-preview figcaption {
+  margin-top: 0.875rem;
   font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
-.zed-row-meta code {
-  color: var(--site-ink);
+.zed-palette h3 {
+  color: var(--site-heading);
+  font-family: var(--santi020k-font-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-variant-ligatures: none;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  word-spacing: -0.2em;
 }
 
 /* Palettes: each variant sits on its own rule. */
@@ -178,7 +150,7 @@ code {
 
 .zed-rows li {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
+  grid-template-columns: 1.25rem minmax(0, 1fr);
   gap: 1rem;
   padding-block: 1.125rem;
   border-bottom: 1px solid var(--site-line);
@@ -216,13 +188,13 @@ code {
   overflow-wrap: anywhere;
 }
 
-/* Reasons: ruled rows with a parenthetical index. */
+/* Reasons: ruled rows. */
 .zed-reasons li {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   align-items: baseline;
   gap: 0.5rem var(--mono-gutter);
-  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
   border-bottom: 1px solid var(--site-line);
 }
 
@@ -238,31 +210,18 @@ code {
   .zed-install {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .zed-reasons li {
-    grid-template-columns: 3rem minmax(0, 1fr);
-  }
-
-  .zed-reasons p {
-    grid-column: 2;
-  }
 }
 
-@media (max-width: 47.99rem) {
-  .zed-preview-grid {
+@media (max-width: 52rem) {
+  .zed-reasons li {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container zed-section (width < 16rem) {
-  .zed-rows li,
-  .zed-reasons li {
+  .zed-rows li {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
-  }
-
-  .zed-reasons p {
-    grid-column: auto;
   }
 }
 

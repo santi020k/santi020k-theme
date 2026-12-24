@@ -11,24 +11,15 @@
     },
     "contour-dark-desktop": {
       "prompt": "Use case: stylized-concept. Create the DARK edition of the reference desktop wallpaper. Landscape 16:9 at high resolution. Preserve precisely the minimal layout: a large empty canvas, a single matte shallow surface flowing into the bottom right, a fine smooth S-shaped sculpted contour, a tiny flat purple rounded-square icon with the white >_ prompt in the lower right surface, and one quiet dot near the far right edge. Change only the palette and lighting: deep plum ink #110c1d canvas, slightly lighter matte plum #171022 relief, exquisitely fine muted violet edge, a restrained purple #5a0fdb icon. The small dot is faint violet. Smooth, premium, near-uniform dark negative space across at least 80% of the canvas. Keep subtle depth legible without neon or dramatic glow. The icon should be at x=82%, y=78%, approximately 3% of the image width. Preserve the exact white prompt shape in reference 2. Do not add text, UI, floating objects, large logos, grain, glass or fabric. Full bleed, not a device mockup.",
-      "references": [
-        "artwork/minimal-v1/contour-light-desktop.png",
-        "packages/theme/assets/logos/logo-square.png"
-      ]
+      "references": ["artwork/minimal-v1/contour-light-desktop.png", "packages/theme/assets/logos/logo-square.png"]
     },
     "contour-light-mobile": {
       "prompt": "Use case: stylized-concept. Create an independently composed PHONE wallpaper in the same minimal visual family as reference 1. Tall portrait aspect ratio 1170:2532, approximately 9:19.5. Pale lilac white #f8f6fd matte canvas, with the TOP 70% completely calm and empty for a phone clock and widgets. One shallow matte off-white plane enters from the lower right and bottom edges only. Its broad rounded corner and concave shoulder trace an elegant smooth sculpted contour, like the attached signature tab of the santi020k website. Faint soft shadow and hairline lavender edge. A very small flat purple rounded-square inset with the exact white >_ prompt from reference 2 sits near x=73%, y=82%, width around 7% of canvas. A single almost imperceptible lavender dot near x=90%, y=66%. Keep bottom 8% visually quiet. Exquisite restraint, smooth neutral surfaces, tiny violet accent, no raised app tile, no words, no screen UI, no portrait, no glow, no glass, no rough texture or noise. Full bleed wallpaper, not a phone mockup.",
-      "references": [
-        "artwork/minimal-v1/contour-light-desktop.png",
-        "packages/theme/assets/logos/logo-square.png"
-      ]
+      "references": ["artwork/minimal-v1/contour-light-desktop.png", "packages/theme/assets/logos/logo-square.png"]
     },
     "contour-dark-mobile": {
       "prompt": "Use case: stylized-concept. Create an independently composed DARK PHONE wallpaper in the same minimal visual family as reference 1. Tall portrait aspect ratio 1170:2532, approximately 9:19.5. Deep plum ink #110c1d matte canvas, with the TOP 70% completely calm and empty for a phone clock and widgets. One shallow matte slightly lighter plum #171022 plane enters from the lower right and bottom edges only. Its broad rounded corner and concave shoulder trace an elegant smooth sculpted contour, like the attached signature tab of the santi020k website. Faint soft shadow and hairline muted violet edge, no glow. A very small flat purple #5a0fdb rounded-square inset with the exact white >_ prompt from reference 2 sits near x=73%, y=82%, width around 7% of canvas. A single almost imperceptible muted violet dot near x=90%, y=66%. Keep bottom 8% visually quiet. Exquisite restraint, smooth neutral surfaces, tiny violet accent, no raised app tile, no words, no screen UI, no portrait, no glass, no rough texture or noise. Full bleed wallpaper, not a phone mockup.",
-      "references": [
-        "artwork/minimal-v1/contour-light-desktop.png",
-        "packages/theme/assets/logos/logo-square.png"
-      ]
+      "references": ["artwork/minimal-v1/contour-light-desktop.png", "packages/theme/assets/logos/logo-square.png"]
     }
   }
 }

@@ -250,14 +250,16 @@ export const measureContrast = (file, theme) => {
   })
 }
 
-const syntaxInks = theme => [
-  ['editor.foreground', theme.colors['editor.foreground']],
-  ...theme.tokenColors.map(rule => [rule.name || rule.scope, rule.settings?.foreground]),
-  ...Object.entries(theme.semanticTokenColors || {}).map(([name, value]) => [
-    `semantic "${name}"`, typeof value === 'string' ? value : value?.foreground
-  ]),
-  ...Object.entries(theme.colors).filter(([key]) => key.startsWith('editorBracketHighlight.'))
-].filter(([, foreground]) => foreground)
+const syntaxInks = theme =>
+  [
+    ['editor.foreground', theme.colors['editor.foreground']],
+    ...theme.tokenColors.map(rule => [rule.name || rule.scope, rule.settings?.foreground]),
+    ...Object.entries(theme.semanticTokenColors || {}).map(([name, value]) => [
+      `semantic "${name}"`,
+      typeof value === 'string' ? value : value?.foreground
+    ]),
+    ...Object.entries(theme.colors).filter(([key]) => key.startsWith('editorBracketHighlight.'))
+  ].filter(([, foreground]) => foreground)
 
 const editorLayers = [
   [],
@@ -283,7 +285,12 @@ export const measureTokenContrast = theme => {
     }
   }
 
-  for (const key of ['editor.lineHighlightBackground', 'editor.selectionHighlightBackground', 'editor.wordHighlightStrongBackground', 'editorBracketMatch.background']) {
+  for (const key of [
+    'editor.lineHighlightBackground',
+    'editor.selectionHighlightBackground',
+    'editor.wordHighlightStrongBackground',
+    'editorBracketMatch.background'
+  ]) {
     measure([key], syntax)
   }
 
@@ -312,7 +319,10 @@ export const measureTokenContrast = theme => {
 const validateTokenContrast = (file, theme) => {
   const errors = measureTokenContrast(theme)
     .filter(({ ratio }) => ratio < 4.5)
-    .map(({ name, foreground, background, ratio }) => `${name} ${foreground} on ${background}: ${ratio.toFixed(2)} (min 4.5)`)
+    .map(
+      ({ name, foreground, background, ratio }) =>
+        `${name} ${foreground} on ${background}: ${ratio.toFixed(2)} (min 4.5)`
+    )
 
   if (errors.length > 0) {
     throw new Error(`${file} has token contrast violations:\n  ${errors.join('\n  ')}`)
@@ -356,7 +366,7 @@ const findDuplicateColorKeys = raw => {
 
         break
       }
-    // No default
+      // No default
     }
 
     i++
@@ -406,7 +416,9 @@ const validateThemeColorParity = themes => {
       const details = [
         missing.length > 0 ? `missing ${missing.join(', ')}` : '',
         extra.length > 0 ? `extra ${extra.join(', ')}` : ''
-      ].filter(Boolean).join('; ')
+      ]
+        .filter(Boolean)
+        .join('; ')
 
       throw new Error(`${file} colors must match ${baseTheme.file}: ${details}`)
     }
@@ -416,9 +428,7 @@ const validateThemeColorParity = themes => {
 const readTheme = file => {
   const raw = readFileSync(file, 'utf8')
 
-  const cleanRaw = raw
-    .replaceAll(/\/\*[\s\S]*?\*\//g, '')
-    .replaceAll(/^\s*\/\/.*$/gm, '')
+  const cleanRaw = raw.replaceAll(/\/\*[\s\S]*?\*\//g, '').replaceAll(/^\s*\/\/.*$/gm, '')
 
   const theme = JSON.parse(cleanRaw)
   const duplicateColorKeys = findDuplicateColorKeys(raw)

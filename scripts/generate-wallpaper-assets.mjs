@@ -13,8 +13,14 @@ const DESKTOP = { height: 2160, width: 3840 }
 const MOBILE = { height: 2532, width: 1170 }
 
 const grid = ({ height, width }, step) => {
-  const vertical = Array.from({ length: Math.ceil(width / step) + 1 }, (_, index) => `<path d="M ${index * step} 0 V ${height}" />`)
-  const horizontal = Array.from({ length: Math.ceil(height / step) + 1 }, (_, index) => `<path d="M 0 ${index * step} H ${width}" />`)
+  const vertical = Array.from(
+    { length: Math.ceil(width / step) + 1 },
+    (_, index) => `<path d="M ${index * step} 0 V ${height}" />`
+  )
+  const horizontal = Array.from(
+    { length: Math.ceil(height / step) + 1 },
+    (_, index) => `<path d="M 0 ${index * step} H ${width}" />`
+  )
 
   return [...vertical, ...horizontal].join('')
 }
@@ -77,8 +83,22 @@ const mobileArtwork = ({ accent, badge, badgeForeground, node }) => `
     <path d="M 49 61 L 79 88 L 49 115 M 94 115 H 128" fill="none" stroke="${badgeForeground}" stroke-linecap="round" stroke-linejoin="round" stroke-width="15" />
   </g>`
 
-const LIGHT = { accent: '#6319be', background: '#f8f6fd', badge: '#ffffff', badgeForeground: '#6319be', grid: '#6319be', node: '#f8f6fd' }
-const DARK = { accent: '#945df4', background: '#110c1d', badge: '#1b132b', badgeForeground: '#f8f6fd', grid: '#945df4', node: '#110c1d' }
+const LIGHT = {
+  accent: '#6319be',
+  background: '#f8f6fd',
+  badge: '#ffffff',
+  badgeForeground: '#6319be',
+  grid: '#6319be',
+  node: '#f8f6fd'
+}
+const DARK = {
+  accent: '#945df4',
+  background: '#110c1d',
+  badge: '#1b132b',
+  badgeForeground: '#f8f6fd',
+  grid: '#945df4',
+  node: '#110c1d'
+}
 
 const svg = (dimensions, artwork, palette) => {
   const { height, width } = dimensions
@@ -110,7 +130,6 @@ await Promise.all([
   render('wallpaper-5-mobile', MOBILE, mobileArtwork, DARK)
 ])
 
-
 // Sculpted is additive: the original Signal flow masters above stay available.
 const sculptedDirectory = resolve(outputDirectory, 'sculpted')
 const archiveDirectory = resolve(repositoryRoot, 'apps/website/public/downloads')
@@ -136,9 +155,9 @@ const sculptedSvg = (family, variant, dimensions) => {
   const { width, height } = dimensions
   const palette = sculptedPalette[variant]
   const portrait = height > width
-  const centerX = width * (portrait ? .53 : .72)
-  const centerY = height * (portrait ? .65 : .52)
-  const scale = portrait ? .9 : 1.65
+  const centerX = width * (portrait ? 0.53 : 0.72)
+  const centerY = height * (portrait ? 0.65 : 0.52)
+  const scale = portrait ? 0.9 : 1.65
   const offsetY = family === 'fold' ? -250 : 0
 
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
@@ -158,7 +177,10 @@ await mkdir(sculptedDirectory, { recursive: true })
 
 for (const family of Object.keys(sculptures)) {
   for (const variant of ['light', 'dark']) {
-    for (const [device, dimensions] of [['desktop', DESKTOP], ['mobile', MOBILE]]) {
+    for (const [device, dimensions] of [
+      ['desktop', DESKTOP],
+      ['mobile', MOBILE]
+    ]) {
       const name = `${family}-${variant}-${device}`
       const source = sculptedSvg(family, variant, dimensions)
       const basePath = resolve(sculptedDirectory, name)

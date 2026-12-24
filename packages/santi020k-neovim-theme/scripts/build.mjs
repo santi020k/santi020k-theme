@@ -194,7 +194,8 @@ const makeGroups = p => {
 
     result[`DiagnosticUnderline${name}`] = { sp: color, undercurl: true }
 
-    for (const kind of ['Sign', 'Floating', 'VirtualText']) result[`Diagnostic${kind}${name}`] = { link: `Diagnostic${name}` }
+    for (const kind of ['Sign', 'Floating', 'VirtualText'])
+      result[`Diagnostic${kind}${name}`] = { link: `Diagnostic${name}` }
   }
 
   result['@lsp.mod.deprecated'] = { strikethrough: true }
@@ -208,18 +209,26 @@ const makeGroups = p => {
   return result
 }
 
-const luaValue = value => typeof value === 'string' ? JSON.stringify(value) : String(value)
+const luaValue = value => (typeof value === 'string' ? JSON.stringify(value) : String(value))
 
-const luaGroups = appearance => Object.entries(makeGroups(readPortPalette(appearance)))
-  .map(([name, style]) => `    [${JSON.stringify(name)}] = { ${Object.entries(style).map(([key, value]) => `${key} = ${luaValue(value)}`).join(', ')} },`)
-  .join('\n')
+const luaGroups = appearance =>
+  Object.entries(makeGroups(readPortPalette(appearance)))
+    .map(
+      ([name, style]) =>
+        `    [${JSON.stringify(name)}] = { ${Object.entries(style)
+          .map(([key, value]) => `${key} = ${luaValue(value)}`)
+          .join(', ')} },`
+    )
+    .join('\n')
 
 const luaTerminal = appearance => readPortPalette(appearance).terminal.map(luaValue).join(', ')
 const root = new URL('../', import.meta.url)
 
 mkdirSync(new URL('colors/', root), { recursive: true })
 
-writeFileSync(new URL('colors/santi020k.lua', root), `-- Generated from the canonical Santi020k palette. Edit scripts/build.mjs.
+writeFileSync(
+  new URL('colors/santi020k.lua', root),
+  `-- Generated from the canonical Santi020k palette. Edit scripts/build.mjs.
 -- Neovim 0.10+. Select light/dark with 'background' before :colorscheme santi020k.
 local appearance = vim.o.background
 vim.cmd("highlight clear")
@@ -245,6 +254,7 @@ end
 for index, color in ipairs(terminal[appearance]) do
   vim.g["terminal_color_" .. (index - 1)] = color
 end
-`)
+`
+)
 
 console.log('Generated Neovim dark and light colorscheme.')

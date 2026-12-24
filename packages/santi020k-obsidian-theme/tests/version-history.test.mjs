@@ -38,7 +38,10 @@ describe('Obsidian release compatibility history', () => {
 
     expect(JSON.parse(result)).toEqual({ '0.1.0': '1.8.0', '0.2.0': '1.10.6' })
 
-    expect(JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8'))).toMatchObject({ version: '0.2.0', minAppVersion: '1.10.6' })
+    expect(JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8'))).toMatchObject({
+      version: '0.2.0',
+      minAppVersion: '1.10.6'
+    })
 
     buildObsidianTheme(root)
 
@@ -53,13 +56,16 @@ describe('Obsidian release compatibility history', () => {
     expect(JSON.parse(readFileSync(new URL('versions.json', root), 'utf8'))).toEqual({ '0.2.0': '1.10.6' })
   })
 
-  it.each(['null', '[]', '{', '{"invalid":"1.8.0"}', '{"0.1.0":17}', '{"0.1.0":"invalid"}'])('rejects corrupt history without overwriting artifacts: %s', source => {
-    const root = fixture(source)
+  it.each(['null', '[]', '{', '{"invalid":"1.8.0"}', '{"0.1.0":17}', '{"0.1.0":"invalid"}'])(
+    'rejects corrupt history without overwriting artifacts: %s',
+    source => {
+      const root = fixture(source)
 
-    expect(() => buildObsidianTheme(root)).toThrow()
+      expect(() => buildObsidianTheme(root)).toThrow()
 
-    expect(readFileSync(new URL('versions.json', root), 'utf8')).toBe(source)
+      expect(readFileSync(new URL('versions.json', root), 'utf8')).toBe(source)
 
-    expect(readFileSync(new URL('theme.css', root), 'utf8')).toBe('previous theme')
-  })
+      expect(readFileSync(new URL('theme.css', root), 'utf8')).toBe('previous theme')
+    }
+  )
 })

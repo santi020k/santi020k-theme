@@ -5,8 +5,6 @@ export {
   isSiteTheme,
   readStoredSiteTheme,
   rootInDarkMode,
-  setSiteNavOpen,
-  setSiteTheme,
   SITE_DESKTOP_NAV_QUERY,
   SITE_HUB_DESKTOP_NAV_QUERY,
   SITE_REDUCED_MOTION_QUERY,
@@ -18,6 +16,8 @@ export {
   SITE_THEME_PREFERENCE_QUERY,
   SITE_THEME_STORAGE_KEY,
   SITE_TOUCH_POINTER_QUERY,
+  setSiteNavOpen,
+  setSiteTheme,
   syncSiteThemeToggle
 } from './site.js'
 export {

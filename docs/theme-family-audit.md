@@ -1,5 +1,8 @@
 # Theme family audit for v3.0.0
 
+> **Historical record.** [Architecture](architecture.md) and the [brand guidelines](brand-guidelines.md)
+> describe the current version 5 family.
+
 This audit covers all eleven native theme packages, the shared theme/core packages, and the six website workspaces. The current architecture remains appropriate: VS Code leads the palette, platform packages own native mappings and artifacts, shared packages own reusable tokens/helpers, and only `apps/website` deploys. Retained product website modules are an intentional migration boundary.
 
 ## Improvements integrated locally
@@ -22,7 +25,7 @@ The initial appearance copies were a useful consolidation because they caused ob
 
 ## Verification boundaries
 
-Use `pnpm run validate`, `pnpm run validate:links`, frozen-lockfile installation, dependency audits, and Changesets status before publication. Browser smoke checks cover 13 routes with normal and blocked storage, repeated OS changes, explicit appearance selection, Astro navigation, and 390/1440px widths. A separate browser check covers all 12 preview theme/style combinations and settings clipboard success, denied access, and feedback reset. Local screenshots are temporary verification evidence.
+Use `pnpm run validate`, `pnpm run validate:links`, frozen-lockfile installation, dependency audits, and `quality release status` before publication. Browser smoke checks cover 13 routes with normal and blocked storage, repeated OS changes, explicit appearance selection, Astro navigation, and 390/1440px widths. A separate browser check covers all 12 preview theme/style combinations and settings clipboard success, denied access, and feedback reset. Local screenshots are temporary verification evidence.
 
 Xcode and Zed exports have automated validation. On October 12, 2026, Santiago confirmed that native Xcode editor, selection, and console colors, Mac HEIC automatic switching, iPhone wallpaper switching, and Obsidian mobile dark/light rendering all worked. This is owner-reported verification; device and application versions were not supplied, and no native screenshots were captured in this release-check session. Local numeric contrast checks are separate evidence.
 

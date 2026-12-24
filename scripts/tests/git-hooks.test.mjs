@@ -1,46 +1,56 @@
-import { execFile } from 'node:child_process'
-import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { promisify } from 'node:util'
+import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { describe, expect, test as it } from 'vitest'
+import { parse } from 'yaml'
 
-import { describe, expect, test } from 'vitest'
+const root = resolve(import.meta.dirname, '../..')
 
-const exec = promisify(execFile)
-const hooks = resolve(import.meta.dirname, '../../.husky')
+// quality.yml declares the hooks; `quality hooks install` writes launchers that run these steps in order.
+const hooks = async () => parse(await readFile(resolve(root, 'quality.yml'), 'utf8')).hooks
 
 const cases = [
-  { event: 'pre-commit', args: [], expected: ['run', 'pre-commit'] },
-  { event: 'pre-push', args: ['origin', 'https://example.invalid/repository'], expected: ['pre-push'] },
-  { event: 'commit-msg', args: ['message with spaces.txt'], expected: ['exec', 'commitprompt', 'validate', '--input', 'message with spaces.txt'] },
+  {
+    event: 'pre-commit',
+    command: 'pnpm',
+    args: ['--silent', 'exec', 'pawl', 'check', '--changed'],
+    passHookArgs: undefined
+  },
+  { event: 'commit-msg', command: 'quality', args: ['commit', 'check'], passHookArgs: true }
 ]
 
-describe('Git hook launchers', () => {
-  test.each(cases)('$event preserves its command contract and propagates failures', async ({ event, args, expected }) => {
-    const directory = await mkdtemp(join(tmpdir(), 'theme-hook-contract-'))
-    const capture = join(directory, 'arguments.txt')
-    const command = join(directory, 'pnpm')
+describe('Git hook steps', () => {
+  it.each(cases)('$event preserves its command contract', async ({ event, command, args, passHookArgs }) => {
+    const steps = (await hooks())[event].steps
 
-    try {
-      await writeFile(command, '#!/bin/sh\nprintf "%s\\n" "$@" > "$THEME_HOOK_CAPTURE"\nexit "$THEME_HOOK_EXIT"\n')
+    expect(steps).toHaveLength(1)
 
-      await chmod(command, 0o755)
+    expect(steps[0]).toMatchObject({ command, args })
 
-      const run = exitCode => exec('sh', [join(hooks, event), ...args], {
-        env: {
-          PATH: `${directory}:${process.env.PATH}`,
-          THEME_HOOK_CAPTURE: capture,
-          THEME_HOOK_EXIT: String(exitCode),
-        },
-      })
+    expect(steps[0].pass_hook_args).toBe(passHookArgs)
+  })
 
-      await run(0)
+  it('pushes only after the full dependency audit and validation', async () => {
+    const { scripts } = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'))
+    const { steps } = (await hooks())['pre-push']
 
-      expect((await readFile(capture, 'utf8')).trim().split('\n')).toEqual(expected)
+    expect(steps.map(({ command, args }) => [command, ...args])).toEqual([
+      ['quality', 'stack', 'check'],
+      ['pnpm', 'install', '--lockfile-only', '--frozen-lockfile', '--ignore-scripts'],
+      ['quality', 'check', '--only', 'actionlint', '--require-checks'],
+      ['node', '--test', 'scripts/quality-impact.node-test.mjs'],
+      ['sh', '-ec', expect.stringContaining('pnpm run validate:appearance')],
+      ['pnpm', 'run', 'pre-push'],
+      ['pnpm', 'run', 'validate:links'],
+      ['pnpm', 'run', 'package:chrome'],
+      ['pnpm', '--filter', 'santi020k-terminal-theme', 'run', 'package']
+    ])
 
-      await expect(run(13)).rejects.toMatchObject({ code: 13 })
-    } finally {
-      await rm(directory, { recursive: true, force: true })
-    }
+    expect(steps[5].env).toMatchObject({ REQUIRE_NATIVE_NEOVIM: '1' })
+
+    expect(steps.every(step => !step.pass_hook_args)).toBe(true)
+
+    expect(scripts['pre-push']).toBe('pnpm run audit:dependencies && pnpm run validate')
+
+    expect(scripts['hooks:install']).toBe('quality hooks install')
   })
 })

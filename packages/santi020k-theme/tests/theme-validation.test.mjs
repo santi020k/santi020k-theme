@@ -2,16 +2,16 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { afterEach, describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test as it } from 'vitest'
 
 import { validateThemes } from '../scripts/validate-themes.mjs'
 
 const tempDirs = []
 
 // Start from the canonical dark workbench, then mutate one state per regression.
-const completeColors = JSON.parse(readFileSync(
-  new URL('../src/tokens/vscode/base-themes/dark.json', import.meta.url), 'utf8'
-)).colors
+const completeColors = JSON.parse(
+  readFileSync(new URL('../src/tokens/vscode/base-themes/dark.json', import.meta.url), 'utf8')
+).colors
 
 const writeTheme = (name, theme) => {
   const dir = mkdtempSync(join(tmpdir(), 'santi-theme-'))
@@ -45,11 +45,11 @@ afterEach(() => {
 })
 
 describe('theme validation', () => {
-  test('accepts all 12 checked-in theme variants', () => {
+  it('accepts all 12 checked-in theme variants', () => {
     expect(validateThemes()).toBe(12)
   })
 
-  test('rejects missing required color coverage', () => {
+  it('rejects missing required color coverage', () => {
     const colors = { ...completeColors }
 
     delete colors['quickInput.background']
@@ -59,15 +59,16 @@ describe('theme validation', () => {
     )
   })
 
-  test('rejects invalid color values', () => {
+  it('rejects invalid color values', () => {
     const file = writeTheme('invalid-color', makeTheme({ 'button.background': 'indigo' }))
 
     expect(() => validateThemes([file])).toThrow(/button\.background has invalid hex color indigo/)
   })
 
-  test('rejects low contrast foreground and background pairs', () => {
+  it('rejects low contrast foreground and background pairs', () => {
     const file = writeTheme(
-      'low-contrast', makeTheme({
+      'low-contrast',
+      makeTheme({
         'editor.background': '#111111',
         'editor.foreground': '#151515',
         foreground: '#151515'
@@ -77,7 +78,7 @@ describe('theme validation', () => {
     expect(() => validateThemes([file])).toThrow(/editor\.foreground on editor\.background contrast/)
   })
 
-  test.each([
+  it.each([
     ['tab.activeBorder', 'tab.activeBackground'],
     ['tab.inactiveForeground', 'tab.inactiveBackground'],
     ['tab.hoverForeground', 'tab.hoverBackground'],
@@ -105,8 +106,9 @@ describe('theme validation', () => {
     )
   })
 
-  test.each(['editorError.foreground', 'editorWarning.foreground', 'editorWhitespace.foreground'])(
-    'rejects %s that fades only on selected text', foreground => {
+  it.each(['editorError.foreground', 'editorWarning.foreground', 'editorWhitespace.foreground'])(
+    'rejects %s that fades only on selected text',
+    foreground => {
       const theme = makeTheme({ [foreground]: '#888888' })
 
       expect(() => validateThemes([writeTheme('selected-detail', theme)])).toThrow(
@@ -115,13 +117,13 @@ describe('theme validation', () => {
     }
   )
 
-  test('rejects a hover color that makes the button label disappear', () => {
+  it('rejects a hover color that makes the button label disappear', () => {
     const theme = makeTheme({ 'button.hoverBackground': completeColors['button.foreground'] })
 
     expect(() => validateThemes([writeTheme('hover', theme)])).toThrow('button.foreground on button.hoverBackground')
   })
 
-  test('rejects a prominent extension button with low contrast only on hover', () => {
+  it('rejects a prominent extension button with low contrast only on hover', () => {
     const theme = makeTheme({ 'extensionButton.prominentHoverBackground': '#875fc5' })
 
     expect(() => validateThemes([writeTheme('extension-hover', theme)])).toThrow(
@@ -129,7 +131,7 @@ describe('theme validation', () => {
     )
   })
 
-  test('rejects occurrences that look selected', () => {
+  it('rejects occurrences that look selected', () => {
     const theme = makeTheme({ 'editor.selectionHighlightBackground': completeColors['editor.selectionBackground'] })
 
     expect(() => validateThemes([writeTheme('occurrences', theme)])).toThrow(
@@ -137,9 +139,10 @@ describe('theme validation', () => {
     )
   })
 
-  test('rejects low contrast after alpha foreground compositing', () => {
+  it('rejects low contrast after alpha foreground compositing', () => {
     const file = writeTheme(
-      'low-contrast-alpha', makeTheme({
+      'low-contrast-alpha',
+      makeTheme({
         'editor.background': '#ffffff',
         'editor.foreground': '#00000020'
       })
@@ -148,7 +151,7 @@ describe('theme validation', () => {
     expect(() => validateThemes([file])).toThrow(/editor\.foreground on editor\.background contrast/)
   })
 
-  test('rejects missing color required for contrast check with a descriptive error', () => {
+  it('rejects missing color required for contrast check with a descriptive error', () => {
     const colors = { ...completeColors }
 
     delete colors['statusBar.foreground']
@@ -158,7 +161,7 @@ describe('theme validation', () => {
     )
   })
 
-  test('rejects semantic punctuation that gets lost on the active selection', () => {
+  it('rejects semantic punctuation that gets lost on the active selection', () => {
     const theme = makeTheme()
 
     theme.semanticTokenColors = { punctuation: '#888888' }
@@ -168,7 +171,7 @@ describe('theme validation', () => {
     )
   })
 
-  test.each([
+  it.each([
     ['diffEditor.insertedTextBackground', '#7daea350'],
     ['diffEditor.removedTextBackground', '#ea696250'],
     ['editor.focusedStackFrameHighlightBackground', '#752df040']
@@ -182,15 +185,16 @@ describe('theme validation', () => {
     )
   })
 
-  test.each(['terminal.findMatchBackground', 'terminal.findMatchHighlightBackground'])(
-    'rejects search fills that hide ANSI text on %s', background => {
+  it.each(['terminal.findMatchBackground', 'terminal.findMatchHighlightBackground'])(
+    'rejects search fills that hide ANSI text on %s',
+    background => {
       const theme = makeTheme({ [background]: '#e8b44a48' })
 
       expect(() => validateThemes([writeTheme('search', theme)])).toThrow('on ' + background)
     }
   )
 
-  test('checks actual TextMate ink even when a standard theme declares selected ink', () => {
+  it('checks actual TextMate ink even when a standard theme declares selected ink', () => {
     const theme = makeTheme({ 'editor.selectionForeground': '#ffffff' })
 
     theme.tokenColors = [{ name: 'Comments', scope: 'comment', settings: { foreground: '#9d80d0' } }]
@@ -200,7 +204,7 @@ describe('theme validation', () => {
     )
   })
 
-  test('checks high contrast selected ink over the inactive editor canvas', () => {
+  it('checks high contrast selected ink over the inactive editor canvas', () => {
     const theme = makeTheme({
       'editor.selectionForeground': '#070707',
       'editor.selectionBackground': '#b48df7',
@@ -214,10 +218,10 @@ describe('theme validation', () => {
     )
   })
 
-  test('rejects a high contrast diagnostic hidden by the unfocused selection', () => {
-    const theme = JSON.parse(readFileSync(
-      new URL('../src/tokens/vscode/base-themes/hc-dark.json', import.meta.url), 'utf8'
-    ))
+  it('rejects a high contrast diagnostic hidden by the unfocused selection', () => {
+    const theme = JSON.parse(
+      readFileSync(new URL('../src/tokens/vscode/base-themes/hc-dark.json', import.meta.url), 'utf8')
+    )
 
     theme.colors['editorInfo.foreground'] = '#676767'
 
@@ -226,10 +230,10 @@ describe('theme validation', () => {
     )
   })
 
-  test('checks debugger values against the selected foreground in high contrast', () => {
-    const theme = JSON.parse(readFileSync(
-      new URL('../themes/santi020k-hc-light-color-theme.json', import.meta.url), 'utf8'
-    ))
+  it('checks debugger values against the selected foreground in high contrast', () => {
+    const theme = JSON.parse(
+      readFileSync(new URL('../themes/santi020k-hc-light-color-theme.json', import.meta.url), 'utf8')
+    )
 
     theme.colors['editor.inlineValuesBackground'] = '#ededed95'
 
@@ -238,7 +242,7 @@ describe('theme validation', () => {
     )
   })
 
-  test('rejects duplicate workbench color keys before JSON parsing hides them', () => {
+  it('rejects duplicate workbench color keys before JSON parsing hides them', () => {
     const file = writeTheme('duplicate-color', makeTheme())
 
     const raw = `{
@@ -258,7 +262,7 @@ describe('theme validation', () => {
     expect(() => validateThemes([file])).toThrow(/duplicate color keys: foreground/)
   })
 
-  test('rejects color key drift across variants', () => {
+  it('rejects color key drift across variants', () => {
     const base = writeTheme('base', makeTheme())
 
     const driftedColors = {

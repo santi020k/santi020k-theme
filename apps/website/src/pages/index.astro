@@ -5,39 +5,62 @@ import '../base.css'
 import '../styles.css'
 import '../styles/home.css'
 
-import { ButtonLink, Code, Icon, Link, RadioGroup } from '@santi020k/lumen-astro'
+import { ButtonLink, Code, Icon, Link } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 import { version } from '@santi020k/theme/package.json'
-import { santi020kDarkShikiTheme } from '@santi020k/theme/shiki'
 
 import echoWallpaper from '../../../../packages/theme/assets/wallpapers/monochrome-v2/echo-dark-desktop.webp'
 import echoDownload from '../../../../packages/theme/assets/wallpapers/monochrome-v2/echo-dark-desktop.webp?url'
 import pleatWallpaper from '../../../../packages/theme/assets/wallpapers/monochrome-v2/pleat-light-desktop.webp'
 import pleatDownload from '../../../../packages/theme/assets/wallpapers/monochrome-v2/pleat-light-desktop.webp?url'
-import duneDark from '../../../../packages/theme/assets/wallpapers/sculpted-v2/dune-dark-desktop.webp'
 import duneWallpaper from '../../../../packages/theme/assets/wallpapers/sculpted-v2/dune-light-desktop.webp'
 import duneDownload from '../../../../packages/theme/assets/wallpapers/sculpted-v2/dune-light-desktop.webp?url'
-import tideDark from '../../../../packages/theme/assets/wallpapers/sculpted-v2/tide-dark-desktop.webp'
-import tideLight from '../../../../packages/theme/assets/wallpapers/sculpted-v2/tide-light-desktop.webp'
-import veilDark from '../../../../packages/theme/assets/wallpapers/sculpted-v2/veil-dark-desktop.webp'
-import veilLight from '../../../../packages/theme/assets/wallpapers/sculpted-v2/veil-light-desktop.webp'
-import HomeEditor from '../components/HomeEditor.astro'
 import MonoHeading from '../components/MonoHeading.astro'
 import PageTransitions from '../components/PageTransitions.astro'
-import RollText from '../components/RollText.astro'
+import PaletteHeadline from '../components/PaletteHeadline.astro'
 import SharedFooter from '../components/SharedFooter.astro'
 import SharedHeader from '../components/SharedHeader.astro'
-import ThemeCardPreview from '../components/ThemeCardPreview.astro'
+import SplitEditor from '../components/SplitEditor.astro'
+import ToolDirectory from '../components/ToolDirectory.astro'
+import { homeSample } from '../data/code-samples'
 import { productCountLabel, products } from '../data/products.js'
 
-const { colors } = santi020kDarkShikiTheme
-const swatches = [colors['editor.background'], colors['panel.border'], colors['editorLineNumber.foreground'], colors['textLink.activeForeground'], colors['textLink.foreground'], colors['badge.background']]
-const backdrops = [tideLight, duneWallpaper, veilLight, duneDark, veilDark, tideDark]
+const headline: [string, string] = ['One palette,', `${productCountLabel.toLowerCase()} tools`]
+
+/** What an editor would show in this file: the current selection, and the type error in the last call. */
+const editorMarks = [
+  { role: 'selection', text: 'contrast(ink, canvas[mode])' },
+  { role: 'error', text: "'sepia'" }
+] as const
 
 const featuredWallpapers = [
-  { image: pleatWallpaper, name: 'Pleat', collection: 'Monochrome', edition: 'Light', filename: 'santi020k-monochrome-pleat-light-desktop.webp', download: pleatDownload, description: 'One violet seam in a fan of white paper folds' },
-  { image: echoWallpaper, name: 'Echo', collection: 'Monochrome', edition: 'Dark', filename: 'santi020k-monochrome-echo-dark-desktop.webp', download: echoDownload, description: 'A violet sun setting over a dark mountain lake' },
-  { image: duneWallpaper, name: 'Dune', collection: 'Sculpted', edition: 'Light', filename: 'santi020k-sculpted-dune-light-desktop.webp', download: duneDownload, description: 'Soft lavender dunes beneath a warm pastel sky' }
+  {
+    image: pleatWallpaper,
+    name: 'Pleat',
+    collection: 'Monochrome',
+    edition: 'Light',
+    filename: 'santi020k-monochrome-pleat-light-desktop.webp',
+    download: pleatDownload,
+    description: 'One violet seam in a fan of white paper folds'
+  },
+  {
+    image: echoWallpaper,
+    name: 'Echo',
+    collection: 'Monochrome',
+    edition: 'Dark',
+    filename: 'santi020k-monochrome-echo-dark-desktop.webp',
+    download: echoDownload,
+    description: 'A violet sun setting over a dark mountain lake'
+  },
+  {
+    image: duneWallpaper,
+    name: 'Dune',
+    collection: 'Sculpted',
+    edition: 'Light',
+    filename: 'santi020k-sculpted-dune-light-desktop.webp',
+    download: duneDownload,
+    description: 'Soft lavender dunes beneath a warm pastel sky'
+  }
 ]
 
 const structuredData = {
@@ -45,7 +68,8 @@ const structuredData = {
   '@type': 'CollectionPage',
   name: 'Santi020k Themes',
   url: 'https://theme.santi020k.com/',
-  description: 'The hub for Santi020k visual themes across editors, terminals, browsers, launchers, and collaboration tools.',
+  description:
+    'The hub for Santi020k visual themes across editors, terminals, browsers, launchers, and collaboration tools.',
   author: {
     '@type': 'Person',
     name: 'Santiago Molina',
@@ -87,7 +111,9 @@ const structuredData = {
       '@type': product.slug === 'iphone' ? 'WebPage' : 'SoftwareApplication',
       name: `Santi020k Theme for ${product.name}`,
       url: `https://theme.santi020k.com/${product.slug}/`,
-      ...(product.slug === 'iphone' ? {} : { applicationCategory: product.slug === 'obsidian' ? 'ProductivityApplication' : 'DeveloperApplication' })
+      ...(product.slug === 'iphone'
+        ? {}
+        : { applicationCategory: product.slug === 'obsidian' ? 'ProductivityApplication' : 'DeveloperApplication' })
     })),
     {
       '@type': 'SoftwareSourceCode',
@@ -116,6 +142,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="https://theme.santi020k.com/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
@@ -142,89 +169,64 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader />
 
     <main id="top" class="home-page">
-      <section class="home-opening" data-mono-stage aria-labelledby="home-title">
+      <section class="home-opening" data-palette-demo aria-labelledby="home-title">
+        <PaletteHeadline headingId="home-title" lines={headline} />
         <div class="mono-shell home-intro">
-          <div class="home-intro-copy">
-            <Link class="home-version" variant="inherit" href="/design/#palette" data-mono-rise>
-              <span class="home-swatches" aria-hidden="true">{swatches.map(color => <i style={{ background: color }} />)}</span>
-              Monochrome <span>v{version}</span>
-            </Link>
-            <h1 class="mono-title" id="home-title" data-mono-split>One palette.{' '}<span>{productCountLabel} tools<span data-mono-stop>.</span></span></h1>
-            <p data-mono-rise>Dark and light themes for your editor, terminal, and browser. Free and open source.</p>
-            <div class="home-actions" data-mono-rise>
-              <ButtonLink class="mono-pill" variant="unstyled" href="/vscode/"><RollText>Get for VS Code</RollText><Icon name="arrow-right" /></ButtonLink>
-              <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="#themes"><RollText>All themes</RollText><Icon name="arrow-down" /></ButtonLink>
-            </div>
+          <p>Neutral grays, one violet accent, and syntax that keeps at least 4.5:1 contrast in dark and light. Free and open source.</p>
+          <div class="home-actions">
+            <ButtonLink class="mono-button" variant="unstyled" href="/vscode/">Get for VS Code<Icon name="arrow-right" /></ButtonLink>
+            <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href="#themes">All themes<Icon name="arrow-down" /></ButtonLink>
           </div>
-          <HomeEditor />
+        </div>
+        <p class="mono-shell home-legend" data-palette-legend>Pick a color above to find it in the code.</p>
+        <SplitEditor {...homeSample} marks={editorMarks} bleed inspectable />
+      </section>
+
+      <section id="themes" class="home-directory" aria-labelledby="themes-title">
+        <div class="mono-shell home-section-heading">
+          <h2 id="themes-title" class="mono-heading">Themes</h2>
+        </div>
+        <ToolDirectory />
+        <div class="mono-shell home-directory-foot">
+          <p>VS Code and Obsidian show screenshots. The other previews are drawn with the theme colors.</p>
+          <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme/issues/new?template=feature_request.yml" newTab>Request a theme <Icon name="arrow-up-right" /></Link>
         </div>
       </section>
 
-      <div class="mono-sheet home-sheet">
-        <section id="themes" class="mono-shell home-section home-directory" aria-labelledby="themes-title">
-          <div class="home-section-heading">
-            <h2 id="themes-title" class="mono-heading">Themes<sup class="mono-count" aria-hidden="true">({products.length})</sup></h2>
-            <RadioGroup class="home-switch directory-switch" aria-label="Theme layout">
-              <label><input type="radio" name="layout" value="grid" checked /><Icon name="grid-2x2" size="sm" /> Grid</label>
-              <label><input type="radio" name="layout" value="list" /><Icon name="list" size="sm" /> List</label>
-            </RadioGroup>
-          </div>
-          <ul class="home-theme-grid">
-            {products.map((product, index) => (
-              <li data-product={product.slug}>
-                <Link class="home-tool-link" variant="inherit" href={`/${product.slug}/`} aria-label={`View the ${product.name} theme`}>
-                  <div class="home-tool-preview">
-                    <Image class="home-tool-backdrop" src={backdrops[index % backdrops.length]} alt="" widths={[480, 800, 1200]} sizes="(max-width: 42rem) 92vw, (max-width: 64rem) 46vw, 27rem" loading="lazy" />
-                    <ThemeCardPreview slug={product.slug} name={product.name} />
-                  </div>
-                  <h3>{product.name}</h3>
-                  <p>{product.summary}</p>
-                  <span class="home-tool-action" aria-hidden="true"><Icon name="arrow-up-right" /></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div class="home-directory-foot">
-            <p>VS Code, Chrome, and Obsidian show screenshots. Other app previews are illustrations.</p>
-            <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme/issues/new?template=feature_request.yml" newTab>Request a theme <Icon name="arrow-up-right" /></Link>
-          </div>
-        </section>
+      <section id="assets" class="home-assets" aria-labelledby="assets-title">
+        <div class="mono-shell home-section-heading">
+          <h2 id="assets-title" class="mono-heading">Wallpapers</h2>
+          <Link class="mono-text-link" variant="inherit" href="/gallery/">View gallery <Icon name="arrow-right" /></Link>
+        </div>
+        <ul class="home-wallpaper-grid">
+          {featuredWallpapers.map(wallpaper => (
+            <li class="home-wallpaper">
+              <Link class="mono-frame home-wallpaper-image" variant="inherit" href={`/gallery/${wallpaper.name.toLowerCase()}/`} aria-label={`Explore ${wallpaper.name} wallpapers`}>
+                <Image src={wallpaper.image} alt={wallpaper.description} widths={[480, 800, 1200]} sizes="(max-width: 52rem) 100vw, 34vw" loading="lazy" />
+              </Link>
+              <div class="home-wallpaper-caption">
+                <h3>{wallpaper.name}</h3>
+                <p>{wallpaper.collection}, {wallpaper.edition.toLowerCase()} desktop, 3840 × 2160 WEBP</p>
+                <ButtonLink class="home-wallpaper-download" variant="unstyled" href={wallpaper.download} download={wallpaper.filename} aria-label={`Download ${wallpaper.name} ${wallpaper.edition.toLowerCase()} desktop wallpaper`}><Icon name="download" /></ButtonLink>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <section id="assets" class="mono-shell home-section home-assets" aria-labelledby="assets-title">
-          <div class="home-section-heading">
-            <h2 id="assets-title" class="mono-heading">Wallpapers</h2>
-            <Link class="mono-text-link" variant="inherit" href="/gallery/">View gallery <Icon name="arrow-right" /></Link>
+      <section id="packages" class="home-packages" aria-labelledby="packages-title">
+        <div class="mono-shell home-package-layout">
+          <div class="home-package-copy">
+            <MonoHeading title="Use the palette" headingId="packages-title" />
+            <p>Bring the colors, typography, and syntax highlighting into your own project with <code>@santi020k/theme</code> {version}.</p>
+            <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme/tree/main/packages/theme" newTab>Package documentation <Icon name="arrow-up-right" /></Link>
           </div>
-          <ul class="home-wallpaper-grid" data-mono-reveal="stagger">
-            {featuredWallpapers.map(wallpaper => (
-              <li class="home-wallpaper">
-                <Link class="mono-frame home-wallpaper-image" variant="inherit" href={`/gallery/${wallpaper.name.toLowerCase()}/`} aria-label={`Explore ${wallpaper.name} wallpapers`} data-mono-curtain-frame>
-                  <Image src={wallpaper.image} alt={wallpaper.description} widths={[480, 800, 1200]} sizes="(max-width: 767px) 92vw, 30vw" loading="lazy" />
-                </Link>
-                <div class="home-wallpaper-heading">
-                  <h3>{wallpaper.name}</h3>
-                  <ButtonLink class="home-wallpaper-download" variant="unstyled" href={wallpaper.download} download={wallpaper.filename} aria-label={`Download ${wallpaper.name} ${wallpaper.edition.toLowerCase()} desktop wallpaper`}><Icon name="download" /></ButtonLink>
-                </div>
-                <p>{wallpaper.collection} · {wallpaper.edition} desktop · 3840 × 2160 · WEBP</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="packages" class="mono-shell home-section" aria-labelledby="packages-title">
-          <div class="home-package-layout">
-            <div class="home-package-copy">
-              <MonoHeading label="@santi020k/theme" title="Use the palette." headingId="packages-title" />
-              <p>Bring the colors, typography, and syntax highlighting into your own project.</p>
-              <Link class="mono-text-link" variant="inherit" href="https://github.com/santi020k/santi020k-theme/tree/main/packages/theme" newTab>Package documentation <Icon name="arrow-up-right" /></Link>
-            </div>
-            <div class="home-package-code">
-              <Code variant="block" label="Install with pnpm" wrap code="pnpm add @santi020k/theme" copy copyLabel="Copy install command" theme="santi020k" />
-              <Code variant="block" label="Import CSS tokens" wrap code="@import '@santi020k/theme/tokens.css';" copy copyLabel="Copy CSS import" theme="santi020k" />
-            </div>
+          <div class="home-package-code">
+            <Code variant="block" label="Install with pnpm" wrap code="pnpm add @santi020k/theme" copy copyLabel="Copy install command" theme="santi020k" />
+            <Code variant="block" label="Import CSS tokens" wrap code="@import '@santi020k/theme/tokens.css';" copy copyLabel="Copy CSS import" theme="santi020k" />
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
     <SharedFooter />

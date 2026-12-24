@@ -2,10 +2,25 @@
   "name": "@santi020k/theme",
   "version": "5.0.1",
   "description": "Santi020k design tokens and shared brand assets for websites, apps, and theme surfaces.",
+  "homepage": "https://theme.santi020k.com",
+  "bugs": {
+    "url": "https://github.com/santi020k/santi020k-theme/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/santi020k/santi020k-theme",
+    "directory": "packages/theme"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/santi020k"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Santiago Molina",
+    "url": "https://santi020k.com"
+  },
   "type": "module",
-  "main": "./index.js",
-  "module": "./index.js",
-  "types": "./index.d.ts",
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -36,6 +51,9 @@
     "./docs/*": "./docs/*",
     "./package.json": "./package.json"
   },
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
   "files": [
     "assets/banners",
     "assets/chrome",
@@ -60,36 +78,18 @@
   ],
   "scripts": {
     "build": "node --check index.js && node --check shiki.js && node --check site.js && node --check tailwind.js",
-    "validate": "pnpm run build && pnpm run check:package-size",
-    "check:package-size": "node scripts/check-package-size.mjs"
+    "check:package-size": "node scripts/check-package-size.mjs",
+    "validate": "pnpm run build && pnpm run check:package-size"
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
     "@santi020k/theme-core": "workspace:^"
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.18.0"
   },
-  "packageManager": "pnpm@10.34.6",
-  "license": "MIT",
-  "author": {
-    "name": "Santiago Molina",
-    "url": "https://santi020k.com"
-  },
-  "funding": {
-    "type": "github",
-    "url": "https://github.com/sponsors/santi020k"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/santi020k/santi020k-theme",
-    "directory": "packages/theme"
-  },
-  "bugs": {
-    "url": "https://github.com/santi020k/santi020k-theme/issues"
-  },
-  "homepage": "https://theme.santi020k.com"
+  "publishConfig": {
+    "access": "public"
+  }
 }

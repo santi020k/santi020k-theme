@@ -6,7 +6,7 @@ const plan = planScope({
   base: process.env.CI_BASE_SHA,
   head: process.env.CI_HEAD_SHA || 'HEAD',
   comparison: process.env.CI_COMPARISON || undefined,
-  full: process.argv.includes('--full'),
+  full: process.argv.includes('--full')
 })
 
 const tasks = selectValidationTasks(plan)

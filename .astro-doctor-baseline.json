@@ -1,0 +1,35 @@
+{
+  "$schema": "https://doctor.santi020k.com/schema/baseline.json",
+  "version": 2,
+  "generatedAt": "2026-12-18T01:18:19.718Z",
+  "entries": [
+    {
+      "fingerprint": "apps/vscode-website/src/pages/index.astro\u0000astro-doctor/no-set-html\u0000warning\u0000dangerousHtml",
+      "count": 2
+    },
+    {
+      "fingerprint": "apps/website/src/components/BannerWorkspace.astro\u0000astro-doctor/use-astro-image\u0000warning\u0000useAstroImage",
+      "count": 1
+    },
+    {
+      "fingerprint": "apps/website/src/components/GalleryPage.astro\u0000astro-doctor/use-astro-image\u0000warning\u0000useAstroImage",
+      "count": 6
+    },
+    {
+      "fingerprint": "apps/website/src/components/WallpaperWorkspace.astro\u0000astro-doctor/use-astro-image\u0000warning\u0000useAstroImage",
+      "count": 1
+    },
+    {
+      "fingerprint": "apps/website/src/pages/gallery/[slug].astro\u0000astro-doctor/use-astro-image\u0000warning\u0000useAstroImage",
+      "count": 2
+    },
+    {
+      "fingerprint": "apps/website/src/pages/gallery/appearance.astro\u0000astro-doctor/use-astro-image\u0000warning\u0000useAstroImage",
+      "count": 4
+    },
+    {
+      "fingerprint": "apps/website/src/pages/gallery/banners/[slug].astro\u0000astro-doctor/use-astro-image\u0000warning\u0000useAstroImage",
+      "count": 2
+    }
+  ]
+}

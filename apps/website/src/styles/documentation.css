@@ -23,7 +23,7 @@
 .documentation-page .preview-controls:has(button[data-preview-theme]) {
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem 1.25rem;
+  gap: 0.25rem 1.25rem;
   width: 100%;
   padding: 0;
   border: 0;
@@ -37,14 +37,14 @@
 .documentation-page button[data-preview-theme] {
   min-height: var(--site-control-min-height);
   max-width: 100%;
-  padding: .75rem .25rem;
+  padding: 0.75rem 0.25rem;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   color: var(--site-ink-soft);
-  font: 500 .8125rem/1.4 var(--santi020k-font-sans);
+  font: 500 0.8125rem / 1.4 var(--santi020k-font-sans);
   white-space: normal;
   text-align: start;
   cursor: pointer;
@@ -58,7 +58,9 @@
   box-shadow: none;
 }
 
-.documentation-page :is([role="tab"], button[data-preview-theme]):hover { color: var(--site-ink); }
+.documentation-page :is([role="tab"], button[data-preview-theme]):hover {
+  color: var(--site-ink);
+}
 .documentation-page :is([role="tab"], [role="tabpanel"], button[data-preview-theme]):focus-visible {
   outline: 2px solid var(--site-brand);
   outline-offset: 3px;
@@ -86,8 +88,12 @@
   overflow: visible;
 }
 
-.documentation-page [data-slot="code-tabs"] [role="tabpanel"] { padding: 1rem 0 0; }
-.documentation-page [data-slot="code-tabs"] [data-slot="code"] { margin: 0; }
+.documentation-page [data-slot="code-tabs"] [role="tabpanel"] {
+  padding: 1rem 0 0;
+}
+.documentation-page [data-slot="code-tabs"] [data-slot="code"] {
+  margin: 0;
+}
 
 /* Keep long commands and preset strings from scrolling behind the copy button. */
 [data-slot="code-tabs"] figure[data-slot="code"] {
@@ -117,7 +123,10 @@
 }
 
 /* Documentation groups use open rows; code and callouts keep one useful surface. */
-.documentation-page .docs-card-grid { grid-template-columns: 1fr; gap: 0; }
+.documentation-page .docs-card-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
 .documentation-page .docs-card-grid > :is(a, article),
 .documentation-page .docs-link-list > a {
   padding: 1.5rem 0;
@@ -127,11 +136,23 @@
   background: transparent;
   box-shadow: none;
 }
-.documentation-page .docs-card-grid span { margin-bottom: .75rem; }
-.documentation-page .docs-content h3 { font-weight: 500; line-height: 1.5; }
-.documentation-page :is(.docs-definition-list, .docs-command-list) dt { font-weight: 500; }
-.documentation-page .docs-command-list > div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-.documentation-page .docs-content :not(pre) > code { overflow-wrap: anywhere; }
+.documentation-page .docs-card-grid span {
+  margin-bottom: 0.75rem;
+}
+.documentation-page .docs-content h3 {
+  font-weight: 500;
+  line-height: 1.5;
+}
+.documentation-page :is(.docs-definition-list, .docs-command-list) dt {
+  font-weight: 500;
+}
+.documentation-page .docs-command-list > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.documentation-page .docs-content :not(pre) > code {
+  overflow-wrap: anywhere;
+}
 .documentation-page .docs-pagination a {
   min-height: var(--site-control-min-height);
   padding: 1.25rem 0;
@@ -139,14 +160,32 @@
   border-top: 1px solid var(--site-line);
   border-radius: 0;
 }
-.documentation-page .docs-pagination b { color: var(--site-ink); font-weight: 500; }
-.documentation-page :is(.docs-toc b, .docs-callout b) { font-weight: 500; }
-.documentation-page .docs-download-table { border: 0; border-radius: 0; }
-.documentation-page .docs-download-table > div { background: transparent; padding: .75rem 0; align-items: center; }
-.documentation-page .docs-download-table a { display: inline-flex; align-items: center; min-height: var(--site-control-min-height); }
+.documentation-page .docs-pagination b {
+  color: var(--site-ink);
+  font-weight: 500;
+}
+.documentation-page :is(.docs-toc b, .docs-callout b) {
+  font-weight: 500;
+}
+.documentation-page .docs-download-table {
+  border: 0;
+  border-radius: 0;
+}
+.documentation-page .docs-download-table > div {
+  background: transparent;
+  padding: 0.75rem 0;
+  align-items: center;
+}
+.documentation-page .docs-download-table a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--site-control-min-height);
+}
 
 @media (max-width: 767px) {
-  .documentation-page .hero-copy > h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+  .documentation-page .hero-copy > h1 {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
 }
 
 :is(.documentation-page, [data-slot="code-tabs"]) [data-slot="code"] [data-ui-code-copy] {
@@ -160,11 +199,3 @@
   outline: 2px solid var(--site-brand);
   outline-offset: 2px;
 }
-
-/* Palette sections share the full-width swatch layout from the visual guide. */
-.documentation-page .palette-section { display: block; }
-.documentation-page .palette-section > div:first-child { max-width: 46rem; margin-bottom: var(--site-heading-gap); }
-.documentation-page .palette-section h2 { max-width: none; }
-.documentation-page .palette-variants { display: grid; gap: var(--site-heading-gap); }
-.documentation-page .palette-variant > h3 { margin: 0 0 1.5rem; font-size: 1.5rem; font-weight: 500; color: var(--site-ink); }
-.documentation-page .palette-variant-meta { margin: 0 0 2rem; color: var(--site-ink-soft); font-size: .8125rem; }

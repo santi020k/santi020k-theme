@@ -39,7 +39,7 @@
 
 ## Release Notes
 
-<!-- Link or mention the changeset. Use "skip-changelog" only for non-user-visible work. -->
+<!-- Link or mention the change file. Use "skip-changelog" only for non-user-visible work. -->
 
-- [ ] Changeset added for user-visible package changes.
-- [ ] No changeset needed, reason:
+- [ ] Change file added for user-visible package changes.
+- [ ] No change file needed, reason:

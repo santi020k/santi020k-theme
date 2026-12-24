@@ -25,25 +25,37 @@ test('the release uploads one VSIX with OIDC for Marketplace and a separate Open
 
     await writeFile(join(cwd, 'fetch.mjs'), 'globalThis.fetch = async () => Response.json({ allVersions: {} })')
 
-    await writeFile(join(cwd, 'pnpm'), `#!/bin/sh
+    await writeFile(
+      join(cwd, 'pnpm'),
+      `#!/bin/sh
 case "$*" in
   "exec vsce show santi020k.santi020k-theme --json") echo '{"versions":[]}' ;;
   "exec ovsx publish "*) test -n "$OVSX_PAT" || exit 1; echo "$*" >> calls ;;
   *) echo "$*" >> calls ;;
 esac
-`, { mode: 0o755 })
+`,
+      { mode: 0o755 }
+    )
 
-    await exec(process.execPath, ['--import', join(cwd, 'fetch.mjs'), join(extension, 'scripts/publish-registries.mjs'), '--validated'], {
-      cwd,
-      env: {
-        PATH: `${cwd}:/usr/bin:/bin`, CI: 'true', GITHUB_ACTIONS: 'true', OVSX_PAT: 'fixture',
-        ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.invalid/token', ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'fixture',
-      },
-    })
+    await exec(
+      process.execPath,
+      ['--import', join(cwd, 'fetch.mjs'), join(extension, 'scripts/publish-registries.mjs'), '--validated'],
+      {
+        cwd,
+        env: {
+          PATH: `${cwd}:/usr/bin:/bin`,
+          CI: 'true',
+          GITHUB_ACTIONS: 'true',
+          OVSX_PAT: 'fixture',
+          ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.invalid/token',
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'fixture'
+        }
+      }
+    )
 
     expect((await readFile(join(cwd, 'calls'), 'utf8')).trim().split('\n')).toEqual([
       `exec vsce publish --oidc --packagePath ${vsix} --skip-duplicate`,
-      `exec ovsx publish ${vsix} --skip-duplicate`,
+      `exec ovsx publish ${vsix} --skip-duplicate`
     ])
   } finally {
     await rm(cwd, { recursive: true, force: true })

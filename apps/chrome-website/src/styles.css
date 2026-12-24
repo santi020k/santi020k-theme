@@ -1,6 +1,5 @@
-/* Chrome follows the v4 Monochrome studio voice (website/src/styles/mono.css): a whitesmoke
-   stage, then one white sheet with the screenshot frame, the browser preview, the principles,
-   the palette, and the store listings. The preview keeps the theme's real manifest colors. */
+/* Chrome uses the shared primitives in website/src/styles/mono.css. The browser preview keeps the
+   theme's real manifest colors and the browser's own round shapes. */
 
 /* ─── Base ─────────────────────────────────────────────────────────────────── */
 * {
@@ -55,7 +54,6 @@ button:focus-visible {
 
 .chrome-page code {
   padding: 0.1em 0.375em;
-  border-radius: 0.25rem;
   background: var(--site-surface);
   color: var(--site-ink);
   font-family: var(--santi020k-font-mono);
@@ -64,26 +62,21 @@ button:focus-visible {
 
 /* ─── Sheet ────────────────────────────────────────────────────────────────── */
 .chrome-sheet {
-  padding-block: clamp(3rem, 6vw, 5rem) calc(var(--mono-arc-flat) + clamp(4rem, 8vw, 7rem));
+  padding-block: clamp(2.5rem, 5vw, 4rem) var(--mono-section);
 }
 
 .chrome-hero-art {
-  margin-block: 0;
+  margin: 0;
 }
 
-.chrome-hero-frame {
-  padding: clamp(1rem, 4vw, 3.5rem);
-}
-
-/* The shared preview draws its own caption; the frame is the only surface around it. */
-.chrome-hero-frame .family-preview-stage,
-.chrome-hero-frame .family-preview-caption {
-  max-width: 64rem;
-  margin-inline: auto;
+.chrome-hero-art figcaption {
+  margin-top: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .chrome-section {
-  padding-top: clamp(5rem, 10vw, 9rem);
+  padding-top: var(--mono-section);
   scroll-margin-top: 6rem;
 }
 
@@ -96,15 +89,9 @@ button:focus-visible {
 }
 
 .chrome-preview-control.is-active {
-  --pill-bg: var(--site-ink);
-  --pill-fg: var(--theme-bg);
-  --pill-shadow: none;
-}
-
-.chrome-preview-frame {
-  display: grid;
-  place-items: center;
-  padding: clamp(1rem, 5vw, 4.5rem);
+  --button-bg: var(--site-heading);
+  --button-fg: var(--theme-bg);
+  --button-line: transparent;
 }
 
 /* Colors come from packages/santi020k-chrome-theme/manifest*.json. */
@@ -125,7 +112,6 @@ button:focus-visible {
   --chrome-faint: var(--chrome-dark-faint);
   --chrome-link: var(--chrome-dark-link);
   width: 100%;
-  max-width: 54rem;
   overflow: hidden;
   border: 1px solid var(--chrome-control);
   border-radius: var(--mono-radius);
@@ -191,7 +177,9 @@ button:focus-visible {
   overflow: visible;
   background: var(--chrome-toolbar);
   color: var(--chrome-title);
-  transition: background-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 .bm-tab--inactive {
@@ -199,7 +187,10 @@ button:focus-visible {
   border-bottom: 0;
   background: var(--chrome-tab-bg);
   color: var(--chrome-muted);
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
 }
 
 .bm-tab-favicon {
@@ -271,7 +262,9 @@ button:focus-visible {
   background: var(--chrome-omnibox);
   color: var(--chrome-soft);
   font-size: 0.82rem;
-  transition: background-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 .bm-omnibox-url {
@@ -305,7 +298,10 @@ button:focus-visible {
   background: var(--chrome-toolbar);
   color: var(--chrome-text);
   font-size: 0.74rem;
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
 }
 
 .bm-bookmark {
@@ -345,7 +341,10 @@ button:focus-visible {
   background: var(--chrome-panel);
   color: var(--chrome-faint);
   font-size: 0.9rem;
-  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
 }
 
 .bm-ntp-shortcuts {
@@ -377,10 +376,13 @@ button:focus-visible {
   color: var(--chrome-link);
   font-size: 1.1rem;
   font-weight: 600;
-  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
 }
 
-/* ─── Principles: ruled index rows ─────────────────────────────────────────── */
+/* ─── Principles ─────────────────────────────────────────── */
 .chrome-rows {
   margin: 0;
   padding: 0;
@@ -390,20 +392,20 @@ button:focus-visible {
 
 .chrome-row {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   align-items: baseline;
-  gap: 0.75rem var(--mono-gutter);
-  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  gap: 0.5rem var(--mono-gutter);
+  padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
   border-bottom: 1px solid var(--site-line);
 }
 
 .chrome-row h3 {
   margin: 0;
-  color: var(--site-ink);
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  color: var(--site-heading);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
 .chrome-row p {
@@ -445,11 +447,11 @@ button:focus-visible {
 
 .chrome-install-option h3 {
   margin: 0;
-  color: var(--site-ink);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--site-heading);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -497,11 +499,7 @@ button:focus-visible {
 /* ─── Responsive ───────────────────────────────────────────────────────────── */
 @media (max-width: 52rem) {
   .chrome-row {
-    grid-template-columns: 3rem minmax(0, 1fr);
-  }
-
-  .chrome-row p {
-    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -534,14 +532,6 @@ button:focus-visible {
 }
 
 @media (max-width: 30rem) {
-  .chrome-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .chrome-row p {
-    grid-column: auto;
-  }
-
   .bm-nav-btns span:nth-child(n + 2) {
     display: none;
   }
@@ -569,7 +559,7 @@ button:focus-visible {
 }
 
 @media (forced-colors: active) {
-  /* A highlighted pill can leave the nested label on a canvas-colored backplate. */
+  /* A highlighted button can leave the nested label on a canvas-colored backplate. */
   .chrome-preview-control[aria-pressed="true"] {
     text-decoration: underline 2px;
     text-underline-offset: 0.25em;

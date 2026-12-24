@@ -1,20 +1,11 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "agentGuidance": false,
-  "globalEnv": [
-    "CI",
-    "OVSX_PAT",
-    "STARSHIP_BIN",
-    "VITEST",
-    "REQUIRE_NATIVE_NEOVIM"
-  ],
+  "globalEnv": ["CI", "OVSX_PAT", "STARSHIP_BIN", "VITEST", "REQUIRE_NATIVE_NEOVIM"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [
-        "dist/**",
-        "themes/**"
-      ],
+      "outputs": ["dist/**", "themes/**"],
       "outputLogs": "errors-only"
     },
     "@santi020k/theme#build": {
@@ -44,10 +35,7 @@
         "windows-terminal/**"
       ],
       "outputLogs": "errors-only",
-      "dependsOn": [
-        "^build",
-        "santi020k-theme#build"
-      ]
+      "dependsOn": ["^build", "santi020k-theme#build"]
     },
     "santi020k-zed-theme#build": {
       "inputs": [
@@ -57,10 +45,7 @@
       ],
       "outputs": ["themes/santi020k.json"],
       "outputLogs": "errors-only",
-      "dependsOn": [
-        "^build",
-        "santi020k-theme#build"
-      ]
+      "dependsOn": ["^build", "santi020k-theme#build"]
     },
     "dev": {
       "cache": false,
@@ -158,10 +143,7 @@
       ]
     },
     "@santi020k/santi020k-terminal-theme-website#build": {
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/apps/website/src/**"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/website/src/**"],
       "outputs": ["dist/**"],
       "outputLogs": "errors-only",
       "dependsOn": ["^build"]
@@ -207,11 +189,7 @@
         "$TURBO_ROOT$/scripts/lib/color-contrast.mjs",
         "$TURBO_ROOT$/packages/santi020k-theme/src/tokens/vscode/base-themes/**"
       ],
-      "outputs": [
-        "theme.css",
-        "manifest.json",
-        "versions.json"
-      ],
+      "outputs": ["theme.css", "manifest.json", "versions.json"],
       "outputLogs": "errors-only"
     },
     "santi020k-neovim-theme#build": {
@@ -221,9 +199,7 @@
         "$TURBO_ROOT$/scripts/lib/color-contrast.mjs",
         "$TURBO_ROOT$/packages/santi020k-theme/src/tokens/vscode/base-themes/**"
       ],
-      "outputs": [
-        "colors/**"
-      ],
+      "outputs": ["colors/**"],
       "outputLogs": "errors-only"
     },
     "santi020k-xcode-theme#build": {

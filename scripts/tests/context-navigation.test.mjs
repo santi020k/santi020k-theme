@@ -11,13 +11,24 @@ class NavigationLink extends EventTarget {
     this.attributes = new Map()
   }
 
-  setAttribute(name, value) { this.attributes.set(name, value) }
-  removeAttribute(name) { this.attributes.delete(name) }
+  setAttribute(name, value) {
+    this.attributes.set(name, value)
+  }
+  removeAttribute(name) {
+    this.attributes.delete(name)
+  }
 }
 
-const setup = (path = '/vscode/', hash = '') => {
+const setup = (path = '/vscode/', hash = '', row = {}) => {
   const links = ['Overview', 'Variants', 'Settings', 'Palette', 'Missing', 'Other'].map((label, index) => {
-    const href = ['/vscode/', '/vscode/#variants', '/vscode/#settings', '/vscode/#palette', '/vscode/#missing', '/terminal/'][index]
+    const href = [
+      '/vscode/',
+      '/vscode/#variants',
+      '/vscode/#settings',
+      '/vscode/#palette',
+      '/vscode/#missing',
+      '/terminal/'
+    ][index]
     const link = new NavigationLink(href)
 
     link.label = label
@@ -25,18 +36,40 @@ const setup = (path = '/vscode/', hash = '') => {
     return link
   })
 
-  const sections = new Map(['variants', 'settings', 'palette'].map((id, index) => [id, {
-    top: 500 + index * 500,
-    margin: 80,
-    getBoundingClientRect() { return { top: this.top } },
-  }]))
+  const sections = new Map(
+    ['variants', 'settings', 'palette'].map((id, index) => [
+      id,
+      {
+        top: 500 + index * 500,
+        margin: 80,
+        getBoundingClientRect() {
+          return { top: this.top }
+        }
+      }
+    ])
+  )
+
+  // Tabs are 100px wide, one after the other, in a row that starts at the left edge of the screen.
+  const navigation = {
+    scrollLeft: 0,
+    ...row,
+    querySelectorAll: () => links,
+    querySelector: () => {
+      const index = links.findIndex(link => link.attributes.has('aria-current'))
+
+      if (index < 0) return null
+
+      return { getBoundingClientRect: () => ({ left: index * 100 - navigation.scrollLeft, width: 100 }) }
+    },
+    getBoundingClientRect: () => ({ left: 0, width: navigation.clientWidth })
+  }
 
   const document = {
     documentElement: { padding: 148 },
-    querySelector: selector => selector.endsWith('nav')
-      ? { querySelectorAll: () => links }
-      : { getBoundingClientRect: () => ({ bottom: 140 }) },
-    getElementById: id => sections.get(id) ?? null,
+    fonts: { ready: Promise.resolve() },
+    querySelector: selector =>
+      selector.endsWith('nav') ? navigation : { getBoundingClientRect: () => ({ bottom: 140 }) },
+    getElementById: id => sections.get(id) ?? null
   }
 
   const window = new EventTarget()
@@ -50,13 +83,18 @@ const setup = (path = '/vscode/', hash = '') => {
     return 1
   })
 
-  window.cancelAnimationFrame = vi.fn(() => { pending = undefined })
+  window.cancelAnimationFrame = vi.fn(() => {
+    pending = undefined
+  })
 
   vi.stubGlobal('document', document)
 
   vi.stubGlobal('window', window)
 
-  vi.stubGlobal('getComputedStyle', element => ({ scrollPaddingTop: `${element.padding ?? 0}px`, scrollMarginTop: `${element.margin ?? 0}px` }))
+  vi.stubGlobal('getComputedStyle', element => ({
+    scrollPaddingTop: `${element.padding ?? 0}px`,
+    scrollMarginTop: `${element.margin ?? 0}px`
+  }))
 
   const controller = new AbortController()
   const dispose = bindContextNavigation(controller.signal)
@@ -71,7 +109,7 @@ const setup = (path = '/vscode/', hash = '') => {
 
   const active = () => links.filter(link => link.attributes.has('aria-current')).map(link => link.label)
 
-  return { links, sections, window, controller, dispose, flush, active }
+  return { links, navigation, sections, window, controller, dispose, flush, active }
 }
 
 afterEach(() => vi.unstubAllGlobals())
@@ -107,6 +145,40 @@ describe('product section navigation', () => {
     expect(page.active()).toEqual(['Overview'])
 
     expect(page.links[0].attributes.get('aria-current')).toBe('page')
+  })
+
+  it('centers the current tab when the row scrolls sideways', () => {
+    const page = setup('/vscode/', '#palette', { clientWidth: 280, scrollWidth: 600 })
+
+    expect(page.active()).toEqual(['Palette'])
+
+    expect(page.navigation.scrollLeft).toBe(210)
+  })
+
+  it('measures the tabs again once the web font has loaded', async () => {
+    const page = setup('/vscode/', '#palette', { clientWidth: 280, scrollWidth: 600 })
+
+    page.navigation.scrollLeft = 0
+
+    await Promise.resolve()
+
+    expect(page.navigation.scrollLeft).toBe(210)
+
+    const left = setup('/vscode/', '#palette', { clientWidth: 280, scrollWidth: 600 })
+
+    left.controller.abort()
+
+    left.navigation.scrollLeft = 0
+
+    await Promise.resolve()
+
+    expect(left.navigation.scrollLeft).toBe(0)
+  })
+
+  it('leaves the row alone when every tab fits', () => {
+    const page = setup('/vscode/', '#palette', { clientWidth: 800, scrollWidth: 800 })
+
+    expect(page.navigation.scrollLeft).toBe(0)
   })
 
   it('highlights ordinary link activation immediately without changing native navigation', () => {
@@ -197,7 +269,7 @@ describe('section anchor offset', () => {
     const style = {
       getPropertyValue: name => properties.get(name) ?? '',
       setProperty: (name, value) => properties.set(name, value),
-      removeProperty: name => properties.delete(name),
+      removeProperty: name => properties.delete(name)
     }
 
     let height = 140
@@ -208,11 +280,16 @@ describe('section anchor offset', () => {
 
     vi.stubGlobal('document', { documentElement: { style }, querySelector: () => header })
 
-    vi.stubGlobal('ResizeObserver', class {
-      constructor(callback) { resize = callback }
-      observe = observe
-      disconnect = disconnect
-    })
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback) {
+          resize = callback
+        }
+        observe = observe
+        disconnect = disconnect
+      }
+    )
 
     const dispose = bindHeaderScrollOffset()
 

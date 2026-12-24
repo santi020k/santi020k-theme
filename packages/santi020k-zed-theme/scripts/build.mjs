@@ -9,9 +9,7 @@ const outputPath = resolve(root, 'themes', 'santi020k.json')
 const stripJsonComments = raw => raw.replaceAll(/\/\*[\s\S]*?\*\//g, '').replaceAll(/^\s*\/\/.*$/gm, '')
 
 const readVSCodeTheme = variant => {
-  const path = resolve(
-    vscodeThemeRoot, `santi020k-${variant}-color-theme.json`
-  )
+  const path = resolve(vscodeThemeRoot, `santi020k-${variant}-color-theme.json`)
 
   const raw = readFileSync(path, 'utf8')
 
@@ -27,8 +25,7 @@ const getSemanticColor = (semanticTokenColors, token, fallback = null) => {
 
   if (typeof value === 'string') return value
 
-  if (typeof value === 'object' && 'foreground' in value)
-    return value.foreground ?? fallback
+  if (typeof value === 'object' && 'foreground' in value) return value.foreground ?? fallback
 
   return fallback
 }
@@ -77,102 +74,66 @@ const buildTheme = variant => {
       background: hex(colors, 'editor.background'),
       'background.appearance': 'opaque',
       border: hex(colors, 'editorGroup.border', hex(colors, 'panel.border')),
-      'border.disabled': hex(
-        colors, 'window.inactiveBorder', hex(colors, 'panel.border')
-      ),
-      'border.focused': hex(
-        colors, 'focusBorder', hex(colors, 'tab.activeBorder')
-      ),
+      'border.disabled': hex(colors, 'window.inactiveBorder', hex(colors, 'panel.border')),
+      'border.focused': hex(colors, 'focusBorder', hex(colors, 'tab.activeBorder')),
       'border.selected': hex(colors, 'focusBorder'),
       'border.transparent': '#00000000',
-      'border.variant': hex(
-        colors, 'tab.border', hex(colors, 'sideBar.border')
-      ),
+      'border.variant': hex(colors, 'tab.border', hex(colors, 'sideBar.border')),
       conflict: palette.warning,
       'conflict.background': hex(
-        colors, 'mergeEditor.conflict.input1.background', hex(colors, 'editor.lineHighlightBackground')
+        colors,
+        'mergeEditor.conflict.input1.background',
+        hex(colors, 'editor.lineHighlightBackground')
       ),
       'conflict.border': hex(
-        colors, 'mergeEditor.conflict.unhandledFocused.border', hex(colors, 'editorError.foreground')
+        colors,
+        'mergeEditor.conflict.unhandledFocused.border',
+        hex(colors, 'editorError.foreground')
       ),
       created: palette.success,
-      'created.background': hex(
-        colors, 'diffEditor.insertedLineBackground', hex(colors, 'terminal.ansiGreen')
-      ),
-      'created.border': hex(
-        colors, 'editorGutter.addedBackground', hex(colors, 'terminal.ansiGreen')
-      ),
+      'created.background': hex(colors, 'diffEditor.insertedLineBackground', hex(colors, 'terminal.ansiGreen')),
+      'created.border': hex(colors, 'editorGutter.addedBackground', hex(colors, 'terminal.ansiGreen')),
       deleted: palette.error,
-      'deleted.background': hex(
-        colors, 'diffEditor.removedLineBackground', hex(colors, 'terminal.ansiRed')
-      ),
-      'deleted.border': hex(
-        colors, 'editorGutter.deletedBackground', hex(colors, 'terminal.ansiRed')
-      ),
-      'drop_target.background': hex(
-        colors, 'editorGroup.dropBackground', hex(colors, 'selection.background')
-      ),
-      'editor.active_line.background': hex(
-        colors, 'editor.lineHighlightBackground'
-      ),
-      'editor.active_line_number': hex(
-        colors, 'editorLineNumber.activeForeground'
-      ),
-      'editor.active_wrap_guide': hex(
-        colors, 'editorIndentGuide.activeBackground1'
-      ),
+      'deleted.background': hex(colors, 'diffEditor.removedLineBackground', hex(colors, 'terminal.ansiRed')),
+      'deleted.border': hex(colors, 'editorGutter.deletedBackground', hex(colors, 'terminal.ansiRed')),
+      'drop_target.background': hex(colors, 'editorGroup.dropBackground', hex(colors, 'selection.background')),
+      'editor.active_line.background': hex(colors, 'editor.lineHighlightBackground'),
+      'editor.active_line_number': hex(colors, 'editorLineNumber.activeForeground'),
+      'editor.active_wrap_guide': hex(colors, 'editorIndentGuide.activeBackground1'),
       'editor.background': hex(colors, 'editor.background'),
-      'editor.document_highlight.bracket_background': hex(
-        colors, 'editorBracketMatch.background'
-      ),
+      'editor.document_highlight.bracket_background': hex(colors, 'editorBracketMatch.background'),
       'editor.document_highlight.read_background': hex(colors, 'editor.wordHighlightBackground'),
       'editor.document_highlight.write_background': hex(colors, 'editor.wordHighlightStrongBackground'),
       'editor.foreground': hex(colors, 'editor.foreground'),
       'editor.gutter.background': hex(colors, 'editor.background'),
-      'editor.highlighted_line.background': hex(
-        colors, 'editor.lineHighlightBackground'
-      ),
+      'editor.highlighted_line.background': hex(colors, 'editor.lineHighlightBackground'),
       'editor.indent_guide': hex(colors, 'editorIndentGuide.background1'),
-      'editor.indent_guide_active': hex(
-        colors, 'editorIndentGuide.activeBackground1'
-      ),
+      'editor.indent_guide_active': hex(colors, 'editorIndentGuide.activeBackground1'),
       'editor.invisible': palette.whitespace,
       'editor.line_number': hex(colors, 'editorLineNumber.foreground'),
       'editor.subheader.background': hex(
-        colors, 'sideBarSectionHeader.background', hex(colors, 'panelSectionHeader.background')
+        colors,
+        'sideBarSectionHeader.background',
+        hex(colors, 'panelSectionHeader.background')
       ),
       'editor.wrap_guide': hex(colors, 'editorRuler.foreground'),
       'element.active': hex(colors, 'list.inactiveSelectionBackground'),
-      'element.background': hex(
-        colors, 'editorWidget.background', hex(colors, 'sideBar.background')
-      ),
-      'element.disabled': hex(
-        colors, 'sideBar.background', hex(colors, 'window.inactiveBorder')
-      ),
-      'element.hover': hex(
-        colors, 'list.hoverBackground', hex(colors, 'tab.hoverBackground')
-      ),
+      'element.background': hex(colors, 'editorWidget.background', hex(colors, 'sideBar.background')),
+      'element.disabled': hex(colors, 'sideBar.background', hex(colors, 'window.inactiveBorder')),
+      'element.hover': hex(colors, 'list.hoverBackground', hex(colors, 'tab.hoverBackground')),
       'element.selected': hex(colors, 'list.activeSelectionBackground'),
-      'elevated_surface.background': hex(
-        colors, 'editorWidget.background', hex(colors, 'menu.background')
-      ),
+      'elevated_surface.background': hex(colors, 'editorWidget.background', hex(colors, 'menu.background')),
       error: palette.error,
-      'error.background': hex(
-        colors, 'diffEditor.removedLineBackground', hex(colors, 'terminal.ansiRed')
-      ),
+      'error.background': hex(colors, 'diffEditor.removedLineBackground', hex(colors, 'terminal.ansiRed')),
       'error.border': hex(colors, 'editorError.foreground'),
       'ghost_element.active': hex(colors, 'list.inactiveSelectionBackground'),
       'ghost_element.background': '#00000000',
       'ghost_element.disabled': '#00000000',
-      'ghost_element.hover': hex(
-        colors, 'list.hoverBackground', hex(colors, 'tab.hoverBackground')
-      ),
+      'ghost_element.hover': hex(colors, 'list.hoverBackground', hex(colors, 'tab.hoverBackground')),
       'ghost_element.selected': hex(colors, 'list.activeSelectionBackground'),
       hidden: hex(colors, 'disabledForeground'),
       'hidden.background': '#00000000',
-      'hidden.border': hex(
-        colors, 'window.inactiveBorder', hex(colors, 'panel.border')
-      ),
+      'hidden.border': hex(colors, 'window.inactiveBorder', hex(colors, 'panel.border')),
       hint: palette.muted,
       'hint.background': hex(colors, 'editor.lineHighlightBackground'),
       'hint.border': hex(colors, 'editorHint.foreground'),
@@ -183,85 +144,63 @@ const buildTheme = variant => {
       'icon.placeholder': hex(colors, 'disabledForeground'),
       ignored: palette.muted,
       'ignored.background': '#00000000',
-      'ignored.border': hex(
-        colors, 'tab.border', hex(colors, 'sideBar.border')
-      ),
+      'ignored.border': hex(colors, 'tab.border', hex(colors, 'sideBar.border')),
       info: palette.info,
       'info.background': hex(colors, 'editor.lineHighlightBackground'),
-      'info.border': hex(
-        colors, 'editorInfo.foreground', hex(colors, 'textLink.foreground')
-      ),
-      'link_text.hover': hex(
-        colors, 'textLink.activeForeground', hex(colors, 'textLink.foreground')
-      ),
+      'info.border': hex(colors, 'editorInfo.foreground', hex(colors, 'textLink.foreground')),
+      'link_text.hover': hex(colors, 'textLink.activeForeground', hex(colors, 'textLink.foreground')),
       modified: palette.accent,
       'modified.background': hex(colors, 'editor.selectionHighlightBackground'),
-      'modified.border': hex(
-        colors, 'textLink.foreground', hex(colors, 'editorInfo.foreground')
-      ),
+      'modified.border': hex(colors, 'textLink.foreground', hex(colors, 'editorInfo.foreground')),
       'pane.focused_border': hex(colors, 'focusBorder'),
-      'pane_group.border': hex(
-        colors, 'editorGroup.border', hex(colors, 'panel.border')
-      ),
-      'panel.background': hex(
-        colors, 'panel.background', hex(colors, 'sideBar.background')
-      ),
+      'pane_group.border': hex(colors, 'editorGroup.border', hex(colors, 'panel.border')),
+      'panel.background': hex(colors, 'panel.background', hex(colors, 'sideBar.background')),
       'panel.focused_border': hex(colors, 'focusBorder'),
-      'panel.indent_guide': hex(
-        colors, 'tree.indentGuidesStroke', hex(colors, 'editorIndentGuide.background1')
-      ),
+      'panel.indent_guide': hex(colors, 'tree.indentGuidesStroke', hex(colors, 'editorIndentGuide.background1')),
       'panel.indent_guide_active': hex(
-        colors, 'tree.indentGuidesStroke', hex(colors, 'editorIndentGuide.activeBackground1')
+        colors,
+        'tree.indentGuidesStroke',
+        hex(colors, 'editorIndentGuide.activeBackground1')
       ),
-      'panel.indent_guide_hover': hex(
-        colors, 'list.hoverBackground', hex(colors, 'tree.indentGuidesStroke')
-      ),
+      'panel.indent_guide_hover': hex(colors, 'list.hoverBackground', hex(colors, 'tree.indentGuidesStroke')),
       // The first player controls local selections. Keep Zed's other collaborator colors.
-      players: [{
-        cursor: hex(colors, 'editorCursor.foreground'),
-        background: hex(colors, 'editorCursor.foreground'),
-        selection: hex(colors, 'editor.selectionBackground')
-      }],
+      players: [
+        {
+          cursor: hex(colors, 'editorCursor.foreground'),
+          background: hex(colors, 'editorCursor.foreground'),
+          selection: hex(colors, 'editor.selectionBackground')
+        }
+      ],
       predictive: palette.muted,
-      'predictive.background': hex(
-        colors, 'editor.inlineValuesBackground', hex(colors, 'editorGhostText.foreground')
-      ),
-      'predictive.border': hex(
-        colors, 'textLink.foreground', hex(colors, 'editorInfo.foreground')
-      ),
+      'predictive.background': hex(colors, 'editor.inlineValuesBackground', hex(colors, 'editorGhostText.foreground')),
+      'predictive.border': hex(colors, 'textLink.foreground', hex(colors, 'editorInfo.foreground')),
       renamed: palette.info,
       'renamed.background': hex(colors, 'editor.symbolHighlightBackground'),
       'renamed.border': hex(colors, 'tab.activeBorder'),
       'scrollbar.thumb.background': hex(
-        colors, 'scrollbarSlider.background', hex(colors, 'editor.lineHighlightBackground')
+        colors,
+        'scrollbarSlider.background',
+        hex(colors, 'editor.lineHighlightBackground')
       ),
-      'scrollbar.thumb.border': hex(
-        colors, 'scrollbarSlider.hoverBackground', hex(colors, 'panel.border')
-      ),
+      'scrollbar.thumb.border': hex(colors, 'scrollbarSlider.hoverBackground', hex(colors, 'panel.border')),
       'scrollbar.thumb.hover_background': hex(
-        colors, 'scrollbarSlider.hoverBackground', hex(colors, 'list.hoverBackground')
+        colors,
+        'scrollbarSlider.hoverBackground',
+        hex(colors, 'list.hoverBackground')
       ),
       'scrollbar.track.background': '#00000000',
       'scrollbar.track.border': '#00000000',
       'search.match_background': palette.highlight,
       'status_bar.background': hex(colors, 'statusBar.background'),
       success: palette.success,
-      'success.background': hex(
-        colors, 'diffEditor.insertedLineBackground', hex(colors, 'terminal.ansiGreen')
-      ),
-      'success.border': hex(
-        colors, 'editorGutter.addedBackground', hex(colors, 'terminal.ansiGreen', '#28a745')
-      ),
-      'surface.background': hex(
-        colors, 'sideBar.background', hex(colors, 'panel.background')
-      ),
+      'success.background': hex(colors, 'diffEditor.insertedLineBackground', hex(colors, 'terminal.ansiGreen')),
+      'success.border': hex(colors, 'editorGutter.addedBackground', hex(colors, 'terminal.ansiGreen', '#28a745')),
+      'surface.background': hex(colors, 'sideBar.background', hex(colors, 'panel.background')),
       syntax: {
         attribute: syntaxStyle(syntaxColors.property),
         boolean: syntaxStyle(syntaxColors.enum, { font_style: 'italic' }),
         comment: syntaxStyle(syntaxColors.comment, {
-          font_style: getSemanticFlag(semantic, 'comment', 'italic') ?
-            'italic' :
-            null
+          font_style: getSemanticFlag(semantic, 'comment', 'italic') ? 'italic' : null
         }),
         'comment.doc': syntaxStyle(syntaxColors.comment, {
           font_style: 'italic'
@@ -276,9 +215,7 @@ const buildTheme = variant => {
         'function.special': syntaxStyle(syntaxColors.decorator),
         hint: syntaxStyle(palette.muted),
         keyword: syntaxStyle(syntaxColors.keyword, {
-          font_style: getSemanticFlag(semantic, 'keyword', 'italic') ?
-            'italic' :
-            null
+          font_style: getSemanticFlag(semantic, 'keyword', 'italic') ? 'italic' : null
         }),
         label: syntaxStyle(syntaxColors.variable),
         link_text: syntaxStyle(palette.accent),
@@ -290,11 +227,7 @@ const buildTheme = variant => {
         primary: syntaxStyle(hex(colors, 'editor.foreground')),
         property: syntaxStyle(syntaxColors.property),
         punctuation: syntaxStyle(palette.muted),
-        'punctuation.bracket': syntaxStyle(
-          hex(
-            colors, 'editorBracketHighlight.foreground1', syntaxColors.operator
-          )
-        ),
+        'punctuation.bracket': syntaxStyle(hex(colors, 'editorBracketHighlight.foreground1', syntaxColors.operator)),
         'punctuation.delimiter': syntaxStyle(syntaxColors.operator),
         'punctuation.list_marker': syntaxStyle(palette.muted),
         string: syntaxStyle(syntaxColors.string),
@@ -310,9 +243,7 @@ const buildTheme = variant => {
       },
       'tab.active_background': hex(colors, 'tab.activeBackground'),
       'tab.inactive_background': hex(colors, 'tab.inactiveBackground'),
-      'tab_bar.background': hex(
-        colors, 'titleBar.activeBackground', hex(colors, 'activityBar.background')
-      ),
+      'tab_bar.background': hex(colors, 'titleBar.activeBackground', hex(colors, 'activityBar.background')),
       'terminal.ansi.background': hex(colors, 'terminal.background'),
       'terminal.ansi.black': hex(colors, 'terminal.ansiBlack'),
       'terminal.ansi.blue': hex(colors, 'terminal.ansiBlue'),
@@ -339,12 +270,8 @@ const buildTheme = variant => {
       'terminal.ansi.white': hex(colors, 'terminal.ansiWhite'),
       'terminal.ansi.yellow': hex(colors, 'terminal.ansiYellow'),
       'terminal.background': hex(colors, 'terminal.background'),
-      'terminal.bright_foreground': hex(
-        colors, 'terminal.ansiBrightWhite', hex(colors, 'terminal.foreground')
-      ),
-      'terminal.dim_foreground': hex(
-        colors, 'editorLineNumber.foreground', hex(colors, 'terminal.foreground')
-      ),
+      'terminal.bright_foreground': hex(colors, 'terminal.ansiBrightWhite', hex(colors, 'terminal.foreground')),
+      'terminal.dim_foreground': hex(colors, 'editorLineNumber.foreground', hex(colors, 'terminal.foreground')),
       'terminal.foreground': hex(colors, 'terminal.foreground'),
       text: hex(colors, 'foreground'),
       'text.accent': palette.accent,
@@ -353,21 +280,17 @@ const buildTheme = variant => {
       'text.placeholder': hex(colors, 'disabledForeground'),
       'title_bar.background': hex(colors, 'titleBar.activeBackground'),
       'title_bar.inactive_background': hex(
-        colors, 'titleBar.inactiveBackground', hex(colors, 'titleBar.activeBackground')
+        colors,
+        'titleBar.inactiveBackground',
+        hex(colors, 'titleBar.activeBackground')
       ),
-      'toolbar.background': hex(
-        colors, 'sideBar.background', hex(colors, 'titleBar.activeBackground')
-      ),
+      'toolbar.background': hex(colors, 'sideBar.background', hex(colors, 'titleBar.activeBackground')),
       unreachable: hex(colors, 'disabledForeground'),
       'unreachable.background': '#00000000',
-      'unreachable.border': hex(
-        colors, 'window.inactiveBorder', hex(colors, 'panel.border')
-      ),
+      'unreachable.border': hex(colors, 'window.inactiveBorder', hex(colors, 'panel.border')),
       warning: palette.warning,
       'warning.background': hex(colors, 'editor.findMatchHighlightBackground'),
-      'warning.border': hex(
-        colors, 'editorWarning.foreground', hex(colors, 'terminal.ansiYellow')
-      )
+      'warning.border': hex(colors, 'editorWarning.foreground', hex(colors, 'terminal.ansiYellow'))
     }
   }
 }

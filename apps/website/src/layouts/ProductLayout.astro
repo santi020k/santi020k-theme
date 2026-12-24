@@ -21,7 +21,14 @@ interface Props {
   title: string
 }
 
-const { description, name, slug, title, pageKind = 'product', applicationCategory = 'DeveloperApplication' } = Astro.props
+const {
+  description,
+  name,
+  slug,
+  title,
+  pageKind = 'product',
+  applicationCategory = 'DeveloperApplication'
+} = Astro.props
 const canonical = `https://theme.santi020k.com/${slug}/`
 const socialImage = `https://theme.santi020k.com/og-${slug === 'gallery/appearance' ? 'appearance' : slug}.png`
 
@@ -40,22 +47,24 @@ const page = site.page({
   title
 })
 
-const structuredData = serializeJsonLd(pageKind === 'guide' ?
-{
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: title,
-  description,
-  url: canonical
-} :
-softwareApplicationSchema({
-  name: `Santi020k Theme for ${name}`,
-  url: canonical,
-  description,
-  applicationCategory,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  author: personSchema({ name: 'Santiago Molina', url: 'https://santi020k.com/' })
-}))
+const structuredData = serializeJsonLd(
+  pageKind === 'guide'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: canonical
+      }
+    : softwareApplicationSchema({
+        name: `Santi020k Theme for ${name}`,
+        url: canonical,
+        description,
+        applicationCategory,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        author: personSchema({ name: 'Santiago Molina', url: 'https://santi020k.com/' })
+      })
+)
 ---
 
 <!doctype html>
@@ -68,12 +77,13 @@ softwareApplicationSchema({
     <meta name="author" content="Santiago Molina" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <script is:inline type="application/ld+json" set:html={structuredData}></script>
   </head>
   <body>
-    <SharedHeader currentProduct={slug} productLinks={[{ href: `/${slug}/`, label: 'Overview' }, { href: `/${slug}/#install`, label: 'Install' }, { href: `/${slug}/#coverage`, label: 'Coverage' }]} />
+    <SharedHeader currentProduct={slug} productLinks={[{ href: `/${slug}/`, label: 'Overview' }, { href: `/${slug}/#coverage`, label: 'Coverage' }]} />
     <main class="documentation-page"><slot /></main>
     <SharedFooter />
     <script>

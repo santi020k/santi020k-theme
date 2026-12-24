@@ -1,7 +1,3 @@
-import { existsSync, readFileSync } from 'fs'
-import { dirname, resolve } from 'path'
-import { fileURLToPath } from 'url'
-
 import {
   chromeRuntimeAssetEntries,
   chromeThemeContrastPairs,
@@ -10,6 +6,9 @@ import {
   createChromeThemeFromVSCodeColors,
   getRgbContrastRatio
 } from '@santi020k/theme'
+import { existsSync, readFileSync } from 'fs'
+import { dirname, resolve } from 'path'
+import { fileURLToPath } from 'url'
 
 import { assertStoreSafeNtpPng } from './png-utils.mjs'
 
@@ -35,9 +34,7 @@ const resolveRuntimeAsset = assetPath => {
 
 const readThemeJson = filePath => JSON.parse(readFileSync(filePath, 'utf8'))
 
-const stripJsonComments = raw => raw
-  .replaceAll(/\/\/.*$/gm, '')
-  .replaceAll(/\/\*[\s\S]*?\*\//g, '')
+const stripJsonComments = raw => raw.replaceAll(/\/\/.*$/gm, '').replaceAll(/\/\*[\s\S]*?\*\//g, '')
 
 const readVSCodeColors = variant => {
   const sourceFile = SOURCE_MAP.get(variant)
@@ -99,7 +96,7 @@ const validateTheme = variant => {
 
     console.error(
       `❌ Token drift: ${key} is ${formatValue(actualValue)}, ` +
-      `expected ${formatValue(expectedValue)} from @santi020k/theme`
+        `expected ${formatValue(expectedValue)} from @santi020k/theme`
     )
 
     errors++
@@ -114,7 +111,7 @@ const validateTheme = variant => {
 
     console.error(
       `❌ Property drift: ${key} is ${formatValue(actualValue)}, ` +
-      `expected ${formatValue(expectedValue)} from @santi020k/theme`
+        `expected ${formatValue(expectedValue)} from @santi020k/theme`
     )
 
     errors++

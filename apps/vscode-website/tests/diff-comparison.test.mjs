@@ -1,9 +1,9 @@
-import { expect, it } from 'vitest'
+import { expect, it as test } from 'vitest'
 
 import palettes from '../src/data/diff-release-palettes.json'
 import { diffSample, diffSelections } from '../src/diff-comparison'
 
-it('composites changed lines and character overlays above the selection', () => {
+test('composites changed lines and character overlays above the selection', () => {
   const { colors, string } = palettes.previous.themes.light
   const [active, inactive] = diffSelections
 
@@ -18,7 +18,7 @@ it('composites changed lines and character overlays above the selection', () => 
   ])
 })
 
-it('uses the high-contrast selection foreground over the selected syntax', () => {
+test('uses the high-contrast selection foreground over the selected syntax', () => {
   const { colors, string } = palettes.previous.themes['hc-light']
 
   for (const selection of diffSelections) {
@@ -28,7 +28,7 @@ it('uses the high-contrast selection foreground over the selected syntax', () =>
   }
 })
 
-it('shows at least 4.5 to 1 on both selected lines in the new Light palette', () => {
+test('shows at least 4.5 to 1 on both selected lines in the new Light palette', () => {
   const { colors, string } = palettes.current.themes.light
 
   for (const selection of diffSelections) {

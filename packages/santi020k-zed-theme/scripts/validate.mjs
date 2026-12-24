@@ -25,13 +25,7 @@ const readTomlNumber = key => {
   return match ? Number(match[1]) : undefined
 }
 
-const requiredManifestFields = [
-  'id',
-  'name',
-  'version',
-  'description',
-  'repository'
-]
+const requiredManifestFields = ['id', 'name', 'version', 'description', 'repository']
 
 for (const field of requiredManifestFields) {
   if (!readTomlString(field)) {
@@ -55,16 +49,11 @@ if (readTomlNumber('schema_version') !== 1) {
   throw new Error('extension.toml schema_version must be 1')
 }
 
-if (
-  !extensionToml.includes('authors = ["Santiago Molina <hi@santi020k.com>"]')
-) {
+if (!extensionToml.includes('authors = ["Santiago Molina <hi@santi020k.com>"]')) {
   throw new Error('extension.toml must declare the package author')
 }
 
-if (
-  !existsSync(licensePath) ||
-  !readFileSync(licensePath, 'utf8').startsWith('MIT License')
-) {
+if (!existsSync(licensePath) || !readFileSync(licensePath, 'utf8').startsWith('MIT License')) {
   throw new Error('Zed extension package must include an MIT LICENSE file')
 }
 

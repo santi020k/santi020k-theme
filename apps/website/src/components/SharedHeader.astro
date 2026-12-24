@@ -1,11 +1,12 @@
 ---
 import { Button, ButtonLink, Dialog, Icon, Link, ThemeToggle } from '@santi020k/lumen-astro'
 
+import { productRoles } from '../data/palette-roles'
+import { productAction } from '../data/product-actions'
 import { footerDirectoryId, productGroups, products } from '../data/products.js'
 import { getHeaderCurrent } from '../utils/header-current'
 
 import Brand from './Brand.astro'
-import RollText from './RollText.astro'
 
 interface NavigationItem {
   href: string
@@ -20,97 +21,88 @@ interface Props {
 const { currentProduct, productLinks = [] } = Astro.props
 const pathname = Astro.url.pathname
 const product = products.find(item => item.slug === currentProduct)
+const action = product && productAction(product.slug)
 let contextualLinks = productLinks
 
 if (contextualLinks.length === 0 && product) {
   contextualLinks = [{ href: `/${product.slug}/`, label: 'Overview' }]
 }
 
-// Exactly one dot carries the view-transition name; a site link wins over the product menu.
-const { home: homeCurrent, links: siteLinks, product: productDotCurrent } = getHeaderCurrent(pathname, Boolean(product))
+// Exactly one underline carries the view-transition name; a site link wins over the product menu.
+const { home: homeCurrent, links: siteLinks, product: productCurrent } = getHeaderCurrent(pathname, Boolean(product))
 
 const currentLocation = (link: (typeof siteLinks)[number]) => {
-  if (!link.current) return undefined
-
-  return pathname === link.href ? 'page' : 'location'
+  if (link.current) return pathname === link.href ? 'page' : 'location'
 }
 
-const isActive = (href: string) => {
-  if (href.includes('#')) return false
+// A guide without its own tab belongs to the closest one above it, such as Documentation.
+const sectionLink = contextualLinks
+  .filter(({ href }) => pathname === href || (href !== `/${currentProduct}/` && pathname.startsWith(href)))
+  .sort((first, second) => second.href.length - first.href.length)[0]
 
-  return pathname === href
+const contextLocation = (href: string) => {
+  if (href === sectionLink?.href) return pathname === href ? 'page' : 'location'
 }
+
+/** Every tool is a chip of its own palette role, in the menu as on its page. */
+const chip = ({ slug }: (typeof products)[number]) =>
+  `--chip: var(--field-${productRoles[slug]}); --chip-ink: var(--on-field-${productRoles[slug]})`
 ---
 
-<header class="family-header-stack" data-scrolled="false" aria-label="Site header">
-  <div class="family-header site-shell">
-    <Brand variant="header" />
+<header class="family-header-stack" aria-label="Site header">
+  <div class="family-header mono-shell">
+    <Brand />
 
     <nav id="family-primary-navigation" class="family-primary-navigation" aria-label="Primary navigation">
-      <Link class="family-nav-link" variant="inherit" href="/" aria-current={homeCurrent ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true" data-current-dot={homeCurrent ? '' : undefined}></span><RollText>Home</RollText></Link>
-      <details class:list={['family-theme-menu', { 'has-current-product': product }]}>
-        <summary aria-label={product ? `Change theme. Current theme: ${product.name}` : 'Choose a theme'}>
-          <span class="family-nav-dot" aria-hidden="true" data-current-dot={productDotCurrent ? '' : undefined}></span>
-          <span class="family-theme-selector-copy"><RollText>{product ? product.name : 'Themes'}</RollText></span>
-          {!product && <span class="family-nav-count" aria-hidden="true">({products.length})</span>}
+      <Link class="family-nav-link" variant="inherit" href="/" aria-current={homeCurrent ? 'page' : undefined}>Home{homeCurrent && <span class="family-nav-mark" aria-hidden="true" data-current-mark></span>}</Link>
+      <details class="family-theme-menu">
+        <summary aria-label={product ? `Change theme. Current theme: ${product.name}` : 'Themes'}>
+          <span>{product ? product.name : 'Themes'}</span>
           <span class="family-theme-chevron" aria-hidden="true"><Icon name="chevron-down" /></span>
+          {productCurrent && <span class="family-nav-mark" aria-hidden="true" data-current-mark></span>}
         </summary>
         <div class="family-theme-panel">
-          <div class="family-theme-panel-intro">
-            <p class="mono-kicker"><span class="mono-label">Theme directory</span></p>
-            <p class="family-theme-panel-title">Choose your tool<span data-mono-stop>.</span></p>
-            <p class="family-theme-panel-copy">Preview each theme and find its installation guide.</p>
-            <ul class="family-theme-panel-links">
-              <li><Link variant="inherit" href="/#themes"><span>Compare every theme</span><Icon name="arrow-right" /></Link></li>
-              <li><Link variant="inherit" href="/gallery/"><span>Wallpapers &amp; banners</span><Icon name="arrow-right" /></Link></li>
-            </ul>
-          </div>
-          <div class="family-theme-panel-groups">
-            {productGroups.map(group => (
-              <div class="family-theme-panel-group">
-                <p class="family-theme-group-label" id={`family-theme-group-${group.id}`}><span class="mono-label">{group.label}</span><span class="family-theme-group-count" aria-hidden="true">{String(group.products.length).padStart(2, '0')}</span></p>
-                <ul class="family-theme-panel-list" aria-labelledby={`family-theme-group-${group.id}`}>
-                  {group.products.map((item, index) => (
-                    <li style={`--row-index: ${index + 1}`}>
-                      <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined}>
-                        <span class="family-theme-item-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                        <span class="family-theme-item-heading">
-                          <strong>{item.name}</strong>
-                          <i>{item.slug === currentProduct ? 'You’re here' : item.category}</i>
-                        </span>
-                        <span class="family-theme-item-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          {productGroups.map(group => (
+            <div class="family-theme-panel-group">
+              <p id={`family-theme-group-${group.id}`}>{group.label}</p>
+              <ul aria-labelledby={`family-theme-group-${group.id}`}>
+                {group.products.map(item => (
+                  <li>
+                    <Link class="family-chip" variant="inherit" href={`/${item.slug}/`} style={chip(item)} aria-current={item.slug === currentProduct ? 'page' : undefined}>
+                      <strong>{item.name}</strong>
+                      <span>{item.slug === currentProduct ? 'You’re here' : item.category}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div class="family-theme-panel-links">
+            <Link class="mono-text-link" variant="inherit" href="/#themes">Compare every theme <Icon name="arrow-right" /></Link>
+            <Link class="mono-text-link" variant="inherit" href="/gallery/">Wallpapers &amp; banners <Icon name="arrow-right" /></Link>
           </div>
         </div>
       </details>
       {siteLinks.map(link => (
-        <Link class="family-nav-link" variant="inherit" href={link.href} aria-current={currentLocation(link)}><span class="family-nav-dot" aria-hidden="true" data-current-dot={link.current ? '' : undefined}></span><RollText>{link.label}</RollText></Link>
+        <Link class="family-nav-link" variant="inherit" href={link.href} aria-current={currentLocation(link)}>{link.label}{link.current && <span class="family-nav-mark" aria-hidden="true" data-current-mark></span>}</Link>
       ))}
     </nav>
 
     <div class="family-header-actions">
+      <ButtonLink class="family-header-cta" variant="unstyled" href="https://github.com/santi020k/santi020k-theme" newTab>GitHub<Icon name="arrow-up-right" /></ButtonLink>
       <ThemeToggle class="family-theme-toggle theme-toggle" aria-label="Toggle color theme" storageKey="theme" />
-      <ButtonLink class="family-header-cta mono-pill" data-size="small" variant="unstyled" href="https://github.com/santi020k/santi020k-theme" newTab><RollText>GitHub</RollText><Icon name="arrow-up-right" /></ButtonLink>
       <noscript><Link class="family-nav-fallback mono-text-link" variant="inherit" href={`#${footerDirectoryId}`}>Menu <Icon name="arrow-down" size="sm" /></Link></noscript>
-      <Button class="family-nav-toggle" variant="ghost" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="family-mobile-navigation" aria-haspopup="dialog"><span class="family-nav-label">Menu</span><span class="family-nav-rules" aria-hidden="true"><i></i><i></i></span></Button>
+      <Button class="family-nav-toggle" variant="ghost" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="family-mobile-navigation" aria-haspopup="dialog"><Icon name="menu" /></Button>
     </div>
   </div>
 
   {product && (
     <div class="family-context-navigation-wrap">
-      <div class="family-context-navigation site-shell">
-        <Link class="family-product-name" variant="inherit" href={`/${product.slug}/`}>
-          <span class="mono-label">Theme for</span>
-          <strong>{product.name}</strong>
-        </Link>
+      <div class="family-context-navigation mono-shell">
         <nav aria-label={`${product.name} navigation`}>
-          {contextualLinks.map(item => <Link variant="inherit" href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true"></span>{item.label}</Link>)}
+          {contextualLinks.map(item => <Link variant="inherit" href={item.href} aria-current={contextLocation(item.href)}>{item.label}</Link>)}
         </nav>
+        {action && <ButtonLink class="family-context-action" variant="unstyled" href={action.href} newTab={action.newTab}>{action.label}</ButtonLink>}
       </div>
     </div>
   )}
@@ -119,41 +111,27 @@ const isActive = (href: string) => {
 <Dialog id="family-mobile-navigation" class="family-mobile-navigation" layout="fullscreen" aria-labelledby="family-mobile-title">
   <div class="family-mobile-topbar">
     <Brand />
-    <div class="family-mobile-topbar-actions">
+    <div class="family-header-actions">
       <ThemeToggle class="family-mobile-appearance" aria-label="Toggle color theme" storageKey="theme" />
-      <Button class="family-mobile-close" variant="ghost" type="button" aria-label="Close navigation" data-mobile-close autofocus>
-        <span class="family-mobile-close-label">Close</span><Icon name="x" />
-      </Button>
+      <Button class="family-mobile-close" variant="ghost" type="button" aria-label="Close navigation" data-mobile-close autofocus><Icon name="x" /></Button>
     </div>
   </div>
   <div class="family-mobile-body">
-    <div class="family-mobile-intro">
-      <p class="mono-kicker"><span class="mono-label">Themes</span></p>
-      <h2 id="family-mobile-title" class="mono-heading">Choose your tool<span data-mono-stop>.</span></h2>
-    </div>
+    <h2 id="family-mobile-title" class="family-mobile-title">Themes</h2>
     <nav class="family-mobile-products" aria-label="Theme products">
-      <div class="family-mobile-section-heading"><h3 class="mono-kicker"><span class="mono-label">Installation guides</span></h3><span>{products.length} themes</span></div>
-      <div class="family-mobile-product-grid">
-        {products.map((item, index) => (
-          <Link variant="inherit" href={`/${item.slug}/`} aria-current={item.slug === currentProduct ? 'page' : undefined} style={`--row-index: ${index}`}>
-            <span class="family-mobile-product-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <span class="family-mobile-product-title">{item.name}</span>
-            <span class="family-mobile-product-category">{item.slug === currentProduct ? 'You’re here' : item.category}</span>
-          </Link>
-        ))}
-      </div>
+      {products.map(item => (
+        <Link class="family-chip" variant="inherit" href={`/${item.slug}/`} style={chip(item)} aria-current={item.slug === currentProduct ? 'page' : undefined}>
+          <strong>{item.name}</strong>
+          <span>{item.slug === currentProduct ? 'You’re here' : item.category}</span>
+        </Link>
+      ))}
     </nav>
     <nav class="family-mobile-explore" aria-label="Explore the website">
-      <h3 class="mono-kicker"><span class="mono-label">More to explore</span></h3>
-      <div>
-        <Link variant="inherit" href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</Link>
-        {siteLinks.map(link => <Link variant="inherit" href={link.href} aria-current={currentLocation(link)}>{link.label}</Link>)}
-      </div>
+      <Link variant="inherit" href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</Link>
+      {siteLinks.map(link => <Link variant="inherit" href={link.href} aria-current={currentLocation(link)}>{link.label}</Link>)}
+      <Link variant="inherit" href="https://github.com/santi020k/santi020k-theme" newTab>GitHub <Icon name="arrow-up-right" /></Link>
+      <Link variant="inherit" href="https://santi020k.com" newTab>santi020k.com <Icon name="arrow-up-right" /></Link>
     </nav>
-    <div class="family-mobile-footer">
-      <span>By Santiago Molina</span>
-      <Link class="mono-text-link" variant="inherit" href="https://santi020k.com" newTab>santi020k.com <Icon name="arrow-up-right" /></Link>
-    </div>
   </div>
 </Dialog>
 
@@ -163,9 +141,9 @@ import { bindContextNavigation, bindHeaderScrollOffset } from '../utils/context-
 import { createMenuMotion } from '../utils/menu-motion'
 import { bindPageLifecycle } from '../utils/page-lifecycle'
 
-const THEME_PANEL_EXIT_MS = 200
+const THEME_PANEL_EXIT_MS = 120
 
-/** The theme panel opens with CSS keyframes and closes on a short exit before `open` clears. */
+/** The theme panel closes on a short exit before `open` clears. */
 const bindThemeMenu = (signal: AbortSignal) => {
   const themeMenu = document.querySelector<HTMLDetailsElement>('.family-theme-menu')
   const summary = themeMenu?.querySelector<HTMLElement>('summary')
@@ -372,78 +350,42 @@ bindPageLifecycle('*', signal => {
 
 <style>
   :global(html) {
-    scroll-padding-top: var(--family-header-height, 140px);
+    scroll-padding-top: var(--family-header-height, 112px);
   }
 
   :global(main section[id]) {
     scroll-margin-top: 0;
   }
 
-  /* ─── Bar ─────────────────────────────────────────────────────────────────
-   * Transparent over each opening; a blurred canvas bar once the reader scrolls (the motion
-   * engine sets data-scrolled). Without scripts the bar stays solid. */
   .family-header-stack {
-    --bar-outset: clamp(0.5rem, calc(var(--site-shell-gutter) - 0.625rem), 0.75rem);
+    --bar-height: 3.5rem;
     position: sticky;
     top: 0;
     z-index: 50;
-    padding-block: min(0.75rem, 12px) 0;
+    border-bottom: 1px solid var(--site-line);
+    background: var(--theme-bg);
   }
 
-  /* The bar (and its theme panel) stays above the product row that follows it. */
   .family-header {
-    position: relative;
-    z-index: 2;
-    isolation: isolate;
     display: grid;
-    width: var(--site-shell-width);
-    min-height: 4rem;
+    min-height: var(--bar-height);
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 1.5rem;
+    gap: clamp(1.25rem, 3vw, 3rem);
     align-items: center;
-    margin-inline: auto;
   }
 
-  .family-header::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0 calc(-1 * var(--bar-outset));
-    border: 1px solid color-mix(in srgb, var(--site-line) 70%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--theme-bg) 86%, transparent);
-    backdrop-filter: blur(16px) saturate(1.2);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    content: "";
-    opacity: 0;
-    transition: opacity 320ms ease;
-    pointer-events: none;
+  .family-header-stack :is(a, button, summary):focus-visible,
+  .family-mobile-navigation :is(a, button):focus-visible {
+    outline: 2px solid var(--mono-accent);
+    outline-offset: -4px;
   }
 
-  .family-header-stack[data-scrolled="true"] .family-header::before {
-    opacity: 1;
-  }
-
-  @media (scripting: none) {
-    .family-header::before {
-      opacity: 1;
-    }
-  }
-
-  .family-header :is(a, button, summary):focus-visible,
-  .family-context-navigation :is(a, button):focus-visible {
-    outline: 2px solid var(--site-brand);
-    outline-offset: 3px;
-  }
-
-  /* ─── Links ──────────────────────────────────────────────────────────────
-   * On hover a small dot slides in from the left and pushes the label along; the current
-   * page keeps a violet dot. */
+  /* ─── Links ────────────────────────────────────────────────────────────── */
   .family-primary-navigation {
     display: flex;
-    gap: clamp(0.5rem, 1.6vw, 1.75rem);
-    align-items: center;
-    justify-content: center;
-    color: var(--site-ink);
+    align-self: stretch;
+    gap: clamp(0.75rem, 1.6vw, 1.5rem);
+    color: var(--site-ink-soft);
     font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -451,548 +393,259 @@ bindPageLifecycle('*', signal => {
 
   .family-nav-link,
   .family-theme-menu > summary {
+    position: relative;
     display: inline-flex;
     min-height: 44px;
+    height: 100%;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.375rem;
     padding-inline: 0.25rem;
     color: inherit;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
+    transition: color 160ms ease;
   }
 
-  .family-nav-dot {
-    width: 0;
-    height: 0.4375rem;
-    flex-shrink: 0;
-    margin-right: -0.5rem;
-    border-radius: 50%;
-    background: var(--site-ink);
-    opacity: 0;
-    translate: -150% 0;
-    transition:
-      width 460ms var(--mono-ease),
-      margin 460ms var(--mono-ease),
-      translate 460ms var(--mono-ease),
-      opacity 220ms ease,
-      background-color 180ms ease;
+  .family-nav-link:is(:hover, :focus-visible, [aria-current]),
+  .family-theme-menu > summary:is(:hover, :focus-visible),
+  .family-theme-menu[open] > summary,
+  .family-theme-menu > summary:has(.family-nav-mark) {
+    color: var(--site-heading);
   }
 
-  :is(.family-nav-link, .family-theme-menu > summary, .family-context-navigation nav a):is(:hover, :focus-visible, [aria-current]) .family-nav-dot,
-  .family-theme-menu[open] > summary .family-nav-dot,
-  .family-theme-menu.has-current-product > summary .family-nav-dot {
-    width: 0.4375rem;
-    margin-right: 0;
-    opacity: 1;
-    translate: 0 0;
+  .family-nav-mark {
+    position: absolute;
+    right: 0.25rem;
+    bottom: -1px;
+    left: 0.25rem;
+    height: 2px;
+    background: var(--mono-accent);
   }
 
-  :is(.family-nav-link, .family-context-navigation nav a)[aria-current] .family-nav-dot,
-  .family-theme-menu.has-current-product > summary .family-nav-dot {
-    background: var(--mono-stop);
-  }
-
-  /* The count reads "(12)" beside the label, lifted without growing the line, as on santi020k.com. */
-  .family-nav-count {
-    margin-left: -0.25rem;
-    color: var(--mono-stop);
-    font-size: 0.6875em;
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-    letter-spacing: 0;
-    line-height: 0;
-    vertical-align: super;
-  }
-
-  :global(:root[data-theme="dark"]) .family-nav-count {
-    color: var(--site-accent);
-  }
-
-  /* ─── Theme menu ─────────────────────────────────────────────────────────
-   * A two-part panel centred under the bar: a short introduction on the stage surface, then the
-   * twelve themes in their two groups. Rows take the pill's violet fill rising from below. */
-  .family-theme-menu {
-    position: static;
-  }
-
+  /* ─── Theme panel ──────────────────────────────────────────────────────── */
   .family-theme-menu > summary {
-    position: relative;
     list-style: none;
+    user-select: none;
   }
 
   .family-theme-menu > summary::-webkit-details-marker {
     display: none;
   }
 
-  .family-theme-selector-copy {
-    white-space: nowrap;
-  }
-
   .family-theme-chevron {
-    display: inline-grid;
-    width: 1.375rem;
-    height: 1.375rem;
-    place-items: center;
-    margin-left: -0.125rem;
-    border-radius: 50%;
-    color: var(--site-ink-soft);
-    transition:
-      rotate 420ms var(--mono-ease),
-      background-color 220ms ease,
-      color 220ms ease;
+    display: grid;
+    transition: rotate 160ms ease;
   }
 
   .family-theme-chevron :global(svg) {
-    width: 0.8125rem;
-    height: 0.8125rem;
+    width: 0.875rem;
+    height: 0.875rem;
   }
 
-  .family-theme-menu > summary:is(:hover, :focus-visible) .family-theme-chevron,
-  .family-theme-menu[open]:not([data-closing]) > summary .family-theme-chevron {
-    background: var(--site-surface-strong);
-    color: var(--site-ink);
-  }
-
-  .family-theme-menu[open]:not([data-closing]) > summary .family-theme-chevron {
+  .family-theme-menu[open]:not([data-closing]) .family-theme-chevron {
     rotate: 180deg;
   }
 
+  /* The panel spans the window under the bar, above the product row, on the page margins. */
   .family-theme-panel {
-    --panel-pad: 0.625rem;
     position: absolute;
-    top: calc(100% + 0.75rem);
-    left: 50%;
-    display: grid;
-    width: min(54rem, calc(100vw - 2 * var(--site-shell-gutter)));
-    grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 2fr);
-    gap: var(--panel-pad);
-    padding: var(--panel-pad);
-    border: 1px solid color-mix(in srgb, var(--site-line) 80%, transparent);
-    border-radius: 1.75rem;
-    background: var(--theme-bg);
-    box-shadow:
-      0 1px 0 color-mix(in srgb, var(--site-ink) 4%, transparent),
-      0 2.25rem 5rem -2rem rgb(0 0 0 / 0.32);
-    max-height: calc(100dvh - 7rem);
+    z-index: 1;
+    top: var(--bar-height);
+    right: 0;
+    left: 0;
+    max-height: calc(100dvh - var(--bar-height));
     overflow-y: auto;
     overscroll-behavior: contain;
-    transform-origin: 50% 0;
-    translate: -50% 0;
+    padding: 1.25rem max(var(--mono-gutter), calc(50% - 45rem)) 0.75rem;
+    border-block: 1px solid var(--site-line);
+    background: var(--theme-bg);
+    color: var(--site-heading);
   }
 
-  .family-theme-panel-intro {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-    padding: 1.375rem 1.375rem 1.125rem;
-    border-radius: calc(1.75rem - var(--panel-pad));
-    background: var(--site-surface);
+  .family-theme-menu[data-closing] .family-theme-panel {
+    opacity: 0;
+    transition: opacity 100ms ease;
   }
 
-  .family-theme-panel-title {
-    margin: 0.25rem 0 0;
-    color: var(--site-ink);
-    font-size: 1.625rem;
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 1.02;
-    text-wrap: balance;
+  .family-theme-panel-group {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: stretch;
   }
 
-  .family-theme-panel-title > span {
-    display: block;
-    color: var(--site-ink-muted);
-  }
-
-  .family-theme-panel-copy {
+  .family-theme-panel-group p {
     margin: 0;
+    padding-block: 0.75rem;
     color: var(--site-ink-soft);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    letter-spacing: -0.005em;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
 
-  .family-theme-panel-links {
+  .family-theme-panel-group ul {
     display: grid;
-    margin: auto 0 0;
-    padding: 0.5rem 0 0;
-    border-top: 1px solid color-mix(in srgb, var(--site-line) 70%, transparent);
-    list-style: none;
-  }
-
-  .family-theme-panel-links :global(a) {
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    color: var(--site-ink);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .family-theme-panel-links li + li {
-    border-top: 1px solid color-mix(in srgb, var(--site-line) 55%, transparent);
-  }
-
-  .family-theme-panel-links :global(svg) {
-    width: 0.875rem;
-    color: var(--site-ink-soft);
-    transition: translate 420ms var(--mono-ease), color 220ms ease;
-  }
-
-  .family-theme-panel-links :global(a:is(:hover, :focus-visible) svg) {
-    color: var(--mono-stop);
-    translate: 0.25rem 0;
-  }
-
-  .family-theme-panel-groups {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.25rem 0.75rem;
-    padding: 0.875rem 0.5rem 0.5rem;
-  }
-
-  .family-theme-group-label {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin: 0 0 0.375rem;
-    padding: 0 0.75rem 0.625rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--site-line) 70%, transparent);
-    color: var(--site-ink);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-
-  .family-theme-group-count {
-    color: var(--site-ink-soft);
-    font-size: 0.6875rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .family-theme-panel-list {
-    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .family-theme-panel-list :global(a) {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: grid;
-    min-height: 3rem;
-    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
-    gap: 0.5rem;
-    align-items: center;
-    padding: 0.375rem 0.5rem 0.375rem 0.75rem;
-    border-radius: 0.875rem;
-    color: var(--site-ink);
-    text-decoration: none;
-    transition: color 140ms ease 40ms;
-  }
-
-  /* The violet fill rises from below on a shallow arc, like the pill. */
-  .family-theme-panel-list :global(a)::before {
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: -10%;
-    width: 120%;
-    height: 220%;
-    border-radius: 50% 50% 0 0 / 22% 22% 0 0;
-    background: var(--site-brand-solid);
-    content: "";
-    translate: 0 50%;
-    transition: translate 520ms var(--mono-ease);
-  }
-
-  .family-theme-panel-list :global(a:is(:hover, :focus-visible)) {
-    color: #fff;
-  }
-
-  .family-theme-panel-list :global(a:is(:hover, :focus-visible))::before {
-    translate: 0 -30%;
-  }
-
-  .family-theme-panel-list :global(a:focus-visible) {
-    outline: 2px solid var(--site-brand);
-    outline-offset: 2px;
-  }
-
-  .family-theme-item-index {
-    color: var(--site-ink-soft);
-    font-size: 0.6875rem;
-    font-variant-numeric: tabular-nums;
-    transition: color 140ms ease 40ms;
-  }
-
-  .family-theme-item-heading {
+  .family-chip {
     display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.125rem;
     min-width: 0;
-    align-items: baseline;
-    gap: 0.5rem;
+    min-height: 6.5rem;
+    height: 100%;
+    padding: 0.75rem;
+    background: var(--chip);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--site-heading) 18%, transparent);
+    color: var(--chip-ink);
+    text-decoration: none;
   }
 
-  .family-theme-item-heading strong {
-    font-size: 0.9375rem;
+  .family-chip strong {
+    overflow-wrap: anywhere;
+    font-family: var(--santi020k-font-mono);
+    font-size: 1rem;
+    font-variant-ligatures: none;
     font-weight: 600;
-    letter-spacing: -0.025em;
-    white-space: nowrap;
+    line-height: 1.2;
+    letter-spacing: -0.05em;
   }
 
-  .family-theme-item-heading i {
-    overflow: hidden;
-    color: var(--site-ink-soft);
-    font-size: 0.75rem;
-    font-style: normal;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: color 140ms ease 40ms;
+  .family-chip span {
+    font-size: 0.8125rem;
+    font-weight: 450;
+    line-height: 1.3;
   }
 
-  .family-theme-item-arrow {
-    display: grid;
-    width: 1.75rem;
-    height: 1.75rem;
-    place-items: center;
-    border-radius: 50%;
-    color: var(--site-ink);
-    opacity: 0;
-    scale: 0.6;
-    transition:
-      opacity 220ms ease,
-      scale 420ms var(--mono-ease),
-      background-color 220ms ease;
+  .family-chip:is(:hover, :focus-visible) strong,
+  .family-chip[aria-current] strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
   }
 
-  .family-theme-item-arrow :global(svg) {
-    width: 0.8125rem;
-    height: 0.8125rem;
+  .family-header-stack .family-chip:focus-visible,
+  .family-mobile-navigation .family-chip:focus-visible {
+    outline-color: var(--chip-ink);
   }
 
-  .family-theme-panel-list :global(a:is(:hover, :focus-visible)) :is(.family-theme-item-index, .family-theme-item-heading i) {
-    color: rgb(255 255 255 / 0.78);
+  .family-theme-panel-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    padding: 0.5rem 0 0 9rem;
   }
 
-  .family-theme-panel-list :global(a:is(:hover, :focus-visible)) .family-theme-item-arrow {
-    background: #fff;
-    color: #0a0a0a;
-    opacity: 1;
-    scale: 1;
+  .family-theme-panel-links :global(a) {
+    font-size: 0.875rem;
   }
 
-  .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-index,
-  .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-heading i {
-    color: var(--mono-stop);
-  }
-
-  .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-arrow {
-    width: 0.4375rem;
-    height: 0.4375rem;
-    margin-right: 0.625rem;
-    background: var(--mono-stop);
-    opacity: 1;
-    scale: 1;
-  }
-
-  .family-theme-panel-list :global(a[aria-current="page"]) .family-theme-item-arrow :global(svg) {
-    display: none;
-  }
-
-  /* Opening: the panel unrolls from the bar while rows rise in turn. Closing is shorter. */
-  @keyframes theme-panel-in {
-    from { opacity: 0; clip-path: inset(0 0 calc(100% - 3rem) 0 round 1.75rem); transform: translateY(-0.5rem); }
-    to { opacity: 1; clip-path: inset(0 0 0 0 round 1.75rem); transform: translateY(0); }
-  }
-
-  @keyframes theme-panel-out {
-    to { opacity: 0; transform: translateY(-0.375rem); }
-  }
-
-  @keyframes theme-row-in {
-    from { opacity: 0; transform: translateY(0.5rem); }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .family-theme-menu[open] .family-theme-panel {
-      animation: theme-panel-in 420ms var(--mono-ease) backwards;
-    }
-
-    .family-theme-menu[open] :is(.family-theme-panel-intro > *, .family-theme-group-label, .family-theme-panel-list li) {
-      animation: theme-row-in 380ms var(--mono-ease) both;
-      animation-delay: calc(70ms + var(--row-index, 0) * 18ms);
-    }
-
-    .family-theme-menu[open] .family-theme-panel-intro > :nth-child(2) { --row-index: 1; }
-    .family-theme-menu[open] .family-theme-panel-intro > :nth-child(3) { --row-index: 2; }
-    .family-theme-menu[open] .family-theme-panel-intro > :nth-child(4) { --row-index: 3; }
-
-    .family-theme-menu[data-closing] .family-theme-panel {
-      animation: theme-panel-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
-    }
-  }
-
-  @media (max-width: 1240px) {
-    .family-theme-panel {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .family-theme-panel-intro {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: 0.5rem 2rem;
-    }
-
-    .family-theme-panel-intro > .mono-kicker,
-    .family-theme-panel-title,
-    .family-theme-panel-copy {
-      grid-column: 1;
-    }
-
-    .family-theme-panel-links {
-      grid-column: 2;
-      grid-row: 1 / span 3;
-      min-width: 13rem;
-      border-top: 0;
-    }
-  }
-
-  /* ─── Utilities ──────────────────────────────────────────────────────────
-   * Round utilities, a black pill, and a menu toggle that draws two rules. */
+  /* ─── Utilities ────────────────────────────────────────────────────────── */
   .family-header-actions {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.25rem;
     align-items: center;
-  }
-
-  .family-theme-toggle {
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--site-line);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--site-ink);
+    margin-right: -0.75rem;
   }
 
   .family-header-cta {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.375rem;
+    padding-inline: 0.75rem;
+    color: var(--site-ink-soft);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-decoration: none;
     white-space: nowrap;
+  }
+
+  .family-header-cta:is(:hover, :focus-visible) {
+    color: var(--site-heading);
+  }
+
+  .family-header-cta :global(svg) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .family-theme-toggle,
+  .family-mobile-appearance,
+  .family-nav-toggle,
+  .family-mobile-close {
+    display: inline-grid;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--site-heading);
+  }
+
+  :is(.family-theme-toggle, .family-mobile-appearance, .family-nav-toggle, .family-mobile-close):hover {
+    background: var(--site-surface);
   }
 
   .family-nav-toggle {
     display: none;
-    min-width: 44px;
-    min-height: 44px;
-    padding-inline: 1rem 0.875rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--site-ink);
-    color: var(--theme-bg);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-
-  .family-nav-toggle :global(.ui-button__content) {
-    gap: 0.625rem;
-  }
-
-  .family-nav-rules {
-    display: grid;
-    gap: 0.3125rem;
-    width: 1rem;
-  }
-
-  .family-nav-rules i {
-    display: block;
-    height: 1.5px;
-    border-radius: 1px;
-    background: currentColor;
-  }
-
-  .family-nav-rules i:last-child {
-    width: 70%;
   }
 
   /* ─── Product row ──────────────────────────────────────────────────────── */
   .family-context-navigation-wrap {
-    margin-top: 0.5rem;
+    border-top: 1px solid var(--site-line);
   }
 
   .family-context-navigation {
-    position: relative;
-    z-index: 1;
-    isolation: isolate;
-    display: flex;
-    width: var(--site-shell-width);
-    min-height: 3rem;
-    gap: 1.5rem;
-    align-items: center;
-    margin-inline: auto;
-    padding-block: 0.125rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
   }
 
-  .family-context-navigation::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0 calc(-1 * var(--bar-outset));
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--theme-bg) 86%, transparent);
-    backdrop-filter: blur(16px) saturate(1.2);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--site-line) 70%, transparent);
-    content: "";
-    opacity: 0;
-    transition: opacity 320ms ease;
-    pointer-events: none;
-  }
-
-  .family-header-stack[data-scrolled="true"] .family-context-navigation::before {
-    opacity: 1;
-  }
-
-  @media (scripting: none) {
-    .family-context-navigation::before {
-      opacity: 1;
-    }
-  }
-
-  .family-product-name {
+  /* The next step stays in reach on the whole page. */
+  .family-context-action {
     display: inline-flex;
-    flex: 0 0 auto;
-    gap: 0.5rem;
-    align-items: baseline;
     min-height: 44px;
-    align-content: center;
-    flex-wrap: wrap;
-    color: var(--site-ink);
-    text-decoration: none;
-  }
-
-  .family-product-name span {
-    color: var(--site-ink-soft);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    align-self: center;
-  }
-
-  .family-product-name strong {
-    font-size: 0.9375rem;
+    align-items: center;
+    margin-right: calc(var(--mono-gutter) * -1);
+    padding-inline: var(--mono-gutter);
+    background: var(--site-heading);
+    color: var(--theme-bg);
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
-    align-self: center;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease;
+  }
+
+  .family-context-action:is(:hover, :focus-visible) {
+    background: var(--site-brand-solid);
+    color: #fff;
   }
 
   .family-context-navigation nav {
     display: flex;
     min-width: 0;
-    gap: 0.25rem 1.25rem;
+    gap: 1.5rem;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .family-context-navigation nav {
+      scroll-behavior: smooth;
+    }
   }
 
   .family-context-navigation nav::-webkit-scrollbar {
@@ -1004,37 +657,34 @@ bindPageLifecycle('*', signal => {
     flex: 0 0 auto;
     min-height: 44px;
     align-items: center;
-    gap: 0.5rem;
-    padding-inline: 0.25rem;
     color: var(--site-ink-soft);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
+    letter-spacing: -0.01em;
     text-decoration: none;
-    transition: color 220ms ease;
+    transition: color 160ms ease;
   }
 
-  .family-context-navigation nav a:is(:hover, [aria-current]) {
-    color: var(--site-ink);
+  .family-context-navigation nav a:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--site-heading);
   }
 
-  .family-context-navigation nav a:focus-visible {
-    outline-offset: -2px;
+  .family-context-navigation nav a[aria-current] {
+    box-shadow: inset 0 -2px 0 var(--mono-accent);
   }
 
-  /* ─── Mobile menu ────────────────────────────────────────────────────── */
+  /* ─── Small screens ────────────────────────────────────────────────────── */
   .family-mobile-navigation {
-    width: 100%;
+    width: 100vw;
     max-width: none;
     height: 100dvh;
     max-height: none;
-    inset: 0;
     margin: 0;
     padding: 0;
-    overflow: hidden;
     border: 0;
     border-radius: 0;
     background: var(--theme-bg);
-    color: var(--site-ink);
+    color: var(--site-heading);
   }
 
   .family-mobile-navigation[open] {
@@ -1042,189 +692,70 @@ bindPageLifecycle('*', signal => {
     flex-direction: column;
   }
 
-  .family-mobile-navigation::backdrop {
-    background: var(--theme-bg);
-  }
-
   .family-mobile-topbar {
     display: flex;
-    flex: 0 0 auto;
+    min-height: 3.5rem;
+    flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: max(0.75rem, env(safe-area-inset-top)) var(--site-shell-gutter) 0.75rem;
+    padding-inline: var(--mono-gutter);
     border-bottom: 1px solid var(--site-line);
-  }
-
-  .family-mobile-topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .family-mobile-close {
-    min-height: 44px;
-    padding: 0 1rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--site-ink);
-    color: var(--theme-bg);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-
-  .family-mobile-close :global(.ui-button__content) {
-    gap: 0.5rem;
-  }
-
-  .family-mobile-close :global(svg) {
-    width: 1rem;
-  }
-
-  .family-mobile-appearance {
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--site-line);
-    border-radius: 999px;
-    color: var(--site-ink);
   }
 
   .family-mobile-body {
-    flex: 1 1 auto;
     min-height: 0;
+    flex: 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 2rem var(--site-shell-gutter) max(1.5rem, env(safe-area-inset-bottom));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
   }
 
-  .family-mobile-intro {
+  .family-mobile-title {
+    margin: 0;
+    padding: 1.25rem var(--mono-gutter) 0.875rem;
+    color: var(--site-heading);
+    font: 600 1.625rem / 1.1 var(--santi020k-font-display);
+    letter-spacing: -0.06em;
+  }
+
+  .family-mobile-products {
     display: grid;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
   }
 
-  .family-mobile-intro h2 {
-    font-size: clamp(2.25rem, 10vw, 4rem);
-  }
-
-  .family-mobile-section-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .family-mobile-section-heading > span {
-    color: var(--site-ink-soft);
-    font-size: 0.8125rem;
-  }
-
-  .family-mobile-product-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .family-mobile-product-grid a {
-    display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 0.75rem;
-    min-height: 3.5rem;
-    padding-block: 0.875rem;
-    border-bottom: 1px solid var(--site-line);
-    color: var(--site-ink);
-    text-decoration: none;
-  }
-
-  .family-mobile-product-number {
-    color: var(--site-ink-soft);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .family-mobile-product-title {
-    font-size: clamp(1.375rem, 6vw, 2rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-    transition: translate 460ms var(--mono-ease), color 220ms ease;
-  }
-
-  .family-mobile-product-category {
-    color: var(--site-ink-soft);
-    font-size: 0.75rem;
-    text-align: right;
-  }
-
-  .family-mobile-product-grid a:is(:hover, :focus-visible) .family-mobile-product-title {
-    translate: 0.375rem 0;
-  }
-
-  .family-mobile-product-grid a[aria-current='page'] :is(.family-mobile-product-number, .family-mobile-product-category) {
-    color: var(--mono-stop);
+  .family-mobile-products :global(.family-chip) {
+    min-height: 5.25rem;
+    padding: 0.75rem var(--mono-gutter);
   }
 
   .family-mobile-explore {
-    margin-top: 2.5rem;
-  }
-
-  .family-mobile-explore > div {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1rem;
-    margin-top: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+    padding: 1rem var(--mono-gutter) 0;
   }
 
   .family-mobile-explore a {
-    display: flex;
-    align-items: center;
+    display: inline-flex;
     min-height: 44px;
-    color: var(--site-ink);
-    font-size: 0.9375rem;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--site-heading);
+    font-size: 1rem;
     font-weight: 500;
     text-decoration: none;
   }
 
   .family-mobile-explore a:is(:hover, [aria-current]) {
     text-decoration: underline;
+    text-decoration-color: var(--mono-accent);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
   }
 
-  .family-mobile-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--site-line);
-    color: var(--site-ink-soft);
-    font-size: 0.8125rem;
-  }
-
-  .family-mobile-navigation :is(a, button):focus-visible {
-    outline: 2px solid var(--site-brand);
-    outline-offset: 3px;
-  }
-
-  @media (min-width: 601px) {
-    .family-mobile-body {
-      width: min(100%, 48rem);
-      margin-inline: auto;
-    }
-
-    .family-mobile-product-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 2rem;
-    }
-  }
-
-  @media (max-width: 71rem) {
-    .family-header-cta {
-      display: none;
-    }
+  .family-mobile-explore :global(svg) {
+    width: 0.875rem;
+    height: 0.875rem;
   }
 
   @media (max-width: 1100px) {
@@ -1241,11 +772,7 @@ bindPageLifecycle('*', signal => {
     }
 
     .family-nav-toggle {
-      display: inline-flex;
-    }
-
-    .family-context-navigation {
-      gap: 1rem;
+      display: inline-grid;
     }
   }
 
@@ -1260,104 +787,36 @@ bindPageLifecycle('*', signal => {
     .family-nav-fallback { display: none; }
   }
 
-  @media (max-width: 600px) {
-    :global(html) {
-      scroll-padding-top: var(--family-header-height, 150px);
-    }
-
-    .family-context-navigation .family-product-name {
-      display: none;
-    }
-
-    .family-context-navigation nav {
-      gap: 0.75rem;
-    }
-  }
-
-  @container (width < 24rem) {
-    .family-header,
-    .family-mobile-topbar { gap: 0.5rem; }
-
-    .family-nav-toggle,
-    .family-mobile-close { width: 44px; padding: 0; }
-
-    .family-nav-label,
-    .family-mobile-close-label { display: none; }
+  @container (width < 30rem) {
+    .family-header-cta { display: none; }
   }
 
   @container (width < 19rem) {
     .family-header :global(.family-brand-name),
-    .family-mobile-topbar :global(.family-brand-name),
-    .family-mobile-product-number { display: none; }
+    .family-mobile-topbar :global(.family-brand-name) { display: none; }
 
-    .family-header { min-height: 68px; }
-    .family-mobile-intro h2 { font-size: 1.5rem; }
-    .family-mobile-product-grid a,
-    .family-mobile-explore > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-    .family-mobile-product-title { font-size: 1.125rem; }
-    .family-mobile-product-category { text-align: left; }
-    .family-mobile-section-heading { flex-wrap: wrap; }
     .family-mobile-body { overflow-wrap: anywhere; }
   }
 
-  @keyframes menu-content-enter {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .family-mobile-navigation[open] :is(.family-mobile-intro, .family-mobile-products, .family-mobile-explore, .family-mobile-footer) {
-      animation: menu-content-enter 420ms var(--mono-ease) both;
-    }
-
-    .family-mobile-navigation[open] .family-mobile-products { animation-delay: 50ms; }
-
-    .family-mobile-navigation[open] .family-mobile-explore { animation-delay: 90ms; }
-
-    .family-mobile-navigation[open] .family-mobile-footer { animation-delay: 120ms; }
-
-    /* Rows rise in turn after the heading, 20ms apart, as on santi020k.com. */
-    .family-mobile-navigation[open] .family-mobile-product-grid > :global(a) {
-      animation: menu-row-enter 320ms var(--mono-ease) both;
-      animation-delay: calc(90ms + var(--row-index, 0) * 20ms);
-    }
-  }
-
-  @keyframes menu-row-enter {
-    from {
-      opacity: 0;
-      transform: translateY(0.5rem);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .family-nav-dot,
     .family-theme-chevron,
-    .family-theme-item-arrow,
-    .family-theme-panel-list :global(a)::before,
-    .family-mobile-product-title {
+    .family-theme-panel {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .family-nav-dot {
-      background: CanvasText;
+    .family-nav-mark {
+      background: Highlight;
     }
 
-    .family-header::before,
-    .family-context-navigation::before {
+    .family-chip {
       border: 1px solid CanvasText;
     }
 
-    .family-theme-panel-list :global(a)::before {
-      display: none;
-    }
-
-    .family-theme-panel-list :global(a:is(:hover, :focus-visible)) {
-      outline: 2px solid Highlight;
+    .family-context-navigation nav a[aria-current] {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.35em;
     }
   }
 

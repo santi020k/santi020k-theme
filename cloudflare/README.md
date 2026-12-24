@@ -1,6 +1,6 @@
 # Consolidated website redirects
 
-The five existing legacy Cloudflare Pages projects now deploy only the `_redirects` files in `legacy-pages/`. This keeps their custom domains active while permanently forwarding visitors to the matching consolidated route. The main deployment workflow republishes these redirect-only projects after every consolidated-site release.
+The five existing legacy Cloudflare Pages projects now deploy only the `_redirects` files in `legacy-pages/`. This keeps their custom domains active while permanently forwarding visitors to the matching consolidated route. Each project is a `legacy-*` target in the `deploy` section of `quality.yml`, so the deployment workflow republishes it only when its own `_redirects` file changes.
 
 Current redirects:
 

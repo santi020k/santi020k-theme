@@ -15,7 +15,7 @@ This is a Santi020k theme family monorepo centered on the `santi020k-theme` VS C
 - The theme hub website lives in `apps/website/`.
 - The VS Code theme website lives in `apps/vscode-website/`.
 - The Chrome theme website lives in `apps/chrome-website/`.
-- Release automation uses Changesets and publishes to both the Visual Studio Marketplace and Open VSX.
+- Release automation uses `quality release` and publishes to both the Visual Studio Marketplace and Open VSX.
 - VS Code extension validation and release scripts live in `packages/santi020k-theme/scripts/`.
 - App-specific scripts live inside their owning `apps/*` workspace.
 
@@ -64,9 +64,9 @@ Prefer `pnpm run validate` before finishing any user-visible change. It parses t
 
 ## Release Rules
 
-- Add a changeset for user-visible changes: `pnpm run changeset`.
+- Add a change file for user-visible changes: `pnpm run changeset` (runs `quality release add`).
 - Use `patch` for fixes/docs/release automation, `minor` for new theme coverage or significant capability additions, and `major` only for breaking compatibility changes.
-- Do not manually bump `packages/santi020k-theme/package.json` or `packages/santi020k-theme/CHANGELOG.md` for normal feature PRs; Changesets handles that in the release PR.
+- Do not manually bump `packages/santi020k-theme/package.json` or `packages/santi020k-theme/CHANGELOG.md` for normal feature PRs; `quality release pr` handles that in the release pull request on `release/next`.
 - The release script is expected to be idempotent and skip already-published versions.
 - Visual Studio Marketplace uses GitHub Actions Trusted Publishing (OIDC). Open VSX uses `OVSX_PAT`.
 
@@ -74,7 +74,8 @@ Prefer `pnpm run validate` before finishing any user-visible change. It parses t
 
 - Use Lumen `Select` for selection controls and `Combobox` when search is useful. `NativeSelect`
   and raw `<select>` elements require an explicit native-control requirement; visual styling alone
-  cannot replace the browser popup. The repository lint gate rejects accidental native usage.
+  cannot replace the browser popup. Pawl rejects `NativeSelect` imports and
+  `scripts/tests/custom-select-policy.test.mjs` rejects raw `<select>` elements in Astro templates.
 - Keep Lumen's built-in native fallback, form semantics, labels, keyboard controls, and runtime.
   Render dependent option groups separately when the installed Select does not support dynamic
   option changes; do not manipulate its private runtime or build another dropdown controller.
@@ -118,17 +119,23 @@ Before finalizing code changes, run the narrowest useful check first, then the f
 - Package metadata/release changes: `pnpm run validate:marketplace`
 - Release-ready changes: `pnpm run validate`
 
+`tsc` is TypeScript 7 (`typescript-7` in the catalog). It has no JavaScript API, so `typescript` resolves to Microsoft's TypeScript 6 package for `astro check`, `@astrojs/ts-plugin` and knip. Drop the alias once those tools support 7.
+
 If a command cannot be run, state why and what risk remains.
 
 <!-- santi020k-quality-policy:start -->
-## ESLint and TypeScript quality policy
+## Lint and TypeScript quality policy
 
-- Treat every ESLint warning and TypeScript diagnostic as work to resolve, not successful output.
-- Run the repository's canonical lint and type-check commands before handoff. Use
-  `--max-warnings=0` for every direct ESLint command, including workspace scripts and
-  `lint-staged`; never use `--quiet` to hide warnings.
+- Treat every Pawl diagnostic (Biome), Astro Doctor finding and TypeScript diagnostic as work to
+  resolve, not successful output.
+- Run `pnpm run lint` (`pawl check`), `pnpm run lint:astro` and `pnpm run typecheck` before handoff.
+  Pawl enforces zero new warnings through the policy's `maxWarnings: 0`; never use `--quiet` to hide
+  warnings.
+- `.pawl/baseline.json` and `.astro-doctor-baseline.json` hold findings that predate the tools. Never
+  grow them to make a check pass; run `pawl baseline` only to shrink the Pawl baseline after fixing
+  findings.
 - Fix the underlying implementation. Do not lower rule severity, widen ignores, or add
-  `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `any`, unsafe casts, or non-null assertions
+  `biome-ignore`, `@ts-ignore`, `@ts-expect-error`, `any`, unsafe casts, or non-null assertions
   merely to make a check pass.
 - A narrow suppression is acceptable only when the root cause cannot be fixed safely. Explain why,
   scope it to the smallest surface, and leave a tracking path.
@@ -136,20 +143,49 @@ If a command cannot be run, state why and what risk remains.
   work. Never finish while feasible warnings or type errors remain.
 - If an external or unrelated blocker cannot be resolved safely, report the exact command, file,
   and diagnostic instead of hiding it.
-- Do not add ESLint or TypeScript to a repository that does not use that toolchain solely for
-  uniformity; apply this policy when that toolchain exists or is introduced for project reasons.
-<!-- santi020k-quality-policy:end -->
 
 <!-- commitprompt:start -->
 ## Commit generation
 
-- Inspect the repository status and staged diff before proposing a commit message.
-- Run `pnpm exec commitprompt types --json` and
-  `pnpm exec commitprompt instructions --json` to load the repository rules.
-- Pass structured fields to `pnpm exec commitprompt format --json`, then validate
-  the exact message with `pnpm exec commitprompt validate --json`.
-- Only run `pnpm exec commitprompt commit --yes --json` when the user explicitly
+- Inspect the repository instructions, status, staged diff, and unstaged diff
+  before proposing a commit message.
+- Do not stage files unless the user explicitly asks you to.
+- Run `commitprompt types --json`, `commitprompt scopes --json`, and
+  `commitprompt instructions --json` to load the repository rules.
+- Pass all six structured fields to `commitprompt format --json`, then validate
+  the exact message with `commitprompt validate --json`.
+- Only run `commitprompt commit --yes --json` when the user explicitly
   authorizes a commit. Never stage unrelated files or bypass Git hooks.
-- Review messages generated by Zed or VS Code. The `commit-msg` hook is the final
-  authority and rejected messages must be corrected, not forced through.
+- Review messages generated by Zed or VS Code. The `commit-msg` hook is the
+  final authority and rejected messages must be corrected, not forced through.
 <!-- commitprompt:end -->
+
+## Code quality
+
+- Run `quality doctor` after changing quality tooling or `quality.yml`.
+- Run `quality hooks status` after changing hook steps and `quality hooks install`
+  once after cloning the repository. Use `quality pull` to run the pre-pull gate.
+- Run `quality check --changed` for fast feedback while editing.
+- Run the complete `quality check` before handoff.
+- Treat every reported diagnostic as work to resolve.
+- Use `quality fix` only when modifications are intended, then inspect its changes.
+- Do not bypass configured checks or weaken `quality.yml` merely to obtain a passing result.
+- Keep Git hook behavior in `quality.yml`; do not add a package-manager-specific hook manager.
+
+## Pull requests
+
+- Open or edit a pull request only when the user asks.
+- Fill in the repository's pull request template, such as
+  `.github/PULL_REQUEST_TEMPLATE.md`, and keep every heading.
+- Write the summary from the branch itself, compared with its base branch, such as
+  `git log --oneline origin/main..HEAD` and `git diff origin/main...HEAD`. Say what
+  changed for users and why.
+- When the repository has `quality-impact.json`, run
+  `quality impact plan --base origin/main` to see which checks the change affects.
+- Report a check as passed only after you see it pass on the final commit.
+  List every other check as not run, with the reason.
+- When `quality.yml` has a `release` section, run
+  `quality release status --since origin/main`. Mention a change file only when one
+  describes this change.
+- Pass the body from a file, such as `gh pr create --body-file`, instead of inlining
+  it in the command.

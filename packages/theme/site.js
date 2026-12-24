@@ -6,8 +6,6 @@ export {
   isSiteTheme,
   readStoredSiteTheme,
   rootInDarkMode,
-  setSiteNavOpen,
-  setSiteTheme,
   SITE_DESKTOP_NAV_QUERY,
   SITE_HUB_DESKTOP_NAV_QUERY,
   SITE_REDUCED_MOTION_QUERY,
@@ -20,5 +18,7 @@ export {
   SITE_THEME_STORAGE_KEY,
   SITE_TOUCH_POINTER_QUERY,
   SITE_URLS,
+  setSiteNavOpen,
+  setSiteTheme,
   syncSiteThemeToggle
 } from '@santi020k/theme-core/site'

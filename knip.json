@@ -1,58 +1,24 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": [
-    "quality",
-    "plutil",
-    "swift",
-    "validate",
-    "nvim"
-  ],
-  "ignoreDependencies": [
-    "@astrojs/check"
-  ],
+  "ignoreBinaries": ["quality", "swift", "validate", "nvim"],
+  "ignoreDependencies": ["@astrojs/check", "@santi020k/pawl-policy", "wrangler"],
   "workspaces": {
     ".": {
-      "entry": [
-        "package.json",
-        "og.audit.config.mjs",
-        "scripts/generate-og-images.mjs"
-      ],
-      "project": [
-        "*.mjs",
-        "scripts/**/*.mjs"
-      ]
+      "entry": ["package.json", "og.audit.config.mjs", "scripts/generate-og-images.mjs"],
+      "project": ["*.mjs", "scripts/**/*.mjs"]
     },
     "apps/website": {
-      "entry": [
-        "src/pages/**/*.astro",
-        "src/pages/**/*.ts"
-      ],
-      "project": [
-        "src/**/*.astro",
-        "src/**/*.js",
-        "src/**/*.ts"
-      ]
+      "entry": ["src/pages/**/*.astro", "src/pages/**/*.ts"],
+      "ignoreDependencies": ["@fontsource-variable/jetbrains-mono"],
+      "project": ["src/**/*.astro", "src/**/*.js", "src/**/*.ts"]
     },
     "apps/vscode-website": {
-      "entry": [
-        "package.json",
-        "src/pages/*.astro"
-      ],
-      "project": [
-        "scripts/**/*.mjs",
-        "src/**/*.astro",
-        "tests/**/*.mjs",
-        "src/**/*.js"
-      ]
+      "entry": ["package.json", "src/pages/*.astro"],
+      "project": ["scripts/**/*.mjs", "src/**/*.astro", "tests/**/*.mjs", "src/**/*.js"]
     },
     "apps/chrome-website": {
-      "entry": [
-        "src/pages/*.astro"
-      ],
-      "project": [
-        "src/**/*.astro",
-        "src/**/*.js"
-      ]
+      "entry": ["src/pages/*.astro"],
+      "project": ["src/**/*.astro", "src/**/*.js"]
     },
     "apps/terminal-website": {
       "entry": ["package.json", "scripts/*.mjs", "src/pages/*.astro"],
@@ -64,34 +30,19 @@
       "project": ["*.mjs", "scripts/**/*.mjs", "tests/**/*.mjs"]
     },
     "packages/santi020k-chrome-theme": {
-      "entry": [
-        "package.json"
-      ],
-      "project": [
-        "scripts/**/*.mjs"
-      ]
+      "entry": ["package.json"],
+      "project": ["scripts/**/*.mjs"]
     },
     "packages/santi020k-theme": {
-      "entry": [
-        "package.json"
-      ],
-      "project": [
-        "scripts/**/*.mjs",
-        "tests/**/*.mjs"
-      ]
+      "entry": ["package.json"],
+      "project": ["scripts/**/*.mjs", "tests/**/*.mjs"]
     },
     "packages/theme": {
-      "entry": [
-        "package.json"
-      ],
-      "ignoreDependencies": [
-        "@fontsource-variable/inter"
-      ]
+      "entry": ["package.json"],
+      "ignoreDependencies": ["@fontsource-variable/inter"]
     },
     "packages/theme-core": {
-      "entry": [
-        "package.json"
-      ]
+      "entry": ["package.json"]
     }
   }
 }

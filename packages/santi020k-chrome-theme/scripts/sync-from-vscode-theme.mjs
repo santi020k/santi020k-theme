@@ -3,15 +3,10 @@
  * Supports both Dark and Light variants.
  */
 
+import { chromeThemeVariantManifests, createChromeThemeFromVSCodeColors, isChromeThemeVariant } from '@santi020k/theme'
 import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { dirname, resolve } from 'path'
 import { fileURLToPath } from 'url'
-
-import {
-  chromeThemeVariantManifests,
-  createChromeThemeFromVSCodeColors,
-  isChromeThemeVariant
-} from '@santi020k/theme'
 
 const __dir = dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)
@@ -50,9 +45,7 @@ if (!existsSync(sourcePath)) {
 // JSONC → JSON
 const raw = readFileSync(sourcePath, 'utf8')
 
-const stripped = raw
-  .replaceAll(/\/\/.*$/gm, '')
-  .replaceAll(/\/\*[\s\S]*?\*\//g, '')
+const stripped = raw.replaceAll(/\/\/.*$/gm, '').replaceAll(/\/\*[\s\S]*?\*\//g, '')
 
 const vsc = JSON.parse(stripped).colors
 const { colors, properties } = createChromeThemeFromVSCodeColors(vsc, variant)

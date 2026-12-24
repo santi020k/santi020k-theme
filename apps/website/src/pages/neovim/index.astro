@@ -1,20 +1,33 @@
 ---
-import { Code, CodeTabs, Link } from '@santi020k/lumen-astro'
+import { CodeTabs, Link } from '@santi020k/lumen-astro'
 
+import MonoClosing from '../../components/MonoClosing.astro'
 import MonoHeading from '../../components/MonoHeading.astro'
 import MonoStage from '../../components/MonoStage.astro'
 import ProductAction from '../../components/ProductAction.astro'
+import ToolPair from '../../components/ToolPair.astro'
 import ProductLayout from '../../layouts/ProductLayout.astro'
 
-const description = 'Dark and light Neovim colors with Tree-sitter, LSP diagnostics, completion menus, diffs, and terminal colors from the Santi020k palette.'
+const description =
+  'Dark and light Neovim colors with Tree-sitter, LSP diagnostics, completion menus, diffs, and terminal colors from the Santi020k palette.'
 
 const configurations = [
-  { value: 'lua', label: 'init.lua', language: 'lua', code: 'vim.opt.termguicolors = true\nvim.opt.background = "dark" -- or "light"\nvim.cmd.colorscheme("santi020k")' },
-  { value: 'vim', label: 'init.vim', language: 'vim', code: 'set termguicolors\nset background=dark\ncolorscheme santi020k' }
+  {
+    value: 'lua',
+    label: 'init.lua',
+    language: 'lua',
+    code: 'vim.opt.termguicolors = true\n-- "dark" or "light"\nvim.opt.background = "dark"\nvim.cmd.colorscheme("santi020k")'
+  },
+  {
+    value: 'vim',
+    label: 'init.vim',
+    language: 'vim',
+    code: 'set termguicolors\nset background=dark\ncolorscheme santi020k'
+  }
 ]
 ---
 <ProductLayout name="Neovim" slug="neovim" title="Santi020k Theme for Neovim — Focus in every buffer" {description}>
-  <MonoStage label="Native colorscheme" title="Neovim." headingId="product-title" sidePreview>
+  <MonoStage label="Native colorscheme" title="Neovim" headingId="product-title">
     <p>One Lua file adds dark and light colors for Tree-sitter, LSP diagnostics, diffs, and terminal buffers.</p>
     <Fragment slot="actions">
       <ProductAction href="/downloads/ports/santi020k-neovim.zip" download>Download Neovim theme</ProductAction>
@@ -24,26 +37,24 @@ const configurations = [
       <li>Neovim 0.10+</li>
       <li>No runtime plugin</li>
     </ul>
-    <figure slot="media" class="port-code-frame">
-      <div class="mono-frame" data-mono-curtain-frame>
-        <Code label="init.lua" variant="block" code={'local theme = "santi020k"\n\n-- Use true color\nvim.opt.termguicolors = true\nvim.cmd.colorscheme(theme)'} language="lua" theme="santi020k" wrap />
-      </div>
-      <figcaption class="port-caption">Code color preview · Neovim uses your own terminal and font</figcaption>
+    <figure slot="media" class="port-capture">
+      <ToolPair slug="neovim" />
+      <figcaption class="port-caption">Colored from the Neovim colorscheme. Neovim uses your own terminal and font.</figcaption>
     </figure>
   </MonoStage>
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label="Installation" title="Add the colorscheme." count={3} headingId="install-title" />
+      <MonoHeading title="Add the colorscheme" headingId="install-title" />
       <div class="port-columns">
-        <ol class="port-rows" data-mono-reveal="stagger">
-          <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Find your configuration directory</h3><p>In Neovim, run <code>:echo stdpath('config')</code>. This locates the correct directory on macOS, Linux, and Windows.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(02)</span><h3>Copy the colorscheme</h3><p>Extract the ZIP. Copy <code>colors/santi020k.lua</code> into the <code>colors</code> directory inside your configuration directory, creating it if needed. Keep your other files.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(03)</span><h3>Activate it</h3><p>Add the configuration shown here after your plugin setup, then restart Neovim. Use <code>:set background=light</code> or <code>:set background=dark</code> to change appearance.</p></li>
+        <ol class="port-rows">
+          <li><span class="mono-index" aria-hidden="true">1</span><h3>Find your configuration directory</h3><p>In Neovim, run <code>:echo stdpath('config')</code>. This locates the correct directory on macOS, Linux, and Windows.</p></li>
+          <li><span class="mono-index" aria-hidden="true">2</span><h3>Copy the colorscheme</h3><p>Extract the ZIP. Copy <code>colors/santi020k.lua</code> into the <code>colors</code> directory inside your configuration directory, creating it if needed. Keep your other files.</p></li>
+          <li><span class="mono-index" aria-hidden="true">3</span><h3>Activate it</h3><p>Add the configuration shown here after your plugin setup, then restart Neovim. Use <code>:set background=light</code> or <code>:set background=dark</code> to change appearance.</p></li>
         </ol>
-        <div class="port-code port-note" data-mono-reveal>
+        <div class="port-code port-note">
           <h3>Choose your configuration format</h3>
-          <CodeTabs items={configurations} ariaLabel="Neovim configuration format" theme="santi020k" />
+          <CodeTabs items={configurations} ariaLabel="Neovim configuration format" theme="santi020k" wrap={false} />
           <p>True-color terminal support is recommended. Appearance follows Neovim’s background setting.</p>
           <div class="port-resources"><Link class="mono-text-link" variant="inherit" href="/downloads/ports/santi020k.lua" download>Download the Lua file only</Link></div>
         </div>
@@ -51,13 +62,13 @@ const configurations = [
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Coverage" title="Syntax and diagnostics." headingId="coverage-title" />
+      <MonoHeading title="Syntax and diagnostics" headingId="coverage-title" />
       <div class="port-columns">
-        <ul class="port-rows" data-mono-reveal="stagger">
-          <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Code and editor intelligence</h3><p>Native syntax, Tree-sitter captures, LSP semantic tokens, diagnostic underlines, inlay hints, and references. Tree-sitter and LSP colors apply when those features are configured.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(02)</span><h3>Everyday navigation</h3><p>Selections, search, floating windows, completion menus, tabs, diffs, and 16 terminal colors. No runtime plugin dependency.</p></li>
+        <ul class="port-rows">
+          <li><h3>Code and editor intelligence</h3><p>Native syntax, Tree-sitter captures, LSP semantic tokens, diagnostic underlines, inlay hints, and references. Tree-sitter and LSP colors apply when those features are configured.</p></li>
+          <li><h3>Everyday navigation</h3><p>Selections, search, floating windows, completion menus, tabs, diffs, and 16 terminal colors. No runtime plugin dependency.</p></li>
         </ul>
-        <aside class="port-note" aria-labelledby="restore-title" data-mono-reveal>
+        <aside class="port-note" aria-labelledby="restore-title">
           <h3 id="restore-title">Update or restore</h3>
           <p>Replace the single Lua file to update. To remove it, choose another colorscheme, remove the Santi020k activation line, and delete the file.</p>
           <p>The first version covers native Neovim groups. Third-party plugins may need their own integrations. Use the ZIP installation; this monorepo’s root is not a plugin-manager entry point.</p>
@@ -69,4 +80,11 @@ const configurations = [
       </nav>
     </section>
   </div>
+
+  <MonoClosing title="Set up Neovim" headingId="closing-title">
+    <Fragment slot="actions">
+      <ProductAction href="/downloads/ports/santi020k-neovim.zip" download>Download Neovim theme</ProductAction>
+      <ProductAction href="#install" variant="secondary">Installation guide</ProductAction>
+    </Fragment>
+  </MonoClosing>
 </ProductLayout>

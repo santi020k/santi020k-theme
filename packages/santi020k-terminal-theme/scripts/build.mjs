@@ -20,9 +20,16 @@ const colorKeys = [
 ]
 
 const colorDict = hex => {
-  const [red, green, blue] = hex.slice(1).match(/.{2}/gu).map(value => Number.parseInt(value, 16) / 255)
+  const [red, green, blue] = hex
+    .slice(1)
+    .match(/.{2}/gu)
+    .map(value => Number.parseInt(value, 16) / 255)
 
-  const components = [['Red', red], ['Green', green], ['Blue', blue]]
+  const components = [
+    ['Red', red],
+    ['Green', green],
+    ['Blue', blue]
+  ]
     .map(([name, value]) => `\n\t\t<key>${name} Component</key>\n\t\t<real>${value.toFixed(6)}</real>`)
     .join('')
 
@@ -33,7 +40,8 @@ export const renderIterm = palette => {
   const paletteColors = new Map(Object.entries(palette))
   const entries = colorKeys.map(([label, key]) => `\t<key>${label}</key>\n\t${colorDict(paletteColors.get(key))}`)
 
-  for (const [index, color] of palette.ansi.entries()) entries.push(`\t<key>Ansi ${index} Color</key>\n\t${colorDict(color)}`)
+  for (const [index, color] of palette.ansi.entries())
+    entries.push(`\t<key>Ansi ${index} Color</key>\n\t${colorDict(color)}`)
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n${entries.join('\n')}\n</dict>\n</plist>\n`
 }
@@ -52,7 +60,8 @@ search-selected-background = ${palette.activeSearch}
 ${palette.ansi.map((color, index) => `palette = ${index}=${color}`).join('\n')}
 `
 
-export const renderKitty = palette => `# ${palette.name}\nbackground ${palette.background}\nforeground ${palette.foreground}\ncursor ${palette.cursor}\ncursor_text_color ${palette.cursorText}\nselection_background ${palette.selection}\nselection_foreground ${palette.selectedText}\nurl_color ${palette.link}\n${palette.ansi.map((color, index) => `color${index} ${color}`).join('\n')}\n`
+export const renderKitty = palette =>
+  `# ${palette.name}\nbackground ${palette.background}\nforeground ${palette.foreground}\ncursor ${palette.cursor}\ncursor_text_color ${palette.cursorText}\nselection_background ${palette.selection}\nselection_foreground ${palette.selectedText}\nurl_color ${palette.link}\n${palette.ansi.map((color, index) => `color${index} ${color}`).join('\n')}\n`
 
 export const renderWezterm = palette => `return {
   foreground = '${palette.foreground}',
@@ -66,35 +75,46 @@ export const renderWezterm = palette => `return {
   copy_mode_active_highlight_bg = { Color = '${palette.activeSearch}' },
   copy_mode_inactive_highlight_fg = { Color = '${palette.searchText}' },
   copy_mode_inactive_highlight_bg = { Color = '${palette.search}' },
-  ansi = { ${palette.ansi.slice(0, 8).map(color => `'${color}'`).join(', ')} },
-  brights = { ${palette.ansi.slice(8).map(color => `'${color}'`).join(', ')} },
+  ansi = { ${palette.ansi
+    .slice(0, 8)
+    .map(color => `'${color}'`)
+    .join(', ')} },
+  brights = { ${palette.ansi
+    .slice(8)
+    .map(color => `'${color}'`)
+    .join(', ')} },
 }
 `
 
-export const renderWindowsTerminal = palette => `${JSON.stringify({
-  name: palette.name,
-  background: palette.background,
-  foreground: palette.foreground,
-  cursorColor: palette.cursor,
-  selectionBackground: palette.selection,
-  // ANSI positions are fixed by the terminal color specification.
-  black: palette.ansi[0],
-  red: palette.ansi[1],
-  green: palette.ansi[2],
-  yellow: palette.ansi[3],
-  blue: palette.ansi[4],
-  purple: palette.ansi[5],
-  cyan: palette.ansi[6],
-  white: palette.ansi[7],
-  brightBlack: palette.ansi[8],
-  brightRed: palette.ansi[9],
-  brightGreen: palette.ansi[10],
-  brightYellow: palette.ansi[11],
-  brightBlue: palette.ansi[12],
-  brightPurple: palette.ansi[13],
-  brightCyan: palette.ansi[14],
-  brightWhite: palette.ansi[15]
-}, null, 2)}\n`
+export const renderWindowsTerminal = palette =>
+  `${JSON.stringify(
+    {
+      name: palette.name,
+      background: palette.background,
+      foreground: palette.foreground,
+      cursorColor: palette.cursor,
+      selectionBackground: palette.selection,
+      // ANSI positions are fixed by the terminal color specification.
+      black: palette.ansi[0],
+      red: palette.ansi[1],
+      green: palette.ansi[2],
+      yellow: palette.ansi[3],
+      blue: palette.ansi[4],
+      purple: palette.ansi[5],
+      cyan: palette.ansi[6],
+      white: palette.ansi[7],
+      brightBlack: palette.ansi[8],
+      brightRed: palette.ansi[9],
+      brightGreen: palette.ansi[10],
+      brightYellow: palette.ansi[11],
+      brightBlue: palette.ansi[12],
+      brightPurple: palette.ansi[13],
+      brightCyan: palette.ansi[14],
+      brightWhite: palette.ansi[15]
+    },
+    null,
+    2
+  )}\n`
 
 export const renderAlacritty = palette => {
   const colorNames = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white']
@@ -234,10 +254,14 @@ symbol = "${variant.symbols.docker}"
 style = "bg:time fg:${dark ? 'light_text' : 'dark_text'}"
 format = "[ $symbol$context ]($style)"
 
-${runtimeModules.map(module => `[${module}]
+${runtimeModules
+  .map(
+    module => `[${module}]
 disabled = ${variant.runtimes ? 'false' : 'true'}
 ${module === 'nodejs' ? `symbol = "${variant.symbols.node}"\n` : ''}style = "bg:runtime fg:dark_text"
-format = "[${pad}$symbol($version)${pad}]($style)"`).join('\n\n')}
+format = "[${pad}$symbol($version)${pad}]($style)"`
+  )
+  .join('\n\n')}
 `
 }
 
@@ -245,22 +269,35 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   await Promise.all([
     mkdir(resolve(root, 'iterm2'), { recursive: true }),
     mkdir(resolve(root, 'starship'), { recursive: true }),
-    ...['ghostty', 'kitty', 'wezterm', 'windows-terminal', 'alacritty'].map(directory => mkdir(resolve(root, directory), { recursive: true }))
+    ...['ghostty', 'kitty', 'wezterm', 'windows-terminal', 'alacritty'].map(directory =>
+      mkdir(resolve(root, directory), { recursive: true })
+    )
   ])
 
   for (const palette of Object.values(palettes)) {
     const outputs = [writeFile(resolve(root, 'iterm2', `${palette.name}.itermcolors`), renderIterm(palette))]
 
     outputs.push(
-      writeFile(resolve(root, 'ghostty', `santi020k-${palette.slug}`), renderGhostty(palette)), writeFile(resolve(root, 'kitty', `santi020k-${palette.slug}.conf`), renderKitty(palette)), writeFile(resolve(root, 'wezterm', `santi020k-${palette.slug}.lua`), renderWezterm(palette)), writeFile(resolve(root, 'windows-terminal', `santi020k-${palette.slug}.json`), renderWindowsTerminal(palette)), writeFile(resolve(root, 'alacritty', `santi020k-${palette.slug}.toml`), renderAlacritty(palette))
+      writeFile(resolve(root, 'ghostty', `santi020k-${palette.slug}`), renderGhostty(palette)),
+      writeFile(resolve(root, 'kitty', `santi020k-${palette.slug}.conf`), renderKitty(palette)),
+      writeFile(resolve(root, 'wezterm', `santi020k-${palette.slug}.lua`), renderWezterm(palette)),
+      writeFile(resolve(root, 'windows-terminal', `santi020k-${palette.slug}.json`), renderWindowsTerminal(palette)),
+      writeFile(resolve(root, 'alacritty', `santi020k-${palette.slug}.toml`), renderAlacritty(palette))
     )
 
     for (const variantKey of Object.keys(promptVariants)) {
-      outputs.push(writeFile(resolve(root, 'starship', starshipFilename(palette.slug, variantKey)), renderStarship(palette, variantKey)))
+      outputs.push(
+        writeFile(
+          resolve(root, 'starship', starshipFilename(palette.slug, variantKey)),
+          renderStarship(palette, variantKey)
+        )
+      )
     }
 
     await Promise.all(outputs)
   }
 
-  console.log(`Generated terminal color presets for ${Object.keys(palettes).length} palettes and ${Object.keys(palettes).length * Object.keys(promptVariants).length} Starship presets.`)
+  console.log(
+    `Generated terminal color presets for ${Object.keys(palettes).length} palettes and ${Object.keys(palettes).length * Object.keys(promptVariants).length} Starship presets.`
+  )
 }

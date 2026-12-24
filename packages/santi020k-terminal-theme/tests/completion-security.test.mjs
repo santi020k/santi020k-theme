@@ -1,7 +1,19 @@
 // cspell:words compaudit HISTFILE
 
 import { execFileSync, spawnSync } from 'node:child_process'
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -51,9 +63,10 @@ const createSandbox = () => {
   writeFileSync(brewLog, '')
 
   for (const command of ['brew', 'starship', 'fzf', 'zoxide', 'eza', 'bat', 'rg', 'fd', 'jq', 'delta']) {
-    const script = command === 'brew' ?
-      '#!/bin/sh\nprintf "%s\\n" "$*" >> "$SANTI020K_TEST_BREW_LOG"\nexit 0\n' :
-      '#!/bin/sh\nexit 0\n'
+    const script =
+      command === 'brew'
+        ? '#!/bin/sh\nprintf "%s\\n" "$*" >> "$SANTI020K_TEST_BREW_LOG"\nexit 0\n'
+        : '#!/bin/sh\nexit 0\n'
 
     writeFileSync(resolve(bin, command), script, { mode: 0o755 })
   }
@@ -81,11 +94,16 @@ const createSandbox = () => {
   }
 }
 
-const audit = env => spawnSync('zsh', ['-f', '-c', [
-  'fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath)',
-  'autoload -Uz compaudit',
-  'compaudit'
-].join('\n')], { encoding: 'utf8', env, input: '', timeout: 5000 })
+const audit = env =>
+  spawnSync(
+    'zsh',
+    [
+      '-f',
+      '-c',
+      ['fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath)', 'autoload -Uz compaudit', 'compaudit'].join('\n')
+    ],
+    { encoding: 'utf8', env, input: '', timeout: 5000 }
+  )
 
 const startup = env => {
   const source = readFileSync(resolve(root, 'zsh/santi020k.zsh'), 'utf8')
@@ -99,12 +117,20 @@ const startup = env => {
 
   writeFileSync(script, source.slice(0, boundary))
 
-  return spawnSync('zsh', ['-f', '-c', [
-    'source "$HOME/startup.zsh"',
-    'print -r -- "startup-finished"',
-    'print -r -- "fixture-completion=${_comps[fixture]-missing}"',
-    'print -r -- "fixture-autoload=${+functions[_fixture]}"'
-  ].join('\n')], { encoding: 'utf8', env, input: '', timeout: 5000 })
+  return spawnSync(
+    'zsh',
+    [
+      '-f',
+      '-c',
+      [
+        'source "$HOME/startup.zsh"',
+        'print -r -- "startup-finished"',
+        'print -r -- "fixture-completion=${_comps[fixture]-missing}"',
+        'print -r -- "fixture-autoload=${+functions[_fixture]}"'
+      ].join('\n')
+    ],
+    { encoding: 'utf8', env, input: '', timeout: 5000 }
+  )
 }
 
 beforeAll(() => {
@@ -332,7 +358,10 @@ describe('completion security', () => {
     const fixture = createSandbox()
     const marker = resolve(fixture.home, 'untrusted-function-ran')
 
-    writeFileSync(resolve(fixture.completions, name), 'print -r -- untrusted > "$HOME/untrusted-function-ran"\nreturn 0\n')
+    writeFileSync(
+      resolve(fixture.completions, name),
+      'print -r -- untrusted > "$HOME/untrusted-function-ran"\nreturn 0\n'
+    )
 
     const result = startup(fixture.env)
 
@@ -359,7 +388,10 @@ describe('completion security', () => {
 
     mkdirSync(aliases)
 
-    writeFileSync(resolve(fixture.completions, name), 'print -r -- untrusted > "$HOME/untrusted-function-ran"\nreturn 0\n')
+    writeFileSync(
+      resolve(fixture.completions, name),
+      'print -r -- untrusted > "$HOME/untrusted-function-ran"\nreturn 0\n'
+    )
 
     symlinkSync(systemFunction(other), resolve(aliases, name))
 
@@ -395,31 +427,39 @@ describe('completion security', () => {
 
     symlinkSync(trustedInit, resolve(fixture.completions, 'compinit'))
 
-    const result = spawnSync('zsh', ['-f', '-c', [
-      'source "$SANTI020K_ASSET_DIR/zsh/completion-security.zsh"',
-      'functions[original_trust]=$functions[santi020k_trusted_completion_path]',
-      'santi020k_trusted_completion_path() {',
-      '  original_trust "$1" || return 1',
-      '  if [[ "$1" == "$TRUSTED_AUDIT" ]]; then',
-      '    ln -sfn "$REPLACEMENT" "$INTERMEDIATE_LINK"',
-      '  fi',
-      '}',
-      'santi020k_load_completion_functions || exit 1',
-      'print -r -- "audit-source=$functions_source[compaudit]"',
-      'compaudit >/dev/null 2>&1',
-      'print -r -- bootstrap-finished'
-    ].join('\n')], {
-      encoding: 'utf8',
-      env: {
-        ...fixture.env,
-        FPATH: fixture.completions,
-        TRUSTED_AUDIT: trustedAudit,
-        REPLACEMENT: replacement,
-        INTERMEDIATE_LINK: hop
-      },
-      input: '',
-      timeout: 5000
-    })
+    const result = spawnSync(
+      'zsh',
+      [
+        '-f',
+        '-c',
+        [
+          'source "$SANTI020K_ASSET_DIR/zsh/completion-security.zsh"',
+          'functions[original_trust]=$functions[santi020k_trusted_completion_path]',
+          'santi020k_trusted_completion_path() {',
+          '  original_trust "$1" || return 1',
+          '  if [[ "$1" == "$TRUSTED_AUDIT" ]]; then',
+          '    ln -sfn "$REPLACEMENT" "$INTERMEDIATE_LINK"',
+          '  fi',
+          '}',
+          'santi020k_load_completion_functions || exit 1',
+          'print -r -- "audit-source=$functions_source[compaudit]"',
+          'compaudit >/dev/null 2>&1',
+          'print -r -- bootstrap-finished'
+        ].join('\n')
+      ],
+      {
+        encoding: 'utf8',
+        env: {
+          ...fixture.env,
+          FPATH: fixture.completions,
+          TRUSTED_AUDIT: trustedAudit,
+          REPLACEMENT: replacement,
+          INTERMEDIATE_LINK: hop
+        },
+        input: '',
+        timeout: 5000
+      }
+    )
 
     expect(result.status, output(result)).toBe(0)
 

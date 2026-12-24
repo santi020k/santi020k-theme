@@ -17,15 +17,16 @@ const parseHex = hex => {
   }
 }
 
-const compositeRgb = (foreground, background) => foreground.rgb.map((channel, index) => {
-  const backgroundChannel = background.rgb.at(index)
+const compositeRgb = (foreground, background) =>
+  foreground.rgb.map((channel, index) => {
+    const backgroundChannel = background.rgb.at(index)
 
-  if (backgroundChannel === undefined) {
-    throw new Error(`Missing background RGB channel at index ${index}`)
-  }
+    if (backgroundChannel === undefined) {
+      throw new Error(`Missing background RGB channel at index ${index}`)
+    }
 
-  return Math.round(channel * foreground.alpha + backgroundChannel * (1 - foreground.alpha))
-})
+    return Math.round(channel * foreground.alpha + backgroundChannel * (1 - foreground.alpha))
+  })
 
 const resolveRgb = (foreground, background) => {
   if (foreground.alpha === 1) {
