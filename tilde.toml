@@ -88,6 +88,8 @@ words = [
     "vsmarketplacebadges",
     "vscodeignore",
     "webstore",
+    "domutils",
+    "bindkey",
 ]
 
 [files]
