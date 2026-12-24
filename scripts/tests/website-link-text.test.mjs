@@ -14,3 +14,7 @@ test('separates adjacent block and sitemap content', () => {
     ' https://example.com/a/  monthly '
   )
 })
+
+test('does not build a new tag from the text around a removed one', () => {
+  expect(websiteLinkText('a <<b>iframe> b')).toBe('a  iframe> b')
+})
