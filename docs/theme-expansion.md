@@ -16,7 +16,7 @@ Both generators use `scripts/lib/port-palette.mjs`, which reads the canonical VS
 
 Run `pnpm run validate:obsidian`, `pnpm run validate:neovim`, then `pnpm run validate` and `pnpm run validate:links`. Archive tests verify native installation paths, filenames, exact generated contents, and all four wallpaper dimensions and source bytes.
 
-The native Neovim test extracts the downloadable archive to a temporary directory and loads it with `--clean`, no user configuration, and no persisted state. It checks repeated appearance changes, highlight links, diagnostics, selection surfaces, and all sixteen terminal colors. Local tests skip this one native test when `nvim` is absent. CI installs the official checksum-pinned Neovim 0.12.6 runtime and sets `REQUIRE_NATIVE_NEOVIM=1` so a missing runtime fails validation.
+The native Neovim test extracts the downloadable archive to a temporary directory and loads it with `--clean`, no user configuration, and no persisted state. It checks repeated appearance changes, highlight links, diagnostics, selection surfaces, and all sixteen terminal colors. Local tests skip this one native test when `nvim` is absent. CI installs the official checksum-pinned Neovim 0.12.7 runtime and sets `REQUIRE_NATIVE_NEOVIM=1` so a missing runtime fails validation.
 
 Obsidian dark/light reading views and theme selection were checked in native Obsidian 1.14.4 on macOS using a disposable vault and profile. Captured example-note screenshots are tracked in the package's `assets/previews/` directory and used on the website. Native Neovim 0.12.5 passes locally. The Neovim page uses an explicitly labeled code preview, not a native screenshot.
 
