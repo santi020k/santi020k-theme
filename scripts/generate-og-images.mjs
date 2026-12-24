@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -5,218 +6,479 @@ import { createCards } from '@santi020k/og'
 import { definePageMetadata } from '@santi020k/og/metadata'
 import { definePresetConfig } from '@santi020k/og/presets'
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+import { palette, themeLayout } from './lib/og-theme-layout.mjs'
 
-const catalog = [
-  [
-    'website',
-    'og-image',
-    'Theme family',
-    'theme.santi020k.com',
-    'Theme Family',
-    'One monochrome system, one violet accent.',
-    '#945df4'
-  ],
-  [
-    'vscode-website',
-    'og-image',
-    'VS Code color theme',
-    'theme.santi020k.com/vscode/',
-    'VS Code Theme',
-    'Twelve variants for long sessions.',
-    '#945df4'
-  ],
-  [
-    'chrome-website',
-    'og-image',
-    'Chrome browser theme',
-    'theme.santi020k.com/chrome/',
-    'Chrome Theme',
-    'Dark and light browser chrome.',
-    '#b48df7'
-  ],
-  [
-    'zed-website',
-    'og-image',
-    'Zed theme',
-    'theme.santi020k.com/zed/',
-    'Zed Theme',
-    'Monochrome variants for a fast editor.',
-    '#945df4'
-  ],
-  [
-    'codex-website',
-    'og-image',
-    'Codex custom themes',
-    'theme.santi020k.com/codex/',
-    'Codex Theme',
-    'Dark and light. One-line import.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-raycast',
-    'Raycast Theme',
-    'theme.santi020k.com/raycast/',
-    'Raycast Theme',
-    'Dark and light. One-click import.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-slack',
-    'Slack Theme',
-    'theme.santi020k.com/slack/',
-    'Slack Theme',
-    'Monochrome workspace colors.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-jetbrains',
-    'JetBrains Theme',
-    'theme.santi020k.com/jetbrains/',
-    'JetBrains Theme',
-    'UI and editor colors, together.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-xcode',
-    'Xcode Theme',
-    'theme.santi020k.com/xcode/',
-    'Xcode Theme',
-    'Native editor and console colors.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-obsidian',
-    'Obsidian Theme',
-    'theme.santi020k.com/obsidian/',
-    'Obsidian Theme',
-    'A monochrome space for your notes.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-neovim',
-    'Neovim Theme',
-    'theme.santi020k.com/neovim/',
-    'Neovim Theme',
-    'Syntax, diagnostics, and terminal colors.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-iphone',
-    'iPhone Setup',
-    'theme.santi020k.com/iphone/',
-    'iPhone Setup',
-    'Wallpapers and a coordinated Home Screen.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-appearance',
-    'Wallpaper Appearance',
-    'theme.santi020k.com/gallery/appearance/',
-    'Wallpaper Appearance',
-    'Paired light and dark wallpaper setup.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-design',
-    'Visual Guide',
-    'theme.santi020k.com/design/',
-    'Visual Guide',
-    'Color, typography, and shared tokens.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-support',
-    'Theme Support',
-    'theme.santi020k.com/support/',
-    'Theme Support',
-    'Bug reports, coverage, and releases.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-gallery',
-    'Artwork Gallery',
-    'theme.santi020k.com/gallery/',
-    'Artwork Gallery',
-    'Wallpapers, banners and square covers.',
-    '#945df4'
-  ],
-  [
-    'website',
-    'og-archive',
-    'Classic Archive',
-    'theme.santi020k.com/gallery/archive/',
-    'Classic Archive',
-    'Earlier wallpapers, banners, and logos.',
-    '#945df4'
-  ],
-  [
-    'terminal-website',
-    'og-image',
-    'Terminal theme',
-    'theme.santi020k.com/terminal/',
-    'Terminal Theme',
-    'Color and prompt, in sync.',
-    '#945df4'
-  ],
-  [
-    'terminal-website',
-    'og-zsh',
-    'Curated shell setup',
-    'theme.santi020k.com/terminal/docs/zsh/',
-    'Zsh Setup',
-    'Fast shell tools, configured together.',
-    '#b48df7'
-  ],
-  [
-    'terminal-website',
-    'og-iterm2',
-    'Terminal color scheme',
-    'theme.santi020k.com/terminal/docs/terminal-colors/',
-    'iTerm2 Colors',
-    'Dark and light. Full ANSI coverage.',
-    '#89b8c8'
-  ],
-  [
-    'terminal-website',
-    'og-starship',
-    'Powerline prompt preset',
-    'theme.santi020k.com/terminal/docs/starship/',
-    'Starship Prompt',
-    'Powerline shape. Santi020k focus.',
-    '#945df4'
-  ],
-  [
-    'terminal-website',
-    'og-ports',
-    'Generated color presets',
-    'theme.santi020k.com/terminal/docs/terminal-colors/',
-    'Terminal Ports',
-    'One palette for five more terminals.',
-    '#7daea3'
-  ]
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const wallpapers = 'packages/theme/assets/wallpapers'
+const read = file => readFileSync(resolve(root, 'packages', file), 'utf8')
+const codex = JSON.parse(read('santi020k-codex-theme/themes/santi020k-dark.codex-theme.json')).theme
+const raycast = JSON.parse(read('santi020k-raycast-theme/themes/santi020k-dark.json'))
+const slack = JSON.parse(read('santi020k-slack-theme/themes/santi020k-dark.json')).roles
+const ghostty = Object.fromEntries(
+  read('santi020k-terminal-theme/ghostty/santi020k-dark')
+    .split('\n')
+    .map(line => line.split(' = '))
+)
+
+/** One JSON property, colored the way the editor shows it. */
+const property = (indent, name, value, comma = true) => [
+  [`${' '.repeat(indent)}"${name}"`, 'property'],
+  [':', 'plain'],
+  [` ${JSON.stringify(value)}`, typeof value === 'string' ? 'string' : 'number'],
+  ...(comma ? [[',', 'plain']] : [])
+]
+const setting = (name, value) => [
+  [name, 'property'],
+  [' =', 'plain'],
+  [` ${value}`, 'string']
+]
+const swatch = (name, value) => [
+  [name.padEnd(13), 'property'],
+  [value, 'string']
 ]
 
-const pages = catalog.map(([app, output, badge, domain, title, description, accent]) =>
+/** What someone would paste or run for each tool. Colors come from the shipped theme files. */
+const samples = {
+  codex: {
+    file: 'santi020k-dark.codex-theme.json',
+    lines: [
+      [['{', 'plain']],
+      [
+        ['  "theme"', 'property'],
+        [': {', 'plain']
+      ],
+      property(4, 'accent', codex.accent),
+      property(4, 'contrast', codex.contrast),
+      property(4, 'ink', codex.ink),
+      property(4, 'surface', codex.surface, false),
+      [['  }', 'plain']],
+      [['}', 'plain']]
+    ]
+  },
+  jetbrains: {
+    file: 'Workspace.kt',
+    lines: [
+      [['// Editor and interface colors', 'comment']],
+      [
+        ['data class', 'keyword'],
+        [' Workspace', 'type'],
+        ['(', 'plain']
+      ],
+      [
+        ['  val', 'keyword'],
+        [' theme:', 'plain'],
+        [' String', 'type'],
+        [' =', 'plain'],
+        [' "dark"', 'string']
+      ],
+      [
+        ['  val', 'keyword'],
+        [' tabs:', 'plain'],
+        [' Int', 'type'],
+        [' =', 'plain'],
+        [' 4', 'number']
+      ],
+      [[')', 'plain']],
+      [
+        ['fun', 'keyword'],
+        [' focus', 'function'],
+        ['() = Workspace()', 'plain']
+      ]
+    ]
+  },
+  neovim: {
+    file: 'init.lua',
+    lines: [
+      [
+        ['vim.opt.termguicolors', 'property'],
+        [' =', 'plain'],
+        [' true', 'number']
+      ],
+      [
+        ['vim.opt.background', 'property'],
+        [' =', 'plain'],
+        [' "dark"', 'string']
+      ],
+      [
+        ['vim.cmd.', 'plain'],
+        ['colorscheme', 'function'],
+        ['("', 'plain'],
+        ['santi020k', 'string'],
+        ['")', 'plain']
+      ]
+    ]
+  },
+  ports: {
+    file: 'ghostty/santi020k-dark',
+    lines: [
+      [['# Santi020k Dark', 'comment']],
+      setting('background', ghostty.background),
+      setting('foreground', ghostty.foreground),
+      setting('cursor-color', ghostty['cursor-color']),
+      setting('cursor-text', ghostty['cursor-text']),
+      setting('selection-background', ghostty['selection-background']),
+      setting('search-background', ghostty['search-background'])
+    ]
+  },
+  raycast: {
+    file: 'santi020k-dark.json',
+    lines: [
+      [['{', 'plain']],
+      property(2, 'name', raycast.name),
+      property(2, 'appearance', raycast.appearance),
+      [
+        ['  "colors"', 'property'],
+        [': {', 'plain']
+      ],
+      property(4, 'background', raycast.colors.background),
+      property(4, 'selection', raycast.colors.selection),
+      property(4, 'purple', raycast.colors.purple, false),
+      [['  }', 'plain']]
+    ]
+  },
+  slack: {
+    file: 'Slack dark',
+    lines: [
+      swatch('Canvas', slack.canvas),
+      swatch('Sidebar', slack.sidebar),
+      swatch('Active item', slack.activeItem),
+      swatch('Text', slack.primaryText),
+      swatch('Link', slack.link),
+      swatch('Online', slack.online),
+      swatch('Mention', slack.mention)
+    ]
+  },
+  starship: {
+    file: 'starship.toml',
+    lines: [
+      [
+        ['palette', 'property'],
+        [' =', 'plain'],
+        [' "santi020k"', 'string']
+      ],
+      [['', 'plain']],
+      [['[directory]', 'type']],
+      [
+        ['truncation_length', 'property'],
+        [' =', 'plain'],
+        [' 3', 'number']
+      ],
+      [['', 'plain']],
+      [['[character]', 'type']],
+      [
+        ['success_symbol', 'property'],
+        [' =', 'plain'],
+        [' "[>](bold success)"', 'string']
+      ]
+    ]
+  },
+  terminal: {
+    file: '~/Projects/theme',
+    lines: [
+      [
+        ['~/Projects/theme', 'keyword'],
+        [' git:', 'plain'],
+        ['main', 'function']
+      ],
+      [
+        ['>', 'keyword'],
+        [' pnpm run build', 'plain']
+      ],
+      [['Building your workspace', 'comment']],
+      [['Ready in 128ms', 'success']],
+      [
+        ['~/Projects/theme', 'keyword'],
+        [' git:', 'plain'],
+        ['main', 'function']
+      ],
+      [
+        ['>', 'keyword'],
+        [' _', 'keyword']
+      ]
+    ]
+  },
+  tokens: {
+    file: 'app.css',
+    lines: [
+      [
+        ['.button', 'type'],
+        [' {', 'plain']
+      ],
+      [
+        ['  color', 'property'],
+        [':', 'plain'],
+        [' var', 'function'],
+        ['(--site-ink);', 'plain']
+      ],
+      [
+        ['  border-color', 'property'],
+        [':', 'plain'],
+        [' var', 'function'],
+        ['(--site-line);', 'plain']
+      ],
+      [
+        ['  outline-color', 'property'],
+        [':', 'plain'],
+        [' var', 'function'],
+        ['(--site-brand);', 'plain']
+      ],
+      [['}', 'plain']]
+    ]
+  },
+  xcode: {
+    file: 'Workspace.swift',
+    lines: [
+      [['// Editor and debug console', 'comment']],
+      [
+        ['struct', 'keyword'],
+        [' Workspace', 'type'],
+        [' {', 'plain']
+      ],
+      [
+        ['  let', 'keyword'],
+        [' theme', 'property'],
+        [' =', 'plain'],
+        [' "santi020k"', 'string']
+      ],
+      [
+        ['  let', 'keyword'],
+        [' columns', 'property'],
+        [' =', 'plain'],
+        [' 100', 'number']
+      ],
+      [
+        ['  func', 'keyword'],
+        [' focus', 'function'],
+        ['() {}', 'plain']
+      ],
+      [['}', 'plain']]
+    ]
+  },
+  zed: {
+    file: 'settings.json',
+    lines: [
+      [['{', 'plain']],
+      [
+        ['  "theme"', 'property'],
+        [': {', 'plain']
+      ],
+      property(4, 'mode', 'system'),
+      property(4, 'dark', 'Santi020k Dark'),
+      property(4, 'light', 'Santi020k Light', false),
+      [['  }', 'plain']],
+      [['}', 'plain']]
+    ]
+  },
+  zsh: {
+    file: 'santi020k.zsh',
+    lines: [
+      [
+        ['bindkey', 'function'],
+        [' -e', 'plain']
+      ],
+      [
+        ['source', 'function'],
+        [' <(', 'plain'],
+        ['fzf', 'function'],
+        [' --zsh)', 'plain']
+      ],
+      [
+        ['eval', 'function'],
+        [' "$(zoxide init zsh)"', 'string']
+      ],
+      [
+        ['eval', 'function'],
+        [' "$(starship init zsh)"', 'string']
+      ]
+    ]
+  }
+}
+
+/**
+ * Every card names its page and shows the real thing: a screenshot where one exists, the artwork itself
+ * for the gallery, and a sample in the shipped syntax colors for the other tools.
+ */
+const catalog = [
+  {
+    app: 'website',
+    crop: { width: 1180 },
+    description: 'Editors, terminals, browsers and wallpapers in one quiet palette.',
+    image: 'packages/santi020k-theme/assets/previews/preview-dark.png',
+    title: 'One palette across your tools'
+  },
+  {
+    app: 'vscode-website',
+    crop: { width: 1640, x: 285, y: 74 },
+    description: 'Twelve variants for long sessions, dark, light and high contrast.',
+    image: 'packages/santi020k-theme/assets/previews/preview-dark.png',
+    route: 'vscode/',
+    title: 'VS Code theme'
+  },
+  {
+    app: 'chrome-website',
+    crop: { width: 920 },
+    description: 'Tabs, toolbar and New Tab page in dark and light.',
+    image: 'packages/theme/assets/chrome/store/screenshot-main.png',
+    route: 'chrome/',
+    title: 'Chrome theme'
+  },
+  {
+    app: 'zed-website',
+    description: 'Dark and light themes for a fast editor.',
+    route: 'zed/',
+    sample: samples.zed,
+    title: 'Zed theme'
+  },
+  {
+    app: 'codex-website',
+    description: 'Dark and light presets with a one-line import.',
+    route: 'codex/',
+    sample: samples.codex,
+    title: 'Codex theme'
+  },
+  {
+    app: 'website',
+    description: 'Dark and light, imported with one click.',
+    output: 'og-raycast',
+    route: 'raycast/',
+    sample: samples.raycast,
+    title: 'Raycast theme'
+  },
+  {
+    app: 'website',
+    description: 'Sidebar and status colors for your workspace.',
+    output: 'og-slack',
+    route: 'slack/',
+    sample: samples.slack,
+    title: 'Slack theme'
+  },
+  {
+    app: 'website',
+    description: 'Interface and editor colors for JetBrains IDEs.',
+    output: 'og-jetbrains',
+    route: 'jetbrains/',
+    sample: samples.jetbrains,
+    title: 'JetBrains theme'
+  },
+  {
+    app: 'website',
+    description: 'Native editor and debug console colors.',
+    output: 'og-xcode',
+    route: 'xcode/',
+    sample: samples.xcode,
+    title: 'Xcode theme'
+  },
+  {
+    app: 'website',
+    crop: { width: 1300, x: 270 },
+    description: 'A quiet space for notes on desktop and mobile.',
+    image: 'packages/santi020k-obsidian-theme/assets/previews/preview-dark.png',
+    output: 'og-obsidian',
+    route: 'obsidian/',
+    title: 'Obsidian theme'
+  },
+  {
+    app: 'website',
+    description: 'Syntax, Tree-sitter, diagnostics and terminal colors.',
+    output: 'og-neovim',
+    route: 'neovim/',
+    sample: samples.neovim,
+    title: 'Neovim theme'
+  },
+  {
+    app: 'website',
+    crop: { width: 640, y: 560 },
+    description: 'Paired wallpapers and a coordinated Home Screen.',
+    image: `${wallpapers}/minimal-v2/halo-dark-mobile.webp`,
+    output: 'og-iphone',
+    route: 'iphone/',
+    title: 'iPhone setup'
+  },
+  {
+    app: 'website',
+    crop: { width: 836, x: 196 },
+    description: 'Wallpapers that follow light and dark mode.',
+    image: `${wallpapers}/monochrome-v2/pleat-dark-desktop.png`,
+    output: 'og-appearance',
+    route: 'gallery/appearance/',
+    title: 'Automatic wallpapers'
+  },
+  {
+    app: 'website',
+    description: 'Color, typography and the shared tokens.',
+    output: 'og-design',
+    route: 'design/',
+    sample: samples.tokens,
+    title: 'Visual guide'
+  },
+  {
+    app: 'website',
+    crop: { width: 836, x: 196 },
+    description: 'Report a bug, request a theme or follow a release.',
+    image: `${wallpapers}/monochrome-v1/crosshair-dark-desktop.png`,
+    output: 'og-support',
+    route: 'support/',
+    title: 'Feedback and support'
+  },
+  {
+    app: 'website',
+    crop: { width: 836, x: 196 },
+    description: 'Wallpapers, banners and square covers to download.',
+    image: `${wallpapers}/monochrome-v2/echo-dark-desktop.png`,
+    output: 'og-gallery',
+    route: 'gallery/',
+    title: 'Artwork gallery'
+  },
+  {
+    app: 'website',
+    crop: { width: 640, y: 420 },
+    description: 'Earlier wallpapers, banners and logos.',
+    image: `${wallpapers}/sculpted-v2/dune-dark-mobile.webp`,
+    output: 'og-archive',
+    route: 'gallery/archive/',
+    title: 'Classic archive'
+  },
+  {
+    app: 'terminal-website',
+    description: 'Color presets, prompts and shell tools in sync.',
+    route: 'terminal/',
+    sample: samples.terminal,
+    title: 'Terminal theme'
+  },
+  {
+    app: 'terminal-website',
+    description: 'Fast shell tools, configured together.',
+    output: 'og-zsh',
+    route: 'terminal/docs/zsh/',
+    sample: samples.zsh,
+    title: 'Zsh setup'
+  },
+  {
+    app: 'terminal-website',
+    description: 'A Powerline prompt in the theme palette.',
+    output: 'og-starship',
+    route: 'terminal/docs/starship/',
+    sample: samples.starship,
+    title: 'Starship prompt'
+  },
+  {
+    app: 'terminal-website',
+    description: 'Ready-made presets for iTerm2, Ghostty, Kitty and more.',
+    output: 'og-ports',
+    route: 'terminal/docs/terminal-colors/',
+    sample: samples.ports,
+    title: 'Terminal colors'
+  }
+]
+
+const pages = catalog.map(({ app, crop, description, image, output = 'og-image', route = '', sample, title }) =>
   definePageMetadata({
-    accent,
-    app,
-    badge,
+    artwork: image,
+    crop,
     description,
-    domain,
     image: { alt: `${title} — Santi020k Theme`, output: `apps/${app}/public/${output}.png` },
-    pathname: new URL(`https://${domain}`).pathname,
+    pathname: `/${route}`,
+    sample,
     title
   })
 )
@@ -225,42 +487,33 @@ export default definePresetConfig({
   cards: createCards(
     pages,
     page => ({
-      accent: page.accent,
-      badge: page.badge,
+      badge: '',
+      crop: page.crop,
       description: page.description,
-      domain: page.domain,
-      title: page.title,
-      variant: 'product'
+      image: page.artwork,
+      layout: 'theme',
+      sample: page.sample && { ...page.sample, colors: palette.tokens },
+      title: page.title
     }),
-    {
-      formats: ['svg'],
-      output: page => page.image.output
-    }
+    { output: page => page.image.output }
   ),
   clean: true,
   concurrency: 'auto',
   outputDirectory: '.',
   preset: {
     brand: {
+      domain: 'theme.santi020k.com',
       logo: 'packages/theme/assets/logos/logo-square.svg',
       name: 'Santi020k Theme'
     },
-    decoration: (_data, _context, { accent, theme }) => `
-      <g transform="translate(786 174)">
-        <rect x="8" y="12" width="164" height="118" rx="24" fill="${theme.panel}" stroke="${accent}" stroke-opacity="0.58"/>
-        <rect x="38" y="42" width="78" height="13" rx="6.5" fill="${accent}"/>
-        <rect x="38" y="76" width="104" height="13" rx="6.5" fill="${theme.foreground}" opacity="0.38"/>
-        <rect x="38" y="101" width="62" height="10" rx="5" fill="${theme.foreground}" opacity="0.22"/>
-        <rect x="192" y="54" width="146" height="112" rx="24" fill="${theme.panel}" stroke="${theme.foreground}" stroke-opacity="0.20"/>
-        <rect x="218" y="80" width="94" height="18" rx="9" fill="${theme.foreground}" opacity="0.16"/>
-        <rect x="218" y="116" width="44" height="28" rx="9" fill="${accent}"/>
-        <rect x="274" y="116" width="38" height="28" rx="9" fill="${theme.foreground}"/>
-        <rect x="78" y="158" width="202" height="112" rx="24" fill="${theme.panel}" stroke="${theme.foreground}" stroke-opacity="0.20"/>
-        <circle cx="118" cy="214" r="20" fill="${accent}"/>
-        <rect x="154" y="192" width="90" height="14" rx="7" fill="${theme.foreground}" opacity="0.60"/>
-        <rect x="154" y="224" width="64" height="11" rx="5.5" fill="${theme.foreground}" opacity="0.26"/>
-      </g>`,
-    theme: { accent: '#945df4', background: '#070707', panel: '#141414' }
+    layouts: { theme: themeLayout },
+    theme: {
+      accent: palette.accent,
+      background: palette.background,
+      foreground: '#e4e4e4',
+      muted: palette.muted,
+      panel: palette.panel
+    }
   },
   root
 })
