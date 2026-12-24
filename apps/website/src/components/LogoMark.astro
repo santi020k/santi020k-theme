@@ -1,44 +1,17 @@
 ---
 import mark from '@santi020k/theme/assets/logos/logo-square.svg?raw'
 
-interface Props {
-  variant: 'header' | 'plain'
-}
-
-const { variant } = Astro.props
-// Use the master outlines for the resting mark, the entrance clip and the hover twin.
+// Use the master outlines, so the mark on the site always matches the brand asset.
 const [chevron, cursor] = Array.from(mark.matchAll(/<path\b[^>]*\bd="([^"]+)"/g), match => match[1])
 
 if (!chevron || !cursor) throw new Error('Parallel needs both the chevron and cursor paths')
 ---
 
-<svg aria-hidden="true" class="mono-logo" data-mono-logo focusable="false" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+<svg aria-hidden="true" class="mono-logo" focusable="false" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
   <rect data-mono-logo-tile width="80" height="80" rx="18" />
   <g data-mono-logo-glyph>
-    {variant === 'header' && (
-      <>
-        <defs>
-          <clipPath id="brand-chevron"><path d={chevron} /></clipPath>
-        </defs>
-        <path
-          data-mono-logo-prompt
-          clip-path="url(#brand-chevron)"
-          d="M21.5 24 39 39 21.5 54"
-          fill="none"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="13"
-          pathLength="1"
-        />
-      </>
-    )}
-    {variant === 'plain' && <path d={chevron} />}
-    <path data-mono-logo-caret d={cursor} />
-    <g transform="translate(0 80)">
-      <path d={chevron} />
-      <path d={cursor} />
-    </g>
+    <path d={chevron} />
+    <path d={cursor} />
   </g>
 </svg>
 
@@ -47,7 +20,6 @@ if (!chevron || !cursor) throw new Error('Parallel needs both the chevron and cu
     display: block;
     width: 100%;
     height: 100%;
-    clip-path: inset(0 round 22.5%);
   }
 
   [data-mono-logo-tile] {
@@ -55,18 +27,7 @@ if (!chevron || !cursor) throw new Error('Parallel needs both the chevron and cu
   }
 
   [data-mono-logo-glyph] {
-    color: #fff;
-    fill: currentColor;
-  }
-
-  [data-mono-logo-tile],
-  [data-mono-logo-caret] {
-    transform-box: fill-box;
-    transform-origin: 0 50%;
-  }
-
-  [data-mono-logo-prompt] {
-    stroke-dasharray: 1.3 1.7;
+    fill: #fff;
   }
 
   @media (forced-colors: active) {
@@ -79,7 +40,7 @@ if (!chevron || !cursor) throw new Error('Parallel needs both the chevron and cu
     }
 
     [data-mono-logo-glyph] {
-      color: Canvas;
+      fill: Canvas;
     }
   }
 </style>

@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets'
-
 import '../../../website/src/base.css'
 import '../styles.css'
 
@@ -8,13 +6,14 @@ import { ButtonLink, Icon } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 
 import themeFile from '../../../../packages/santi020k-zed-theme/themes/santi020k.json?url'
+import MonoClosing from '../../../website/src/components/MonoClosing.astro'
 import MonoHeading from '../../../website/src/components/MonoHeading.astro'
 import MonoStage from '../../../website/src/components/MonoStage.astro'
 import PageTransitions from '../../../website/src/components/PageTransitions.astro'
 import PaletteGrid from '../../../website/src/components/PaletteGrid.astro'
-import RollText from '../../../website/src/components/RollText.astro'
 import SharedFooter from '../../../website/src/components/SharedFooter.astro'
 import SharedHeader from '../../../website/src/components/SharedHeader.astro'
+import ToolPair from '../../../website/src/components/ToolPair.astro'
 import { zedPalettes } from '../../../website/src/product-palettes'
 
 const packageUrl = 'https://github.com/santi020k/santi020k-theme/tree/main/packages/santi020k-zed-theme'
@@ -39,28 +38,6 @@ const structuredData = {
   }
 }
 
-const canvasOf = (appearance: string) =>
-  zedPalettes.find(palette => palette.appearance === appearance)?.colors.find(color => color.name === 'Canvas')?.value
-
-const previews = [
-  {
-    name: 'Santi020k Dark',
-    mode: 'Dark',
-    image: '/preview-dark.png',
-    alt: 'VS Code showing the dark source palette for Zed',
-    canvas: canvasOf('dark'),
-    description: 'Soft gray text on charcoal with violet selections and links.'
-  },
-  {
-    name: 'Santi020k Light',
-    mode: 'Light',
-    image: '/preview-light.png',
-    alt: 'VS Code showing the light source palette for Zed',
-    canvas: canvasOf('light'),
-    description: 'Charcoal text on soft white with deeper violet accents.'
-  }
-]
-
 const installSteps = [
   { before: 'Download ', code: 'santi020k.json', after: ' or build it from source.' },
   { before: 'Create ', code: '~/.config/zed/themes', after: ' if it does not exist.' },
@@ -79,7 +56,6 @@ const reasons = [
   { title: 'Focus indicators', description: 'Violet selections and focus borders stand out against neutral panels.' }
 ]
 
-const index = (value: number) => `(${String(value + 1).padStart(2, '0')})`
 const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c')
 ---
 
@@ -127,41 +103,28 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <script is:inline type="application/ld+json" set:html={structuredDataJson}></script>
   </head>
   <body>
-    <SharedHeader currentProduct="zed" productLinks={[{ href: '/zed/', label: 'Overview' }, { href: '/zed/#preview', label: 'Preview' }, { href: '/zed/#variants', label: 'Variants' }, { href: '/zed/#install', label: 'Install' }, { href: '/zed/#why', label: 'Why Zed' }]} />
+    <SharedHeader currentProduct="zed" productLinks={[{ href: '/zed/', label: 'Overview' }, { href: '/zed/#variants', label: 'Colors' }, { href: '/zed/#why', label: 'Why Zed' }]} />
 
     <main id="top" class="zed-page">
-      <MonoStage label="Editor theme" title="Zed." headingId="zed-title">
+      <MonoStage label="Editor theme" title="Zed" headingId="zed-title">
         <p>Get both dark and light themes in one JSON file for Zed on macOS and Linux.</p>
         <Fragment slot="actions">
-          <ButtonLink class="mono-pill" variant="unstyled" href={themeFile} download="santi020k.json"><RollText>Download theme</RollText><Icon name="download" /></ButtonLink>
-          <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="#install"><RollText>Installation guide</RollText><Icon name="arrow-down" /></ButtonLink>
+          <ButtonLink class="mono-button" variant="unstyled" href={themeFile} download="santi020k.json">Download theme<Icon name="download" /></ButtonLink>
+          <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href="#install">Installation guide<Icon name="arrow-down" /></ButtonLink>
         </Fragment>
+        <figure slot="media" class="zed-preview">
+          <ToolPair slug="zed" />
+          <figcaption>Colored from the Zed theme file. Zed uses its own font and parser.</figcaption>
+        </figure>
       </MonoStage>
 
       <div class="mono-sheet zed-sheet">
-        <section id="preview" class="mono-shell zed-section" aria-labelledby="preview-title">
-          <MonoHeading label="Palette reference" title="Dark and light." count={previews.length} headingId="preview-title">These screenshots show the source colors in VS Code. Zed uses its own layout and syntax rules.</MonoHeading>
-          <ul class="zed-preview-grid" data-mono-reveal="stagger">
-            {previews.map((preview, position) => (
-              <li class="zed-preview">
-                <div class="mono-frame zed-preview-frame" data-mono-curtain-frame>
-                  <Image src={preview.image} width="1280" height="720" alt={preview.alt} loading="eager" decoding="async" inferSize />
-                  <span class="mono-chip" aria-hidden="true">{preview.mode}</span>
-                </div>
-                <p class="zed-row-meta"><span class="mono-index">{index(position)}</span><span>{preview.mode}</span>{preview.canvas && <code>{preview.canvas}</code>}</p>
-                <h3>{preview.name}</h3>
-                <p>{preview.description}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <section id="variants" class="mono-shell zed-section" aria-labelledby="variants-title">
-          <MonoHeading label="Variants" title="Zed colors." count={zedPalettes.length} headingId="variants-title" />
+          <MonoHeading title="Zed colors" headingId="variants-title">Both themes come in the same file. Select a value to copy it.</MonoHeading>
           <div class="zed-palettes">
-            {zedPalettes.map((palette, position) => (
-              <section class="zed-palette" aria-label={palette.name} data-mono-reveal>
-                <h3><span class="mono-index">{index(position)}</span> {palette.name}</h3>
+            {zedPalettes.map(palette => (
+              <section class="zed-palette" aria-label={palette.name}>
+                <h3>{palette.name}</h3>
                 <PaletteGrid headingLevel={4} colors={palette.colors} label={`${palette.name} colors`} />
               </section>
             ))}
@@ -169,30 +132,29 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="install" class="mono-shell zed-section" aria-labelledby="install-title">
-          <MonoHeading label="Installation" title="Add the theme file." count={installSteps.length} headingId="install-title">Once the file is in place, choose <code>Santi020k Dark</code> or <code>Santi020k Light</code> in Zed.</MonoHeading>
+          <MonoHeading title="Add the theme file" headingId="install-title">Once the file is in place, choose <code>Santi020k Dark</code> or <code>Santi020k Light</code> in Zed.</MonoHeading>
           <div class="zed-install">
             <div class="zed-install-copy">
               <h3>Local installation</h3>
-              <ol class="zed-rows" data-mono-reveal="stagger">
-                {installSteps.map((step, position) => <li><span class="mono-index">{index(position)}</span><span>{step.before}<code>{step.code}</code>{step.after}</span></li>)}
+              <ol class="zed-rows">
+                {installSteps.map((step, position) => <li><span class="mono-index">{position + 1}</span><span>{step.before}<code>{step.code}</code>{step.after}</span></li>)}
               </ol>
               <p class="zed-note">To build from source, run the commands from the repository root.</p>
-              <ButtonLink class="mono-pill" variant="unstyled" href={packageUrl} newTab><RollText>Open package source</RollText><Icon name="arrow-up-right" /></ButtonLink>
+              <ButtonLink class="mono-button" variant="unstyled" href={packageUrl} newTab>Open package source<Icon name="arrow-up-right" /></ButtonLink>
             </div>
-            <ol class="zed-code" aria-label="Zed install commands" data-mono-reveal="stagger">
-              <li><span class="mono-index">(01) Build</span><code>pnpm --filter santi020k-zed-theme run build</code></li>
-              <li><span class="mono-index">(02) Prepare</span><code>mkdir -p ~/.config/zed/themes</code></li>
-              <li><span class="mono-index">(03) Copy</span><code>{installCommand}</code></li>
+            <ol class="zed-code" aria-label="Zed install commands">
+              <li><span class="mono-index">1 Build</span><code>pnpm --filter santi020k-zed-theme run build</code></li>
+              <li><span class="mono-index">2 Prepare</span><code>mkdir -p ~/.config/zed/themes</code></li>
+              <li><span class="mono-index">3 Copy</span><code>{installCommand}</code></li>
             </ol>
           </div>
         </section>
 
         <section id="why" class="mono-shell zed-section" aria-labelledby="why-title">
-          <MonoHeading label="Design" title="How the theme works." count={reasons.length} headingId="why-title" />
-          <ul class="zed-reasons" data-mono-reveal="stagger">
-            {reasons.map((reason, position) => (
+          <MonoHeading title="How the theme works" headingId="why-title" />
+          <ul class="zed-reasons">
+            {reasons.map(reason => (
               <li>
-                <span class="mono-index">{index(position)}</span>
                 <h3>{reason.title}</h3>
                 <p>{reason.description}</p>
               </li>
@@ -200,6 +162,13 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
           </ul>
         </section>
       </div>
+
+      <MonoClosing title="Set up Zed" headingId="closing-title">
+        <Fragment slot="actions">
+          <ButtonLink class="mono-button" variant="unstyled" href={themeFile} download="santi020k.json">Download theme<Icon name="download" /></ButtonLink>
+          <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href="#install">Installation guide<Icon name="arrow-up" /></ButtonLink>
+        </Fragment>
+      </MonoClosing>
     </main>
 
     <SharedFooter />

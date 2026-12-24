@@ -83,7 +83,7 @@ const structuredData = serializeJsonLd(
     <script is:inline type="application/ld+json" set:html={structuredData}></script>
   </head>
   <body>
-    <SharedHeader currentProduct={slug} productLinks={[{ href: `/${slug}/`, label: 'Overview' }, { href: `/${slug}/#install`, label: 'Install' }, { href: `/${slug}/#coverage`, label: 'Coverage' }]} />
+    <SharedHeader currentProduct={slug} productLinks={[{ href: `/${slug}/`, label: 'Overview' }, { href: `/${slug}/#coverage`, label: 'Coverage' }]} />
     <main class="documentation-page"><slot /></main>
     <SharedFooter />
     <script>

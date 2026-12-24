@@ -1,24 +1,24 @@
 ---
-import { CopyButton, RadioGroup } from '@santi020k/lumen-astro'
+import { Collapsible, CopyButton, Icon, RadioGroup } from '@santi020k/lumen-astro'
 
-import MonoHeading from '../../../website/src/components/MonoHeading.astro'
 import palettes from '../data/diff-release-palettes.json'
 import { diffSample, diffSelections } from '../diff-comparison'
 
 const modes = [
   { value: 'dark', label: 'Dark' },
   { value: 'light', label: 'Light' },
-  { value: 'hc-dark', label: 'HC Dark' },
-  { value: 'hc-light', label: 'HC Light' }
+  { value: 'hc-dark', label: 'HC dark' },
+  { value: 'hc-light', label: 'HC light' }
 ] as const
 
 // The snapshots keep this comparison tied to its release colors as the live themes evolve.
 const versions = [palettes.previous, palettes.current]
-const comparison = versions.map(({ version }) => version).join(' vs ')
 ---
 
 <div class="diff-comparison">
-  <MonoHeading label={comparison} title="Selections in diffs." headingId="compare-title">Compare the selected text on removed and added lines. Inactive selection is how the highlight looks when focus moves away from the editor.</MonoHeading>
+<Collapsible class="diff-details" icon="none">
+  <summary><h3>Selections in diffs, version 4.1 and 5.0</h3><Icon name="chevron-down" decorative /></summary>
+  <p>Compare the selected text on removed and added lines. Inactive selection is how the highlight looks when focus moves away from the editor.</p>
 
   <form class="diff-controls" aria-label="Diff comparison settings">
     <RadioGroup class="diff-options">
@@ -61,6 +61,7 @@ const comparison = versions.map(({ version }) => version).join(' vs ')
         })}
       </div>
     )))}
+</Collapsible>
 </div>
 
 <script>
@@ -69,6 +70,7 @@ const comparison = versions.map(({ version }) => version).join(' vs ')
   bindPageLifecycle('vscode', signal => {
     const controls = document.querySelector<HTMLFormElement>('#compare form')
     const share = controls?.querySelector<HTMLButtonElement>('[data-diff-share]')
+    const details = controls?.closest('details')
 
     if (!controls || !share) return undefined
 
@@ -115,6 +117,11 @@ const comparison = versions.map(({ version }) => version).join(' vs ')
 
     restoreSelection()
 
+    // A shared link names a comparison, so open it.
+    const { searchParams } = new URL(window.location.href)
+
+    if (details && keys.some(key => searchParams.has(key))) details.open = true
+
     share.hidden = false
 
     return undefined
@@ -130,9 +137,29 @@ const comparison = versions.map(({ version }) => version).join(' vs ')
     gap: 0.5rem 1rem;
   }
 
+  .diff-comparison p { max-width: 60ch; margin: 0.75rem 0 0; color: var(--site-ink-soft); font-size: 0.9375rem; line-height: 1.6; }
+
+  .diff-comparison :global(.diff-details) { overflow: visible; margin: 0; padding: 0; border: 0; border-block: 1px solid var(--site-line); border-radius: 0; background: none; box-shadow: none; }
+
+  .diff-comparison :global(.diff-details[open]) { padding-bottom: 2rem; }
+
+  .diff-comparison summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; margin: 0; padding: 0; background: none; color: var(--site-heading); cursor: pointer; list-style: none; }
+
+  .diff-comparison summary::-webkit-details-marker { display: none; }
+
+  .diff-comparison summary:hover { background: none; color: var(--mono-accent); }
+
+  .diff-comparison summary:focus-visible { outline: 2px solid var(--mono-accent); outline-offset: 4px; }
+
+  .diff-comparison summary h3 { margin: 0; color: inherit; }
+
+  .diff-comparison summary :global(.ui-icon) { flex-shrink: 0; width: 1rem; height: 1rem; transition: rotate 160ms ease; }
+
+  .diff-comparison :global(.diff-details[open]) summary :global(.ui-icon) { rotate: 180deg; }
+
   .diff-controls { margin-block: 1.5rem; }
 
-  .diff-example { margin-block: 0 0.75rem; }
+  .diff-comparison .diff-example { margin-block: 0 0.75rem; }
 
   .diff-options {
     min-inline-size: 0;
@@ -175,7 +202,6 @@ const comparison = versions.map(({ version }) => version).join(' vs ')
     margin: 0;
     padding: 1rem;
     border: 1px solid var(--site-line);
-    border-radius: var(--site-card-radius);
   }
 
   .diff-version figcaption {
@@ -186,7 +212,6 @@ const comparison = versions.map(({ version }) => version).join(' vs ')
   .diff-sample {
     padding-block: 0.75rem;
     border: 1px solid var(--site-line);
-    border-radius: 0.5rem;
   }
 
   .diff-line {
@@ -195,7 +220,7 @@ const comparison = versions.map(({ version }) => version).join(' vs ')
   }
 
   .diff-line code {
-    font-family: "Fira Code", var(--santi020k-font-mono);
+    font-family: var(--santi020k-font-mono);
     font-size: 0.9rem;
   }
 
@@ -214,6 +239,10 @@ const comparison = versions.map(({ version }) => version).join(' vs ')
   .diff-ratios dd {
     margin: 0;
     font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .diff-comparison summary :global(.ui-icon) { transition: none; }
   }
 
   @media (forced-colors: active) {

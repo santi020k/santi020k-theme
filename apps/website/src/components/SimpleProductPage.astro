@@ -1,15 +1,16 @@
 ---
 /**
  * The shared shape for the smaller ports (Raycast, Slack, JetBrains, Xcode): a MonoStage with
- * the illustrative preview, then one sheet with the install steps and the coverage as ruled
+ * the dark and light preview, then one sheet with the install steps and the coverage as ruled
  * rows. The ids #install and #coverage are targets of the header's product links.
  */
 import ProductLayout from '../layouts/ProductLayout.astro'
 
+import MonoClosing from './MonoClosing.astro'
 import MonoHeading from './MonoHeading.astro'
 import MonoStage from './MonoStage.astro'
 import ProductAction from './ProductAction.astro'
-import ThemeCardPreview from './ThemeCardPreview.astro'
+import ToolPair from './ToolPair.astro'
 
 interface Step {
   detail: string
@@ -17,6 +18,8 @@ interface Step {
 }
 
 interface Props {
+  /** What the preview shows, and what it cannot. */
+  caption: string
   description: string
   eyebrow: string
   features: string[]
@@ -26,41 +29,46 @@ interface Props {
   steps: Step[]
 }
 
-const { description, eyebrow, features, name, packagePath, slug, steps } = Astro.props
+const { caption, description, eyebrow, features, name, packagePath, slug, steps } = Astro.props
 const sourceUrl = `https://github.com/santi020k/santi020k-theme/tree/main/packages/${packagePath}`
-const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 ---
 
 <ProductLayout {name} {slug} title={`Santi020k Theme — ${name}`} {description}>
-  <MonoStage label={eyebrow} title={`${name}.`} headingId="product-title">
+  <MonoStage label={eyebrow} title={name} headingId="product-title">
     <p>{description}</p>
     <Fragment slot="actions">
       <ProductAction href="#install">Set up {name}</ProductAction>
       <ProductAction href={sourceUrl} newTab variant="secondary">View source</ProductAction>
     </Fragment>
-    <figure slot="media" class="port-capture" aria-label={`${name} illustrative preview`}>
-      <div class="mono-frame port-preview" data-mono-curtain-frame>
-        <ThemeCardPreview {slug} {name} hero />
-      </div>
+    <figure slot="media" class="port-capture">
+      <ToolPair {slug} />
+      <figcaption class="port-caption">{caption}</figcaption>
     </figure>
   </MonoStage>
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label={name} title="Installation." count={steps.length} headingId="install-title" />
+      <MonoHeading title="Installation" headingId="install-title" />
       <div class="port-columns">
-        <ol class="port-rows" data-mono-reveal="stagger">
-          {steps.map((step, position) => <li><span class="mono-index" aria-hidden="true">{index(position)}</span><h3>{step.title}</h3><p>{step.detail}</p></li>)}
+        <ol class="port-rows">
+          {steps.map((step, position) => <li><span class="mono-index" aria-hidden="true">{position + 1}</span><h3>{step.title}</h3><p>{step.detail}</p></li>)}
         </ol>
         <div class="port-code port-note"><slot /></div>
       </div>
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Coverage" title="What’s included." count={features.length} headingId="coverage-title" />
-      <ul class="port-rows" data-mono-reveal="stagger">
-        {features.map((feature, position) => <li><span class="mono-index" aria-hidden="true">{index(position)}</span><span>{feature}</span></li>)}
+      <MonoHeading title="What’s included" headingId="coverage-title" />
+      <ul class="port-rows">
+        {features.map(feature => <li><span>{feature}</span></li>)}
       </ul>
     </section>
   </div>
+
+  <MonoClosing title={`Set up ${name}`} headingId="closing-title">
+    <Fragment slot="actions">
+      <ProductAction href="#install">Installation steps</ProductAction>
+      <ProductAction href="/#themes" variant="secondary">All themes</ProductAction>
+    </Fragment>
+  </MonoClosing>
 </ProductLayout>

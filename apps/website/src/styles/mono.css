@@ -1,38 +1,44 @@
-/* ─── v4 Monochrome primitives ─────────────────────────────────────────────────
- * Shared by the theme catalog, product previews, guides, and gallery:
- * neutral stages and sheets, large tight Inter display type, parenthetical labels,
- * superscript counts, the violet period, black pills, fine rules, and one curve.
- * Violet is the single accent; previews, palettes, and wallpapers keep their own color.
- *
- * Everything here is at rest without JavaScript. Motion only enhances: the engine in
- * utils/mono-motion.ts marks `html[data-motion]` and plays the reveals; reduced motion,
- * print, and forced colors keep every element still and visible.
+/* ─── Shared primitives ───────────────────────────────────────────────────────
+ * The site is a color chart of the theme it ships. JetBrains Mono sets the titles on an even
+ * character grid, Inter sets everything you read, and large flat fields carry the palette roles
+ * from data/palette-roles.ts. Panels meet edge to edge on hairlines: no arcs, pills, or shadows.
  * ─────────────────────────────────────────────────────────────────────────── */
 
-:root {
-  --site-shell-gutter: clamp(min(1.25rem, 20px), 2.4vw, 2rem);
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  --site-shell-max-width: 90rem;
+  --site-shell-gutter: clamp(min(1.25rem, 20px), 2.8vw, 2.5rem);
+  --site-card-radius: 0;
+  --site-panel-radius: 0;
+  --site-control-radius: 0;
+  --site-arrow-radius: 0;
+  --site-title-tracking: -0.06em;
+  --site-page-title-line-height: 1;
+  --santi020k-font-display: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --santi020k-font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ui-radius: 0;
+  --ui-radius-sm: 0;
+  --ui-radius-lg: 0;
+  --ui-button-radius: 0;
+  --ui-button-link-radius: 0;
+  --ui-disclosure-indicator-radius: 0;
+  --ui-disclosure-indicator-background: transparent;
+  --ui-disclosure-indicator-background-open: transparent;
   --mono-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --mono-ease-in-out: cubic-bezier(0.785, 0.135, 0.15, 0.86);
   --mono-gutter: var(--site-shell-gutter);
-  --mono-radius: 0.625rem;
-  --mono-stage: var(--site-surface);
-  --mono-sheet: var(--theme-bg);
-  --mono-night: #141414;
-  --mono-night-ink: #e4e4e4;
-  --mono-night-soft: #afafaf;
-  --mono-night-line: #383838;
-  --mono-violet: #bda2f3;
-  --mono-stop: var(--site-brand);
-  /* The two ends of the arc every rising sheet and the footer share. */
-  --mono-arc-flat: clamp(1.5rem, 3vw, 3rem);
-  --mono-arc-deep: clamp(2rem, 4vw, 4rem);
+  --mono-radius: 0;
+  --mono-section: clamp(4rem, 8vw, 7rem);
+  --mono-accent: var(--site-brand);
+  /* The color field of the current page. MonoStage sets both from the tool's palette role. */
+  --stage-bg: var(--site-surface);
+  --stage-ink: var(--site-heading);
   /* Keep Lumen dialogs, selects and tabs on the same Inter family as the page. */
   --ui-font: var(--santi020k-font-sans);
 }
 
 :root[data-theme="dark"] {
-  --mono-night: var(--site-surface);
-  --mono-stop: var(--site-accent);
+  --mono-accent: var(--site-accent);
 }
 
 /* Keep Lumen's code panels neutral and their small syntax tokens readable. */
@@ -42,23 +48,15 @@
   --ui-code-border: var(--site-line);
   --ui-code-fg: var(--site-ink);
   --ui-code-muted: var(--site-ink-soft);
+  /* The published theme, not Lumen's own code colors. */
+  --ui-code-token-accent: var(--role-function);
   --ui-code-token-comment: var(--site-ink-soft);
-  /* Lumen hides the window dots by default; these panels keep them. */
-  --ui-code-dots-display: flex;
-}
-
-/* Lumen starts the label after the dots; keep it centered in the panel header. */
-:root[data-theme] .ui-code[data-code-theme="santi020k"] > .ui-code__header > .ui-code__meta {
-  justify-content: center;
-}
-
-:root[data-theme="light"] [data-code-theme="santi020k"] {
-  --ui-code-token-string: color-mix(in srgb, var(--site-success) 80%, var(--site-ink));
-  --ui-code-token-symbol: color-mix(in srgb, var(--site-warning) 75%, var(--site-ink));
-}
-
-:root[data-theme="dark"] [data-code-theme="santi020k"] figcaption {
-  --ui-code-token-keyword: var(--mono-violet);
+  --ui-code-token-keyword: var(--role-keyword);
+  --ui-code-token-string: var(--role-string);
+  --ui-code-token-symbol: var(--role-number);
+  --ui-code-token-type: var(--role-type);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 body {
@@ -66,6 +64,15 @@ body {
   font-optical-sizing: auto;
   letter-spacing: -0.006em;
   text-rendering: optimizeLegibility;
+}
+
+/* The browser's generic monospace would mix a second code face into the page. */
+:where(code, kbd, samp, pre) {
+  font-family: var(--santi020k-font-mono);
+}
+
+:where(pre) :where(code) {
+  font-family: inherit;
 }
 
 @media (forced-colors: none) {
@@ -76,108 +83,48 @@ body {
   }
 }
 
-/* (Label): the parentheses are drawn, so assistive technology reads only the word. */
-.mono-label::before {
-  color: var(--site-brand);
-  content: "(";
-  content: "(" / "";
-}
-
-.mono-label::after {
-  color: var(--site-brand);
-  content: ")";
-  content: ")" / "";
-}
-
-:root[data-theme="dark"] .mono-label::before,
-:root[data-theme="dark"] .mono-label::after {
-  color: var(--site-accent);
-}
-
-.mono-kicker {
+/* ─── Type ─────────────────────────────────────────────────────────────────── */
+.mono-title,
+.mono-heading {
   margin: 0;
-  color: var(--site-ink);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.005em;
-  text-transform: none;
-}
-
-/* Superscript counts beside display headings: Themes (12). Always aria-hidden. */
-.mono-count {
-  margin-left: 0.12em;
-  color: var(--site-brand);
-  font-size: max(0.75rem, 0.2em);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1;
-  vertical-align: top;
-}
-
-:root[data-theme="dark"] .mono-count {
-  color: var(--site-accent);
-}
-
-/* A count beside a display title sits on the title's last line, its figures level with the
-   title's x-height. The title's size is registered as a length so the count reads it. */
-@property --mono-head-size {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-:is(.mono-title, .mono-heading) {
-  --mono-head-size: 1em;
-}
-
-:is(.mono-title, .mono-heading) .mono-count {
-  vertical-align: calc(0.55 * var(--mono-head-size) - 0.73em);
-}
-
-/* The violet period that closes a poster title. */
-[data-mono-stop] {
-  color: var(--mono-stop);
+  color: var(--site-heading);
+  font-family: var(--santi020k-font-display);
+  font-variant-ligatures: none;
+  font-weight: 600;
+  text-wrap: balance;
+  word-spacing: -0.26em;
 }
 
 .mono-title {
-  margin: 0;
-  color: var(--site-heading);
-  font-size: clamp(3rem, 7.5vw, 7.5rem);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+  font-size: clamp(2.5rem, 6.5vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.07em;
 }
 
 .mono-heading {
   overflow-wrap: anywhere;
-  font-optical-sizing: none;
-  margin: 0;
-  color: var(--site-heading);
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+  font-size: clamp(1.625rem, 3vw, 2.625rem);
+  line-height: 1.12;
+  letter-spacing: -0.055em;
 }
 
-.mono-statement {
+/* A short plain line above or below a title. */
+.mono-kicker {
   margin: 0;
-  color: var(--site-ink);
-  font-size: clamp(1.5rem, 3.2vw, 3rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.mono-soft {
   color: var(--site-ink-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-/* The studio measure with the fluid gutter. */
+/* Step numbers, only where the order matters. */
+.mono-index {
+  color: var(--site-ink-soft);
+  font-family: var(--santi020k-font-mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .mono-shell {
   width: 100%;
   max-width: calc(var(--site-shell-max-width) + 2 * var(--mono-gutter));
@@ -185,389 +132,21 @@ body {
   padding-inline: var(--mono-gutter);
 }
 
-/* ─── Pill ───────────────────────────────────────────────────────────────────
- * The black call to action. It never moves: on hover or keyboard focus a violet fill rises
- * from below on a shallow arc while the label rolls. Reduced motion cross-fades the colors.
- * ─────────────────────────────────────────────────────────────────────────── */
-.mono-pill {
-  --pill-bg: var(--site-ink);
-  --pill-fg: var(--theme-bg);
-  --pill-fill: var(--site-brand-solid);
-  --pill-fill-fg: #fff;
-  --pill-ring: var(--site-ink);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem 0.625rem;
-  min-height: 3rem;
-  max-width: 100%;
-  padding: 0.5rem min(1.5rem, 5vw);
-  border: 0;
-  border-radius: 999px;
-  background-color: var(--pill-bg);
-  box-shadow: var(--pill-shadow, none);
-  color: var(--pill-fg);
-  cursor: pointer;
-  font: 500 0.875rem / 1.3 var(--santi020k-font-sans);
-  letter-spacing: -0.01em;
-  text-align: center;
-  text-decoration: none;
-  text-wrap: balance;
-  transition:
-    background-color 0s,
-    color 140ms ease 60ms,
-    box-shadow 480ms var(--mono-ease);
-}
-
-.mono-pill::before {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: -12%;
-  width: 124%;
-  height: 200%;
-  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
-  background-color: var(--pill-fill);
-  content: "";
-  pointer-events: none;
-  translate: 0 50%;
-  transition: translate 560ms var(--mono-ease);
-}
-
-.mono-pill:is(:hover, :focus-visible) {
-  background-color: var(--pill-fill);
-  color: var(--pill-fill-fg);
-  text-decoration: none;
-  transition:
-    background-color 0s 360ms,
-    color 140ms ease 20ms,
-    box-shadow 480ms var(--mono-ease);
-}
-
-.mono-pill:is(:hover, :focus-visible)::before {
-  translate: 0 -25%;
-}
-
-.mono-pill:focus-visible {
-  outline: 2px solid var(--pill-ring);
-  outline-offset: 3px;
-}
-
-.mono-pill svg,
-.mono-pill [data-slot="icon"] {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-}
-
-.mono-pill[data-tone="outline"] {
-  --pill-bg: transparent;
-  --pill-fg: var(--site-ink);
-  --pill-shadow: inset 0 0 0 1px var(--site-line);
-}
-
-.mono-pill[data-tone="outline"]:is(:hover, :focus-visible) {
-  --pill-shadow: inset 0 0 0 1px var(--site-brand-solid);
-}
-
-.mono-pill[data-tone="paper"] {
-  --pill-bg: #fff;
-  --pill-fg: #141414;
-  --pill-ring: #fff;
-}
-
-.mono-pill[data-tone="small"],
-.mono-pill[data-size="small"] {
-  min-height: 2.75rem;
-  padding-inline: 1.125rem;
-  font-size: 0.8125rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mono-pill::before {
-    display: none;
-  }
-
-  .mono-pill,
-  .mono-pill:is(:hover, :focus-visible) {
-    transition:
-      background-color 200ms ease,
-      color 200ms ease !important;
-  }
-}
-
-@media (forced-colors: active) {
-  .mono-pill {
-    border: 1px solid ButtonText;
-  }
-
-  .mono-pill::before {
-    display: none;
-  }
-}
-
-/* The quiet text link with a rule that draws in on hover. */
-.mono-text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  color: var(--site-ink);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: underline;
-  text-decoration-color: var(--site-line);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
-  transition:
-    text-decoration-color 280ms ease,
-    color 280ms ease;
-}
-
-.mono-text-link:is(:hover, :focus-visible) {
-  color: var(--site-brand);
-  text-decoration-color: currentColor;
-}
-
-:root[data-theme="dark"] .mono-text-link:is(:hover, :focus-visible) {
-  color: var(--site-accent);
-}
-
-.mono-text-link svg,
-.mono-text-link [data-slot="icon"] {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-}
-
-/* Hover roll (components/RollText.astro): the label slides up and its text-shadow twin rises
-   into place, so the label is read once. Fine pointers only, single-line, never in forced
-   colors; elsewhere it is the plain label. */
-[data-roll] {
-  display: inline-block;
-  max-width: 100%;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (
-    min-width: 40rem
-  ) {
-  [data-roll] {
-    --roll-distance: 1.5em;
-    line-height: 1.2;
-    vertical-align: top;
-    white-space: nowrap;
-    clip-path: inset(0 -0.3em);
-  }
-
-  [data-roll] > span {
-    display: inline-block;
-    text-shadow: 0 var(--roll-distance) currentColor;
-    transition: translate 560ms var(--mono-ease);
-  }
-
-  :is(a, button):is(:hover, :focus-visible) [data-roll] > span {
-    translate: 0 calc(-1 * var(--roll-distance));
-  }
-}
-
-/* ─── Stage and sheets ──────────────────────────────────────────────────────
- * The opening is a whitesmoke stage that slides under the transparent header; the next
- * section rises over it as a white sheet on a full-width half ellipse. The motion engine
- * scrubs --mono-arc-progress from 1 (deep) to 0 (flat) while it climbs.
- * ─────────────────────────────────────────────────────────────────────────── */
-@property --mono-arc-progress {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0.38;
-}
-
-[data-mono-stage] {
-  position: relative;
-  background: var(--mono-stage);
-  color: var(--site-ink);
-}
-
-/* The first stage of a page slides under the header, so the bar floats over it. */
-main > [data-mono-stage]:first-child,
-main > :first-child > [data-mono-stage]:first-child {
-  margin-top: calc(-1 * var(--family-header-height, 5.5rem));
-  padding-top: calc(var(--family-header-height, 5.5rem) + clamp(2rem, 4vw, 3.5rem));
-}
-
-.mono-sheet {
-  --mono-arc: calc(var(--mono-arc-flat) + (var(--mono-arc-deep) - var(--mono-arc-flat)) * var(--mono-arc-progress));
-  position: relative;
-  z-index: 1;
-  margin-top: calc(-1 * var(--mono-arc-flat));
-  border-radius: 50% 50% 0 0 / var(--mono-arc) var(--mono-arc) 0 0;
-  background: var(--mono-sheet);
-}
-
-/* A stage band inside the page (a closing panel, a quiet index) that a sheet can rise over. */
-.mono-band {
-  position: relative;
-  background: var(--mono-stage);
-}
-
-/* Fine rules between rows. */
-.mono-rule {
-  border: 0;
-  border-top: 1px solid var(--site-line);
-}
-
-/* ─── Frames ─────────────────────────────────────────────────────────────────
- * One frame per item: a fixed crop on the stage tone that the image settles into. The
- * engine lifts a curtain in the surrounding color while the image settles from 1.15x.
- * ─────────────────────────────────────────────────────────────────────────── */
-.mono-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--mono-radius);
-  background: var(--mono-stage);
-  isolation: isolate;
-}
-
-.mono-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .mono-frame img {
-    transition: scale 900ms var(--mono-ease);
-  }
-
-  :is(a:hover, a:focus-visible) > .mono-frame img,
-  a.mono-frame:is(:hover, :focus-visible) img {
-    scale: 1.04;
-  }
-}
-
-/* A paper caption chip in the corner of a frame. */
-.mono-chip {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 1;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.125rem 0.375rem;
-  max-width: calc(100% - 1.5rem);
-  padding: 0.4375rem 0.625rem;
-  border-radius: 0.375rem;
-  background: #fff;
-  color: #141414;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-@media (forced-colors: active) {
-  .mono-chip {
-    border: 1px solid CanvasText;
-  }
-}
-
-/* The curtain over a frame while motion runs. It takes the color of the surface around it. */
-[data-mono-curtain] {
-  position: absolute;
-  z-index: 2;
-  inset: -1px;
-  background: var(--mono-curtain, var(--theme-bg));
-  pointer-events: none;
-  transform-origin: 50% 0;
-}
-
-[data-mono-stage] [data-mono-curtain],
-.mono-band [data-mono-curtain] {
-  --mono-curtain: var(--mono-stage);
-}
-
-/* ─── Split headings ─────────────────────────────────────────────────────────
- * Letter-split titles (mono-motion.ts splitHeading): each word is a mask and each letter
- * rises inside it. The heading keeps its plain accessible name.
- * ─────────────────────────────────────────────────────────────────────────── */
-.mono-word {
-  display: inline-block;
-  overflow: clip;
-  margin-block: -0.12em -0.16em;
-  padding-block: 0.12em 0.16em;
-  vertical-align: top;
-}
-
-.mono-letter {
-  display: inline-block;
-}
-
-/* Until the engine places the opening, its parts wait. An inline failsafe in
-   PageTransitions.astro clears `pending` if the engine never arrives. */
-@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  html[data-motion="pending"] [data-mono-split],
-  html[data-motion="pending"] [data-mono-rise] {
-    opacity: 0;
-  }
-}
-
-/* Below-the-fold blocks the engine has armed wait until they enter. */
-@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  html[data-motion="ready"] [data-mono-armed] {
-    opacity: 0;
-  }
-}
-
-/* Words that must not wrap apart, such as a title's last word and its violet period. */
-.mono-keep {
-  white-space: nowrap;
-}
-
-@media print {
-  [data-mono-curtain] {
-    display: none !important;
-  }
-
-  [data-mono-split],
-  [data-mono-rise],
-  [data-mono-reveal],
-  [data-mono-reveal] > * {
-    opacity: 1 !important;
-    transform: none !important;
-    translate: none !important;
-  }
-
-  .mono-sheet {
-    margin-top: 0;
-    border-radius: 0;
-  }
-}
-
-/* ─── Section heading ───────────────────────────────────────────────────────── */
 .mono-section-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(22rem, 42%);
+  grid-template-columns: minmax(0, 1fr) min(26rem, 42%);
   align-items: end;
-  gap: 1.25rem var(--mono-gutter);
+  gap: 1rem var(--mono-gutter);
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .mono-section-head > div {
   container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
   min-width: 0;
 }
 
 .mono-section-head .mono-heading {
-  font-size: min(clamp(2rem, 4vw, 3.5rem), calc(100cqi / (var(--heading-word) * 0.62)));
+  font-size: min(clamp(1.625rem, 3vw, 2.625rem), calc(100cqi / (var(--heading-word) * 0.6)));
 }
 
 .mono-section-head > div:only-child {
@@ -579,6 +158,7 @@ main > :first-child > [data-mono-stage]:first-child {
   color: var(--site-ink-soft);
   font-size: 0.9375rem;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 @media (max-width: 52rem) {
@@ -587,10 +167,174 @@ main > :first-child > [data-mono-stage]:first-child {
   }
 }
 
-/* Index rows with a parenthetical index, a title, and an arrow. */
-.mono-index {
-  color: var(--site-ink-soft);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
+/* ─── Actions ──────────────────────────────────────────────────────────────── */
+.mono-button {
+  --button-bg: var(--site-heading);
+  --button-fg: var(--theme-bg);
+  --button-line: transparent;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 3rem;
+  max-width: 100%;
+  padding: 0.5rem min(1.25rem, 5vw);
+  border: 1px solid var(--button-line);
+  border-radius: 0;
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  cursor: pointer;
+  font: 500 0.9375rem / 1.3 var(--santi020k-font-sans);
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.mono-button:is(:hover, :focus-visible) {
+  --button-bg: var(--button-hover, var(--site-brand-solid));
+  --button-fg: var(--button-hover-fg, #fff);
+  text-decoration: none;
+}
+
+.mono-button:focus-visible {
+  outline: 2px solid var(--site-heading);
+  outline-offset: 3px;
+}
+
+.mono-button svg,
+.mono-button [data-slot="icon"] {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.mono-button[data-tone="outline"] {
+  --button-bg: transparent;
+  --button-fg: var(--site-heading);
+  --button-line: color-mix(in srgb, var(--site-heading) 40%, transparent);
+}
+
+.mono-button[data-tone="outline"]:is(:hover, :focus-visible) {
+  --button-bg: var(--button-hover, var(--site-brand-solid));
+  --button-fg: var(--button-hover-fg, #fff);
+  --button-line: transparent;
+}
+
+.mono-button[data-size="small"] {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+}
+
+.mono-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--site-heading);
+  font-size: 0.9375rem;
   font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition:
+    text-decoration-color 160ms ease,
+    color 160ms ease;
+}
+
+.mono-text-link:is(:hover, :focus-visible) {
+  color: var(--mono-accent);
+  text-decoration-color: currentColor;
+}
+
+.mono-text-link svg,
+.mono-text-link [data-slot="icon"] {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+@media (forced-colors: active) {
+  .mono-button {
+    border-color: ButtonText;
+  }
+}
+
+/* ─── Fields and frames ─────────────────────────────────────────────────────── */
+/* On a flat field in the tool's palette role, text and controls take the readable ink of that color. */
+.mono-field {
+  --site-heading: var(--stage-ink);
+  --site-ink: var(--stage-ink);
+  --site-ink-soft: var(--stage-ink);
+  --site-ink-muted: var(--stage-ink);
+  --site-brand: var(--stage-ink);
+  --site-accent: var(--stage-ink);
+  --mono-accent: var(--stage-ink);
+  --site-line: color-mix(in srgb, var(--stage-ink) 35%, transparent);
+  --theme-bg: var(--stage-bg);
+  --button-hover: var(--stage-bg);
+  --button-hover-fg: var(--stage-ink);
+  color: var(--stage-ink);
+}
+
+.mono-field .mono-button:is(:hover, :focus-visible) {
+  --button-line: var(--stage-ink);
+}
+
+.mono-field .mono-button[data-tone="outline"] {
+  --button-hover: var(--stage-ink);
+  --button-hover-fg: var(--stage-bg);
+}
+
+/* Content after an opening sits on the canvas. */
+.mono-sheet {
+  position: relative;
+  background: var(--theme-bg);
+}
+
+.mono-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--site-surface);
+  isolation: isolate;
+}
+
+.mono-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A caption in the corner of a frame. */
+.mono-chip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.375rem;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--theme-bg);
+  color: var(--site-heading);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+@media (forced-colors: active) {
+  .mono-chip {
+    border: 1px solid CanvasText;
+  }
 }

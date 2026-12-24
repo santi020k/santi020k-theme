@@ -3,8 +3,6 @@ import { Breadcrumb, ButtonLink, Collapsible, Icon, Link, Pagination, ScrollProg
 import { breadcrumbSchema } from '@santi020k/og/schema'
 
 import MonoStage from '../../../website/src/components/MonoStage.astro'
-import RollText from '../../../website/src/components/RollText.astro'
-import { titleParts } from '../../../website/src/utils/title-parts'
 import DocsNavigation from '../components/DocsNavigation.astro'
 import { docsItems } from '../data/docs.js'
 
@@ -53,18 +51,18 @@ const socialImage = socialImages[path] ?? { image: 'og-image.png', imageAlt: 'Te
 const currentIndex = docsItems.findIndex(item => item.href === path)
 const previous = currentIndex > 0 ? docsItems[currentIndex - 1] : undefined
 const next = currentIndex >= 0 ? docsItems[currentIndex + 1] : undefined
-const heading = titleParts(`${title}.`)
+const longestWord = Math.max(...title.split(/\s+/u).map(word => Array.from(word).length), 4)
 ---
 <SiteLayout title={`${title} — Santi020k Terminal docs`} {description} {canonical} {schema} {breadcrumb} {...socialImage}>
   {isIndex && (
-    <MonoStage label={eyebrow} title={`${title}.`} headingId="docs-page-title">
+    <MonoStage label={eyebrow} title={title} headingId="docs-page-title">
       <p>{description}</p>
       <Fragment slot="actions">
-        <ButtonLink class="mono-pill" variant="unstyled" href="/terminal/docs/#install"><RollText>Install the complete setup</RollText><Icon name="arrow-down" /></ButtonLink>
-        <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/terminal/configure/"><RollText>Open the configurator</RollText></ButtonLink>
+        <ButtonLink class="mono-button" variant="unstyled" href="/terminal/docs/#install">Install the complete setup<Icon name="arrow-down" /></ButtonLink>
+        <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href="/terminal/configure/">Open the configurator</ButtonLink>
       </Fragment>
       <ul slot="meta" aria-label="Terminal documentation at a glance">
-        <li>{String(docsItems.length).padStart(2, '0')} guides</li>
+        <li>{docsItems.length} guides</li>
         <li>Zsh, Bash &amp; Fish</li>
         <li>Starship prompt</li>
         <li>Six terminal color formats</li>
@@ -92,8 +90,8 @@ const heading = titleParts(`${title}.`)
         </Breadcrumb>
         {!isIndex && (
           <header class="docs-heading">
-            <p class="mono-kicker"><span class="mono-label">{eyebrow}</span></p>
-            <h1 id="docs-page-title" class="docs-title" data-mono-split>{heading.head}<span class="mono-keep">{heading.last}<span data-mono-stop>.</span></span></h1>
+            <p class="mono-kicker">{eyebrow}</p>
+            <h1 id="docs-page-title" class="mono-title docs-title" style={`--title-word: ${longestWord}`}>{title}</h1>
             <p>{description}</p>
           </header>
         )}
@@ -105,14 +103,14 @@ const heading = titleParts(`${title}.`)
         )}
         <div class="docs-content"><slot /></div>
         <Pagination className="docs-pagination" aria-label="Documentation pagination">
-          {previous ? <Link variant="inherit" href={previous.href}><span class="mono-kicker"><span class="mono-label">Previous</span></span><b>← {previous.label}</b></Link> : <span></span>}
-          {next && <Link variant="inherit" href={next.href}><span class="mono-kicker"><span class="mono-label">Next</span></span><b>{next.label} →</b></Link>}
+          {previous ? <Link variant="inherit" href={previous.href}><span class="mono-kicker">Previous</span><b>← {previous.label}</b></Link> : <span></span>}
+          {next && <Link variant="inherit" href={next.href}><span class="mono-kicker">Next</span><b>{next.label} →</b></Link>}
         </Pagination>
       </article>
       {headings.length > 0 && (
         <aside class="docs-toc" aria-label="On this page">
-          <p class="mono-kicker"><span class="mono-label">On this page</span></p>
-          {headings.map(item => <Link variant="inherit" href={`#${item.id}`}><span class="docs-dot" aria-hidden="true"></span>{item.label}</Link>)}
+          <p class="mono-kicker">On this page</p>
+          {headings.map(item => <Link variant="inherit" href={`#${item.id}`}>{item.label}</Link>)}
         </aside>
       )}
     </div>
@@ -130,6 +128,10 @@ const heading = titleParts(`${title}.`)
   .docs-breadcrumb :global(a:focus-visible) { outline: 2px solid var(--site-brand); outline-offset: 3px; }
   .docs-breadcrumb [aria-current="page"] { color: var(--site-ink); font-weight: 600; }
   .docs-breadcrumb [aria-current="page"] span { min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 40rem) {
+    .docs-breadcrumb li:not(:nth-last-child(-n + 2)) { display: none; }
+    .docs-breadcrumb li:nth-last-child(2)::before { display: none; }
+  }
   .docs-article { min-width: 0; }
   .docs-content :global(.ui-code-tabs), .docs-content :global(.ui-code--block) { max-width: 100%; min-width: 0; margin-block: 1.375rem; }
   .docs-content :global(.ui-code-tabs__list) { overflow-x: auto; }

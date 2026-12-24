@@ -35,8 +35,8 @@ Created and maintained by Santiago Molina (https://santi020k.com). MIT license. 
 ## Use the palette in your own work
 
 - [Visual guide](https://theme.santi020k.com/design/): Colors, typography and controls.
-- [@santi020k/theme](https://www.npmjs.com/package/@santi020k/theme): Design tokens, CSS, Tailwind preset and Shiki themes.
-- [@santi020k/theme-core](https://www.npmjs.com/package/@santi020k/theme-core): Token and palette helpers.
+- [@santi020k/theme](https://github.com/santi020k/santi020k-theme/tree/main/packages/theme): Design tokens, CSS, Tailwind preset and Shiki themes.
+- [@santi020k/theme-core](https://github.com/santi020k/santi020k-theme/tree/main/packages/theme-core): Token and palette helpers.
 
 ## Artwork and help
 

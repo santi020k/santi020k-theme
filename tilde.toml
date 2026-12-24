@@ -90,6 +90,8 @@ words = [
     "webstore",
     "domutils",
     "bindkey",
+    "cout",
+    "moduledoc",
 ]
 
 [files]

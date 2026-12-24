@@ -6,7 +6,7 @@ import '../styles.css'
 import '../styles/wallpapers.css'
 import '../styles/banners.css'
 
-import { BackToTop, Button, ButtonLink, Card, Dialog, Icon, Link } from '@santi020k/lumen-astro'
+import { Button, ButtonLink, Card, Dialog, Icon, Link } from '@santi020k/lumen-astro'
 import UIPrimitives from '@santi020k/lumen-astro/runtime'
 
 import { bannerDesigns, bannerHref, bannerPackHref, bannerPreviewHref } from '../../../../artwork/banner-catalog.mjs'
@@ -17,7 +17,6 @@ import BannerWorkspace from './BannerWorkspace.astro'
 import MonoHeading from './MonoHeading.astro'
 import MonoStage from './MonoStage.astro'
 import PageTransitions from './PageTransitions.astro'
-import RollText from './RollText.astro'
 import SharedFooter from './SharedFooter.astro'
 import SharedHeader from './SharedHeader.astro'
 import WallpaperWorkspace from './WallpaperWorkspace.astro'
@@ -40,7 +39,6 @@ const banners = archive ? [] : bannerDesigns
 const assetCount = assets.length + banners.length
 const categories = archive ? ['wallpapers', 'banners', 'logos'] : ['wallpapers', 'banners', 'covers']
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
-const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 const filterCount = (filter: string) =>
   filter === 'all'
     ? assetCount
@@ -131,10 +129,10 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <SharedHeader />
 
     <main id="top" class="gallery-page">
-      <MonoStage label={archive ? 'Gallery' : 'Artwork & downloads'} title={archive ? 'Classic archive.' : 'Gallery.'} count={assetCount} headingId="gallery-hero-title">
+      <MonoStage label={archive ? 'Gallery' : 'Artwork & downloads'} title={archive ? 'Classic archive' : 'Gallery'} headingId="gallery-hero-title">
         <p>{archive ? 'Download the original Santi020k wallpapers, banners, and logos in their published formats.' : 'Explore wallpapers, banners and square covers in light and dark. Pick a size or download a whole collection.'}</p>
         <Fragment slot="actions">
-          <ButtonLink class="mono-pill" variant="unstyled" href="#packs"><RollText>{archive ? 'Classic packs' : 'Download packs'}</RollText><Icon name="arrow-down" /></ButtonLink>
+          <ButtonLink class="mono-button" variant="unstyled" href="#packs">{archive ? 'Classic packs' : 'Download packs'}<Icon name="arrow-down" /></ButtonLink>
           <Link class="mono-text-link" variant="inherit" href={archive ? '/gallery/' : '/gallery/appearance/'}>{archive ? 'Current designs' : 'Mac & iPhone guide'} <Icon name="arrow-right" /></Link>
         </Fragment>
       </MonoStage>
@@ -150,28 +148,12 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
             {!archive && <Link class="mono-text-link" variant="inherit" href="/gallery/archive/">Classic archive <Icon name="arrow-right" /></Link>}
           </div>
           <div class:list={['asset-grid', { 'asset-grid-archive': archive }]}>
-            {banners.map((design, position) => (
-              <Card as="article" variant="unstyled" class="asset-card" data-category="banners" data-formats="covers" data-featured={position < 2 || undefined}>
-                <a class="wallpaper-card-link" href={bannerHref(design.slug)} data-banner-dialog={`banner-dialog-${design.slug}`} data-banner-slug={design.slug} aria-label={`Preview and download ${design.name} banners and covers`}>
-                  <div class="mono-frame banner-card-art">
-                    <img class="banner-card-wide" src={bannerPreviewHref(design.slug)} alt={`${design.alt}, dark wide banner`} width="1080" height="360" loading={position < 2 ? 'eager' : 'lazy'} />
-                    <img class="banner-card-wide" src={bannerPreviewHref(design.slug, 'light')} alt="" width="1080" height="360" loading={position < 2 ? 'eager' : 'lazy'} />
-                    <img class="banner-card-square" src={bannerPreviewHref(design.slug, 'dark', 'square')} alt={`${design.alt}, dark square cover`} width="600" height="600" loading="lazy" />
-                    <img class="banner-card-square banner-card-light" src={bannerPreviewHref(design.slug, 'light', 'square')} alt="" width="600" height="600" loading="lazy" />
-                  </div>
-                  <div class="wallpaper-card-copy">
-                    <div class="wallpaper-card-heading"><h3>{design.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div>
-                    <p>Wide banner · Square cover</p>
-                  </div>
-                </a>
-              </Card>
-            ))}
-            {assets.map((asset, position) => (
+            {assets.map(asset => (
               <Card as="article" variant="unstyled" class:list={['asset-card', { 'asset-card-portrait': 'portrait' in asset && asset.portrait }]} data-category={asset.category} data-collection={'collection' in asset ? asset.collection : undefined}>
                 {asset.design ?
 (
                   <a class="wallpaper-card-link" href={wallpaperHref(asset.design.slug)} data-wallpaper-dialog={`wallpaper-dialog-${asset.design.slug}`} data-wallpaper-slug={asset.design.slug} aria-label={`Preview and download ${asset.design.name} wallpaper`}>
-                    <div class="mono-frame wallpaper-card-art" data-mono-reveal>
+                    <div class="mono-frame wallpaper-card-art">
                       <img src={thumbnailHref(asset.design.slug)} alt={asset.design.alt} width="960" height="540" loading="lazy" />
                       <img src={thumbnailHref(asset.design.slug, 'light', 'mobile')} alt="" width="300" height="650" loading="lazy" />
                     </div>
@@ -183,18 +165,34 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
                 ) :
 (
                 <Fragment>
-                  <Button class:list={['mono-frame', 'asset-preview', { 'asset-preview-contain': ('contain' in asset && asset.contain) || ('portrait' in asset && asset.portrait) }]} variant="ghost" type="button" data-preview-src={asset.preview.src} data-preview-alt={`${asset.title}, ${asset.variant}`} data-preview-title={`${asset.title} — ${asset.variant}`} aria-label={`Preview ${asset.title}, ${asset.variant}`} data-mono-curtain-frame>
+                  <Button class:list={['mono-frame', 'asset-preview', { 'asset-preview-paper': asset.variant === 'Light surface', 'asset-preview-contain': ('contain' in asset && asset.contain) || ('portrait' in asset && asset.portrait) }]} variant="ghost" type="button" data-preview-src={asset.preview.src} data-preview-alt={`${asset.title}, ${asset.variant}`} data-preview-title={`${asset.title} — ${asset.variant}`} aria-label={`Preview ${asset.title}, ${asset.variant}`}>
                     <Image src={asset.preview} alt="" loading="lazy" />
                     <span class="mono-chip preview-label" aria-hidden="true">Open preview</span>
                   </Button>
                   <div class="asset-card-body">
-                    <div><p class="asset-category"><span class="mono-index">{index(banners.length + position)}</span><span>{'collection' in asset ? `${capitalize(asset.collection)} wallpaper` : asset.category}</span><span>{asset.variant}</span></p><h3>{asset.title}</h3><p class="asset-meta">{asset.dimensions}</p></div>
+                    <div><p class="asset-category"><span>{'collection' in asset ? `${capitalize(asset.collection)} wallpaper` : asset.category}</span><span>{asset.variant}</span></p><h3>{asset.title}</h3><p class="asset-meta">{asset.dimensions}</p></div>
                     <div class="asset-formats" aria-label={`Download ${asset.title} formats`}>
-                      {asset.formats.map(format => <Link class="mono-pill" data-tone="outline" data-size="small" variant="inherit" href={format.href} download={format.file} title={`Download ${asset.title} as ${format.label}`}>{format.label}<Icon name="download" class="asset-format-icon" /></Link>)}
+                      {asset.formats.map(format => <Link class="mono-button" data-tone="outline" data-size="small" variant="inherit" href={format.href} download={format.file} title={`Download ${asset.title} as ${format.label}`}>{format.label}<Icon name="download" class="asset-format-icon" /></Link>)}
                     </div>
                   </div>
                 </Fragment>
               )}
+              </Card>
+            ))}
+            {banners.map(design => (
+              <Card as="article" variant="unstyled" class="asset-card" data-category="banners" data-formats="covers">
+                <a class="wallpaper-card-link" href={bannerHref(design.slug)} data-banner-dialog={`banner-dialog-${design.slug}`} data-banner-slug={design.slug} aria-label={`Preview and download ${design.name} banners and covers`}>
+                  <div class="mono-frame banner-card-art">
+                    <img class="banner-card-wide" src={bannerPreviewHref(design.slug)} alt={`${design.alt}, dark wide banner`} width="1080" height="360" loading="lazy" />
+                    <img class="banner-card-wide" src={bannerPreviewHref(design.slug, 'light')} alt="" width="1080" height="360" loading="lazy" />
+                    <img class="banner-card-square" src={bannerPreviewHref(design.slug, 'dark', 'square')} alt={`${design.alt}, dark square cover`} width="600" height="600" loading="lazy" />
+                    <img class="banner-card-square banner-card-light" src={bannerPreviewHref(design.slug, 'light', 'square')} alt="" width="600" height="600" loading="lazy" />
+                  </div>
+                  <div class="wallpaper-card-copy">
+                    <div class="wallpaper-card-heading"><h3>{design.name} banners</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div>
+                    <p>Wide banner · Square cover</p>
+                  </div>
+                </a>
               </Card>
             ))}
           </div>
@@ -202,7 +200,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </section>
 
         <section id="packs" class="mono-shell gallery-packs" aria-labelledby="packs-heading">
-          <MonoHeading label="ZIP downloads" title={archive ? 'Classic packs.' : 'Artwork packs.'} count={packs.length} headingId="packs-heading">
+          <MonoHeading title={archive ? 'Classic packs' : 'Artwork packs'} headingId="packs-heading">
             {archive ? 'Each archive includes the original PNG and WEBP files.' : 'Each wallpaper ZIP includes desktop and phone sizes in light and dark. The banners and covers pack includes both wide and square versions.'}
           </MonoHeading>
           <ul class="collection-downloads">
@@ -223,7 +221,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     {banners.map(design => (
       <Dialog id={`banner-dialog-${design.slug}`} class="wallpaper-dialog" aria-labelledby={`banner-title-${design.slug}`}>
         <header class="wallpaper-dialog-header">
-          <div><p class="mono-kicker"><span class="mono-label">Banners &amp; covers</span></p><h2 id={`banner-title-${design.slug}`}>{design.name}<span data-mono-stop>.</span></h2></div>
+          <div><p class="mono-kicker">Banners &amp; covers</p><h2 id={`banner-title-${design.slug}`}>{design.name}</h2></div>
           <Button class="wallpaper-dialog-close" variant="ghost" size="icon" type="button" aria-label={`Close ${design.name} preview`} data-ui-dialog-close autofocus><Icon name="x" /></Button>
         </header>
         <div class="wallpaper-dialog-content"><BannerWorkspace {design} modal /></div>
@@ -233,7 +231,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     {designs.map(design => (
       <Dialog id={`wallpaper-dialog-${design.slug}`} class="wallpaper-dialog" aria-labelledby={`wallpaper-title-${design.slug}`}>
         <header class="wallpaper-dialog-header">
-          <div><p class="mono-kicker"><span class="mono-label">{capitalize(design.collection)} collection</span></p><h2 id={`wallpaper-title-${design.slug}`}>{design.name}<span data-mono-stop>.</span></h2></div>
+          <div><p class="mono-kicker">{capitalize(design.collection)} collection</p><h2 id={`wallpaper-title-${design.slug}`}>{design.name}</h2></div>
           <Button class="wallpaper-dialog-close" variant="ghost" size="icon" type="button" aria-label={`Close ${design.name} preview`} data-ui-dialog-close autofocus><Icon name="x" /></Button>
         </header>
         <div class="wallpaper-dialog-content"><WallpaperWorkspace {design} modal /></div>
@@ -241,12 +239,10 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     ))}
 
     <Dialog class="asset-dialog" aria-labelledby="asset-dialog-title">
-      <div class="dialog-header"><div><p class="mono-kicker"><span class="mono-label">Full preview</span></p><h2 id="asset-dialog-title"></h2></div><Button class="dialog-close" variant="ghost" size="icon" type="button" aria-label="Close preview"><Icon name="x" /></Button></div>
+      <div class="dialog-header"><div><p class="mono-kicker">Full preview</p><h2 id="asset-dialog-title"></h2></div><Button class="dialog-close" variant="ghost" size="icon" type="button" aria-label="Close preview"><Icon name="x" /></Button></div>
       <div class="dialog-media"><img alt="" /></div>
       <div class="asset-dialog-actions"><Link class="mono-text-link" variant="inherit" href="/gallery/" newTab data-asset-page>Open image in new tab <Icon name="arrow-up-right" /></Link></div>
     </Dialog>
-
-    <BackToTop class="back-to-top" aria-label="Back to top"><Icon name="chevron-up" /></BackToTop>
 
     <SharedFooter />
     <script>import '../main.js'

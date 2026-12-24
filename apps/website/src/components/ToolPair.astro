@@ -1,0 +1,44 @@
+---
+/** The opening preview of a tool page: dark and light side by side, on the tool's own field. */
+import { editorSamples, isEditorSlug } from '../data/code-samples'
+import { portThemes } from '../utils/port-syntax'
+
+import SplitEditor from './SplitEditor.astro'
+import ThemeCardPreview from './ThemeCardPreview.astro'
+
+interface Props {
+  slug: string
+}
+
+const { slug } = Astro.props
+---
+
+{isEditorSlug(slug) ?
+  <SplitEditor {...editorSamples[slug]} themes={portThemes(slug)} /> :
+  <div class="tool-pair">
+    <ThemeCardPreview {slug} appearance="dark" />
+    <ThemeCardPreview {slug} appearance="light" />
+  </div>
+}
+
+<style>
+  .tool-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool-pair :global(.tool-panel) {
+    min-height: 19rem;
+    font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+  }
+
+  @media (max-width: 52rem) {
+    .tool-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool-pair :global(.tool-panel) {
+      min-height: 0;
+    }
+  }
+</style>

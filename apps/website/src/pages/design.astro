@@ -4,114 +4,170 @@ import { ButtonLink, Icon, Link } from '@santi020k/lumen-astro'
 import MonoHeading from '../components/MonoHeading.astro'
 import MonoStage from '../components/MonoStage.astro'
 import PaletteGrid from '../components/PaletteGrid.astro'
-import RollText from '../components/RollText.astro'
+import { type PaletteRoleId, paletteRoles, productRoles, readableInk } from '../data/palette-roles'
+import { products } from '../data/products.js'
 import ProductLayout from '../layouts/ProductLayout.astro'
 
 const palette = [
-  { name: 'Canvas', token: '--theme-bg', description: 'Soft white in light mode and charcoal in dark mode.' },
-  { name: 'Stage', token: '--site-surface', description: 'Neutral gray for openings and frames.' },
-  { name: 'Soft surface', token: '--site-surface-muted', description: 'Grouped controls and secondary panels.' },
+  { name: 'Canvas', token: '--theme-bg', description: 'The page: soft white in light mode, charcoal in dark mode.' },
+  { name: 'Surface', token: '--site-surface', description: 'Openings without a tool color, frames, and code panels.' },
+  { name: 'Muted surface', token: '--site-surface-muted', description: 'Code panel headers and grouped controls.' },
   { name: 'Heading', token: '--site-heading', description: 'Page and section titles.' },
   { name: 'Ink', token: '--site-ink', description: 'Primary text and controls.' },
   { name: 'Soft ink', token: '--site-ink-soft', description: 'Reading copy and useful metadata.' },
-  { name: 'Line', token: '--site-line', description: 'Fine rules, without heavy frames.' },
-  { name: 'Violet', token: '--site-brand', description: 'The single accent: links, focus, and the period.' },
-  { name: 'Accent', token: '--site-accent', description: 'The lighter violet for accents on dark.' }
+  { name: 'Line', token: '--site-line', description: 'Hairlines between rows and panels.' },
+  { name: 'Violet', token: '--site-brand', description: 'Links, focus, and the current page in light mode.' },
+  { name: 'Accent', token: '--site-accent', description: 'The same job on dark.' }
 ]
 
+const toolsFor = (id: PaletteRoleId): string =>
+  products
+    .filter(product => productRoles[product.slug] === id)
+    .map(product => product.name)
+    .join(', ')
+
+const roles = paletteRoles.map(role => ({ ...role, tools: toolsFor(role.id) }))
+
 const specimens = [
-  { label: 'Display · 600 · 3–7.5rem · −0.05em', className: 'type-display', text: 'Made for focus', stop: true },
-  { label: 'Section · 600 · 2.25–4.5rem · −0.045em', className: 'type-heading', text: 'A calmer workspace.' },
-  { label: 'Label · 500 · 0.8125rem', className: 'type-label', text: 'Typography' },
   {
-    label: 'Body · 400 · 0.9375rem / 1.7',
+    label: 'Title',
+    detail: 'JetBrains Mono 600, 40 to 104px',
+    className: 'mono-title type-title',
+    text: 'Editor theme'
+  },
+  {
+    label: 'Section',
+    detail: 'JetBrains Mono 600, 26 to 42px',
+    className: 'mono-heading',
+    text: 'Choose a color mode'
+  },
+  { label: 'Row', detail: 'Inter 600, 18 to 22px', className: 'type-row', text: 'Follow the system appearance' },
+  {
+    label: 'Body',
+    detail: 'Inter 400, 15px on 1.65',
     className: 'type-body',
-    text: 'Good design makes room for the important things. Keep the reading canvas quiet, make the next action clear, and let real product previews tell the story.'
+    text: 'Pick a dark or light theme, then copy the entries into your settings file. The editor applies the colors as soon as you save.'
+  },
+  {
+    label: 'Code',
+    detail: 'JetBrains Mono 400, 14px',
+    className: 'type-code',
+    text: '"workbench.colorTheme": "Santi020k Dark"'
   }
 ]
 
 const rhythm = [
-  { label: 'Grid gap', value: '1.5rem', token: '--site-grid-gap' },
-  { label: 'Heading gap', value: '2.5rem', token: '--site-heading-gap' },
-  { label: 'Section space', value: '7rem / 4.5rem', token: '--site-section-space' }
+  { label: 'Page edge and column gap', value: '20 to 40px', token: '--mono-gutter' },
+  { label: 'Space between sections', value: '64 to 112px', token: '--mono-section' }
 ]
-
-const index = (position: number) => `(${String(position + 1).padStart(2, '0')})`
 ---
-<ProductLayout pageKind="guide" name="Visual guide" slug="design" title="Monochrome visual guide — Santi020k Theme" description="Explore the typography, neutral palette, violet accent, controls, surfaces, and spacing shared by Santi020k themes and documentation.">
-  <MonoStage label="Monochrome" title="Design guide." headingId="guide-title">
-    <p>Explore the type, colors, and controls behind Santi020k Theme.</p>
+<ProductLayout pageKind="guide" name="Visual guide" slug="design" title="Visual guide — Santi020k Theme" description="Explore the twelve palette roles, typography, interface colors, controls, and spacing shared by Santi020k themes and documentation.">
+  <MonoStage label="Colors, type, and controls" title="Design guide" headingId="guide-title">
+    <p>The website is a color chart of the theme it ships. Every large field uses a color you can find in the editor.</p>
     <p>Use the appearance switch in the header to compare the examples in light and dark.</p>
     <Fragment slot="actions">
-      <ButtonLink class="mono-pill" variant="unstyled" href="#typography"><RollText>Explore the guide</RollText><Icon name="arrow-down" /></ButtonLink>
-      <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/terminal/docs/"><RollText>Terminal docs</RollText><Icon name="arrow-right" /></ButtonLink>
+      <ButtonLink class="mono-button" variant="unstyled" href="#roles">See the colors<Icon name="arrow-down" /></ButtonLink>
+      <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href="/terminal/docs/">Terminal docs<Icon name="arrow-right" /></ButtonLink>
     </Fragment>
   </MonoStage>
 
   <div class="mono-sheet port-sheet design-guide">
+    <section id="roles" class="mono-shell port-section" aria-labelledby="roles-title">
+      <MonoHeading title="Palette roles" headingId="roles-title">Twelve colors read from the VS Code themes, with the dark value above the light one. Each tool fills its card, its menu tile, and its page with the dark value. Canvas, Sidebar, and Line follow your appearance.</MonoHeading>
+      <ul class="role-chart">
+        {roles.map(role => (
+          <li>
+            <div style={{ background: role.dark, color: readableInk(role.dark) }}>
+              <h3>{role.name}</h3>
+              <p>{role.tools}</p>
+              <code>{role.dark}</code>
+            </div>
+            <div style={{ background: role.light, color: readableInk(role.light) }}><code>{role.light}</code></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section id="typography" class="mono-shell port-section" aria-labelledby="typography-title">
-      <MonoHeading label="01 · Typography" title="Type scale." headingId="typography-title">Inter Variable, served locally. Large, tight display type, parenthetical labels, and generous leading for reading copy. Code keeps the monospace face.</MonoHeading>
-      <ul class="type-specimens" data-mono-reveal="stagger">
+      <MonoHeading title="Type scale" headingId="typography-title">JetBrains Mono sets titles, names, and code. Inter sets everything you read. Both are served from this site.</MonoHeading>
+      <ul class="type-specimens">
         {specimens.map(specimen => (
           <li>
-            <span class="mono-index">{specimen.label}</span>
-            {specimen.className === 'type-label' ?
-              <p class="mono-kicker"><span class="mono-label">{specimen.text}</span></p> :
-              <p class={specimen.className}>{specimen.text}{'stop' in specimen && <span data-mono-stop>.</span>}</p>}
+            <div class="type-label"><h3>{specimen.label}</h3><p>{specimen.detail}</p></div>
+            <div class={specimen.className}>{specimen.text}</div>
           </li>
         ))}
       </ul>
     </section>
 
     <section id="palette" class="mono-shell port-section" aria-labelledby="palette-title">
-      <MonoHeading label="02 · Palette" title="Interface colors." count={palette.length} headingId="palette-title">These are live shared tokens. Change the page appearance and the entire palette follows. Theme previews, palettes, and wallpapers keep their own color.</MonoHeading>
-      <PaletteGrid colors={palette} label="Shared website palette" />
+      <MonoHeading title="Interface colors" headingId="palette-title">The colors around the content. Neutrals are exact grays, and violet marks links, focus, and the current page.</MonoHeading>
+      <PaletteGrid colors={palette} label="Shared website palette" columns={3} />
     </section>
 
     <section id="controls" class="mono-shell port-section" aria-labelledby="controls-title">
-      <MonoHeading label="03 · Controls" title="Buttons and links." headingId="controls-title">Black pills for the next step, outline pills for the alternative, and quiet underlined links. A violet fill rises on hover and focus; targets stay at least 44px. Try them with the keyboard.</MonoHeading>
-      <div class="control-examples" data-mono-reveal>
-        <ButtonLink class="mono-pill" variant="unstyled" href="/#themes"><RollText>Browse themes</RollText><Icon name="arrow-right" /></ButtonLink>
-        <ButtonLink class="mono-pill" data-tone="outline" variant="unstyled" href="/gallery/"><RollText>Explore wallpapers</RollText></ButtonLink>
+      <MonoHeading title="Buttons and links" headingId="controls-title">One filled button for the next step, an outline for the alternative, and an underlined link for the rest. Targets are at least 44px tall. Try them with the keyboard.</MonoHeading>
+      <div class="control-examples">
+        <ButtonLink class="mono-button" variant="unstyled" href="/#themes">Browse themes<Icon name="arrow-right" /></ButtonLink>
+        <ButtonLink class="mono-button" data-tone="outline" variant="unstyled" href="/gallery/">Explore wallpapers</ButtonLink>
         <Link class="mono-text-link" variant="inherit" href="/support/">Feedback &amp; support</Link>
       </div>
     </section>
 
     <section id="surfaces" class="mono-shell port-section" aria-labelledby="surfaces-title">
-      <MonoHeading label="04 · Surfaces" title="Backgrounds and borders." headingId="surfaces-title">Whitesmoke stages open a page, white sheets rise over them on one curve, and fine rules do the rest. One frame per item; captions sit on a paper chip.</MonoHeading>
-      <ul class="surface-examples" data-mono-reveal="stagger">
-        <li class="surface-example surface-example-stage"><span class="mono-index">(Stage)</span><h3>Room to breathe.</h3><p>The opening of every page: a label, a poster title with the violet period, and the next step.</p></li>
-        <li class="surface-example"><span class="mono-index">(Sheet)</span><h3>Same family. Softer rhythm.</h3><p>Content rises on the canvas as ruled rows with parenthetical indexes, never nested cards.</p></li>
+      <MonoHeading title="Fields and lines" headingId="surfaces-title">Panels are square and meet edge to edge. Hairlines separate rows, and nothing casts a shadow.</MonoHeading>
+      <ul class="surface-examples">
+        <li class="surface-field"><h3>Color field</h3><p>Opens a tool page. Text takes the readable ink for that color.</p></li>
+        <li class="surface-neutral"><h3>Surface</h3><p>Holds a screenshot, a code panel, or the opening of a page without a tool.</p></li>
+        <li class="surface-canvas"><h3>Canvas</h3><p>Everything else. Content sits on the page as ruled rows.</p></li>
       </ul>
     </section>
 
     <section id="rhythm" class="mono-shell port-section" aria-labelledby="spacing-title">
-      <MonoHeading label="05 · Rhythm" title="Spacing." headingId="spacing-title">The space between columns and sections adapts to the width of the screen.</MonoHeading>
-      <dl class="rhythm-list" data-mono-reveal="stagger">{rhythm.map((space, position) => <div><dt><span class="mono-index" aria-hidden="true">{index(position)}</span> {space.label}</dt><dd><span class="rhythm-bar" style={`width: var(${space.token})`} aria-hidden="true"></span><span>{space.value}</span><code>{space.token}</code></dd></div>)}</dl>
-      <p class="guide-note">Motion stays subtle: titles rise, frames lift a curtain, and sheets climb on an arc. Reduced-motion preferences keep everything still and visible.</p>
+      <MonoHeading title="Spacing" headingId="spacing-title">Two distances shape every page, and both adapt to the width of the screen.</MonoHeading>
+      <dl class="rhythm-list">{rhythm.map(space => <div><dt>{space.label}</dt><dd><span class="rhythm-bar" style={`width: var(${space.token})`} aria-hidden="true"></span><span>{space.value}</span><code>{space.token}</code></dd></div>)}</dl>
+      <p class="guide-note">Motion is limited to one opening on the home page, where the headline prints column by column. Hover states only change color, and reduced-motion settings turn the opening off.</p>
     </section>
   </div>
 </ProductLayout>
 
 <style>
-  .type-specimens { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; margin: 0; padding: 0; border-top: 1px solid var(--site-line); list-style: none; }
-  .type-specimens > li { display: grid; gap: 1.25rem; padding-block: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 1px solid var(--site-line); }
-  .type-specimens p { margin: 0; }
-  .type-display { color: var(--site-heading); font-size: clamp(3rem, 7.5vw, 7.5rem); font-weight: 600; line-height: .92; letter-spacing: -.05em; }
-  .type-heading { color: var(--site-heading); font-size: clamp(2.25rem, 5vw, 4.5rem); font-weight: 600; line-height: .96; letter-spacing: -.045em; }
-  .port-section .type-body { max-width: 36rem; color: var(--site-ink-soft); }
+  .role-chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 1px; background: var(--site-line); list-style: none; }
+  .role-chart > li { display: grid; grid-template-rows: 1fr auto; min-width: 0; overflow-wrap: anywhere; forced-color-adjust: none; }
+  .role-chart > li > div { display: grid; grid-template-rows: auto auto 1fr; gap: .25rem; min-height: 9rem; padding: 1rem; }
+  .role-chart > li > div + div { grid-template-rows: 1fr; min-height: 4rem; }
+  .role-chart :is(h3, p, code) { margin: 0; color: inherit; }
+  .role-chart h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; }
+  .role-chart p { font-size: .875rem; line-height: 1.4; }
+  .role-chart code { align-self: end; padding: 0; background: none; font-size: .8125rem; }
+  .type-specimens { margin: 0; padding: 0; border-top: 1px solid var(--site-line); overflow-wrap: anywhere; list-style: none; }
+  .type-specimens > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: baseline; gap: 1rem var(--mono-gutter); padding-block: clamp(1.5rem, 3vw, 2.25rem); border-bottom: 1px solid var(--site-line); }
+  .type-specimens h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+  .port-section .type-label p { margin: 0; color: var(--site-ink-soft); font-size: .875rem; line-height: 1.5; }
+  .type-row { color: var(--site-heading); font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
+  .type-body { max-width: 36rem; color: var(--site-ink-soft); font-size: .9375rem; line-height: 1.65; }
+  .type-code { color: var(--site-ink); font-family: var(--santi020k-font-mono); font-size: .875rem; }
   .control-examples { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
-  .surface-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mono-gutter); margin: 0; padding: 0; list-style: none; }
-  .surface-example { display: grid; align-content: start; gap: 1rem; min-height: 16rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--mono-radius); box-shadow: inset 0 0 0 1px var(--site-line); }
-  .surface-example-stage { background: var(--site-surface); box-shadow: none; }
-  .surface-example h3 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1; letter-spacing: -.045em; }
-  .port-section .surface-example p { margin: 0; max-width: 36ch; }
+  .surface-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; border: 1px solid var(--site-line); list-style: none; }
+  .surface-examples > li { display: grid; align-content: end; gap: .5rem; min-width: 0; min-height: 15rem; padding: clamp(1.25rem, 2.5vw, 2rem); }
+  .surface-examples > li + li { border-left: 1px solid var(--site-line); }
+  .surface-examples h3 { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); letter-spacing: -.025em; }
+  .port-section .surface-examples p { max-width: 36ch; margin: 0; }
+  .surface-field { background: var(--field-keyword); }
+  .port-section .surface-field :is(h3, p) { color: var(--on-field-keyword); }
+  .surface-neutral { background: var(--site-surface); }
   .rhythm-list { margin: 0; border-top: 1px solid var(--site-line); }
-  .rhythm-list > div { display: grid; grid-template-columns: minmax(10rem, 0.4fr) minmax(0, 1fr); align-items: center; gap: 1rem var(--mono-gutter); padding-block: 1.5rem; border-bottom: 1px solid var(--site-line); }
-  .rhythm-list dt { color: var(--site-ink); font-size: .9375rem; font-weight: 500; }
+  .rhythm-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; gap: 1rem var(--mono-gutter); padding-block: 1.5rem; border-bottom: 1px solid var(--site-line); }
+  .rhythm-list dt { color: var(--site-ink); font-size: 1rem; font-weight: 600; }
   .rhythm-list dd { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 0; color: var(--site-ink-soft); font-size: .875rem; }
-  .rhythm-list code { color: var(--site-ink-soft); font-size: .75rem; overflow-wrap: anywhere; }
-  .rhythm-bar { height: .1875rem; border-radius: 1px; background: var(--site-ink); }
-  .port-section .guide-note { margin: 2rem 0 0; max-width: 48ch; font-size: .875rem; }
-  @media (max-width: 52rem) { .surface-examples { grid-template-columns: minmax(0, 1fr); } .rhythm-list > div { grid-template-columns: minmax(0, 1fr); } }
+  .rhythm-list code { overflow-wrap: anywhere; color: var(--site-ink-soft); font-size: .8125rem; }
+  .rhythm-bar { height: 1rem; background: var(--mono-accent); }
+  .port-section .guide-note { max-width: 60ch; margin: 2rem 0 0; font-size: .9375rem; }
+  @media (max-width: 64rem) { .role-chart { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .role-chart { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 52rem) {
+    .type-specimens > li, .surface-examples, .rhythm-list > div { grid-template-columns: minmax(0, 1fr); }
+    .surface-examples > li { min-height: 11rem; }
+    .surface-examples > li + li { border-top: 1px solid var(--site-line); border-left: 0; }
+  }
 </style>

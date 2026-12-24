@@ -19,7 +19,7 @@ class NavigationLink extends EventTarget {
   }
 }
 
-const setup = (path = '/vscode/', hash = '') => {
+const setup = (path = '/vscode/', hash = '', row = {}) => {
   const links = ['Overview', 'Variants', 'Settings', 'Palette', 'Missing', 'Other'].map((label, index) => {
     const href = [
       '/vscode/',
@@ -49,10 +49,26 @@ const setup = (path = '/vscode/', hash = '') => {
     ])
   )
 
+  // Tabs are 100px wide, one after the other, in a row that starts at the left edge of the screen.
+  const navigation = {
+    scrollLeft: 0,
+    ...row,
+    querySelectorAll: () => links,
+    querySelector: () => {
+      const index = links.findIndex(link => link.attributes.has('aria-current'))
+
+      if (index < 0) return null
+
+      return { getBoundingClientRect: () => ({ left: index * 100 - navigation.scrollLeft, width: 100 }) }
+    },
+    getBoundingClientRect: () => ({ left: 0, width: navigation.clientWidth })
+  }
+
   const document = {
     documentElement: { padding: 148 },
+    fonts: { ready: Promise.resolve() },
     querySelector: selector =>
-      selector.endsWith('nav') ? { querySelectorAll: () => links } : { getBoundingClientRect: () => ({ bottom: 140 }) },
+      selector.endsWith('nav') ? navigation : { getBoundingClientRect: () => ({ bottom: 140 }) },
     getElementById: id => sections.get(id) ?? null
   }
 
@@ -93,7 +109,7 @@ const setup = (path = '/vscode/', hash = '') => {
 
   const active = () => links.filter(link => link.attributes.has('aria-current')).map(link => link.label)
 
-  return { links, sections, window, controller, dispose, flush, active }
+  return { links, navigation, sections, window, controller, dispose, flush, active }
 }
 
 afterEach(() => vi.unstubAllGlobals())
@@ -129,6 +145,40 @@ describe('product section navigation', () => {
     expect(page.active()).toEqual(['Overview'])
 
     expect(page.links[0].attributes.get('aria-current')).toBe('page')
+  })
+
+  it('centers the current tab when the row scrolls sideways', () => {
+    const page = setup('/vscode/', '#palette', { clientWidth: 280, scrollWidth: 600 })
+
+    expect(page.active()).toEqual(['Palette'])
+
+    expect(page.navigation.scrollLeft).toBe(210)
+  })
+
+  it('measures the tabs again once the web font has loaded', async () => {
+    const page = setup('/vscode/', '#palette', { clientWidth: 280, scrollWidth: 600 })
+
+    page.navigation.scrollLeft = 0
+
+    await Promise.resolve()
+
+    expect(page.navigation.scrollLeft).toBe(210)
+
+    const left = setup('/vscode/', '#palette', { clientWidth: 280, scrollWidth: 600 })
+
+    left.controller.abort()
+
+    left.navigation.scrollLeft = 0
+
+    await Promise.resolve()
+
+    expect(left.navigation.scrollLeft).toBe(0)
+  })
+
+  it('leaves the row alone when every tab fits', () => {
+    const page = setup('/vscode/', '#palette', { clientWidth: 800, scrollWidth: 800 })
+
+    expect(page.navigation.scrollLeft).toBe(0)
   })
 
   it('highlights ordinary link activation immediately without changing native navigation', () => {

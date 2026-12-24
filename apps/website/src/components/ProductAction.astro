@@ -1,13 +1,10 @@
 ---
 import { ButtonLink, Icon } from '@santi020k/lumen-astro'
 /**
- * A product call to action in the v4 studio voice: `primary` is the black pill, `secondary` the
- * outline pill. Both roll the label on hover and fill violet from below (styles/mono.css). The
- * icon follows the destination: a download, a new tab, or the next step on the page.
+ * A product call to action: `primary` is the solid button, `secondary` the outlined one. The icon
+ * follows the destination: a download, a new tab, or the next step on the page.
  */
 import type { HTMLAttributes } from 'astro/types'
-
-import RollText from './RollText.astro'
 
 interface Props extends HTMLAttributes<'a'> {
   href: string
@@ -21,7 +18,7 @@ let icon = newTab ? 'arrow-up-right' : 'arrow-right'
 if (download !== undefined && download !== false) icon = 'download'
 ---
 
-<ButtonLink {href} {newTab} {download} {...rest} variant="unstyled" class:list={['mono-pill', 'product-action', `product-action-${variant}`, className]} data-tone={variant === 'secondary' ? 'outline' : undefined}>
-  <RollText><slot /></RollText>
+<ButtonLink {href} {newTab} {download} {...rest} variant="unstyled" class:list={['mono-button', 'product-action', `product-action-${variant}`, className]} data-tone={variant === 'secondary' ? 'outline' : undefined}>
+  <slot />
   <Icon name={icon} size="sm" decorative />
 </ButtonLink>

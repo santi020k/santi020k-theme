@@ -25,21 +25,6 @@ bindPageLifecycle('terminal', () => {
   })
   const disposePreference = bindPreferredSiteThemeSync({ onThemeChange: () => syncSiteThemeToggle(toggle) })
 
-  for (const button of document.querySelectorAll('[data-preset]'))
-    button.addEventListener('click', () => {
-      const terminal = button.closest('.terminal')
-
-      terminal.dataset.terminalTheme = button.dataset.preset
-
-      for (const item of terminal.querySelectorAll('[data-preset]')) {
-        const active = item === button
-
-        item.classList.toggle('is-active', active)
-
-        item.setAttribute('aria-pressed', String(active))
-      }
-    })
-
   const updateConfigurator = configurator => {
     const form = configurator.querySelector('form')
     const preview = configurator.querySelector('.terminal')

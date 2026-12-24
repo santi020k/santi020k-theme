@@ -25,8 +25,7 @@
     },
     "apps/terminal-website/src/styles.css": {
       "biome:complexity/noImportantStyles": 1,
-      "biome:style/noDescendingSpecificity": 31,
-      "biome:suspicious/noDuplicateProperties": 1
+      "biome:style/noDescendingSpecificity": 28
     },
     "apps/terminal-website/tests/configurator.test.mjs": {
       "import/no-extraneous-dependencies": 1
@@ -70,22 +69,11 @@
     "apps/website/src/styles/banners.css": {
       "biome:style/noDescendingSpecificity": 2
     },
-    "apps/website/src/styles/home.css": {
-      "biome:style/noDescendingSpecificity": 2
-    },
-    "apps/website/src/styles/mono.css": {
-      "biome:complexity/noImportantStyles": 5,
-      "biome:style/noDescendingSpecificity": 1,
-      "biome:suspicious/noDuplicateProperties": 2
-    },
     "apps/website/src/styles/ports.css": {
-      "biome:style/noDescendingSpecificity": 3
+      "biome:style/noDescendingSpecificity": 1
     },
     "apps/website/src/styles/wallpapers.css": {
-      "biome:style/noDescendingSpecificity": 13
-    },
-    "apps/website/src/utils/mono-motion.ts": {
-      "array-callback-return": 1
+      "biome:style/noDescendingSpecificity": 10
     },
     "apps/zed-website/src/styles.css": {
       "biome:style/noDescendingSpecificity": 6
@@ -596,7 +584,7 @@
       "masks": 0
     },
     "scripts/tests/git-hooks.test.mjs": {
-      "assertions": 5,
+      "assertions": 8,
       "skipped": 0,
       "masks": 0
     },
@@ -635,6 +623,11 @@
       "skipped": 0,
       "masks": 0
     },
+    "scripts/tests/palette-roles.test.mjs": {
+      "assertions": 9,
+      "skipped": 0,
+      "masks": 0
+    },
     "scripts/tests/release-workflow-commit.test.mjs": {
       "assertions": 4,
       "skipped": 0,
@@ -646,12 +639,12 @@
       "masks": 0
     },
     "scripts/tests/seo-audit.test.mjs": {
-      "assertions": 5,
+      "assertions": 7,
       "skipped": 0,
       "masks": 0
     },
     "scripts/tests/seo-sitemap.test.mjs": {
-      "assertions": 12,
+      "assertions": 13,
       "skipped": 0,
       "masks": 0
     },

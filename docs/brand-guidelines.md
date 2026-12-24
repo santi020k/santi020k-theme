@@ -73,8 +73,7 @@ Theme variant names stay lowercase in VS Code UI contexts:
 ## Visual Identity
 
 The standard palettes pair soft gray text with charcoal, or graphite with soft white. Muted
-violet marks focus, the cursor, selections, active states, badges, links and the period on poster
-titles. Keep the brand mark in its original violet. Use stronger ink for headings, teal for
+violet marks focus, the cursor, selections, active states, badges and links. Keep the brand mark in its original violet. Use stronger ink for headings, teal for
 functions, blue for types and sand for strings. Preserve the distinct high-contrast variants.
 
 Non-negotiables:
@@ -273,11 +272,11 @@ current line and check diagnostic marks on top of it.
 
 The websites are product pages for the theme family, not generic personal portfolio pages.
 
-Lead with the theme itself. Pair the homepage title and install path with an interactive
-syntax sample on existing wallpaper artwork. Render the sample from the shared Shiki themes.
-The preview has its own dark and light control so visitors can compare both in either site
-appearance. Keep the full catalog close to the opening and offer a compact list alongside
-visual previews. Product pages name the tool first and place setup actions alongside it.
+Lead with the theme itself. The homepage headline is a chart of the twelve palette roles, dark
+above light. Below it, one code sample is set in both themes at once, rendered from the shared
+Shiki themes. Picking a color in the headline marks where that color appears in the code. Keep
+the full catalog close to the opening and offer a compact list alongside visual previews.
+Product pages name the tool first and place setup actions alongside it.
 
 Maintain:
 
@@ -299,6 +298,8 @@ Asset rules:
 - Prefer current package assets over copied or stale app-local assets.
 - Keep logos, icons, favicons, screenshots, and Open Graph images in sync after visual changes.
 - Use real previews of the product where inspection matters.
+- Sharing cards follow the website: the palette role of the page, the tool name in JetBrains Mono, a
+  real preview, and the twelve-color strip.
 - Do not stretch, recolor, or distort logos to fit a layout.
 
 Typography rules:
@@ -308,102 +309,98 @@ Typography rules:
 - Avoid oversized hero text inside compact tools, cards, or previews.
 - Do not use decorative typography to compensate for weak hierarchy.
 
-## Monochrome visual line (v4)
+## Color chart visual line
 
-The santi020k.com v6 Monochrome era sets the current visual line for the theme family. The
-reference is the personal website's `docs/monochrome-style-guide.md`; the v3 Sculpted line is
-retired. This guide adapts it to developer tools: a quiet studio index where the themes, their
-previews, and the install paths carry the page. The interactive examples at
-[the visual guide](https://theme.santi020k.com/design/) use the real shared tokens and the same
-navigation, controls, and appearance switch as product pages.
+The theme websites are a color chart of the theme they ship. The type comes from the editor, and
+every large field is a color you can find in it. The line belongs to the theme family: do not
+borrow the layout, type or motion of santi020k.com. The themes themselves keep the v4 Monochrome
+palette. [The visual guide](https://theme.santi020k.com/design/) shows the live tokens, controls
+and spacing.
 
 ### Character
 
-- Ink on white and whitesmoke, light ink on near-black. Type is set large and tight; spacing is
-  generous and even. Decoration is limited to fine rules, parenthetical labels, superscript
-  counts, and one arc.
-- Color is reserved for content: theme previews, palette swatches, wallpaper artwork, and the
-  violet `>_` mark. In the shell, violet appears only on the mark, focus, the active dot, the
-  pill hover fill, links, and the violet period that ends poster titles.
-- Use whitesmoke stages for openings, white sheets for content, and the night surface for the
-  footer. Prefer one frame per item; do not nest cards.
-- Editor and app ports translate the same rule: neutral workbench chrome, violet for accent
-  roles, and restrained semantic hues for syntax and status.
+- Flat fields, square corners and hairlines. No shadows, gradients, pills, arcs or glass.
+- Panels meet edge to edge. Do not nest cards or float them on a background.
+- Neutral canvas, lines and ink stay exact grays. Color appears as a palette role on a field, as
+  a swatch, or as violet on links, focus and the current page.
+- Editor and app ports follow the same rule: neutral workbench surfaces, violet for accent roles,
+  and restrained semantic hues for syntax and status.
+
+### Palette roles
+
+`apps/website/src/data/palette-roles.ts` reads twelve roles from the published Shiki themes:
+canvas, sidebar, line, gutter, text, selection, keyword, type, function, string, number and
+error. Each tool keeps one role in the directory, the theme menu and its own opening.
+
+- Use `--field-*` for a large area and the matching `--on-field-*` for everything set on it. The ink
+  is whichever canvas color has more contrast with that field.
+- Fields keep the dark theme's accent in both appearances. The light theme's accents are made for
+  thin text and turn heavy at this size. Canvas, sidebar and line fields follow the appearance.
+- Use `--role-*` and `--on-*` for swatches, code and anything else that shows the current theme.
+- Change a role in the theme source, never in website CSS.
+- Give a new tool a role in `productRoles`. TypeScript rejects a tool without one.
+- Never use a role as the only sign of a state or a category. The tool name always sits on it.
 
 ### Hierarchy and typography
 
-Serve Inter Variable (SIL OFL 1.1) locally through `@fontsource-variable/inter`, imported by
-`packages/theme/typography.css`; `typography` in `@santi020k/theme` and `tokens.json` describe the
-same stacks. Keep technical commands in the existing monospace face; never substitute display
-typography inside terminal or editor previews. Sentence case and complete titles still apply.
+JetBrains Mono Variable sets titles, tool names and code. Inter Variable sets everything you
+read. Both use the SIL OFL 1.1 and are served locally: Inter through
+`packages/theme/typography.css`, JetBrains Mono through `apps/website/src/base.css`. The
+published package keeps its own type stacks; the website overrides them in `mono.css`. Sentence
+case and complete titles still apply.
 
-| Role            | Size                                | Weight  | Leading and tracking                  |
-| --------------- | ----------------------------------- | ------- | ------------------------------------- |
-| Poster title    | Container-sized, up to about 7.5rem | 600     | 0.92; −0.05em, violet period          |
-| Section heading | 2.25–3.75rem                        | 600     | 1.0; −0.04em, superscript count       |
-| Statement       | 1.75–3.25rem                        | 500     | −0.035em                              |
-| Label           | 0.8125rem                           | 500     | Parenthetical, `(Themes)`             |
-| Reading body    | 0.875–0.9375rem                     | 400     | −0.006em; 1.7–1.85                    |
-| Metadata        | 0.75rem                             | 400–500 | `--site-ink-muted`, AA on its surface |
+| Role            | Face           | Size               | Weight     | Leading and tracking |
+| --------------- | -------------- | ------------------ | ---------- | -------------------- |
+| Page title      | JetBrains Mono | 2.5 to 6.5rem      | 600        | 1.0; −0.07em         |
+| Section heading | JetBrains Mono | 1.625 to 2.625rem  | 600        | 1.12; −0.055em       |
+| Row heading     | Inter          | 1.125 to 1.375rem  | 600        | 1.25; −0.025em       |
+| Reading body    | Inter          | 0.9375 to 1rem     | 400        | 1.6 to 1.7           |
+| Metadata        | Inter          | 0.8125 to 0.875rem | 400 to 500 | 1.4                  |
 
-Display sizes use container units so enlarged text and narrow screens never clip a word.
-Headings sit in `--site-ink`, paragraphs in `--site-ink-soft`, and metadata in
-`--site-ink-muted`. Never use a decorative color for essential text.
+Titles use container units so enlarged text and narrow screens never clip a word. Headings use
+`--site-heading`, paragraphs `--site-ink-soft`. Number a list only when its order matters.
 
 ### Primitives and shell
 
-- **Labels and counts**: parenthetical labels draw their parentheses decoratively, so assistive
-  technology reads only the word. Superscript counts are `aria-hidden`; the heading keeps its
-  plain accessible name.
-- **Pills**: the primary action is an ink pill with canvas text (`ProductAction.astro`). Pills
-  never move; on hover or keyboard focus a violet fill rises from below on a shallow arc while
-  the label rolls. Secondary actions use the outline pill or a quiet underlined link.
-- **Sheets**: content sections rise over the opening on a full-width shallow arc; the night
-  footer closes every route on its own arc.
-- **Header**: transparent over the opening, then a blurred canvas bar after scrolling. The
-  `>_` mark and wordmark form one lockup. Nav links get a small sliding dot on hover; the current
-  section keeps a violet dot. Link counts read as an inline `(12)` lifted to superscript without
-  growing the line, as on santi020k.com. Without JavaScript the bar stays opaque.
-- **Theme menu**: a two-part panel centred under the bar: a short introduction with links to the
-  index and gallery on the stage surface, then the themes in the shared Editors & coding and
-  Workspace groups (`productGroups` in `data/products.js`, also used by the footer). Rows take the
-  pill's violet fill rising from below; the current product keeps a violet dot. Escape, an outside
-  click, or focus leaving the menu closes it.
-- **Product details**: keep setup requirements together on a ruled line. Use actual syntax
-  and palette samples for visual detail. Keep decorative marks out of the reading order.
-- **Footer**: the night sheet with the wordmark, tagline, dot-led link columns, and the visible
+- **Openings** (`MonoStage.astro`): the title, a short plain line under it, the setup actions and
+  the first preview at full content width on the same field. Only portrait artwork sits beside the
+  copy. A tool page opens on its role; other pages open on the neutral surface.
+- **Closings** (`MonoClosing.astro`): a tool page ends on the same field with the same next step.
+- **Sections** (`MonoHeading.astro`): the heading on the left, one or two sentences on the right.
+- **Actions**: one filled button for the next step, an outline for the alternative and an
+  underlined link for the rest. Hover and focus change color only.
+- **Rows**: hairlines between items, the name on the left and the detail on the right.
+- **Header**: a flat bar with a hairline. A 2px underline marks the current page. The second row
+  lists the sections of the current tool and keeps its next step as a filled button
+  (`data/product-actions.ts`).
+- **Theme menu**: a full-width panel with the shared Editors & coding and Workspace groups. Each
+  tool shows its role as a color chip. Escape, an outside click or focus leaving the menu closes it.
+- **Footer**: the dark and light strip of all twelve roles, then the link columns and the visible
   link to [santi020k.com](https://santi020k.com).
 
 ### Motion
 
-Motion follows the v6 rhythm with CSS, the Web Animations API, and IntersectionObserver. Do not
-add GSAP, Lenis, or other motion dependencies to the theme sites.
-
-- Poster titles rise letter by letter in masks, with the stagger capped so a long title finishes
-  within half a second; introductions and groups fade up in a short stagger; preview frames
-  reveal under a curtain in the surrounding color while the image settles from a slight scale
-  and a soft blur. Keyboard focus finishes any entrance still running.
-- Page changes move as one connected map (`utils/route-motion.ts`): header sections pan in menu
-  order, product pages pan in product order, nested pages rise over their parent, and a history
-  step back replays the original move in reverse. The header stays still and the current-page
-  dot glides to the new link. Rebind page controls on `astro:page-load` and dispose
-  document/media listeners before swaps.
-- Show first-viewport previews immediately. Reserve animated curtains for artwork farther
-  down the page and keep controls available throughout.
-- Lumen components read `--ui-font`; `mono.css` maps it to the site's Inter so dialogs, selects,
-  and tabs never fall back to Lumen's Montserrat default.
-- Everything is fully visible without JavaScript. Reduced motion shows every element at rest and
-  only cross-fades color changes; forced colors and print get the settled page. A failsafe must
-  restore content if a script never runs. Blinking stops after four cycles (under WCAG's five
-  seconds).
+- The homepage headline prints column by column on a direct visit. Nothing else animates on load
+  or on scroll.
+- The home directory opens the hovered or focused tool's color into its preview.
+- Page changes keep what two pages share. A tool's color field and name open from the home
+  directory into its page, and pass their place to the next tool. A wallpaper moves to its own page.
+- Every other page wipes over the last one with a hard edge, in menu order
+  (`utils/route-motion.ts`). The header stays still and the underline slides to the new link. Rebind page controls on `astro:page-load` and dispose document and media listeners
+  before swaps.
+- Every element is visible without JavaScript. Reduced motion skips the headline opening, and
+  forced colors and print get the settled page. Blinking stops after four cycles, under WCAG's
+  five seconds.
+- Do not add motion dependencies to the theme sites.
+- Lumen components read `--ui-font`; `mono.css` maps it to Inter so dialogs, selects and tabs
+  never fall back to Lumen's Montserrat default.
 - Verify mobile and desktop, light and dark, keyboard focus, and no horizontal overflow at 320px
   or with 200% text.
 
 ### Mobile navigation
 
-The theme family's mobile navigation is a full-screen workspace switchboard: direct product
-routes, an editorial heading, category labels, and a separate strip for site navigation.
-Keep it distinct from the personal website's section menu. Share the interaction standard in
+The mobile navigation is a full-screen dialog with the tools in their two groups, each with its
+color chip, and a separate strip for site navigation. Share the interaction standard in
 [`mobile-navigation.md`](mobile-navigation.md), including modal focus, visible Close controls,
 scroll preservation, appearance controls, short-screen scrolling, and reduced motion.
 
@@ -423,8 +420,15 @@ navigation. `apps/website/src/styles/documentation.css` owns the common product 
 documentation rows, scoped to `.documentation-page`. Theme previews must show actual product
 colors rather than website colors.
 
-Color sections use the shared `PaletteGrid.astro`: large swatches, short role descriptions, and
-a native Lumen disclosure for HEX, RGB, and HSL values. Native product colors come from
+Previews show the theme, not a picture of an app window. Use a real screenshot where one exists.
+Otherwise use a flat square panel without window buttons, with text of at least 12px and colors read
+from the published theme files. Editor samples go through `utils/syntax-theme.ts`, so Shiki colors
+them with the same files the extension ships. Samples for JetBrains, Neovim, Xcode, and Zed go
+through `utils/port-syntax.ts`, which reads keywords, comments, and italics from each port's own
+theme file. Never set a sample color by hand.
+
+Color sections use the shared `PaletteGrid.astro`: large swatches, a hex value that copies itself,
+short role descriptions, and a native Lumen disclosure for RGB and HSL values. Native product colors come from
 generated theme files in `product-palettes.ts`; never copy stale hex labels into page markup.
 
 Wallpaper details place the complete artwork on its preview surface, with the story below and a

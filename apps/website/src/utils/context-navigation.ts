@@ -22,9 +22,23 @@ export const bindHeaderScrollOffset = (): (() => void) => {
   }
 }
 
+/** On narrow screens the section tabs scroll sideways, so keep the current one in view. */
+const revealCurrent = (navigation: HTMLElement | null) => {
+  if (!navigation || !(navigation.scrollWidth > navigation.clientWidth)) return
+
+  const link = navigation.querySelector('[aria-current]')
+
+  if (!link) return
+
+  const tab = link.getBoundingClientRect()
+  const row = navigation.getBoundingClientRect()
+
+  navigation.scrollLeft += tab.left + tab.width / 2 - (row.left + row.width / 2)
+}
+
 /** Keep native section links current without changing URLs or scroll behavior. */
 export const bindContextNavigation = (signal: AbortSignal): (() => void) => {
-  const navigation = document.querySelector('.family-context-navigation nav')
+  const navigation = document.querySelector<HTMLElement>('.family-context-navigation nav')
   const header = document.querySelector('.family-header-stack')
 
   const entries = Array.from(navigation?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? []).flatMap(link => {
@@ -49,15 +63,20 @@ export const bindContextNavigation = (signal: AbortSignal): (() => void) => {
   })
 
   const overview = entries.find(entry => !entry.hash)
+  let selected: typeof overview
   let frame = 0
 
   const select = (active: typeof overview) => {
-    if (!active) return
+    if (!active || active === selected) return
+
+    selected = active
 
     for (const entry of entries) {
       if (entry === active) entry.link.setAttribute('aria-current', entry.section ? 'location' : 'page')
       else entry.link.removeAttribute('aria-current')
     }
+
+    revealCurrent(navigation)
   }
 
   const syncPosition = () => {
@@ -118,6 +137,13 @@ export const bindContextNavigation = (signal: AbortSignal): (() => void) => {
   window.addEventListener('hashchange', syncHash, { signal })
 
   window.addEventListener('popstate', syncHash, { signal })
+
+  revealCurrent(navigation)
+
+  // The web font changes the width of the tabs, so measure them again once it is in.
+  void document.fonts.ready.then(() => {
+    if (!signal.aborted) revealCurrent(navigation)
+  })
 
   syncHash()
 

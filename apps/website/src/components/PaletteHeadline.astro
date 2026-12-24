@@ -1,0 +1,284 @@
+---
+/**
+ * The home title set as a color chart: one character per chip, one column per palette role. The
+ * first row uses the dark theme and the second the light one, so the headline is the palette.
+ * Choosing a column finds that color in the editors of the same section ([data-palette-demo]).
+ */
+import { paletteRoles, readableInk } from '../data/palette-roles'
+
+interface Props {
+  headingId: string
+  /** The two rows of the title. */
+  lines: [string, string]
+}
+
+const { headingId, lines } = Astro.props
+const columns = Math.max(paletteRoles.length, ...lines.map(line => line.length))
+const rows = [
+  { mode: 'dark', characters: Array.from(lines[0].padEnd(columns)) },
+  { mode: 'light', characters: Array.from(lines[1].padEnd(columns)) }
+] as const
+
+const chipStyle = (mode: 'dark' | 'light', index: number) => {
+  const role = paletteRoles[index % paletteRoles.length]
+
+  return role ? `--column:${index};background:${role[mode]};color:${readableInk(role[mode])}` : undefined
+}
+---
+
+<div class="headline" style={`--columns:${columns}`}>
+  <div class="headline-chart">
+    <h1 id={headingId} aria-label={lines.join(' ')}>
+      {rows.map(({ characters, mode }) => (
+        <span class="headline-row" aria-hidden="true">{characters.map((character, index) => <span class="headline-chip" style={chipStyle(mode, index)}>{character}</span>)}{' '}</span>
+      ))}
+    </h1>
+    <div class="headline-roles" role="toolbar" aria-label="Palette colors">
+      {paletteRoles.map((role, index) => (
+        <button type="button" data-palette-role={role.id} data-dark={role.dark} data-light={role.light} data-name={role.name} aria-pressed="false" tabindex={index === 0 ? 0 : -1} style={`--column:${index}`}>
+          <span class="headline-half" style={`color:${readableInk(role.dark)}`}><b>{role.name}</b><span>{role.dark}</span></span>
+          <span class="headline-half" style={`color:${readableInk(role.light)}`}><span>{role.light}</span></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindPageLifecycle } from '../utils/page-lifecycle'
+
+  const keySteps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
+
+  bindPageLifecycle('hub', signal => {
+    const demo = document.querySelector<HTMLElement>('[data-palette-demo]')
+    const legend = demo?.querySelector<HTMLElement>('[data-palette-legend]')
+    const buttons = Array.from(demo?.querySelectorAll<HTMLButtonElement>('[data-palette-role]') ?? [])
+    const hint = legend?.textContent ?? ''
+    let pinned: HTMLButtonElement | undefined
+
+    const inspect = (button: HTMLButtonElement | undefined) => {
+      if (!demo) return
+
+      const { dark, light, name, paletteRole } = button?.dataset ?? {}
+
+      if (paletteRole) demo.dataset.inspecting = paletteRole
+      else delete demo.dataset.inspecting
+
+      for (const token of demo.querySelectorAll<HTMLElement>('[data-token-role]')) {
+        token.toggleAttribute('data-lit', token.dataset.tokenRole === paletteRole)
+      }
+
+      if (legend) legend.textContent = name ? `${name}: ${dark} dark, ${light} light` : hint
+    }
+
+    const pin = (button: HTMLButtonElement) => {
+      pinned = pinned === button ? undefined : button
+
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === pinned))
+
+      inspect(pinned)
+    }
+
+    const focusRole = (button: HTMLButtonElement | undefined) => {
+      if (!button) return
+
+      for (const item of buttons) item.tabIndex = item === button ? 0 : -1
+
+      button.focus()
+    }
+
+    for (const [index, button] of buttons.entries()) {
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') inspect(button)
+      }, { signal })
+
+      button.addEventListener('pointerleave', () => inspect(pinned), { signal })
+
+      button.addEventListener('focus', () => {
+        if (button.matches(':focus-visible')) inspect(button)
+      }, { signal })
+
+      button.addEventListener('blur', () => inspect(pinned), { signal })
+
+      button.addEventListener('click', () => pin(button), { signal })
+
+      button.addEventListener('keydown', event => {
+        const step = keySteps[event.key]
+        let target: HTMLButtonElement | undefined
+
+        if (step) target = buttons.at((index + step) % buttons.length)
+        else if (event.key === 'Home') target = buttons.at(0)
+        else if (event.key === 'End') target = buttons.at(-1)
+
+        if (!target) return
+
+        event.preventDefault()
+
+        focusRole(target)
+      }, { signal })
+    }
+
+    // A chosen color belongs to the code beside it, so it clears once that code scrolls away.
+    const editor = demo?.querySelector('.split-editor')
+    let editorSeen = false
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) editorSeen = true
+      else if (editorSeen) {
+        editorSeen = false
+
+        if (pinned) pin(pinned)
+      }
+    })
+
+    if (editor) visibility.observe(editor)
+
+    return () => {
+      visibility.disconnect()
+
+      pinned = undefined
+
+      inspect(undefined)
+    }
+  })
+</script>
+
+<style>
+  .headline {
+    container-type: inline-size;
+    border-bottom: 1px solid var(--site-line);
+  }
+
+  .headline-chart {
+    --cell: calc(100cqi / var(--columns));
+    --row: clamp(3.75rem, calc(var(--cell) * 1.4), 14rem);
+    --label: 0rem;
+    position: relative;
+    height: calc(var(--row) * 2);
+  }
+
+  .headline h1 {
+    margin: 0;
+    font-family: var(--santi020k-font-display);
+    font-size: min(calc(var(--cell) * 1.42), calc((var(--row) - var(--label)) * 0.88));
+    font-variant-ligatures: none;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .headline-row {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    height: var(--row);
+  }
+
+  .headline-chip {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding-bottom: calc(var(--label) + 0.06em);
+    white-space: pre;
+  }
+
+  .headline-roles {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+
+  .headline-roles button {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    font: 500 0.75rem / 1.35 var(--santi020k-font-sans);
+    letter-spacing: 0;
+    text-align: start;
+  }
+
+  .headline-half {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+    padding: 0.5rem 0.625rem;
+  }
+
+  .headline-half b {
+    font-weight: 600;
+  }
+
+  /* A frame in each chip's own ink shows the chosen column in both rows. */
+  .headline-roles button:is(:hover, :focus-visible, [aria-pressed="true"]) .headline-half {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+
+  .headline-roles button:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--mono-accent);
+    outline-offset: 0;
+  }
+
+  /* Wide chips carry a name and a value under the letter, like a paint chart. */
+  @container (width >= 64rem) {
+    .headline-chart {
+      --label: 2.5rem;
+    }
+  }
+
+  @container (width < 64rem) {
+    .headline-half > * {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (scripting: none) {
+    .headline-roles button {
+      pointer-events: none;
+    }
+  }
+
+  /* The one opening movement: the chart prints column by column, once per visit. */
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :global(html:not([data-client-navigation])) .headline-chip {
+      animation: chip-print 360ms var(--mono-ease) calc(var(--column) * 28ms) both;
+    }
+
+    :global(html:not([data-client-navigation])) .headline-row + .headline-row .headline-chip {
+      animation-delay: calc(120ms + var(--column) * 28ms);
+    }
+
+    /* Names and values arrive with the color they describe. */
+    :global(html:not([data-client-navigation])) .headline-half {
+      animation: label-print 200ms ease calc(200ms + var(--column) * 28ms) both;
+    }
+
+    :global(html:not([data-client-navigation])) .headline-half + .headline-half {
+      animation-delay: calc(320ms + var(--column) * 28ms);
+    }
+  }
+
+  @keyframes label-print {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes chip-print {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+</style>

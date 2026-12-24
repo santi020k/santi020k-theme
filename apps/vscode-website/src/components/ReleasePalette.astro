@@ -1,0 +1,118 @@
+---
+/** The 5.0.0 colors above the current ones. Only the released values are frozen. */
+import dark from '@santi020k/theme/shiki/santi020k-dark.json'
+import light from '@santi020k/theme/shiki/santi020k-light.json'
+
+import { readableInk } from '../../../website/src/data/palette-roles'
+import original from '../data/preview-5.0.0.json'
+
+type Palette = Pick<typeof dark, 'name'> & {
+  colors: { 'editor.background': string; 'editor.foreground': string }
+  semanticTokenColors: {
+    comment: { foreground: string }
+    function: string
+    keyword: { foreground: string }
+    number: string
+    property: string
+    string: string
+  }
+}
+
+const read = ({ colors, semanticTokenColors: syntax }: Omit<Palette, 'name'>) =>
+  [
+    ['Canvas', colors['editor.background']],
+    ['Text', colors['editor.foreground']],
+    ['Comment', syntax.comment.foreground],
+    ['Keyword', syntax.keyword.foreground],
+    ['String', syntax.string],
+    ['Function', syntax.function],
+    ['Property', syntax.property],
+    ['Number', syntax.number]
+  ] as const
+
+const modes = [
+  { name: 'Dark', before: read(original.dark), after: read(dark) },
+  { name: 'Light', before: read(original.light), after: read(light) }
+]
+---
+
+<div class="release-palettes">
+  {modes.map(({ after, before, name }) => (
+    <section aria-label={`${name} colors in 5.0.0 and now`}>
+      <h3>{name}</h3>
+      <ul>
+        {after.map(([role, value], index) => {
+          const previous = before[index]?.[1] ?? value
+
+          return (
+            <li>
+              <strong>{role}</strong>
+              <p style={{ background: previous, color: readableInk(previous) }}><span>5.0.0</span><code>{previous}</code></p>
+              <p style={{ background: value, color: readableInk(value) }}><span>Now</span><code>{value}</code></p>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .release-palettes {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  h3 {
+    margin: 0 0 0.75rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  strong {
+    display: block;
+    margin: 0 0 0.5rem;
+    color: var(--site-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  p {
+    display: grid;
+    align-content: end;
+    min-height: 5.5rem;
+    margin: 0;
+    padding: 0.5rem 0.625rem;
+    box-shadow: inset 0 0 0 0.5px var(--site-line);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  code {
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 64rem) {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    p {
+      min-height: 4rem;
+    }
+  }
+</style>

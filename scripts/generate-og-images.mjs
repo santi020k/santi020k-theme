@@ -6,7 +6,8 @@ import { createCards } from '@santi020k/og'
 import { definePageMetadata } from '@santi020k/og/metadata'
 import { definePresetConfig } from '@santi020k/og/presets'
 
-import { palette, themeLayout } from './lib/og-theme-layout.mjs'
+import { roleForPath } from '../apps/website/src/data/palette-roles.ts'
+import { chartLayout, palette, themeLayout } from './lib/og-theme-layout.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const wallpapers = 'packages/theme/assets/wallpapers'
@@ -197,34 +198,6 @@ const samples = {
       ]
     ]
   },
-  tokens: {
-    file: 'app.css',
-    lines: [
-      [
-        ['.button', 'type'],
-        [' {', 'plain']
-      ],
-      [
-        ['  color', 'property'],
-        [':', 'plain'],
-        [' var', 'function'],
-        ['(--site-ink);', 'plain']
-      ],
-      [
-        ['  border-color', 'property'],
-        [':', 'plain'],
-        [' var', 'function'],
-        ['(--site-line);', 'plain']
-      ],
-      [
-        ['  outline-color', 'property'],
-        [':', 'plain'],
-        [' var', 'function'],
-        ['(--site-brand);', 'plain']
-      ],
-      [['}', 'plain']]
-    ]
-  },
   xcode: {
     file: 'Workspace.swift',
     lines: [
@@ -295,16 +268,16 @@ const samples = {
 }
 
 /**
- * Every card names its page and shows the real thing: a screenshot where one exists, the artwork itself
- * for the gallery, and a sample in the shipped syntax colors for the other tools.
+ * Every card sits on the palette role its page uses and shows the real thing: a screenshot where one
+ * exists, the artwork itself for the gallery, and a sample in the shipped syntax colors for the other
+ * tools. The home card is the headline chart and the visual guide shows every role.
  */
 const catalog = [
   {
     app: 'website',
-    crop: { width: 1180 },
-    description: 'Editors, terminals, browsers and wallpapers in one quiet palette.',
-    image: 'packages/santi020k-theme/assets/previews/preview-dark.png',
-    title: 'One palette across your tools'
+    description: 'Dark and light themes for your editor, terminal, browser and more.',
+    lines: ['One palette,', 'twelve tools'],
+    title: 'One palette, twelve tools'
   },
   {
     app: 'vscode-website',
@@ -312,7 +285,7 @@ const catalog = [
     description: 'Twelve variants for long sessions, dark, light and high contrast.',
     image: 'packages/santi020k-theme/assets/previews/preview-dark.png',
     route: 'vscode/',
-    title: 'VS Code theme'
+    title: 'VS Code'
   },
   {
     app: 'chrome-website',
@@ -320,21 +293,21 @@ const catalog = [
     description: 'Tabs, toolbar and New Tab page in dark and light.',
     image: 'packages/theme/assets/chrome/store/screenshot-main.png',
     route: 'chrome/',
-    title: 'Chrome theme'
+    title: 'Chrome'
   },
   {
     app: 'zed-website',
     description: 'Dark and light themes for a fast editor.',
     route: 'zed/',
     sample: samples.zed,
-    title: 'Zed theme'
+    title: 'Zed'
   },
   {
     app: 'codex-website',
     description: 'Dark and light presets with a one-line import.',
     route: 'codex/',
     sample: samples.codex,
-    title: 'Codex theme'
+    title: 'Codex'
   },
   {
     app: 'website',
@@ -342,7 +315,7 @@ const catalog = [
     output: 'og-raycast',
     route: 'raycast/',
     sample: samples.raycast,
-    title: 'Raycast theme'
+    title: 'Raycast'
   },
   {
     app: 'website',
@@ -350,7 +323,7 @@ const catalog = [
     output: 'og-slack',
     route: 'slack/',
     sample: samples.slack,
-    title: 'Slack theme'
+    title: 'Slack'
   },
   {
     app: 'website',
@@ -358,7 +331,7 @@ const catalog = [
     output: 'og-jetbrains',
     route: 'jetbrains/',
     sample: samples.jetbrains,
-    title: 'JetBrains theme'
+    title: 'JetBrains'
   },
   {
     app: 'website',
@@ -366,7 +339,7 @@ const catalog = [
     output: 'og-xcode',
     route: 'xcode/',
     sample: samples.xcode,
-    title: 'Xcode theme'
+    title: 'Xcode'
   },
   {
     app: 'website',
@@ -375,7 +348,7 @@ const catalog = [
     image: 'packages/santi020k-obsidian-theme/assets/previews/preview-dark.png',
     output: 'og-obsidian',
     route: 'obsidian/',
-    title: 'Obsidian theme'
+    title: 'Obsidian'
   },
   {
     app: 'website',
@@ -383,7 +356,7 @@ const catalog = [
     output: 'og-neovim',
     route: 'neovim/',
     sample: samples.neovim,
-    title: 'Neovim theme'
+    title: 'Neovim'
   },
   {
     app: 'website',
@@ -408,7 +381,6 @@ const catalog = [
     description: 'Color, typography and the shared tokens.',
     output: 'og-design',
     route: 'design/',
-    sample: samples.tokens,
     title: 'Visual guide'
   },
   {
@@ -418,7 +390,7 @@ const catalog = [
     image: `${wallpapers}/monochrome-v1/crosshair-dark-desktop.png`,
     output: 'og-support',
     route: 'support/',
-    title: 'Feedback and support'
+    title: 'Support'
   },
   {
     app: 'website',
@@ -443,7 +415,7 @@ const catalog = [
     description: 'Color presets, prompts and shell tools in sync.',
     route: 'terminal/',
     sample: samples.terminal,
-    title: 'Terminal theme'
+    title: 'Terminal'
   },
   {
     app: 'terminal-website',
@@ -471,12 +443,13 @@ const catalog = [
   }
 ]
 
-const pages = catalog.map(({ app, crop, description, image, output = 'og-image', route = '', sample, title }) =>
+const pages = catalog.map(({ app, crop, description, image, lines, output = 'og-image', route = '', sample, title }) =>
   definePageMetadata({
     artwork: image,
     crop,
     description,
-    image: { alt: `${title} — Santi020k Theme`, output: `apps/${app}/public/${output}.png` },
+    lines,
+    image: { alt: `${title} — Santi020k Themes`, output: `apps/${app}/public/${output}.png` },
     pathname: `/${route}`,
     sample,
     title
@@ -491,7 +464,9 @@ export default definePresetConfig({
       crop: page.crop,
       description: page.description,
       image: page.artwork,
-      layout: 'theme',
+      layout: page.lines ? 'chart' : 'theme',
+      lines: page.lines,
+      role: roleForPath(page.pathname) ?? 'sidebar',
       sample: page.sample && { ...page.sample, colors: palette.tokens },
       title: page.title
     }),
@@ -504,9 +479,9 @@ export default definePresetConfig({
     brand: {
       domain: 'theme.santi020k.com',
       logo: 'packages/theme/assets/logos/logo-square.svg',
-      name: 'Santi020k Theme'
+      name: 'Santi020k Themes'
     },
-    layouts: { theme: themeLayout },
+    layouts: { chart: chartLayout, theme: themeLayout },
     theme: {
       accent: palette.accent,
       background: palette.background,

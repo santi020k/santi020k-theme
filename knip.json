@@ -9,6 +9,7 @@
     },
     "apps/website": {
       "entry": ["src/pages/**/*.astro", "src/pages/**/*.ts"],
+      "ignoreDependencies": ["@fontsource-variable/jetbrains-mono"],
       "project": ["src/**/*.astro", "src/**/*.js", "src/**/*.ts"]
     },
     "apps/vscode-website": {

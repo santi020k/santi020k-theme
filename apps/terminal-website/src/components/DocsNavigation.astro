@@ -12,8 +12,8 @@ const { path } = Astro.props
 <nav class="docs-nav" aria-label="Terminal documentation guides">
   {docsSections.map(section => (
     <div class="docs-nav-group">
-      <p class="mono-kicker"><span class="mono-label">{section.label}</span></p>
-      {section.items.map(item => <Link variant="inherit" href={item.href} aria-current={item.href === path ? 'page' : undefined}><span class="docs-dot" aria-hidden="true"></span>{item.label}</Link>)}
+      <p class="mono-kicker">{section.label}</p>
+      {section.items.map(item => <Link variant="inherit" href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</Link>)}
     </div>
   ))}
 </nav>

@@ -11,6 +11,7 @@
     "preview": "astro preview --host 127.0.0.1 --port 4174"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "catalog:",
     "@santi020k/lumen-astro": "catalog:",
     "@santi020k/og": "catalog:",
     "@santi020k/theme": "workspace:^"

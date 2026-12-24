@@ -1,6 +1,6 @@
 /**
- * Page changes move as one connected map, after santi020k.com: sections pan in header order,
- * pages nested under the current one rise over it, and going back reverses the move.
+ * The direction a page change wipes in: sections follow the header order, pages nested under the
+ * current one rise over it, and going back reverses the move.
  */
 
 type RouteMotion = 'next' | 'prev' | 'deeper' | 'up' | 'fade'

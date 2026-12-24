@@ -58,7 +58,7 @@ const structuredData = {
 }
 ---
 <ArtworkLayout {title} description={design.description} {pathname} image={bannerSocialHref(design.slug)} imageAlt={design.alt} {structuredData}>
-  <MonoStage label="Banners & covers" title={`${design.name}.`} headingId="banner-title">
+  <MonoStage label="Banners & covers" title={design.name} headingId="banner-title">
     <p>{design.alt}.</p>
     <Fragment slot="actions">
       <Link class="mono-text-link" variant="inherit" href="#preview">Preview &amp; download <Icon name="arrow-down" /></Link>
@@ -77,12 +77,12 @@ const structuredData = {
       <BannerWorkspace {design} />
     </div>
     <section class="mono-shell wallpaper-files" id="all-downloads" aria-labelledby="files-heading">
-      <MonoHeading label="Downloads" title="All versions." count={variants.length} headingId="files-heading">Use a wide banner for a profile or project header, or a square cover for a post or collection. WEBP keeps files compact, JPG is widely supported, and PNG preserves the export without lossy compression.</MonoHeading>
-      <div class="wallpaper-file-groups">{variants.map((variant, position) => <details><summary><span class="mono-index" aria-hidden="true">({String(position + 1).padStart(2, '0')})</span><span>{variant.appearance === 'dark' ? 'Dark' : 'Light'} · {variant.layout.name}</span><Icon name="plus" /></summary><div class="wallpaper-file-body"><img class="wallpaper-file-preview" src={variant.src} alt={`${design.alt}, ${variant.appearance} ${variant.layout.name.toLowerCase()}`} width={variant.layout.width / 2} height={variant.layout.height / 2} loading="lazy" /><div class="wallpaper-file-row"><h3>{variant.layout.width} × {variant.layout.height}</h3><div>{exportProfiles.map(profile => <a class="mono-pill" data-tone="outline" data-size="small" href={bannerDownloadHref(design.slug, variant.appearance, variant.layout.id, profile.id)} download>{profile.label}<span class="sr-only"> — {design.name}, {variant.appearance}, {variant.layout.name}</span></a>)}</div></div></div></details>)}</div>
+      <MonoHeading title="All versions" headingId="files-heading">Use a wide banner for a profile or project header, or a square cover for a post or collection. WEBP keeps files compact, JPG is widely supported, and PNG preserves the export without lossy compression.</MonoHeading>
+      <div class="wallpaper-file-groups">{variants.map(variant => <details><summary><span>{variant.appearance === 'dark' ? 'Dark' : 'Light'} · {variant.layout.name}</span><Icon name="plus" /></summary><div class="wallpaper-file-body"><img class="wallpaper-file-preview" src={variant.src} alt={`${design.alt}, ${variant.appearance} ${variant.layout.name.toLowerCase()}`} width={variant.layout.width / 2} height={variant.layout.height / 2} loading="lazy" /><div class="wallpaper-file-row"><h3>{variant.layout.width} × {variant.layout.height}</h3><div>{exportProfiles.map(profile => <a class="mono-button" data-tone="outline" data-size="small" href={bannerDownloadHref(design.slug, variant.appearance, variant.layout.id, profile.id)} download>{profile.label}<span class="sr-only"> — {design.name}, {variant.appearance}, {variant.layout.name}</span></a>)}</div></div></div></details>)}</div>
     </section>
     <section class="mono-shell wallpaper-related" aria-labelledby="related-heading">
-      <MonoHeading label="Related artwork" title="More banners and covers." headingId="related-heading" />
-      <ul class="related-banners" data-mono-reveal="stagger">{bannerDesigns.filter(item => item.slug !== design.slug).map(item => <li><a href={bannerHref(item.slug)}><div class="mono-frame wallpaper-related-banner" data-mono-curtain-frame><img src={bannerPreviewHref(item.slug)} width="1080" height="360" loading="lazy" alt={item.alt} /></div><div class="wallpaper-related-heading"><h3>{item.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div><p>{item.tagline}</p></a></li>)}</ul>
+      <MonoHeading title="More banners and covers" headingId="related-heading" />
+      <ul class="related-banners">{bannerDesigns.filter(item => item.slug !== design.slug).map(item => <li><a href={bannerHref(item.slug)}><div class="mono-frame wallpaper-related-banner"><img src={bannerPreviewHref(item.slug)} width="1080" height="360" loading="lazy" alt={item.alt} /></div><div class="wallpaper-related-heading"><h3>{item.name}</h3><span class="wallpaper-card-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div><p>{item.tagline}</p></a></li>)}</ul>
     </section>
   </div>
 </ArtworkLayout>

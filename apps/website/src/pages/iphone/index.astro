@@ -7,6 +7,7 @@ import contour from '../../../../../packages/theme/assets/wallpapers/minimal-v1/
 import contourLight from '../../../../../packages/theme/assets/wallpapers/minimal-v1/contour-light-mobile.webp'
 import halo from '../../../../../packages/theme/assets/wallpapers/minimal-v2/halo-dark-mobile.webp'
 import haloLight from '../../../../../packages/theme/assets/wallpapers/minimal-v2/halo-light-mobile.webp'
+import MonoClosing from '../../components/MonoClosing.astro'
 import MonoHeading from '../../components/MonoHeading.astro'
 import MonoStage from '../../components/MonoStage.astro'
 import ProductAction from '../../components/ProductAction.astro'
@@ -16,7 +17,7 @@ const description =
   'A coordinated iPhone setup with Halo and Contour wallpapers, light and dark editions, and a simple guide to native violet icon tinting.'
 ---
 <ProductLayout name="iPhone" slug="iphone" title="Santi020k iPhone setup — Wallpapers and violet icons" {description} pageKind="guide">
-  <MonoStage label="Wallpapers and icon tint" title="iPhone setup." headingId="product-title" sidePreview>
+  <MonoStage label="Wallpapers and icon tint" title="iPhone setup" headingId="product-title" sidePreview>
     <p>Pair Halo on your Lock Screen with Contour on your Home Screen. On iOS 18 or later, match your icons to the violet accent.</p>
     <p>No app or configuration profile required.</p>
     <Fragment slot="actions">
@@ -31,22 +32,22 @@ const description =
     <ul slot="media" class="port-phones" aria-label="Paired wallpaper artwork">
       <li>
         <figure>
-          <div class="mono-frame" data-mono-curtain-frame>
+          <div class="mono-frame">
             <Image class="port-preview-dark" src={halo} alt="Halo dark wallpaper with a violet circular recess below open space" widths={[240, 480, 720]} sizes="(max-width: 800px) 42vw, 16rem" loading="eager" />
             <Image class="port-preview-light" src={haloLight} alt="Halo light wallpaper with a pale lilac circular recess" widths={[240, 480, 720]} sizes="(max-width: 800px) 42vw, 16rem" loading="eager" />
             <span class="mono-chip" aria-hidden="true">Halo</span>
           </div>
-          <figcaption><span class="mono-index">(01)</span> Halo · Lock Screen artwork</figcaption>
+          <figcaption>Halo · Lock Screen artwork</figcaption>
         </figure>
       </li>
       <li>
         <figure>
-          <div class="mono-frame" data-mono-curtain-frame>
+          <div class="mono-frame">
             <Image class="port-preview-dark" src={contour} alt="Contour dark wallpaper with a fine violet curve and quiet upper canvas" widths={[240, 480, 720]} sizes="(max-width: 800px) 42vw, 16rem" loading="eager" />
             <Image class="port-preview-light" src={contourLight} alt="Contour light wallpaper with a fine violet curve on a pale canvas" widths={[240, 480, 720]} sizes="(max-width: 800px) 42vw, 16rem" loading="eager" />
             <span class="mono-chip" aria-hidden="true">Contour</span>
           </div>
-          <figcaption><span class="mono-index">(02)</span> Contour · Home Screen artwork</figcaption>
+          <figcaption>Contour · Home Screen artwork</figcaption>
         </figure>
       </li>
     </ul>
@@ -54,20 +55,20 @@ const description =
 
   <div class="mono-sheet port-sheet">
     <section id="install" class="mono-shell port-section" aria-labelledby="install-title">
-      <MonoHeading label="Setup" title="Pair your wallpapers." count={4} headingId="install-title" />
+      <MonoHeading title="Pair your wallpapers" headingId="install-title" />
       <div class="port-columns">
-        <ol class="port-rows" data-mono-reveal="stagger">
-          <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Save the images</h3><p>Download the ZIP, tap it in Files to extract it, then open each PNG and choose Share → Save Image. Individual files are also available here.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(02)</span><h3>Start with Halo</h3><p>Open Settings → Wallpaper → Add New Wallpaper → Photos. Choose Halo, adjust the crop to keep the detail below your clock, and choose a readable clock color.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(03)</span><h3>Pair it with Contour</h3><p>Tap Add → Customize Home Screen and choose the matching Contour image. Adjust Blur to your preference, then tap Done.</p></li>
-          <li><span class="mono-index" aria-hidden="true">(04)</span><h3>Add a violet tint</h3><p>On iOS 18 or later, hold the Home Screen, choose Edit → Customize → Tinted, and sample violet from the wallpaper with the eyedropper. Adjust saturation until your icons stay easy to recognize.</p></li>
+        <ol class="port-rows">
+          <li><span class="mono-index" aria-hidden="true">1</span><h3>Save the images</h3><p>Download the ZIP, tap it in Files to extract it, then open each PNG and choose Share → Save Image. Individual files are also available here.</p></li>
+          <li><span class="mono-index" aria-hidden="true">2</span><h3>Start with Halo</h3><p>Open Settings → Wallpaper → Add New Wallpaper → Photos. Choose Halo, adjust the crop to keep the detail below your clock, and choose a readable clock color.</p></li>
+          <li><span class="mono-index" aria-hidden="true">3</span><h3>Pair it with Contour</h3><p>Tap Add → Customize Home Screen and choose the matching Contour image. Adjust Blur to your preference, then tap Done.</p></li>
+          <li><span class="mono-index" aria-hidden="true">4</span><h3>Add a violet tint</h3><p>On iOS 18 or later, hold the Home Screen, choose Edit → Customize → Tinted, and sample violet from the wallpaper with the eyedropper. Adjust saturation until your icons stay easy to recognize.</p></li>
         </ol>
-        <aside class="port-note" aria-labelledby="appearance-title" data-mono-reveal>
+        <aside class="port-note" aria-labelledby="appearance-title">
           <h3 id="appearance-title">Choose your appearance</h3>
           <p>Each image is a 1170 × 2532 PNG, resized from the original raster artwork. Adjust the crop on other iPhone sizes.</p>
           {(['dark', 'light'] as const).map(mode => (
             <div>
-              <h4 class="mono-kicker"><span class="mono-label">{mode === 'dark' ? 'Dark pair' : 'Light pair'}</span></h4>
+              <h4 class="mono-kicker">{mode === 'dark' ? 'Dark pair' : 'Light pair'}</h4>
               <div class="port-downloads">
                 <ProductAction href={`/downloads/ports/santi020k-${mode}-lock.png`} download variant="secondary" data-size="small">Halo · {mode}</ProductAction>
                 <ProductAction href={`/downloads/ports/santi020k-${mode}-home.png`} download variant="secondary" data-size="small">Contour · {mode}</ProductAction>
@@ -84,10 +85,10 @@ const description =
     </section>
 
     <section id="coverage" class="mono-shell port-section" aria-labelledby="coverage-title">
-      <MonoHeading label="Options" title="Widgets and appearance." headingId="coverage-title" />
-      <ul class="port-rows" data-mono-reveal="stagger">
-        <li><span class="mono-index" aria-hidden="true">(01)</span><h3>Keep your own widgets</h3><p>Add the widgets you already use. You can optionally link the saved Lock Screen to a Focus. iOS applies the icon tint. Apps keep their own interfaces.</p></li>
-        <li><span class="mono-index" aria-hidden="true">(02)</span><h3>Return to your previous look</h3><p>Keep your old wallpaper pair until you are happy. Select it again from the Lock Screen gallery and restore your preferred icon appearance whenever you want.</p></li>
+      <MonoHeading title="Widgets and appearance" headingId="coverage-title" />
+      <ul class="port-rows">
+        <li><h3>Keep your own widgets</h3><p>Add the widgets you already use. You can optionally link the saved Lock Screen to a Focus. iOS applies the icon tint. Apps keep their own interfaces.</p></li>
+        <li><h3>Return to your previous look</h3><p>Keep your old wallpaper pair until you are happy. Select it again from the Lock Screen gallery and restore your preferred icon appearance whenever you want.</p></li>
       </ul>
       <nav class="port-related" aria-label="Related pages">
         <Link class="mono-text-link" variant="inherit" href="/gallery/halo/">Explore Halo</Link>
@@ -96,4 +97,11 @@ const description =
       </nav>
     </section>
   </div>
+
+  <MonoClosing title="Set up your iPhone" headingId="closing-title">
+    <Fragment slot="actions">
+      <ProductAction href="/downloads/ports/santi020k-iphone.zip" download>Download iPhone pack</ProductAction>
+      <ProductAction href="#install" variant="secondary">Setup guide</ProductAction>
+    </Fragment>
+  </MonoClosing>
 </ProductLayout>

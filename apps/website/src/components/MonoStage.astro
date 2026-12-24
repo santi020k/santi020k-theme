@@ -1,22 +1,28 @@
 ---
-/** Shared product opening. Keep the tool, its setup actions and the first preview together. */
-import { titleParts } from '../utils/title-parts'
+/**
+ * The opening of an inner page. A tool's page opens on a flat field in the tool's palette role
+ * (data/palette-roles.ts); every other page opens on the neutral surface. The title, the setup
+ * actions and the first preview stay together, and nothing waits for a script.
+ */
+import { roleForPath } from '../data/palette-roles'
 
 interface Props {
-  /** Parenthetical kicker, such as "Theme family". */
+  /** A short plain line under the title, such as "Color theme extension". */
   label: string
-  /** The title; a final period takes the violet stop. */
   title: string
-  /** A superscript count beside the title. */
-  count?: number | undefined
   headingId?: string
-  /** Stack the copy next to a compact preview on wider screens. */
+  /** Stack the copy next to portrait artwork on wider screens. Every other preview runs full width. */
   sidePreview?: boolean
 }
 
-const { count, headingId = 'page-heading', label, sidePreview = false, title } = Astro.props
-const { head, last, stop } = titleParts(title)
+const { headingId = 'page-heading', label, sidePreview = false, title } = Astro.props
+const role = roleForPath(Astro.url.pathname)
+const field = role ? `--stage-bg: var(--field-${role}); --stage-ink: var(--on-field-${role})` : undefined
+/** Text and controls take the readable ink of the field. The preview keeps its own colors. */
+const ink = role ? 'mono-field' : undefined
 const longestWord = Math.max(...title.split(/\s+/u).map(word => Array.from(word).length), 4)
+/** Sentence-like titles step down a size so they stay within two lines. */
+const longTitle = Array.from(title).length > 14
 const hasAside = Astro.slots.has('aside')
 const hasActions = Astro.slots.has('actions')
 const hasMeta = Astro.slots.has('meta')
@@ -24,22 +30,22 @@ const hasIntro = Astro.slots.has('default')
 const hasMedia = Astro.slots.has('media')
 ---
 
-<section class="mono-stage" data-mono-stage aria-labelledby={headingId}>
+<section class="mono-stage" data-role={role} aria-labelledby={headingId} style={field}>
   <div class="mono-stage-grid mono-shell" data-side-preview={sidePreview || undefined} style={`--title-word: ${longestWord}`}>
-    <div class="mono-stage-lead">
-      <p class="mono-kicker" data-mono-rise><span class="mono-label">{label}</span></p>
-      <h1 id={headingId} class="mono-title mono-stage-title" data-mono-split>{head}<span class="mono-keep">{last}{stop && <span data-mono-stop>.</span>}{count !== undefined && <sup class="mono-count" aria-hidden="true">({count})</sup>}</span></h1>
-      {hasAside && <div class="mono-stage-aside" data-mono-rise><slot name="aside" /></div>}
+    <div class:list={['mono-stage-lead', ink]} data-long-title={longTitle || undefined}>
+      <h1 id={headingId} class="mono-title mono-stage-title">{title}</h1>
+      <p class="mono-stage-label">{label}</p>
+      {hasAside && <div class="mono-stage-aside"><slot name="aside" /></div>}
     </div>
 
     {(hasIntro || hasActions) && (
-      <div class="mono-stage-intro" data-mono-rise>
+      <div class:list={['mono-stage-intro', ink]}>
         {hasIntro && <div class="mono-stage-copy"><slot /></div>}
         {hasActions && <div class="mono-stage-actions"><slot name="actions" /></div>}
       </div>
     )}
 
-    {hasMeta && <div class="mono-stage-meta" data-mono-rise><slot name="meta" /></div>}
+    {hasMeta && <div class:list={['mono-stage-meta', ink]}><slot name="meta" /></div>}
 
     {hasMedia && <div class="mono-stage-media"><slot name="media" /></div>}
   </div>
@@ -47,14 +53,27 @@ const hasMedia = Astro.slots.has('media')
 
 <style>
   .mono-stage {
-    padding-bottom: calc(var(--mono-arc-flat) + clamp(2rem, 4vw, 3.5rem));
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--site-line);
+    background: var(--stage-bg);
   }
 
   .mono-stage-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1.75rem, 3vw, 2.5rem) var(--mono-gutter);
-    align-items: center;
+    align-items: end;
+  }
+
+  .mono-stage-lead,
+  .mono-stage-intro,
+  .mono-stage-meta {
+    color: var(--stage-ink);
+  }
+
+  /* Captions sit on the field, not on the preview. */
+  [data-role] .mono-stage-media :global(:is(figcaption, .port-caption)) {
+    color: var(--stage-ink);
   }
 
   .mono-stage-lead,
@@ -66,16 +85,33 @@ const hasMedia = Astro.slots.has('media')
 
   .mono-stage-lead {
     container-type: inline-size;
+    gap: 1rem;
   }
 
   .mono-stage-title {
+    justify-self: start;
     min-width: 0;
-    font-size: min(6.25rem, 16cqi, calc(100cqi / (var(--title-word) * 0.62)));
+    margin-left: -0.04em;
+    color: inherit;
+    font-size: min(6.5rem, 18cqi, calc(100cqi / (var(--title-word) * 0.56)));
     line-height: 1;
   }
 
+  [data-long-title] .mono-stage-title {
+    font-size: min(4.25rem, 14cqi, calc(100cqi / (var(--title-word) * 0.56)));
+    line-height: 1.05;
+  }
+
+  .mono-stage-label {
+    margin: 0;
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
   .mono-stage-copy :global(p) {
-    max-width: 34rem;
+    max-width: 36rem;
     margin: 0;
     color: var(--site-ink);
     font-size: clamp(1.0625rem, 1.36vw, 1.25rem);
@@ -114,36 +150,19 @@ const hasMedia = Astro.slots.has('media')
   }
 
   .mono-stage-meta {
-    padding-top: 1.25rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--site-line);
     color: var(--site-ink-soft);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .mono-stage-meta :global(ul) {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem clamp(1rem, 3vw, 3rem);
+    gap: 0.5rem clamp(1.25rem, 3vw, 3rem);
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .mono-stage-meta :global(li) {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-  }
-
-  .mono-stage-meta :global(li)::before {
-    width: 0.75rem;
-    height: 2px;
-    background: currentColor;
-    content: "";
-  }
-
-  .mono-stage-meta :global(li:first-child)::before {
-    background: var(--mono-stop);
   }
 
   @media (width > 52rem) {
@@ -162,6 +181,7 @@ const hasMedia = Astro.slots.has('media')
     [data-side-preview] .mono-stage-media {
       grid-column: 2;
       grid-row: 1 / 4;
+      align-self: center;
     }
   }
 
@@ -172,11 +192,18 @@ const hasMedia = Astro.slots.has('media')
     }
 
     .mono-stage-lead {
-      gap: 0.875rem;
+      gap: 0.75rem;
     }
 
-    .mono-stage-title {
-      font-size: min(5rem, 16cqi, calc(100cqi / (var(--title-word) * 0.62)));
+    .mono-stage-lead:not([data-long-title]) .mono-stage-title {
+      font-size: min(5rem, 18cqi, calc(100cqi / (var(--title-word) * 0.56)));
+    }
+  }
+
+  @media print {
+    .mono-stage {
+      --stage-bg: transparent !important;
+      --stage-ink: CanvasText !important;
     }
   }
 </style>

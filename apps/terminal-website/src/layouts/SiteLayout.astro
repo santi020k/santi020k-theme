@@ -83,7 +83,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <script is:inline type="application/ld+json" set:html={structuredDataJson}></script>
   </head>
   <body>
-    <SharedHeader currentProduct="terminal" productLinks={[{ href: '/terminal/', label: 'Overview' }, { href: '/terminal/configure/', label: 'Configure' }, { href: '/terminal/docs/', label: 'Documentation' }, { href: '/terminal/docs/#install', label: 'Install' }, { href: '/terminal/docs/cli/', label: 'CLI reference' }]} />
+    <SharedHeader currentProduct="terminal" productLinks={[{ href: '/terminal/', label: 'Overview' }, { href: '/terminal/configure/', label: 'Configure' }, { href: '/terminal/docs/', label: 'Documentation' }, { href: '/terminal/docs/cli/', label: 'CLI reference' }]} />
     <main id="top" class="terminal-page"><slot /></main>
     <SharedFooter />
     <UIPrimitives />

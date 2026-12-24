@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -30,10 +30,14 @@ const importMessages = source => {
 }
 
 // Biome reads Astro frontmatter but not templates, so a raw select in a template is found here instead.
+// Git lists new templates and ones deleted but not yet staged, so both read the working tree.
 const templatesWithRawSelect = () =>
-  execFileSync('git', ['ls-files', '-z', 'apps/**/*.astro'], { cwd: root, encoding: 'utf8' })
+  execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', 'apps/**/*.astro'], {
+    cwd: root,
+    encoding: 'utf8'
+  })
     .split('\0')
-    .filter(Boolean)
+    .filter(path => path && existsSync(join(root, path)))
     .filter(path => /<select[\s>]/u.test(readFileSync(join(root, path), 'utf8').replace(/^---\n[\s\S]*?\n---\n/u, '')))
 
 describe('custom selection policy', () => {

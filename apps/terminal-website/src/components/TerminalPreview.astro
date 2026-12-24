@@ -1,5 +1,4 @@
 ---
-import { Button } from '@santi020k/lumen-astro'
 import vscodeDark from '@santi020k/theme/shiki/santi020k-dark.json'
 import vscodeLight from '@santi020k/theme/shiki/santi020k-light.json'
 
@@ -11,12 +10,12 @@ import terminalLight from '../../../../packages/santi020k-terminal-theme/windows
 import AppleIcon from '../../../../packages/theme/components/AppleIcon.svg'
 
 interface Props {
+  appearance?: 'dark' | 'light'
   id?: string
   prompt?: boolean
-  showPaletteSwitch?: boolean
 }
 
-const { prompt = false, id, showPaletteSwitch = true } = Astro.props
+const { appearance = 'dark', id, prompt = false } = Astro.props
 const segment = Object.fromEntries(promptSegments.map(item => [item.key, item.preview]))
 
 type TerminalPalette = typeof terminalDark
@@ -88,8 +87,8 @@ const paletteVariables = (mode: 'dark' | 'light', terminal: TerminalPalette, tom
 
 const style = `${paletteVariables('dark', terminalDark, starshipDark)};${paletteVariables('light', terminalLight, starshipLight)}`
 ---
-<div class="terminal-wrap" id={id}><div class="terminal" data-terminal-theme="dark" style={style}>
-  <div class="terminal-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>santi020k — <span data-shell-name>zsh</span> — 92×26</span><span></span></div>
+<div class="terminal-wrap" id={id}><div class="terminal" data-terminal-theme={appearance} style={style}>
+  <div class="terminal-bar"><span>santi020k — <span data-shell-name>zsh</span> — 92×26</span></div>
   <div class:list={['terminal-body', { 'powerline-preview': prompt }]} aria-label="Terminal theme preview">
     {prompt ?
       (
@@ -120,11 +119,5 @@ const style = `${paletteVariables('dark', terminalDark, starshipDark)};${palette
         </>
       )}
   </div>
-  {showPaletteSwitch && (
-    <div class="terminal-switch" role="group" aria-label="Terminal palette">
-      <Button className="is-active" variant="ghost" data-preset="dark" aria-pressed="true">Dark</Button>
-      <Button variant="ghost" data-preset="light" aria-pressed="false">Light</Button>
-    </div>
-  )}
 </div>
 </div>
