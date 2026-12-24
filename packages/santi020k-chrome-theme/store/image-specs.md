@@ -1,7 +1,7 @@
 # Chrome Web Store — Image Specifications
 
 > [!NOTE]
-> **Current Assets:** The latest generated assets matching these specs can be found in [`store/assets/`](assets/). Unsuffixed assets are for the dark listing; `*-light.png` assets are for the light listing.
+> **Current Assets:** The latest generated assets matching these specs can be found in [`packages/theme/assets/chrome/store/`](../../theme/assets/chrome/store/). Unsuffixed assets are for the dark listing; `*-light.png` assets are for the light listing.
 
 ## Extension icon (already in repo)
 
@@ -71,20 +71,20 @@ Both dark and light listing assets are generated from HTML rendered via headless
 
 ### Dark theme assets (`pnpm run sync:store-assets:dark`)
 
-| Asset                                   | Size        | Notes                                          |
-| --------------------------------------- | ----------- | ---------------------------------------------- |
-| `store/assets/promo-tile.png`           | 440×280 px  | Required small promo tile for the dark listing |
-| `store/assets/marquee-banner.png`       | 1400×560 px | Optional marquee banner for the dark listing   |
-| `store/assets/screenshot-main.png`      | 1280×800 px | Main browser chrome screenshot                 |
-| `store/assets/screenshot-ntp.png`       | 1280×800 px | New Tab page screenshot                        |
-| `store/assets/screenshot-incognito.png` | 1280×800 px | Incognito frame screenshot                     |
+| Asset                      | Size        | Notes                                          |
+| -------------------------- | ----------- | ---------------------------------------------- |
+| `promo-tile.png`           | 440×280 px  | Required small promo tile for the dark listing |
+| `marquee-banner.png`       | 1400×560 px | Optional marquee banner for the dark listing   |
+| `screenshot-main.png`      | 1280×800 px | Main browser chrome screenshot                 |
+| `screenshot-ntp.png`       | 1280×800 px | New Tab page screenshot                        |
+| `screenshot-incognito.png` | 1280×800 px | Incognito frame screenshot                     |
 
 ### Light theme assets (`pnpm run sync:store-assets:light`)
 
-| Asset                                         | Size        | Notes                                           |
-| --------------------------------------------- | ----------- | ----------------------------------------------- |
-| `store/assets/promo-tile-light.png`           | 440×280 px  | Required small promo tile for the light listing |
-| `store/assets/marquee-banner-light.png`       | 1400×560 px | Optional marquee banner for the light listing   |
-| `store/assets/screenshot-main-light.png`      | 1280×800 px | Main browser chrome screenshot                  |
-| `store/assets/screenshot-ntp-light.png`       | 1280×800 px | New Tab page screenshot                         |
-| `store/assets/screenshot-incognito-light.png` | 1280×800 px | Incognito frame screenshot                      |
+| Asset                            | Size        | Notes                                           |
+| -------------------------------- | ----------- | ----------------------------------------------- |
+| `promo-tile-light.png`           | 440×280 px  | Required small promo tile for the light listing |
+| `marquee-banner-light.png`       | 1400×560 px | Optional marquee banner for the light listing   |
+| `screenshot-main-light.png`      | 1280×800 px | Main browser chrome screenshot                  |
+| `screenshot-ntp-light.png`       | 1280×800 px | New Tab page screenshot                         |
+| `screenshot-incognito-light.png` | 1280×800 px | Incognito frame screenshot                      |

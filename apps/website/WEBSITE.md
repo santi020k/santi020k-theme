@@ -79,6 +79,8 @@ dependencies include the generated Chrome, Codex, and Zed sources that feed thes
 - Keep visible focus styles and the dark/light toggle intact.
 - Open external web links in a new tab using Lumen’s `newTab` prop, which adds `noopener noreferrer`. Keep product routes, section anchors, and local downloads in the current tab.
 - Run `pnpm run generate:og` after changing product positioning or social card copy.
-- Keep `public/sitemap.xml` aligned with every indexable route. Omit `lastmod` unless it reflects an actual content update; do not use build dates as content timestamps.
+- `src/pages/sitemap.xml.ts` builds the sitemap from the page sources, so new routes need no manual entry. Omit `lastmod` unless it reflects an actual content update; do not use build dates as content timestamps.
+- Cloudflare Pages serves `src/pages/404.astro` with a 404 status for unknown addresses. When a public address moves, add its old path to `public/_redirects`.
+- Keep `public/llms.txt` in step with the product list and install links.
 - Run `pnpm run validate:seo` before shipping metadata or OG asset changes.
 - If a new theme surface becomes public, add it to the available theme cards and move any placeholder item out of the coming-soon section.

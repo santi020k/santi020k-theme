@@ -1,5 +1,9 @@
 # Quality v2 rollout for v3.2.0
 
+> **Historical record.** The repository now uses Quality 4 change files and deployment. Follow the
+> [release checklist](../CONTRIBUTING.md#release-checklist) and
+> [deployment guide](../CONTRIBUTING.md#affected-project-validation-and-deployment) for current steps.
+
 The next minor release after published v3.1.0 pins Quality 2.0.0 and immutable
 shared setup actions. Existing website-only affected validation remains active;
 the new dependency graph runs in shadow mode and does not execute commands or

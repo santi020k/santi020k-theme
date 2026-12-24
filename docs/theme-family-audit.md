@@ -1,5 +1,8 @@
 # Theme family audit for v3.0.0
 
+> **Historical record.** [Architecture](architecture.md) and the [brand guidelines](brand-guidelines.md)
+> describe the current version 5 family.
+
 This audit covers all eleven native theme packages, the shared theme/core packages, and the six website workspaces. The current architecture remains appropriate: VS Code leads the palette, platform packages own native mappings and artifacts, shared packages own reusable tokens/helpers, and only `apps/website` deploys. Retained product website modules are an intentional migration boundary.
 
 ## Improvements integrated locally

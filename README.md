@@ -31,7 +31,7 @@ Santi020k Theme pairs charcoal and soft white surfaces with a violet accent for 
 
 The brand source of truth is [`docs/brand-guidelines.md`](docs/brand-guidelines.md). Read it before changing colors, product names, screenshots, icons, website copy, store metadata, or shared assets.
 
-**Explore:** [Workspaces](#workspaces) · [Quick Start](#quick-start) · [Common Commands](#common-commands) · [Working On The Theme Family](#working-on-the-theme-family) · [Documentation Map](#documentation-map)
+**Explore:** [Wallpapers](#wallpapers-and-downloads) · [Workspaces](#workspaces) · [Quick Start](#quick-start) · [Common Commands](#common-commands) · [Working On The Theme Family](#working-on-the-theme-family) · [Documentation Map](#documentation-map)
 
 ## One palette, your whole workspace
 
@@ -63,6 +63,28 @@ _Dark and light screenshots captured in VS Code. [Explore every variant →](htt
 The high-contrast variants strengthen borders and separation while retaining the violet identity.
 
 </details>
+
+## Wallpapers and downloads
+
+The [iPhone setup guide](docs/iphone-setup.md) pairs existing Halo and Contour phone artwork. Obsidian and Neovim use generated native files and direct website download bundles. Run `pnpm run validate:obsidian` and `pnpm run validate:neovim` for focused checks. See [verification and distribution notes](docs/theme-expansion.md) for native validation and publication boundaries.
+
+The **Monochrome collection** follows the santi020k.com v6 design: **Arc** (one rising curve
+with a violet glow) and **Crosshair** (the site's guide lines meeting at a violet dot), plus the
+**Crest** banner and cover. They are vector artwork from a Figma file; masters are exported at native size into
+`artwork/monochrome-v1/` and display sizes are downscaled, never upscaled; see its [README](artwork/monochrome-v1/README.md).
+
+[Echo and Pleat](artwork/monochrome-v2/README.md) extend Monochrome with a mountain lake and
+a fan of folded paper. Both designs include light and dark wallpapers, banners and covers.
+The [gallery](https://theme.santi020k.com/gallery/) also offers Studio, Orbit and Crest as
+2160 × 720 banners and 1200 × 1200 covers. Choose PNG, JPG or WEBP, or get all five designs
+in the [banners and covers pack](apps/website/public/downloads/santi020k-banners-and-covers-v1.zip).
+
+Each of the twelve wallpapers has a paired macOS HEIC download. Visit the
+[appearance guide](https://theme.santi020k.com/gallery/appearance/) for Mac setup and iPhone
+Shortcuts instructions. iPhone switching uses locally saved wallpaper pairs; it is not installed
+by the Mac file. On macOS, regenerate with `pnpm run generate:appearance` and validate with
+`pnpm run validate:appearance`. Source artwork and generated-file fingerprints are recorded in
+`artwork/appearance/manifest.json`.
 
 ## Workspaces
 
@@ -110,6 +132,8 @@ Use the Node minimum declared in [`package.json`](package.json) and pnpm `12.30.
 | `pnpm run validate:xcode`       | Regenerates and validates native Xcode color themes                                                                           |
 | `pnpm run package:extension`    | Builds and packages the VS Code extension as a VSIX                                                                           |
 | `pnpm run package:chrome`       | Builds Chrome Web Store zip files                                                                                             |
+| `pnpm run generate:og`          | Regenerates the social cards with [`@santi020k/og`](https://og.santi020k.com/) from `scripts/generate-og-images.mjs`          |
+| `pnpm run validate:seo`         | Audits titles, canonical URLs, structured data and social cards in the built website                                          |
 | `pnpm run site:dev`             | Starts the consolidated theme-family website on port 4174                                                                     |
 | `pnpm run site:build`           | Builds the consolidated website and synchronized product routes                                                               |
 | `pnpm run site:preview`         | Previews the consolidated production build locally                                                                            |
@@ -120,13 +144,12 @@ Use the Node minimum declared in [`package.json`](package.json) and pnpm `12.30.
 
 - Start brand-sensitive work in [`docs/brand-guidelines.md`](docs/brand-guidelines.md).
 - Keep VS Code dark and light theme changes paired unless the task is explicitly single-variant.
-- Keep Chrome manifests synced from the VS Code theme through `pnpm run sync:themes`.
+- Keep Chrome manifests synced from the VS Code theme through
+  `pnpm --filter santi020k-chrome-theme run sync:themes`.
 - Keep website copy concrete, developer-facing, and aligned with the published domains.
 - Add a change file for user-visible package, docs, release, website, or theme changes.
 
 ## Documentation Map
-
-[Quality v2 rollout and deployment validation](docs/quality-v2-rollout.md) describes the v3.2.0 pipeline changes.
 
 - [`docs/architecture.md`](docs/architecture.md) explains the repo architecture.
 - [`packages/santi020k-theme/README.md`](packages/santi020k-theme/README.md) is the marketplace-facing VS Code extension README.
@@ -156,29 +179,3 @@ Please report vulnerabilities privately using the [security policy](SECURITY.md)
 ## License
 
 MIT. See [LICENSE](LICENSE). Created and maintained by [Santiago Molina](https://santi020k.com).
-
-Open Graph generation uses the published `@santi020k/og` 1.2.0 package. The shared renderer supplies the updated preset composition and safer image handling while preserving the project's brand and existing image paths. Validate the generated images before release.
-
-## Phone and editor additions
-
-The [iPhone setup guide](docs/iphone-setup.md) pairs existing Halo and Contour phone artwork. Obsidian and Neovim use generated native files and direct website download bundles. Run `pnpm run validate:obsidian` and `pnpm run validate:neovim` for focused checks. See [verification and distribution notes](docs/theme-expansion.md) for native validation and publication boundaries.
-
-### Light and dark wallpaper pairs
-
-The **Monochrome collection** follows the santi020k.com v6 design: **Arc** (one rising curve
-with a violet glow) and **Crosshair** (the site's guide lines meeting at a violet dot), plus the
-**Crest** banner and cover. They are vector artwork from a Figma file; masters are exported at native size into
-`artwork/monochrome-v1/` and display sizes are downscaled, never upscaled; see its [README](artwork/monochrome-v1/README.md).
-
-[Echo and Pleat](artwork/monochrome-v2/README.md) extend Monochrome with a mountain lake and
-a fan of folded paper. Both designs include light and dark wallpapers, banners and covers.
-The [gallery](https://theme.santi020k.com/gallery/) also offers Studio, Orbit and Crest as
-2160 × 720 banners and 1200 × 1200 covers. Choose PNG, JPG or WEBP, or get all five designs
-in the [banners and covers pack](apps/website/public/downloads/santi020k-banners-and-covers-v1.zip).
-
-Each of the twelve wallpapers has a paired macOS HEIC download. Visit the
-[appearance guide](https://theme.santi020k.com/gallery/appearance/) for Mac setup and iPhone
-Shortcuts instructions. iPhone switching uses locally saved wallpaper pairs; it is not installed
-by the Mac file. On macOS, regenerate with `pnpm run generate:appearance` and validate with
-`pnpm run validate:appearance`. Source artwork and generated-file fingerprints are recorded in
-`artwork/appearance/manifest.json`.

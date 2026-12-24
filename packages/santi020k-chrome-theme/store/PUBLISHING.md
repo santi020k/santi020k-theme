@@ -21,9 +21,9 @@ Log in at <https://chrome.google.com/webstore/devconsole> and fill in:
 | **Summary**            | Monochrome browser theme matching the Santi020k VS Code color scheme — neutral surfaces with violet accents. |
 | **Category**           | Themes                                                                                                       |
 | **Language**           | English (United States)                                                                                      |
-| **Homepage URL**       | https://chrome.santi020k.com                                                                                 |
+| **Homepage URL**       | https://theme.santi020k.com/chrome/                                                                          |
 | **Description**        | Paste from `store/listing-en.md` "Long description" section                                                  |
-| **Privacy policy URL** | https://chrome.santi020k.com/privacy **or** raw GitHub URL pointing to `PRIVACY.md`                          |
+| **Privacy policy URL** | https://theme.santi020k.com/chrome/privacy, which redirects to `PRIVACY.md` on GitHub                        |
 
 ### Privacy questionnaire answers
 
@@ -105,11 +105,10 @@ pnpm run release:chrome
 Use the workflow dispatch `dry_run` input when checking credentials-free package output from GitHub Actions. Use
 `publish_type=STAGED_PUBLISH` when the submitted update should wait for a manual publish after approval.
 
-## Privacy policy hosting options (pick one)
+## Privacy policy
 
-- **First-party (preferred):** Add `/privacy` route to `chrome.santi020k.com` serving the content of `PRIVACY.md`
-- **GitHub raw:** `https://raw.githubusercontent.com/santi020k/santi020k-theme/main/packages/santi020k-chrome-theme/PRIVACY.md` — works but looks unpolished
-- **GitHub Pages:** Enable Pages on the repo and link `PRIVACY.md` directly
+`https://theme.santi020k.com/chrome/privacy` redirects to `PRIVACY.md` on GitHub, so one file stays the source. The
+redirect is in `apps/website/public/_redirects`. Confirm that it opens the policy before you submit a listing change.
 
 ## Post-publish
 
@@ -137,4 +136,4 @@ pnpm run sync:store-assets:dark   # regenerates unsuffixed dark assets
 pnpm run sync:store-assets:light  # regenerates *-light.png assets
 ```
 
-Upload the unsuffixed `store/assets/*.png` files to the dark theme listing and the `store/assets/*-light.png` files to the light theme listing.
+Upload the unsuffixed `packages/theme/assets/chrome/store/*.png` files to the dark theme listing and the `*-light.png` files to the light theme listing.

@@ -1,5 +1,7 @@
 # Release v3.0.0 preparation
 
+> **Historical record.** Version 5 is the current major. See [Upgrading to Santi020k Theme 5](upgrade-v5.md).
+
 The integration branch is `release/v3.0.0`, based on `main` at `28b5dfc`. Changesets plans the VS Code package update from 2.1.4 to 3.0.0; version and changelog generation remains in the existing GitHub release workflow. This candidate is not a published release.
 
 ## Current release verification

@@ -639,4 +639,4 @@ The active selection must reach 2:1 against the canvas where syntax is retained,
 - Motion is disabled or reduced under `prefers-reduced-motion: reduce`.
 - Theme controls have accessible labels and support keyboard navigation.
 
-Source: [theme validator](../packages/santi020k-theme/scripts/validate-themes.mjs).
+Source: [theme validator](https://github.com/santi020k/santi020k-theme/blob/main/packages/santi020k-theme/scripts/validate-themes.mjs).

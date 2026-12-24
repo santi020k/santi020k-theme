@@ -88,7 +88,7 @@ Homebrew owns the formula and its dependencies; the explicit `install` command k
 The hosted install script remains available as an alternative. It now delegates to the same versioned Homebrew formula and CLI instead of downloading separate configuration files. The formula installs Starship, Zsh autosuggestions, syntax highlighting, extra completions, fzf, zoxide, eza, bat, ripgrep, fd, jq, and git-delta. Both paths keep managed configuration in `~/.config/santi020k-terminal`, preserve the rest of `.zshrc`, and are safe to run again. Extra script arguments are forwarded to the CLI (for example, `zsh -s -- configure zsh rich ghostty dark`).
 
 ```sh
-curl --proto '=https' --tlsv1.2 -fsSL https://terminal.santi020k.com/zsh/install.zsh | zsh
+curl --proto '=https' --tlsv1.2 -fsSL https://theme.santi020k.com/terminal/zsh/install.zsh | zsh
 ```
 
 Review `zsh/install.zsh` before running it. Homebrew is required and is intentionally not installed automatically.
