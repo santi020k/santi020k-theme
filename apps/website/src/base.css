@@ -1,5 +1,7 @@
 /* Imported by each Astro entry point so the browser can cache the shared CSS once.
-   Lumen components import their own styles; the foundation adds only the shared tokens and base. */
+   Lumen components import their own styles; the foundation adds only the shared tokens and base,
+   and the santi020k theme adds the syntax colors of the code panels. */
 @import "@santi020k/lumen-astro/styles/foundation.css";
+@import "@santi020k/lumen-astro/styles/themes/santi020k.css";
 @import "@santi020k/theme/site.css";
 @import "./styles/mono.css";
