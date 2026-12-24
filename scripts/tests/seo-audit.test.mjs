@@ -32,6 +32,14 @@ describe('page SEO contracts', () => {
     expect(audit({ route: '/new/' }).map(issue => issue.code)).toEqual(['missing-route-contract'])
   })
 
+  it('keeps the error page out of search results', () => {
+    const errorPage = { file: '404.html', image: undefined, route: '/404.html', schemaTypes: [] }
+
+    expect(audit({ ...errorPage, indexable: false })).toEqual([])
+
+    expect(audit({ ...errorPage, indexable: true }).map(issue => issue.code)).toEqual(['indexable-error-page'])
+  })
+
   it('checks dynamic wallpaper titles, images, and image schema', () => {
     expect(
       audit({

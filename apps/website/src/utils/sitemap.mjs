@@ -18,7 +18,8 @@ const escapeXml = value =>
 export const createSitemap = pageFiles => {
   const routes = new Set(
     pageFiles
-      .filter(file => !file.includes('['))
+      // Dynamic routes are added below, and the error page is not an address to index.
+      .filter(file => !file.includes('[') && !file.endsWith('/404.astro'))
       .map(file => {
         const path = file
           .replace(/^.*\/pages\//, '')

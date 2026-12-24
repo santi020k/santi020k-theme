@@ -46,6 +46,21 @@ const expectations = new Map([
 ])
 
 const productContracts = ({ page }) => {
+  // The error page answers every unknown address, so it must never be indexed.
+  if (page.file.endsWith('404.html')) {
+    return page.indexable
+      ? [
+          {
+            code: 'indexable-error-page',
+            file: page.file,
+            message: 'The 404 page must set noindex.',
+            route: page.route,
+            severity: 'error'
+          }
+        ]
+      : []
+  }
+
   const expected = expectations.get(page.route)
 
   if (!expected)

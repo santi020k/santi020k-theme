@@ -1,0 +1,60 @@
+---
+import '../base.css'
+import '../styles.css'
+import '../styles/ports.css'
+
+import UIPrimitives from '@santi020k/lumen-astro/runtime'
+import MetadataHead from '@santi020k/og/astro/head'
+import { defineSite } from '@santi020k/og/site'
+
+import MonoStage from '../components/MonoStage.astro'
+import PageTransitions from '../components/PageTransitions.astro'
+import ProductAction from '../components/ProductAction.astro'
+import SharedFooter from '../components/SharedFooter.astro'
+import SharedHeader from '../components/SharedHeader.astro'
+
+const site = defineSite({
+  locale: 'en_US',
+  siteName: 'Santi020k Themes',
+  siteUrl: 'https://theme.santi020k.com'
+})
+
+// Cloudflare Pages serves the built 404.html, with a 404 status, for every unknown address.
+const page = site.page({
+  description: 'This page does not exist. Browse the Santi020k themes, wallpapers, and setup guides instead.',
+  pathname: '/404.html',
+  robots: { index: false },
+  title: 'Page not found — Santi020k Themes'
+})
+---
+<!doctype html>
+<html lang="en" data-santi020k-site="hub">
+  <head>
+    <PageTransitions page="hub" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <MetadataHead {page} site={site.options} noindexPolicy="minimal" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  </head>
+  <body>
+    <SharedHeader />
+    <main class="documentation-page">
+      <MonoStage label="Error 404" title="Page not found." headingId="missing-title">
+        <p>The address may be mistyped, or the page may have moved.</p>
+        <p>Every theme, download, and guide is linked from the home page and the directory below.</p>
+        <Fragment slot="actions">
+          <ProductAction href="/#themes">Browse all themes</ProductAction>
+          <ProductAction href="/support/" variant="secondary">Report a broken link</ProductAction>
+        </Fragment>
+      </MonoStage>
+    </main>
+    <SharedFooter />
+    <script>import '../main.js'
+</script>
+    <UIPrimitives />
+  </body>
+</html>
