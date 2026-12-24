@@ -49,7 +49,7 @@ const isActive = (href: string) => {
     <nav id="family-primary-navigation" class="family-primary-navigation" aria-label="Primary navigation">
       <Link class="family-nav-link" variant="inherit" href="/" aria-current={homeCurrent ? 'page' : undefined}><span class="family-nav-dot" aria-hidden="true" data-current-dot={homeCurrent ? '' : undefined}></span><RollText>Home</RollText></Link>
       <details class:list={['family-theme-menu', { 'has-current-product': product }]}>
-        <summary aria-label={product ? `Change theme. Current theme: ${product.name}` : 'Choose a theme'}>
+        <summary aria-label={product ? `Change theme. Current theme: ${product.name}` : 'Themes'}>
           <span class="family-nav-dot" aria-hidden="true" data-current-dot={productDotCurrent ? '' : undefined}></span>
           <span class="family-theme-selector-copy"><RollText>{product ? product.name : 'Themes'}</RollText></span>
           {!product && <span class="family-nav-count" aria-hidden="true">({products.length})</span>}
@@ -97,7 +97,7 @@ const isActive = (href: string) => {
       <ThemeToggle class="family-theme-toggle theme-toggle" aria-label="Toggle color theme" storageKey="theme" />
       <ButtonLink class="family-header-cta mono-pill" data-size="small" variant="unstyled" href="https://github.com/santi020k/santi020k-theme" newTab><RollText>GitHub</RollText><Icon name="arrow-up-right" /></ButtonLink>
       <noscript><Link class="family-nav-fallback mono-text-link" variant="inherit" href={`#${footerDirectoryId}`}>Menu <Icon name="arrow-down" size="sm" /></Link></noscript>
-      <Button class="family-nav-toggle" variant="ghost" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="family-mobile-navigation" aria-haspopup="dialog"><span class="family-nav-label">Menu</span><span class="family-nav-rules" aria-hidden="true"><i></i><i></i></span></Button>
+      <Button class="family-nav-toggle" variant="ghost" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="family-mobile-navigation" aria-haspopup="dialog"><span class="family-nav-label">Menu</span><span class="family-nav-rules" aria-hidden="true"><i></i><i></i></span></Button>
     </div>
   </div>
 

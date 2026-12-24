@@ -327,7 +327,7 @@ bindPageLifecycle('vscode', signal => {
             setTimeout(() => {
               commandText.textContent = originalText
 
-              installBtn.setAttribute('aria-label', 'Copy installation command')
+              installBtn.setAttribute('aria-label', 'Copy ext install santi020k.santi020k-theme')
             }, 2000)
           }
         } catch (error) {
