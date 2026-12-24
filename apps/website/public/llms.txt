@@ -7,7 +7,7 @@ Created and maintained by Santiago Molina (https://santi020k.com). MIT license. 
 ## Editors and coding tools
 
 - [VS Code](https://theme.santi020k.com/vscode/): Dark, light and high contrast, each with bold and italic variants. Extension ID `santi020k.santi020k-theme` on the Visual Studio Marketplace and Open VSX.
-- [Zed](https://theme.santi020k.com/zed/): Dark and light themes from the Zed extension registry.
+- [Zed](https://theme.santi020k.com/zed/): Dark and light themes in one JSON file, with a local installation guide.
 - [JetBrains](https://theme.santi020k.com/jetbrains/): Interface and editor plugin for JetBrains IDEs and Android Studio.
 - [Xcode](https://theme.santi020k.com/xcode/): Editor and debug console color themes.
 - [Neovim](https://theme.santi020k.com/neovim/): Colorscheme for Neovim 0.10 or later, with Tree-sitter, LSP and terminal colors.
