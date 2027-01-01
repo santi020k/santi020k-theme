@@ -66,7 +66,7 @@ jobs:
         run: node scripts/release-changed.mjs --plan
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@ff490e9efbd5fdfbdb1e6c404f1741d04c57f585 # v2.0.0
+        uses: santi020k/quality/actions/setup-pnpm@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         with:
           pnpm-version: 10.34.6
           node-version: 22
@@ -96,7 +96,7 @@ jobs:
 
       - name: Create release pull request or publish
         id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           github-token: ${{ secrets.CHANGESETS_TOKEN || github.token }}
           version-script: pnpm run version-packages
